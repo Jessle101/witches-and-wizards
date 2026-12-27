@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [apps]
-    paths: ['apps/**', 'fonts/**', '.github/workflows/apps.yml']
+    paths: ['index.html', 'apps/**', 'fonts/**', '.github/workflows/apps.yml']
 permissions:
   contents: read
 jobs:
