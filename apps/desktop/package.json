@@ -1,0 +1,25 @@
+{
+  "name": "witches-and-wizards",
+  "productName": "Witches and Wizards",
+  "version": "1.0.85",
+  "description": "A fantasy roguelike card battler",
+  "author": "Witches and Wizards <noreply@github.com>",
+  "homepage": "https://github.com/Jessle101/witches-and-wizards",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "main": "main.js",
+  "scripts": {"start": "electron .", "dist": "electron-builder --publish never"},
+  "devDependencies": {"electron": "45.8.2", "electron-builder": "26.18.0"},
+  "build": {
+    "appId": "io.github.spigotmaster.witchesandwizards",
+    "directories": {"output": "../out/desktop"},
+    "files": ["main.js", "icon.png", "www/**"],
+    "icon": "icon.png",
+    "electronLanguages": ["en", "en-US"],
+    "electronFuses": {"runAsNode": false, "enableNodeOptionsEnvironmentVariable": false, "enableNodeCliInspectArguments": false, "resetAdHocDarwinSignature": true},
+    "win": {"target": [{"target": "nsis", "arch": ["x64"]}], "artifactName": "Witches-and-Wizards-Windows.exe"},
+    "nsis": {"oneClick": true, "perMachine": false, "deleteAppDataOnUninstall": false},
+    "mac": {"target": [{"target": "dmg", "arch": ["universal"]}], "category": "public.app-category.games", "identity": "-", "hardenedRuntime": false, "artifactName": "Witches-and-Wizards-Mac.dmg"},
+    "linux": {"target": [{"target": "AppImage", "arch": ["x64"]}, {"target": "deb", "arch": ["x64"]}], "category": "Game", "artifactName": "Witches-and-Wizards-Linux.${ext}"}
+  }
+}

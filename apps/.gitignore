@@ -1,0 +1,7 @@
+www/
+out/
+android/obj/
+ios/obj/
+desktop/www/
+desktop/icon.png
+node_modules/
