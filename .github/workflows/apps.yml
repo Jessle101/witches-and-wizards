@@ -42,7 +42,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: ios, path: apps/out/Witches-and-Wizards.ipa}
       - name: Try it on a pretend iPhone and iPad
-        run: bash apps/test/ios.sh
+        timeout-minutes: 14
+        run: bash -x apps/test/ios.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: pictures-ios, path: apps/out/pictures}
