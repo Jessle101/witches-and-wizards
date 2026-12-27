@@ -4,6 +4,7 @@ import WebKit
 /// Shows the start page and the game, which are stored inside the app, at waw://game/. Never change that address: saves live there.
 let home = URL(string: "waw://game/index.html")!
 let downloads = "https://github.com/Jessle101/witches-and-wizards/releases"
+let site = "https://www.mystix.games"
 let night = UIColor(red: 0x17 / 255, green: 0x10 / 255, blue: 0x1f / 255, alpha: 1)
 
 final class Files: NSObject, WKURLSchemeHandler {
@@ -51,7 +52,7 @@ final class Game: UIViewController, WKNavigationDelegate {
   }
   func webView(_ web: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
     let url = action.request.url
-    if let url, url.absoluteString.hasPrefix(downloads) { UIApplication.shared.open(url) }
+    if let url, url.absoluteString.hasPrefix(downloads) || url.absoluteString == site || url.absoluteString.hasPrefix(site + "/") { UIApplication.shared.open(url) }
     decisionHandler(url?.scheme == "waw" || url?.scheme == "about" ? .allow : .cancel)
   }
   // iOS can stop the page when memory runs out

@@ -14,7 +14,7 @@ import java.util.*;
 /** Shows the start page and the game, which are stored inside the app. The start page looks for updates online. */
 public class MainActivity extends Activity {
   static final String HOST = "appassets.androidplatform.net", HOME = "https://" + HOST + "/index.html",
-    DOWNLOADS = "https://github.com/Jessle101/witches-and-wizards/releases";
+    DOWNLOADS = "https://github.com/Jessle101/witches-and-wizards/releases", SITE = "https://www.mystix.games";
   WebView web;
   @Override protected void onCreate(Bundle saved) {
     super.onCreate(saved);
@@ -42,7 +42,7 @@ public class MainActivity extends Activity {
         return HOST.equals(r.getUrl().getHost()) ? serve(r.getUrl().getPath()) : null; // null = the real internet
       }
       @Override public boolean shouldOverrideUrlLoading(WebView v, String url) {
-        if (url.startsWith(DOWNLOADS)) try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (RuntimeException e) { /* no browser */ }
+        if (url.startsWith(DOWNLOADS) || url.equals(SITE) || url.startsWith(SITE + "/")) try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (RuntimeException e) { /* no browser */ }
         return !url.startsWith("https://" + HOST + "/");
       }
     });
