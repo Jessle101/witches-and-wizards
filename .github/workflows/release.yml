@@ -1,5 +1,5 @@
 # Publishes the finished files of one "Apps" run as a release. Only an owner starts this, by hand.
-# Files that are not ready yet are skipped. Running it again with the same name adds what is missing and never replaces a file.
+# It stops if any app is missing. Running it again with the same name never replaces a file.
 name: Release
 run-name: Release ${{ inputs.version }}
 on:
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           set -euo pipefail
-          for n in android ios windows mac linux; do gh run download "$RUN" -n $n -D files/$n || echo "::warning::$n is not ready yet"; done
+          for n in android ios windows mac linux; do gh run download "$RUN" -n $n -D files/$n; done
           mkdir up; shopt -s nullglob
           S=apps/signed/Witches-and-Wizards-Android.apk; if [ -d files/android ]; then python3 apps/test/same_apk.py $S files/android/android-unsigned.apk; cp $S up/; fi
           if [ -d files/ios ]; then cp files/ios/Witches-and-Wizards.ipa up/Witches-and-Wizards-iPhone-iPad.ipa; fi
