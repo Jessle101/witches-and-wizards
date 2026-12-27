@@ -1,13 +1,12 @@
-# Opens the simulator build on an iPhone and an iPad and takes pictures
+# Opens the simulator build on an iPhone, then on an iPad, and takes pictures. One at a time: both together are too much for GitHub's Macs.
 set -eu
 cd "$(dirname "$0")/../out"; mkdir -p pictures; P=io.github.spigotmaster.witchesandwizards
 pick() { xcrun simctl list devices available | grep -E "^ +$1" | head -1 | grep -oE '[0-9A-F-]{36}'; }
-A=$(pick iPhone); B=$(pick iPad)
-xcrun simctl boot "$A"; xcrun simctl boot "$B"
-for D in "iphone $A" "ipad $B"; do set -- $D
-  xcrun simctl bootstatus "$2" >/dev/null; xcrun simctl install "$2" sim/WitchesAndWizards.app; xcrun simctl launch "$2" $P
+for N in iPhone iPad; do
+  D=$(pick $N); echo "$(date +%T) starting $N"; xcrun simctl bootstatus "$D" -b >/dev/null
+  echo "$(date +%T) $N is on"; xcrun simctl install "$D" sim/WitchesAndWizards.app; xcrun simctl launch "$D" $P
+  sleep 15; xcrun simctl io "$D" screenshot "pictures/$N-15s.png"; sleep 25; xcrun simctl io "$D" screenshot "pictures/$N.png"
+  xcrun simctl spawn "$D" launchctl list | grep $P
+  grep -rlq witches-and-wizards-app "$(xcrun simctl get_app_container "$D" $P data)/Library" && echo "storage works"
+  xcrun simctl shutdown "$D"
 done
-sleep 45; xcrun simctl io "$A" screenshot pictures/iphone.png; xcrun simctl io "$B" screenshot pictures/ipad.png
-for D in "$A" "$B"; do xcrun simctl spawn "$D" launchctl list | grep $P; done
-# The start page only writes this after it reached the update site
-F=$(xcrun simctl get_app_container "$A" $P data); grep -rlq witches-and-wizards-app "$F/Library" && echo "storage works"
