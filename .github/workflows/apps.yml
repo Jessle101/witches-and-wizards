@@ -1,0 +1,84 @@
+# Builds and tests the phone and desktop apps. The finished files are under "Artifacts" on the run's page.
+name: Apps
+on:
+  workflow_dispatch:
+  push:
+    branches: [apps]
+    paths: ['apps/**', 'fonts/**', '.github/workflows/apps.yml']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 apps/build_www.py && bash apps/android/build.sh
+      - uses: actions/upload-artifact@v4
+        with: {name: android, path: apps/out/android-unsigned.apk}
+      - name: Allow the emulator to use the processor's virtual machine
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Try it on a pretend phone
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: bash apps/test/android.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: pictures-android, path: apps/out/pictures}
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 apps/build_www.py && bash apps/ios/build.sh && bash apps/ios/build.sh simulator
+      - uses: actions/upload-artifact@v4
+        with: {name: ios, path: apps/out/Witches-and-Wizards.ipa}
+      - name: Try it on a pretend iPhone and iPad
+        run: bash apps/test/ios.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: pictures-ios, path: apps/out/pictures}
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: windows, os: windows-latest}
+          - {name: mac, os: macos-26}
+          - {name: linux, os: ubuntu-24.04}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          python apps/build_www.py || python3 apps/build_www.py
+          cp -R apps/www apps/icon.png apps/desktop/
+          cd apps/desktop && npm ci && npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            apps/out/desktop/Witches-and-Wizards-*
+            !apps/out/desktop/*.blockmap
+      - name: Open the finished app
+        run: |
+          mkdir -p apps/out/pictures; cd apps
+          case ${{ matrix.name }} in
+            windows) node test/desktop.js "out/desktop/win-unpacked/Witches and Wizards.exe" out/pictures/windows.png;;
+            mac) codesign --verify --deep --strict "out/desktop/mac-universal/Witches and Wizards.app"
+                 node test/desktop.js "out/desktop/mac-universal/Witches and Wizards.app/Contents/MacOS/Witches and Wizards" out/pictures/mac.png;;
+            linux) sudo apt-get install -y ./out/desktop/Witches-and-Wizards-Linux.deb >/dev/null
+                   xvfb-run -a node test/desktop.js "/opt/Witches and Wizards/witches-and-wizards" out/pictures/linux.png;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'pictures-${{ matrix.name }}', path: apps/out/pictures}

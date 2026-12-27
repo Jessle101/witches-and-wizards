@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Witches and Wizards</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="fonts.css">
+<style>
+html,body{height:100%;margin:0}
+body{background:#17101f;color:#f3e6c8;font:700 18px/1.45 'Alegreya Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;-webkit-user-select:none;user-select:none}
+main{max-width:24em;padding:24px}
+h1{font:700 38px/1.1 'Grenze Gotisch',serif;color:#f2c14e;margin:0 0 14px}
+p{margin:0 0 20px}
+button{font:inherit;font-weight:900;font-size:20px;min-height:54px;padding:0 30px;border:0;border-radius:12px;background:#f2c14e;color:#2a1a08;cursor:pointer}
+[hidden]{display:none}
+</style></head><body><main><h1 id="title">Witches and Wizards</h1><p id="text"></p><button id="go" hidden></button></main>
+<script>
+/* The start page of every app. It looks for a newer game, blocks play when an update is required,
+   and then puts the game in this same page, so saves and logins always stay at one address. */
+(()=>{
+const GAME=%game%,APP=%app%;                       // what this app was built with
+const SITE='https://jessle101.github.io/witches-and-wizards/',DOWNLOADS='https://github.com/Jessle101/witches-and-wizards/releases/latest';
+const KEY='witches-and-wizards-app',DAYS=3,DAY=864e5;
+const $=id=>document.getElementById(id);
+const say=(title,text,button,act)=>{$('title').textContent=title;$('text').textContent=text;$('go').hidden=!button;$('go').textContent=button||'';$('go').onclick=act||null};
+const state=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}};
+const get=async(url,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw Error(r.status);return await r.text()}finally{clearTimeout(t)}};
+// The newest version, or null when it can't be checked
+const check=async()=>{try{const n=JSON.parse(await get(SITE+'app.json?t='+Date.now(),8000));if(!(n.version>0&&n.required>=0&&n.app>0&&/^[0-9a-f]{64}$/.test(n.sha256)))return null;
+  localStorage.setItem(KEY,JSON.stringify({at:Date.now(),required:n.required,app:n.app}));return n}catch{return null}};
+const stale=s=>!s.at||Date.now()-s.at>DAYS*DAY||s.at-Date.now()>DAY;
+
+// One stored copy of the newest game
+const db=(mode,run)=>new Promise((ok,no)=>{const o=indexedDB.open('witches-and-wizards-app',1);o.onupgradeneeded=()=>o.result.createObjectStore('game');o.onerror=()=>no(o.error);
+  o.onsuccess=()=>{const t=o.result.transaction('game',mode),r=run(t.objectStore('game'));t.oncomplete=()=>{o.result.close();ok(r.result)};t.onabort=t.onerror=()=>{o.result.close();no(t.error)}}});
+
+function sha256(text){ // iPhone apps have no crypto.subtle here
+  const b=new TextEncoder().encode(text),n=((b.length+8>>6)+1)*16,w=new Uint32Array(n),K=[],H=[],m=new Uint32Array(64);
+  for(let c=2;K.length<64;c++){let p=true;for(let i=2;i*i<=c;i++)if(c%i===0){p=false;break}if(!p)continue;const f=x=>(x-Math.floor(x))*4294967296|0;if(H.length<8)H.push(f(Math.sqrt(c)));K.push(f(Math.cbrt(c)))}
+  b.forEach((x,i)=>w[i>>2]|=x<<24-i%4*8);w[b.length>>2]|=128<<24-b.length%4*8;w[n-2]=Math.floor(b.length/536870912);w[n-1]=b.length<<3;
+  const r=(x,k)=>x>>>k|x<<32-k;
+  for(let o=0;o<n;o+=16){let [a,b2,c,d,e,f,g,h]=H;for(let i=0;i<64;i++){
+    if(i<16)m[i]=w[o+i];else{const x=m[i-15],y=m[i-2];m[i]=m[i-16]+(r(x,7)^r(x,18)^x>>>3)+m[i-7]+(r(y,17)^r(y,19)^y>>>10)}
+    const t=h+(r(e,6)^r(e,11)^r(e,25))+(e&f^~e&g)+K[i]+m[i]|0,u=(r(a,2)^r(a,13)^r(a,22))+(a&b2^a&c^b2&c)|0;h=g;g=f;f=e;e=d+t|0;d=c;c=b2;b2=a;a=t+u|0}
+    [a,b2,c,d,e,f,g,h].forEach((x,i)=>H[i]=H[i]+x|0)}
+  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+
+function play(game){
+  // Fonts come from inside the app. When the player comes back after an hour, look for a required update again.
+  const html=game.html.replace(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/,'<link rel="stylesheet" href="fonts.css">').replace(/<link rel="preconnect"[^>]*>/g,'')
+    .replace('<head>',()=>`<head><script>(()=>{const get=${get},check=${check},stale=${stale},state=${state},SITE='${SITE}',KEY='${KEY}',DAYS=${DAYS},DAY=${DAY};let busy=false;
+addEventListener('visibilitychange',async()=>{if(document.hidden||busy||Date.now()-(state().at||0)<36e5)return;busy=true;const n=await check(),s=state();busy=false;if(n?n.required>${game.version}||n.app>${APP}:stale(s))location.reload()})})()<\/script>`);
+  document.open();document.write(html);document.close()}
+
+async function start(){
+  say('Witches and Wizards','Looking for updates…');
+  let have={version:GAME};
+  try{const g=await db('readonly',s=>s.get('new'));if(g&&g.version>=GAME)have=g}catch{}
+  have.html??=await (await fetch('game.html')).text();have.sha256??=sha256(have.html);
+  const n=await check(),s=state();
+  if((n||s).app>APP)return say('New App Needed','This app is too old to play. Download the newest one and install it over this one. Your progress stays.','Get the New App',()=>{location.href=DOWNLOADS});
+  if(n&&(n.version>have.version||n.version===have.version&&n.sha256!==have.sha256)){
+    say('Witches and Wizards','Downloading the newest version…');
+    try{const html=await get(SITE+'index.html?v='+n.sha256.slice(0,12),90000);if(sha256(html)!==n.sha256)throw Error('damaged download');
+      have={version:n.version,sha256:n.sha256,html};await db('readwrite',s=>s.put(have,'new')).catch(()=>{})}catch{}
+  }
+  if(have.version<s.required)return say('Update Required',n?'The update could not be downloaded. Check your internet connection and try again.':'There is a newer version of the game. Connect to the internet to update and keep playing.','Try Again',start);
+  if(!n&&stale(s))return say('Go Online to Play',s.at?`The game has to look for updates at least once every ${DAYS} days. Connect to the internet and try again.`:'The game has to look for updates the first time you open it. Connect to the internet and try again.','Try Again',start);
+  play(have)}
+start().catch(()=>say('Something Went Wrong','The game could not start.','Try Again',()=>location.reload()));
+})()
+</script></body></html>
