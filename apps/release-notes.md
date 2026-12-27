@@ -1,4 +1,4 @@
-Pick the file for your device. The apps update the game by themselves, so you normally install them only once.
+Pick the file for your device. The apps update the game by themselves, so you normally install them only once. A file that is missing below is still being built.
 
 | Device | File |
 | --- | --- |
