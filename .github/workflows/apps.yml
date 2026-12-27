@@ -1,5 +1,5 @@
 # Builds and tests the phone and desktop apps, and puts them in a draft release that only the owner can see.
-# The APK in it is not signed yet. A published release is never changed: raise "game" in apps/version.json for a new one.
+# The APK in it is not signed yet. See HANDOFF.md, section 9, for how to publish.
 name: Apps
 on:
   workflow_dispatch:
@@ -96,11 +96,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {path: files}
       - run: |
-          TAG="apps-v$(jq .game apps/version.json)"
-          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || echo true)" != true ]; then echo "$TAG is already published"; exit 1; fi
+          TAG=apps-draft
           gh release delete "$TAG" --yes 2>/dev/null || true
           mkdir up; (cd files && zip -qr ../up/pictures.zip pictures-*)
           mv files/android/android-unsigned.apk up/ || true
           mv files/ios/Witches-and-Wizards.ipa up/Witches-and-Wizards-iPhone-iPad.ipa || true
           for d in windows mac linux; do mv files/$d/* up/ || true; done
-          gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "Witches and Wizards apps, v$(jq .game apps/version.json)" --notes-file apps/release-notes.md up/*
+          gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "Draft of the apps, game v$(jq .game apps/version.json)" --notes-file apps/release-notes.md up/*
