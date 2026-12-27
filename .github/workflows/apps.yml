@@ -1,6 +1,5 @@
 # Builds and tests the phone and desktop apps. The files are under "Artifacts" on the page of each run.
-# Only when an owner starts it by hand ("Run workflow") does it also put them in a draft release, which the owner then publishes.
-# The APK is signed by hand and kept in apps/signed. See HANDOFF.md, section 9, for how to publish.
+# To release them, an owner runs the "Release" workflow. The APK is signed by hand and kept in apps/signed. See HANDOFF.md, section 9.
 name: Apps
 on:
   workflow_dispatch:
@@ -86,22 +85,3 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'pictures-${{ matrix.name }}', path: apps/out/pictures}
-  draft:
-    needs: [android, ios, desktop]
-    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-24.04
-    permissions: {contents: write}
-    env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: {path: files}
-      - run: |
-          TAG=apps-draft
-          gh release delete "$TAG" --yes 2>/dev/null || true
-          mkdir up; (cd files && zip -qr ../up/pictures.zip pictures-*)
-          S=apps/signed/Witches-and-Wizards-Android.apk; U=files/android/android-unsigned.apk
-          if python3 apps/test/same_apk.py $S $U; then cp $S up/; else mv $U up/ || true; fi
-          mv files/ios/Witches-and-Wizards.ipa up/Witches-and-Wizards-iPhone-iPad.ipa || true
-          for d in windows mac linux; do mv files/$d/* up/ || true; done
-          gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "Draft of the apps, game v$(jq .game apps/version.json)" --notes-file apps/release-notes.md up/*

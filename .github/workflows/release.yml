@@ -1,0 +1,22 @@
+# Makes a draft release from the finished files of one "Apps" run. An owner starts this by hand, then publishes the draft on the Releases page.
+name: Release
+run-name: Draft release ${{ inputs.version }}
+on:
+  workflow_dispatch:
+    inputs:
+      version: {description: 'Name of the release', default: v1.0, required: true}
+      run: {description: 'Number of the Apps run that built the files', default: '52186585228', required: true}
+permissions: {contents: write, actions: read}
+jobs:
+  draft:
+    runs-on: ubuntu-24.04
+    env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', VERSION: '${{ inputs.version }}', RUN: '${{ inputs.run }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          for n in android ios windows mac linux; do gh run download "$RUN" -n $n -D files/$n; done
+          S=apps/signed/Witches-and-Wizards-Android.apk; python3 apps/test/same_apk.py $S files/android/android-unsigned.apk
+          mkdir up; cp $S up/; cp files/ios/Witches-and-Wizards.ipa up/Witches-and-Wizards-iPhone-iPad.ipa
+          cp files/windows/*.exe files/mac/*.dmg files/linux/*.AppImage files/linux/*.deb up/; ls -l up
+          gh release create "$VERSION" --draft --target "$GITHUB_SHA" --title "Witches and Wizards $VERSION" --notes-file apps/release-notes.md up/*

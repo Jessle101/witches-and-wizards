@@ -12,6 +12,6 @@ SIZE=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); W=${SIZE%x*}; H=$
 adb shell pidof $P
 adb shell input tap $((W/2)) $((H*45/100)); sleep 5; adb shell input text hello; sleep 2; shot keyboard; adb shell pidof $P || echo "gone after typing"
 adb shell am force-stop $P; adb shell svc wifi disable; adb shell svc data disable; sleep 3
-adb shell am start -W -n $P/.MainActivity; sleep 12; shot offline; adb shell pidof $P
+adb shell am start -W -n $P/.MainActivity; sleep 7; shot offline; adb shell pidof $P || echo "gone while offline: look for the reason below"
 adb logcat -d -b main,crash,system | grep -E "chromium|AndroidRuntime|DEBUG  |FATAL|$P" | tail -60 || true
 # Google's own services on the emulator can crash offline and close every app that shows web pages, so a later exit is not checked

@@ -16,6 +16,7 @@ Pick the file for your device. The apps update the game by themselves, so you no
 - **Linux AppImage:** allow it to run as a program in the file's properties first.
 
 **Good to know**
+- You need to log in. To play in an app, your account needs 24 hours of play time, 200 Library discoveries and a review of 4 stars or higher. Until then, play at https://www.mystix.games.
 - The game needs the internet the first time you open it, and at least once every 3 days after that.
 - When an update is required, you can't play until the game has updated.
-- Each app keeps its own progress. Log in to use the same progress everywhere.
+- Your progress belongs to your account, so it is the same everywhere you log in.
