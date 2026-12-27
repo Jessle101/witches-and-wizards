@@ -1,4 +1,5 @@
-# Builds and tests the phone and desktop apps, and puts them in a draft release that only the owner can see.
+# Builds and tests the phone and desktop apps. The files are under "Artifacts" on the page of each run.
+# Only when an owner starts it by hand ("Run workflow") does it also put them in a draft release, which the owner then publishes.
 # The APK is signed by hand and kept in apps/signed. See HANDOFF.md, section 9, for how to publish.
 name: Apps
 on:
@@ -87,7 +88,7 @@ jobs:
         with: {name: 'pictures-${{ matrix.name }}', path: apps/out/pictures}
   draft:
     needs: [android, ios, desktop]
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-24.04
     permissions: {contents: write}
     env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
