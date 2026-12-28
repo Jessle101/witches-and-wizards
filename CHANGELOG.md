@@ -19,6 +19,19 @@ Everyone plays a run of their own at the same time. Your own solo run waits and 
 - Only she can choose the 6 made decks. All 8 cards start with Consistency: Locked, Indestructible, and stronger after every round you win.
 - *What follows from that:* new cards only ever go to your collection, and never into your deck. Nothing can ban, discard or exile her deck, and the Executioner cannot lock its cards from the start. Commanders and Boss Cards can still change.
 
+## Bots in Casual lobbies
+- **Casual Endless:** a new button in Casual. Everyone who presses it lands in the same open lobby. The first player in starts a 5 minute clock that everyone sees, and anyone can join until it hits 0. Then bots fill the empty places up to 10 and the match starts. A full lobby also waits for 0. Anyone who comes after that starts the next lobby.
+- **Add Bot:** a button under the player list, only for the host of a custom Casual lobby. Up to 8 bots, on top of the player limit, so a lobby can hold 18. They are marked "Bot" in the lobby and can be removed. They play in all four formats and by the rules of the lobby.
+- Bots use registered players' names, pictures and flairs by the same rules as before, and never the same name twice in a lobby. When not enough players are eligible, the rest get invented names.
+- Each bot is Hard (55%), Excruciating (35%) or Impossible (10%), as before.
+- *Choices made:* you play against a bot on your own device, so its moves have no delay. Two bots who meet don't play a battle: a result is drawn, and the better bot wins more often, so that battle can't be watched. Their battles against the computer aren't played either. A bot loses one on the way to a duel 20%, 8% or 2% of the time, by its difficulty, but its chests, coins and cards are real. Bots get ready soon after the last player is.
+- Casual Endless is on Apprentice, with the same class and deck for everyone and a random extra perk.
+
+## For the website's VIP
+- The game now counts wins over a Final Boss as the Underdog on Apprentice, Master or Extreme. Players who already have such a win start at 1.
+- The new VIP flair shows next to names.
+- **The installed apps** now ask for the same goals as VIP: 20 hours of play time, 25 achievements, a win over a Final Boss as the Underdog on Apprentice or higher, and a review with any number of stars. Before: 24 hours, 200 discoveries and 4 stars. Doing them once opens the apps for good, and players who already unlocked them keep access. The server decides this.
+
 ## Medals (Competitive)
 - Everyone starts at 0. Wins give medals and losses cost some, more against stronger players and in longer modes. A win always gives at least 5, and nobody goes below 0.
 - Ranks: Novice from 0, Apprentice from 200, Master from 500, Extreme from 900 medals. The average of a match's players sets its difficulty.

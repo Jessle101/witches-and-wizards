@@ -37,7 +37,7 @@ with sync_playwright() as p:
     def rest(r):
         if r.request.method=='OPTIONS':return r.fulfill(status=204,headers=H)
         q=json.loads(r.request.post_data or '{}');asked.append((r.request.url.split('/')[-1],q))
-        if 'mx_bot' in r.request.url:return r.fulfill(status=200,headers=H,json=dict(name='Real Player',pic='3',flair='top1 dev winner nonsense') if MODE else None)
+        if 'mx_bots' in r.request.url:return r.fulfill(status=200,headers=H,json=[dict(name='Real Player',pic='3',flair='top1 dev winner nonsense')] if MODE else [])
         if 'mx_player' in r.request.url:return r.fulfill(status=200,headers=H,json=dict(name='Me',pic='heavyweight',flair='top3 dev masterstrategist') if q['p_name']=='Me' else None)
         if 'ww_load' in r.request.url:return r.fulfill(status=200,headers=H,json=dict(name='Me',rev=0,data=None))
         r.fulfill(status=200,headers=H,json='ok')
@@ -47,7 +47,7 @@ with sync_playwright() as p:
     h.evaluate("__t.library()");h.locator('[data-s=multi]').click();h.wait_for_timeout(400);t=h.locator('#lib').inner_text();ok('Library explains multiplayer and bots','may use bots' in t and 'opt out' in t and 'standard rules' in t,t[:300]);ok('reveal button there too','Reveal Everything' in h.locator('#scr').inner_text());h.screenshot(path='/tmp/w1.png');h.locator('#lib').screenshot(path='/tmp/w3.png')
     h.evaluate("__t.MP.hub()");h.locator('#cas').click();h.locator('#rnd').click();t0=time.time();K=lambda s:h.evaluate('()=>{const R=__t.MP.R,M=__t.MP.M;return '+s+'}')
     while time.time()-t0<30 and not K('!!R'):h.wait_for_timeout(200)
-    w=(time.time()-t0)*3;ok('found after 31 to 65 seconds',30<w<75,w);ok('against a player with a name',K("R&&R.players.length==2&&R.players[1].name.length>3&&R.players[1].name!='Me'"));print('   opponent',K('R.players[1].name'));ok('asked the server for a name',any(f=='mx_bot' for f,q in asked))
+    w=(time.time()-t0)*3;ok('found after 31 to 65 seconds',30<w<75,w);ok('against a player with a name',K("R&&R.players.length==2&&R.players[1].name.length>3&&R.players[1].name!='Me'"));print('   opponent',K('R.players[1].name'));ok('asked the server for a name',any(f=='mx_bots' for f,q in asked))
     if MODE:ok('the registered player',K("R.players[1].name=='Real Player'"))
     BOT="""setInterval(()=>{const M=__t.MP,scr=document.getElementById('scr');if(M.on){const B=__t.B;if(!B?.over)for(let i=0;i<4;i++)if(Math.random()<.35&&M.play(B,0,Math.random()*4|0,40+Math.random()*280,[350,420,560][Math.random()*3|0]))break;return}
  if(M.R?.phase!='build'||scr.classList.contains('waiting'))return;const v=q=>[...scr.querySelectorAll(q)].filter(x=>!x.disabled&&x.offsetParent);if(document.getElementById('rnd')&&document.getElementById('go')?.disabled)return document.getElementById('rnd').click();const g=v('.go'),o=v('.pick,.opt,.card[data-k]');if(o.length&&Math.random()<.6)return o[Math.random()*o.length|0].click();(g[0]||o[0]||v('.alt')[0])?.click()},150)"""
