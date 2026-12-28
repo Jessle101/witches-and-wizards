@@ -1,3 +1,15 @@
+# Change log: card redesign, step 7: Sky Beasts and Great Beasts (29 December 2026, branch card-redesign)
+
+Drawings, and one word in a tip. No rules changed.
+
+- New art for the 6 Sky Beasts, 4 Great Beasts and all their pieces.
+- Griffin blows gusts of wind, Harpies fire icicles, and the Cockatrice has a stone-gray beam. Lens and Driller keep the hot one.
+- When Unbound Harpies fall, they leave ice instead of bones.
+- The tip about an "inferno beam" now just says "beam".
+- Shared bodies: `plume()`, `hulk()` and `balloonBag()`.
+
+---
+
 # Change log: card redesign, step 6: Trees, Riders and Flasks (29 December 2026, branch card-redesign)
 
 Drawings only. The engine is unchanged.
