@@ -1,3 +1,14 @@
+# Change log: card redesign, step 2: Leprechaun art (28 December 2026, branch card-redesign)
+
+Drawings only. The engine is unchanged.
+
+- New art for the 14 Leprechaun cards and their 4 pieces, and for Pip Nettlefoot.
+- New shots: horseshoes (Slingers, Trenchcoat), music notes (Fiddler), kettles (Tinker) and coins (Stamper). Firework keeps the rocket.
+- Fool's Gold makes a golden cloud. Rainbow lands with a golden flash.
+- `lep()` replaces `gob()` as the shared body for this family.
+
+---
+
 # Change log: card redesign, step 1: names and text (28 December 2026, branch card-redesign)
 
 Made from v1.30 (0d414f5). Text only. No stats, costs, counts, behavior or art changed. Old saves and runs keep working, because every ID is the same.
