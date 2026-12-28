@@ -17,8 +17,8 @@ with sync_playwright() as p:
         g.locator('#bare').scroll_into_view_if_needed();g.screenshot(path=f'/tmp/rv{w}_0.png');g.locator('#bare').click();g.wait_for_timeout(200);g.screenshot(path=f'/tmp/rv{w}_1.png');g.locator('#no').click();g.wait_for_timeout(300);ok('No changes nothing',n()==shut)
         g.locator('#lens').click();g.locator('#hunt').fill('reveal');g.wait_for_timeout(400);ok('found by search',g.locator('#bare').count()==1);g.locator('#bare').click();g.locator('#yes').click();g.wait_for_timeout(400)
         g.locator('[data-s=all]').click();g.wait_for_timeout(300);ok('one question, then everything shows',n()==0 and g.locator('#bare').count()==0,n());g.screenshot(path=f'/tmp/rv{w}_2.png')
-        g.locator('[data-k="megaknight"]').click();g.wait_for_timeout(150);ok('details show','Mega Knight' in g.locator('#sheet').inner_text())
-        g.locator('#lens').click();g.locator('#hunt').fill('mega knight');g.wait_for_timeout(400);ok('search finds locked cards',g.locator('[data-k="megaknight"]').count()==1);ok('nothing was unlocked',saved()==was)
+        g.locator('[data-k="megaknight"]').click();g.wait_for_timeout(150);ok('details show','Colossus' in g.locator('#sheet').inner_text())
+        g.locator('#lens').click();g.locator('#hunt').fill('colossus');g.wait_for_timeout(400);ok('search finds locked cards',g.locator('[data-k="megaknight"]').count()==1);ok('nothing was unlocked',saved()==was)
         # closing the game while everything shows, and what the account and the apps count
         J("dispatchEvent(new Event('pagehide'))");g.reload();g.wait_for_timeout(900);ok('closing the game while revealed keeps only the real ones',saved()==was);J("__t.library()");g.locator('[data-s=all]').click();g.wait_for_timeout(300);ok('gray after closing the game',n()==shut)
         g.locator('#bare').click();g.locator('#yes').click();g.wait_for_timeout(300);g.locator('#ptt').click();g.wait_for_timeout(300);J("__t.library()");g.wait_for_timeout(300);g.locator('[data-s=all]').click();g.wait_for_timeout(300);ok('gray again after leaving',n()==shut,n());ok('progress is the same',saved()==was);ok('no errors',not er,er)

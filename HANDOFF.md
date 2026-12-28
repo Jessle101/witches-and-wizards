@@ -160,6 +160,10 @@ Only use the words Exile and Discard for cards leaving the run. Never "gone for 
 
 All names: `reference/IDS.md`. Text there can hold `{10}`, `{=50}` or `{{a||b}}`: that is how the game switches between percent and levels.
 
+### 3.3b Card names since the card redesign
+
+IDs still use the old names: `goblins` is Leprechauns, `pekka` is Boiler, `lavahound` is Tarasque. The full list is in `reference/IDS.md`. "Evolved" is **Unbound** for players, but still `evo`, `EVOS` and `CMDEVO` in code. Older parts of this file use the old names.
+
 ### 3.4 Library keys (saved in `seen`)
 
 `knight` = card or Boss Card. `c:` Commander, `k:king` Castle Commander, `a:` artifact, `r:` rune, `g:` grimoire, `t:` relic, `n:` enchantment, `p:` permanent enchantment, `b:` beaten boss, `v:` evolved card, `w:` evolved Commander.
@@ -242,7 +246,7 @@ Inside `run`:
 ### Design decisions by the owner
 
 - Keep it simple. Every number a player sees must be true.
-- Card names and stats as in Clash Royale (level 11, December 2026). Correct capitals.
+- Card stats as in Clash Royale (level 11, December 2026) for now. Names, text and art are being replaced with our own (see `CHANGELOG.md`, card redesign).
 - Prestige is cosmetic only. All 15 classes are free.
 - Every rune, grimoire, artifact and relic works in every class, unless its text says otherwise (Runesmith's shop has no grimoires).
 - Boss Cards and boss artifacts are red. Grimoires have no rarity, except The One and Only: **Mystic**, glowing purple.

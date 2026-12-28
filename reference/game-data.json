@@ -1,7 +1,7 @@
 {
  "C": {
   "icespirit": {
-   "name": "Ice Spirit",
+   "name": "Frost Flask",
    "school": "troop",
    "rarity": "common",
    "cost": 1,
@@ -23,10 +23,10 @@
    "shot": "icespirit",
    "ps": 133,
    "sz": 0.72,
-   "d": "Leaps at its target, bursting and freezing everything nearby for 1.1 seconds."
+   "d": "Jumps in and freezes a group."
   },
   "tombstone": {
-   "name": "Tombstone",
+   "name": "Deadwood",
    "school": "building",
    "rarity": "common",
    "cost": 3,
@@ -43,10 +43,10 @@
    "sn": 2,
    "dies": 4,
    "sz": 1.05,
-   "d": "Raises 2 skeletons every 3.5 seconds, and 4 more when it breaks."
+   "d": "Spawns Sporelings, and more when it breaks."
   },
   "archers": {
-   "name": "Archers",
+   "name": "Students",
    "lag": 0.1,
    "gapx": 10,
    "school": "troop",
@@ -67,10 +67,10 @@
    "shot": "arrow",
    "ps": 200,
    "sz": 0.8,
-   "d": "A pair who shoot ground and air from a distance."
+   "d": "Two shooters. Hit air and ground."
   },
   "goblins": {
-   "name": "Goblins",
+   "name": "Leprechauns",
    "lag": 0.2,
    "gapx": 10,
    "school": "troop",
@@ -88,10 +88,10 @@
    "r": 10,
    "m": 2,
    "sz": 0.72,
-   "d": "Four very fast attackers with a nasty bite for 2 Mana."
+   "d": "Four fast hammer fighters."
   },
   "knight": {
-   "name": "Knight",
+   "name": "Husk",
    "school": "troop",
    "rarity": "common",
    "cost": 3,
@@ -107,10 +107,10 @@
    "r": 10,
    "m": 6,
    "sz": 0.95,
-   "d": "A tough fighter who does everything well for 3 Mana."
+   "d": "A tough all-round fighter."
   },
   "minions": {
-   "name": "Minions",
+   "name": "Gargoyles",
    "lag": 0.1,
    "gapx": 12,
    "school": "troop",
@@ -132,10 +132,10 @@
    "shot": "spit",
    "ps": 333,
    "sz": 0.74,
-   "d": "Three fast flyers. Many ground troops cannot touch them."
+   "d": "Three fast flyers."
   },
   "skeledragons": {
-   "name": "Skeleton Dragons",
+   "name": "Harpies",
    "lag": 0.1,
    "gapx": 15,
    "school": "troop",
@@ -158,10 +158,10 @@
    "shot": "bonefire",
    "ps": 167,
    "sz": 0.9,
-   "d": "Two bony flyers whose fire hits everything around the target."
+   "d": "Two flyers that hit groups."
   },
   "speargoblins": {
-   "name": "Spear Goblins",
+   "name": "Slingers",
    "lag": 0.1,
    "gapx": 12,
    "school": "troop",
@@ -182,10 +182,10 @@
    "shot": "spear",
    "ps": 167,
    "sz": 0.72,
-   "d": "Three quick throwers who reach air and ground, but fall over in a breeze."
+   "d": "Three fast throwers. Hit air and ground."
   },
   "giant": {
-   "name": "Giant",
+   "name": "Oak",
    "school": "troop",
    "rarity": "rare",
    "cost": 5,
@@ -202,10 +202,10 @@
    "m": 18,
    "only": 1,
    "sz": 1.4,
-   "d": "A slow wall of health that walks past troops to hit buildings."
+   "d": "Slow and very tough. Only attacks buildings."
   },
   "wizard": {
-   "name": "Wizard",
+   "name": "Fire Wizard",
    "school": "troop",
    "rarity": "rare",
    "cost": 5,
@@ -225,10 +225,10 @@
    "shot": "fire",
    "ps": 200,
    "sz": 0.95,
-   "d": "Hurls fireballs that burn whole groups on the ground or in the air."
+   "d": "Burns groups in the air or on the ground."
   },
   "hogrider": {
-   "name": "Hog Rider",
+   "name": "Wheeler",
    "school": "troop",
    "rarity": "rare",
    "cost": 4,
@@ -246,10 +246,10 @@
    "only": 1,
    "hop": 1,
    "sz": 1.05,
-   "d": "Gallops straight at buildings and leaps clean over the river."
+   "d": "Fast. Jumps the river and hits buildings."
   },
   "musketeer": {
-   "name": "Musketeer",
+   "name": "Duellist",
    "school": "troop",
    "rarity": "rare",
    "cost": 4,
@@ -268,10 +268,10 @@
    "shot": "bullet",
    "ps": 333,
    "sz": 0.92,
-   "d": "A long-range shooter with steady, heavy hits on one target."
+   "d": "Strong long-range shots at one target."
   },
   "bombtower": {
-   "name": "Bomb Tower",
+   "name": "Toadstool",
    "school": "building",
    "rarity": "rare",
    "cost": 4,
@@ -290,10 +290,10 @@
    "ps": 167,
    "bang": 222,
    "sz": 1.1,
-   "d": "Lobs bombs at ground groups, and leaves one behind when it falls."
+   "d": "Bombs ground troops. Leaves a Spore when it falls."
   },
   "skeletonarmy": {
-   "name": "Skeleton Army",
+   "name": "Bloom",
    "school": "troop",
    "rarity": "epic",
    "cost": 3,
@@ -309,10 +309,10 @@
    "r": 9,
    "m": 1,
    "sz": 0.62,
-   "d": "Fifteen skeletons that shred a lone tank, and vanish to any splash."
+   "d": "A big crowd of Sporelings."
   },
   "babydragon": {
-   "name": "Baby Dragon",
+   "name": "Griffin",
    "school": "troop",
    "rarity": "epic",
    "cost": 4,
@@ -333,10 +333,10 @@
    "shot": "fire",
    "ps": 167,
    "sz": 1.02,
-   "d": "A sturdy flyer that breathes fire over groups below and above."
+   "d": "Tough flyer that hits groups."
   },
   "witch": {
-   "name": "Witch",
+   "name": "Spore Witch",
    "school": "troop",
    "rarity": "epic",
    "cost": 5,
@@ -358,10 +358,10 @@
    "raise": 4,
    "every": 7,
    "sz": 0.95,
-   "d": "Splashes her enemies and raises 4 skeletons every 7 seconds."
+   "d": "Hits groups and summons Sporelings."
   },
   "arrows": {
-   "name": "Arrows",
+   "name": "Needles",
    "school": "spell",
    "rarity": "common",
    "cost": 3,
@@ -371,10 +371,10 @@
    "twr": 25,
    "waves": 3,
    "ps": 367,
-   "d": "Three waves of arrows over a wide area. Wipes out swarms on the ground and in the air."
+   "d": "Three waves over a wide area."
   },
   "fireball": {
-   "name": "Fireball",
+   "name": "Comet",
    "school": "spell",
    "rarity": "rare",
    "cost": 4,
@@ -384,10 +384,10 @@
    "twr": 159,
    "knock": 20,
    "ps": 200,
-   "d": "A heavy blast that hurts everything it catches and knocks lighter troops back."
+   "d": "Heavy blast that pushes troops back."
   },
   "ramrider": {
-   "name": "Ram Rider",
+   "name": "Buggy",
    "school": "troop",
    "rarity": "legendary",
    "cost": 5,
@@ -414,10 +414,10 @@
     "slowk": 0.3
    },
    "sz": 1.1,
-   "d": "The ram charges buildings for double damage while its rider snares nearby troops, cutting their walking speed by 70%."
+   "d": "Charges buildings and slows nearby troops."
   },
   "princess": {
-   "name": "Princess",
+   "name": "Longbow",
    "deploy": 1.2,
    "school": "troop",
    "rarity": "legendary",
@@ -438,10 +438,10 @@
    "shot": "volley",
    "ps": 200,
    "sz": 0.86,
-   "d": "Fires burning volleys from further than any tower can reach, but falls to almost anything."
+   "d": "Very long range, very low health."
   },
   "poison": {
-   "name": "Poison",
+   "name": "Nightshade",
    "school": "spell",
    "rarity": "epic",
    "cost": 4,
@@ -454,10 +454,10 @@
    "zone": 1,
    "slow": 1.1,
    "slowk": 0.85,
-   "d": "A lingering cloud that damages everything inside for 8 seconds and slows their walk by 15%."
+   "d": "Damages and slows enemies over time."
   },
   "bomber": {
-   "name": "Bomber",
+   "name": "Puffer",
    "school": "troop",
    "rarity": "common",
    "cost": 2,
@@ -476,10 +476,10 @@
    "shot": "bomb",
    "ps": 133,
    "sz": 0.8,
-   "d": "Tosses bombs that clear ground swarms, but cannot touch flyers."
+   "d": "Throws splash bombs at ground troops."
   },
   "tesla": {
-   "name": "Tesla",
+   "name": "Coil",
    "two": 1,
    "school": "building",
    "rarity": "common",
@@ -499,10 +499,10 @@
    "shot": "zap",
    "ps": 1500,
    "sz": 1,
-   "d": "Hides underground, safe from almost everything, and pops up to zap whatever comes near."
+   "d": "Hides underground, then shocks nearby enemies."
   },
   "cannon": {
-   "name": "Cannon",
+   "name": "Steam Gun",
    "school": "building",
    "rarity": "common",
    "cost": 3,
@@ -519,10 +519,10 @@
    "shot": "ball",
    "ps": 333,
    "sz": 1,
-   "d": "A cheap defender with steady shots at ground troops."
+   "d": "Cheap defence against ground troops."
   },
   "firespirit": {
-   "name": "Fire Spirit",
+   "name": "Fire Flask",
    "school": "troop",
    "rarity": "common",
    "cost": 1,
@@ -543,10 +543,10 @@
    "shot": "firespirit",
    "ps": 133,
    "sz": 0.74,
-   "d": "Leaps at its target and bursts into a wide ball of fire."
+   "d": "Jumps in and burns a group."
   },
   "berserker": {
-   "name": "Berserker",
+   "name": "Whelp",
    "school": "troop",
    "rarity": "common",
    "cost": 2,
@@ -562,10 +562,10 @@
    "r": 9,
    "m": 2,
    "sz": 0.86,
-   "d": "A quick fighter whose two axes never stop swinging."
+   "d": "Small, fast and always hitting."
   },
   "icegolem": {
-   "name": "Ice Golem",
+   "name": "Mammoth",
    "school": "troop",
    "rarity": "rare",
    "cost": 2,
@@ -589,10 +589,10 @@
     "chill": 1
    },
    "sz": 1.02,
-   "d": "Trudges towards buildings, then shatters and slows everything nearby by 35% for 2 seconds, attacks included."
+   "d": "Heads for buildings. Slows nearby enemies when it dies."
   },
   "earthquake": {
-   "name": "Earthquake",
+   "name": "Stomp",
    "school": "spell",
    "rarity": "rare",
    "cost": 3,
@@ -608,10 +608,10 @@
    "floor": 1,
    "slow": 1.1,
    "slowk": 0.5,
-   "d": "Shakes the ground for 3 seconds. It wrecks buildings, even a hidden Tesla, and halves the speed of ground troops."
+   "d": "Wrecks buildings and slows ground troops."
   },
   "furnace": {
-   "name": "Furnace",
+   "name": "Stove",
    "school": "troop",
    "rarity": "rare",
    "cost": 4,
@@ -633,10 +633,10 @@
    "every": 6,
    "brood": "firespirit",
    "sz": 0.98,
-   "d": "Walks and shoots from a distance, and sends out a Fire Spirit every 6 seconds."
+   "d": "Shoots fire and sends out Fire Flasks."
   },
   "darkmirror": {
-   "name": "Dark Mirror",
+   "name": "Dark Echo",
    "school": "spell",
    "rarity": "legendary",
    "cost": 1,
@@ -645,10 +645,10 @@
    "dark": 1,
    "rad": 0,
    "dmg": 0,
-   "d": "An exact copy of the last card your opponent played, for the same Mana: its stats, buffs, debuffs and enchantments. It updates 1 second after they play. If that was a boss, it plays the boss for 10 Mana. It never starts in your opening hand, unless you have nothing else to draw."
+   "d": "Copies the enemy's last card exactly, for the same Mana. Updates 1 second after they play. Boss Cards cost 10 Mana. Never starts in your opening hand, unless you have nothing else to draw."
   },
   "mirror": {
-   "name": "Mirror",
+   "name": "Echo",
    "school": "spell",
    "rarity": "epic",
    "cost": 1,
@@ -656,10 +656,10 @@
    "mirror": 1,
    "rad": 0,
    "dmg": 0,
-   "d": "Copies the last card you played, 10% stronger, for 1 more Mana. It never starts in your opening hand, unless you have nothing else to draw."
+   "d": "Copies your last card, 10% stronger, for 1 more Mana. Never starts in your opening hand, unless you have nothing else to draw."
   },
   "giantskeleton": {
-   "name": "Giant Skeleton",
+   "name": "Rotcap",
    "school": "troop",
    "rarity": "epic",
    "cost": 6,
@@ -679,10 +679,10 @@
    "bangk": 20,
    "bangair": 1,
    "sz": 1.35,
-   "d": "Hits hard, but the bomb it drops when it dies hits far harder."
+   "d": "Hits hard. Leaves a huge Spore when he dies."
   },
   "pekka": {
-   "name": "P.E.K.K.A",
+   "name": "Boiler",
    "school": "troop",
    "rarity": "epic",
    "cost": 7,
@@ -698,10 +698,10 @@
    "r": 15,
    "m": 18,
    "sz": 1.36,
-   "d": "A slow, heavily armored fighter whose blade fells almost anything in a swing or two."
+   "d": "Slow, tough and hits very hard."
   },
   "xbow": {
-   "name": "X-Bow",
+   "name": "Riveter",
    "school": "building",
    "rarity": "epic",
    "cost": 6,
@@ -719,10 +719,10 @@
    "shot": "quarrel",
    "ps": 533,
    "sz": 1.12,
-   "d": "Takes 3.5 seconds to set up, then rains bolts across the arena. Near the river it can reach a tower."
+   "d": "Slow to set up. Fires fast across the arena."
   },
   "megaknight": {
-   "name": "Mega Knight",
+   "name": "Colossus",
    "school": "troop",
    "rarity": "legendary",
    "cost": 7,
@@ -752,10 +752,10 @@
     "wind": 0.9
    },
    "sz": 1.36,
-   "d": "Crashes down where he lands, and leaps at anything 3.5 to 5 tiles away for double damage."
+   "d": "Crashes down, then leaps at enemies."
   },
   "sparky": {
-   "name": "Sparky",
+   "name": "Blaster",
    "school": "troop",
    "rarity": "legendary",
    "cost": 6,
@@ -776,10 +776,10 @@
    "shot": "surge",
    "ps": 467,
    "sz": 1.18,
-   "d": "Charges for 4 seconds, then fires a blast that flattens almost everything. A freeze resets the charge."
+   "d": "Charges up, then fires a massive blast. Stuns reset it."
   },
   "cursedhog": {
-   "name": "Cursed Hog",
+   "name": "Toad",
    "school": "troop",
    "rarity": "common",
    "cost": 1,
@@ -802,7 +802,7 @@
    "d": ""
   },
   "skeleton": {
-   "name": "Skeleton",
+   "name": "Sporeling",
    "school": "troop",
    "rarity": "common",
    "cost": 1,
@@ -822,7 +822,7 @@
    "d": ""
   },
   "deathbomb": {
-   "name": "Bomb",
+   "name": "Spore",
    "school": "spell",
    "rarity": "common",
    "cost": 0,
@@ -1065,7 +1065,7 @@
    "d": ""
   },
   "electrospirit": {
-   "name": "Electro Spirit",
+   "name": "Spark Flask",
    "school": "troop",
    "rarity": "common",
    "cost": 1,
@@ -1081,7 +1081,7 @@
    "r": 8,
    "m": 1,
    "sz": 0.72,
-   "d": "Leaps at its target and sends lightning through up to 9 enemies, stunning each for half a second.",
+   "d": "Jumps in and stuns a chain of enemies.",
    "air": 1,
    "suicide": 1,
    "chain": {
@@ -1093,7 +1093,7 @@
    "ps": 333
   },
   "skeletons": {
-   "name": "Skeletons",
+   "name": "Sporelings",
    "school": "troop",
    "rarity": "common",
    "cost": 1,
@@ -1109,11 +1109,11 @@
    "r": 9,
    "m": 1,
    "sz": 0.62,
-   "d": "Three skeletons for 1 Mana. Perfect for a quick distraction.",
+   "d": "Three tiny shrooms.",
    "gapx": 11
   },
   "bats": {
-   "name": "Bats",
+   "name": "Flintwings",
    "school": "troop",
    "rarity": "common",
    "cost": 2,
@@ -1135,7 +1135,7 @@
    "air": 1
   },
   "giantsnowball": {
-   "name": "Giant Snowball",
+   "name": "Snow Globe",
    "school": "spell",
    "rarity": "common",
    "cost": 2,
@@ -1143,7 +1143,7 @@
    "rad": 50,
    "dmg": 179,
    "twr": 54,
-   "d": "A light hit that knocks troops back and slows them by 35%, attacks included.",
+   "d": "Light hit that pushes back and slows.",
    "knock": 36,
    "slow": 3,
    "slowk": 0.65,
@@ -1151,7 +1151,7 @@
    "ps": 267
   },
   "zap": {
-   "name": "Zap",
+   "name": "Snap",
    "school": "spell",
    "rarity": "common",
    "cost": 2,
@@ -1159,12 +1159,12 @@
    "rad": 50,
    "dmg": 192,
    "twr": 58,
-   "d": "Instant damage and a half second stun that resets attacks.",
+   "d": "Quick hit with a short stun.",
    "stun": 0.5,
    "lead": 0.12
   },
   "firecracker": {
-   "name": "Firecracker",
+   "name": "Firework",
    "school": "troop",
    "rarity": "common",
    "cost": 3,
@@ -1180,7 +1180,7 @@
    "r": 10,
    "m": 6,
    "sz": 0.86,
-   "d": "Her rocket bursts into 5 sparks that fly on through everything behind the target. The kick throws her back.",
+   "d": "Her rocket bursts behind the target and pushes her back.",
    "air": 1,
    "shot": "rocket",
    "ps": 167,
@@ -1192,7 +1192,7 @@
    "recoil": 20
   },
   "goblingang": {
-   "name": "Goblin Gang",
+   "name": "Lucky Seven",
    "school": "troop",
    "rarity": "common",
    "cost": 3,
@@ -1208,7 +1208,7 @@
    "r": 10,
    "m": 2,
    "sz": 0.92,
-   "d": "Three Goblins up front and three Spear Goblins behind.",
+   "d": "Hammers in front, throwers behind.",
    "squad": [
     [
      "goblins",
@@ -1225,7 +1225,7 @@
    ]
   },
   "royaldelivery": {
-   "name": "Royal Delivery",
+   "name": "Crate",
    "school": "spell",
    "rarity": "common",
    "cost": 3,
@@ -1233,7 +1233,7 @@
    "rad": 60,
    "dmg": 437,
    "twr": 0,
-   "d": "A crate falls on your side of the arena after 3 seconds, crushing whatever is below and leaving a Royal Recruit.",
+   "d": "Lands on your side and drops a Rustguard.",
    "own": 1,
    "lead": 3,
    "brings": [
@@ -1244,7 +1244,7 @@
    ]
   },
   "skeletonbarrel": {
-   "name": "Skeleton Barrel",
+   "name": "Pod",
    "school": "troop",
    "rarity": "common",
    "cost": 3,
@@ -1260,7 +1260,7 @@
    "r": 11,
    "m": 7,
    "sz": 0.98,
-   "d": "Floats to a building and bursts into 7 skeletons.",
+   "d": "Floats to a building and drops Sporelings.",
    "fly": 1,
    "only": 1,
    "pop": 1,
@@ -1272,7 +1272,7 @@
    "dies": 7
   },
   "mortar": {
-   "name": "Mortar",
+   "name": "Kettle",
    "school": "building",
    "rarity": "common",
    "cost": 4,
@@ -1287,7 +1287,7 @@
    "r": 12,
    "life": 30,
    "sz": 1.05,
-   "d": "Lobs shells across the arena at ground targets, but cannot hit anything closer than 3.5 tiles.",
+   "d": "Long-range shells. Cannot hit up close.",
    "deploy": 3.5,
    "blind": 70,
    "splash": 40,
@@ -1296,7 +1296,7 @@
    "lob": 1
   },
   "barbarians": {
-   "name": "Barbarians",
+   "name": "Trolls",
    "school": "troop",
    "rarity": "common",
    "cost": 5,
@@ -1312,12 +1312,12 @@
    "r": 10,
    "m": 4,
    "sz": 0.78,
-   "d": "Five tough fighters who overwhelm single targets.",
+   "d": "Five tough fighters.",
    "lag": 0.1,
    "gapx": 13
   },
   "minionhorde": {
-   "name": "Minion Horde",
+   "name": "Flock",
    "school": "troop",
    "rarity": "common",
    "cost": 5,
@@ -1333,7 +1333,7 @@
    "r": 10,
    "m": 2,
    "sz": 0.74,
-   "d": "Six Minions at once. Deadly unless something splashes them.",
+   "d": "Six Gargoyles.",
    "lag": 0.1,
    "fly": 1,
    "air": 1,
@@ -1341,7 +1341,7 @@
    "ps": 333
   },
   "rascals": {
-   "name": "Rascals",
+   "name": "Truants",
    "school": "troop",
    "rarity": "common",
    "cost": 5,
@@ -1357,7 +1357,7 @@
    "r": 15,
    "m": 10,
    "sz": 0.92,
-   "d": "A big lad to soak up hits and two girls with slingshots behind him.",
+   "d": "One tough Bully and two Inkers.",
    "squad": [
     [
      "rascalboy",
@@ -1374,7 +1374,7 @@
    ]
   },
   "elitebarbarians": {
-   "name": "Elite Barbarians",
+   "name": "Brutes",
    "school": "troop",
    "rarity": "common",
    "cost": 6,
@@ -1390,12 +1390,12 @@
    "r": 10,
    "m": 4,
    "sz": 0.96,
-   "d": "Two fast, furious Barbarians.",
+   "d": "Two fast, strong fighters.",
    "lag": 0.1,
    "gapx": 13
   },
   "royalgiant": {
-   "name": "Royal Giant",
+   "name": "Willow",
    "school": "troop",
    "rarity": "common",
    "cost": 6,
@@ -1411,13 +1411,13 @@
    "r": 15,
    "m": 18,
    "sz": 1.38,
-   "d": "A giant with a cannon who shells buildings from a distance.",
+   "d": "Throws rocks at buildings from range.",
    "only": 1,
    "shot": "ball",
    "ps": 333
   },
   "royalrecruits": {
-   "name": "Royal Recruits",
+   "name": "Rustguards",
    "school": "troop",
    "rarity": "common",
    "cost": 7,
@@ -1433,12 +1433,12 @@
    "r": 10,
    "m": 5,
    "sz": 0.84,
-   "d": "Six shielded soldiers who land in a line across the whole arena.",
+   "d": "Six shielded fighters in a wide line.",
    "shield": 240,
    "line": 48
   },
   "healspirit": {
-   "name": "Heal Spirit",
+   "name": "Heal Flask",
    "school": "troop",
    "rarity": "rare",
    "cost": 1,
@@ -1454,7 +1454,7 @@
    "r": 8,
    "m": 1,
    "sz": 0.72,
-   "d": "Leaps at an enemy and heals your nearby troops for 400.",
+   "d": "Jumps in and heals your nearby troops.",
    "air": 1,
    "splash": 30,
    "suicide": 1,
@@ -1466,7 +1466,7 @@
    "ps": 133
   },
   "suspiciousbush": {
-   "name": "Suspicious Bush",
+   "name": "Clover",
    "school": "troop",
    "rarity": "rare",
    "cost": 2,
@@ -1482,7 +1482,7 @@
    "r": 10,
    "m": 2,
    "sz": 0.9,
-   "d": "An invisible bush that creeps towards a building. Two Bush Goblins jump out when it gets there or gets hit.",
+   "d": "Sneaks to a building, then two Sprigs jump out.",
    "only": 1,
    "cloak": {
     "after": 0
@@ -1497,7 +1497,7 @@
    ]
   },
   "dartgoblin": {
-   "name": "Dart Goblin",
+   "name": "Fiddler",
    "school": "troop",
    "rarity": "rare",
    "cost": 3,
@@ -1513,13 +1513,13 @@
    "r": 10,
    "m": 3,
    "sz": 0.8,
-   "d": "Very fast on his feet, with rapid darts and long range.",
+   "d": "Fast, with quick long-range shots.",
    "air": 1,
    "shot": "dart",
    "ps": 267
   },
   "elixirgolem": {
-   "name": "Elixir Golem",
+   "name": "Bogback",
    "school": "troop",
    "rarity": "rare",
    "cost": 3,
@@ -1535,7 +1535,7 @@
    "r": 14,
    "m": 15,
    "sz": 1.25,
-   "d": "A cheap tank that splits twice. Every piece your opponent destroys gives them Mana.",
+   "d": "Splits twice. Each piece beaten gives the enemy Mana.",
    "only": 1,
    "leave": [
     [
@@ -1546,7 +1546,7 @@
    "gift": 1
   },
   "megaminion": {
-   "name": "Mega Minion",
+   "name": "Ironwing",
    "school": "troop",
    "rarity": "rare",
    "cost": 3,
@@ -1562,14 +1562,14 @@
    "r": 12,
    "m": 6,
    "sz": 0.98,
-   "d": "A flying, armored hard hitter.",
+   "d": "One tough flyer that hits hard.",
    "fly": 1,
    "air": 1,
    "shot": "spit",
    "ps": 333
   },
   "battlehealer": {
-   "name": "Battle Healer",
+   "name": "Lantern",
    "school": "troop",
    "rarity": "rare",
    "cost": 4,
@@ -1585,7 +1585,7 @@
    "r": 12,
    "m": 6,
    "sz": 1.02,
-   "d": "Every swing of her sword heals the troops around her.",
+   "d": "Heals nearby troops with every hit.",
    "mend": {
     "n": 100,
     "r": 80
@@ -1596,7 +1596,7 @@
    }
   },
   "battleram": {
-   "name": "Battle Ram",
+   "name": "Loggers",
    "school": "troop",
    "rarity": "rare",
    "cost": 4,
@@ -1612,7 +1612,7 @@
    "r": 14,
    "m": 6,
    "sz": 1.05,
-   "d": "Two Barbarians carry a ram to a building, then jump out and keep fighting.",
+   "d": "Ram a building, then fight.",
    "only": 1,
    "charge": 2,
    "suicide": 1,
@@ -1624,7 +1624,7 @@
    ]
   },
   "flyingmachine": {
-   "name": "Flying Machine",
+   "name": "Pilot",
    "school": "troop",
    "rarity": "rare",
    "cost": 4,
@@ -1640,14 +1640,14 @@
    "r": 11,
    "m": 3,
    "sz": 1,
-   "d": "Shoots from high up and far away, but is fragile.",
+   "d": "Long-range flyer with low health.",
    "fly": 1,
    "air": 1,
    "shot": "bullet",
    "ps": 267
   },
   "goblincage": {
-   "name": "Goblin Cage",
+   "name": "Gold Pot",
    "school": "building",
    "rarity": "rare",
    "cost": 4,
@@ -1662,7 +1662,7 @@
    "r": 18,
    "life": 20,
    "sz": 1.05,
-   "d": "Pulls enemies in, then lets a Goblin Brawler loose when it breaks.",
+   "d": "Lures enemies. Frees the Collector when broken.",
    "leave": [
     [
      "goblinbrawler",
@@ -1671,7 +1671,7 @@
    ]
   },
   "goblindemolisher": {
-   "name": "Goblin Demolisher",
+   "name": "Tinker",
    "school": "troop",
    "rarity": "rare",
    "cost": 4,
@@ -1687,7 +1687,7 @@
    "r": 12,
    "m": 6,
    "sz": 0.95,
-   "d": "Throws dynamite. At half health he lights the lot and runs at the nearest building.",
+   "d": "Throws kettles. At half health, runs at a building and explodes.",
    "splash": 30,
    "shot": "tnt",
    "ps": 133,
@@ -1711,7 +1711,7 @@
    }
   },
   "goblinhut": {
-   "name": "Goblin Hut",
+   "name": "Boot House",
    "school": "building",
    "rarity": "rare",
    "cost": 4,
@@ -1726,7 +1726,7 @@
    "r": 20,
    "life": 30,
    "sz": 1.05,
-   "d": "Sends out Spear Goblins, one every 2.1 seconds, while an enemy is within 6 tiles.",
+   "d": "Sends out Slingers when enemies are near.",
    "spawns": "speargoblins",
    "sn": 1,
    "wakeup": 120,
@@ -1738,7 +1738,7 @@
    ]
   },
   "minipekka": {
-   "name": "Mini P.E.K.K.A",
+   "name": "Piston",
    "school": "troop",
    "rarity": "rare",
    "cost": 4,
@@ -1754,10 +1754,10 @@
    "r": 10,
    "m": 4,
    "sz": 0.95,
-   "d": "Fast, with an enormous hit. Dangerous to anything it reaches."
+   "d": "Fast, with one huge punch."
   },
   "miniongiant": {
-   "name": "Minion Giant",
+   "name": "Grotesque",
    "school": "troop",
    "rarity": "rare",
    "cost": 4,
@@ -1773,14 +1773,14 @@
    "r": 15,
    "m": 15,
    "sz": 1.22,
-   "d": "A flying tank that spits at buildings from afar and ignores troops.",
+   "d": "Tough flyer that only attacks buildings.",
    "fly": 1,
    "only": 1,
    "shot": "spit",
    "ps": 200
   },
   "valkyrie": {
-   "name": "Valkyrie",
+   "name": "Whirler",
    "school": "troop",
    "rarity": "rare",
    "cost": 4,
@@ -1796,12 +1796,12 @@
    "r": 10,
    "m": 5,
    "sz": 0.98,
-   "d": "Spins her axe and hits everything around her.",
+   "d": "Hits everything around it.",
    "splash": 40,
    "selfc": 1
   },
   "zappies": {
-   "name": "Zappies",
+   "name": "Tin Mice",
    "school": "troop",
    "rarity": "rare",
    "cost": 4,
@@ -1817,7 +1817,7 @@
    "r": 11,
    "m": 4,
    "sz": 0.84,
-   "d": "Three little machines whose shots stun for half a second.",
+   "d": "Three machines that stun.",
    "lag": 0.1,
    "gapx": 14,
    "air": 1,
@@ -1826,7 +1826,7 @@
    "ps": 1500
   },
   "infernotower": {
-   "name": "Inferno Tower",
+   "name": "Lens",
    "school": "building",
    "rarity": "rare",
    "cost": 5,
@@ -1841,7 +1841,7 @@
    "r": 14,
    "life": 30,
    "sz": 1.05,
-   "d": "Its beam gets hotter the longer it stays on one target. Melts tanks, hates swarms.",
+   "d": "Its beam gets stronger on one target.",
    "air": 1,
    "ramp": [
     1,
@@ -1850,7 +1850,7 @@
    ]
   },
   "royalhogs": {
-   "name": "Royal Hogs",
+   "name": "Scooters",
    "school": "troop",
    "rarity": "rare",
    "cost": 5,
@@ -1866,13 +1866,13 @@
    "r": 12,
    "m": 2,
    "sz": 0.8,
-   "d": "Four hogs who leap the river and go straight for buildings.",
+   "d": "Four riders that jump the river and hit buildings.",
    "only": 1,
    "hop": 1,
    "gapx": 17
   },
   "barbarianhut": {
-   "name": "Barbarian Hut",
+   "name": "Troll Bridge",
    "school": "building",
    "rarity": "rare",
    "cost": 6,
@@ -1887,7 +1887,7 @@
    "r": 20,
    "life": 30,
    "sz": 1.05,
-   "d": "Sends out 3 Barbarians every 15 seconds.",
+   "d": "Keeps sending out Trolls.",
    "spawns": "barbarian",
    "sn": 3,
    "leave": [
@@ -1898,7 +1898,7 @@
    ]
   },
   "goldmine": {
-   "name": "Gold Mine",
+   "name": "Mint",
    "school": "building",
    "rarity": "rare",
    "cost": 5,
@@ -1913,7 +1913,7 @@
    "r": 18,
    "life": 186,
    "sz": 1.05,
-   "d": "Earns you 1 coin every 30 seconds, and 1 more when it is gone. If it still stands when you win the round, it pays that last coin then.",
+   "d": "Earns coins over time.",
    "mine": 30,
    "mt": 30
   },
@@ -1933,11 +1933,11 @@
    "r": 18,
    "life": 93,
    "sz": 1.05,
-   "d": "Gives you 1 Mana every 12 seconds, and 1 more when it is gone.",
+   "d": "Makes Mana over time.",
    "pump": 12
   },
   "rocket": {
-   "name": "Rocket",
+   "name": "Starfall",
    "school": "spell",
    "rarity": "rare",
    "cost": 6,
@@ -1945,12 +1945,12 @@
    "rad": 40,
    "dmg": 1484,
    "twr": 371,
-   "d": "Slow and expensive, but it flattens almost anything in a small area.",
+   "d": "Slow, with huge damage in a small area.",
    "ps": 117,
    "knock": 36
   },
   "threemusketeers": {
-   "name": "Three Musketeers",
+   "name": "Three Duellists",
    "school": "troop",
    "rarity": "rare",
    "cost": 9,
@@ -1966,7 +1966,7 @@
    "r": 10,
    "m": 5,
    "sz": 0.92,
-   "d": "Three Musketeers at once.",
+   "d": "Three Duellists at once.",
    "lag": 0.1,
    "gapx": 16,
    "air": 1,
@@ -1974,7 +1974,7 @@
    "ps": 333
   },
   "barbarianbarrel": {
-   "name": "Barbarian Barrel",
+   "name": "Roller",
    "school": "spell",
    "rarity": "epic",
    "cost": 2,
@@ -1982,7 +1982,7 @@
    "rad": 26,
    "dmg": 230,
    "twr": 70,
-   "d": "Rolls 4.5 tiles over ground troops, then a Barbarian climbs out.",
+   "d": "Rolls over ground troops, then fights.",
    "own": 1,
    "roll": {
     "len": 90,
@@ -1996,7 +1996,7 @@
    }
   },
   "goblincurse": {
-   "name": "Goblin Curse",
+   "name": "Fool's Gold",
    "school": "spell",
    "rarity": "epic",
    "cost": 2,
@@ -2004,14 +2004,14 @@
    "rad": 60,
    "dmg": 35,
    "twr": 10,
-   "d": "Hurts enemies for 6 seconds. Any troop that falls while cursed turns into a Goblin on your side.",
+   "d": "Hurts enemies. Any that die inside become Leprechauns.",
    "zone": 1,
    "waves": 6,
    "gap": 1,
    "gcurse": 1
   },
   "rage": {
-   "name": "Rage",
+   "name": "Brew",
    "school": "spell",
    "rarity": "epic",
    "cost": 2,
@@ -2019,7 +2019,7 @@
    "rad": 60,
    "dmg": 179,
    "twr": 54,
-   "d": "A burst of damage, then your troops inside move and attack 30% faster.",
+   "d": "Hurts enemies. Speeds up your troops.",
    "ally": 1,
    "rageup": 1,
    "zone": 1,
@@ -2028,7 +2028,7 @@
    "lead": 0.3
   },
   "wallbreakers": {
-   "name": "Wall Breakers",
+   "name": "Stinkhorns",
    "school": "troop",
    "rarity": "epic",
    "cost": 2,
@@ -2044,7 +2044,7 @@
    "r": 8,
    "m": 4,
    "sz": 0.78,
-   "d": "Two skeletons with a bomb, sprinting for the nearest building.",
+   "d": "Two runners that explode on buildings.",
    "lag": 0.1,
    "gapx": 11,
    "only": 1,
@@ -2052,7 +2052,7 @@
    "suicide": 1
   },
   "clone": {
-   "name": "Clone",
+   "name": "Doubles",
    "school": "spell",
    "rarity": "epic",
    "cost": 3,
@@ -2060,13 +2060,13 @@
    "rad": 60,
    "dmg": 0,
    "twr": 0,
-   "d": "Copies all your troops in the area. The copies have 1 health.",
+   "d": "Copies your troops. Copies die in one hit.",
    "ally": 1,
    "clones": 1,
    "lead": 0.6
   },
   "goblinbarrel": {
-   "name": "Goblin Barrel",
+   "name": "Rainbow",
    "school": "spell",
    "rarity": "epic",
    "cost": 3,
@@ -2074,7 +2074,7 @@
    "rad": 30,
    "dmg": 0,
    "twr": 0,
-   "d": "Throws three Goblins anywhere in the arena.",
+   "d": "Drops three Leprechauns anywhere.",
    "siege": 1,
    "brings": [
     [
@@ -2085,7 +2085,7 @@
    "ps": 133
   },
   "guards": {
-   "name": "Guards",
+   "name": "Shelfcaps",
    "school": "troop",
    "rarity": "epic",
    "cost": 3,
@@ -2101,12 +2101,12 @@
    "r": 9,
    "m": 1,
    "sz": 0.78,
-   "d": "Three skeletons whose shields each soak up one big hit.",
+   "d": "Three fighters. Each shield blocks one hit.",
    "gapx": 14,
    "shield": 256
   },
   "tornado": {
-   "name": "Tornado",
+   "name": "Broom",
    "school": "spell",
    "rarity": "epic",
    "cost": 3,
@@ -2114,7 +2114,7 @@
    "rad": 110,
    "dmg": 84,
    "twr": 27,
-   "d": "Drags enemy troops into its center.",
+   "d": "Pulls enemies to the middle.",
    "zone": 1,
    "waves": 21,
    "gap": 0.05,
@@ -2126,7 +2126,7 @@
    "lead": 0.3
   },
   "vines": {
-   "name": "Vines",
+   "name": "Brambles",
    "school": "spell",
    "rarity": "epic",
    "cost": 3,
@@ -2134,14 +2134,14 @@
    "rad": 40,
    "dmg": 153,
    "twr": 38,
-   "d": "Grabs the 3 healthiest enemies in the area for 2.5 seconds and pulls flyers down to the ground.",
+   "d": "Holds the three healthiest enemies. Grounds flyers.",
    "pick": 3,
    "twice": 1,
    "hold": 2.5,
    "lead": 0.6
   },
   "darkprince": {
-   "name": "Dark Prince",
+   "name": "Lancer",
    "school": "troop",
    "rarity": "epic",
    "cost": 4,
@@ -2157,14 +2157,14 @@
    "r": 12,
    "m": 6,
    "sz": 1.05,
-   "d": "Shielded, hits a whole area, charges for double damage and leaps the river.",
+   "d": "Shielded. Hits groups and charges for double damage.",
    "shield": 240,
    "splash": 22,
    "charge": 2,
    "hop": 1
   },
   "freeze": {
-   "name": "Freeze",
+   "name": "Winter",
    "school": "spell",
    "rarity": "epic",
    "cost": 4,
@@ -2172,12 +2172,12 @@
    "rad": 60,
    "dmg": 148,
    "twr": 35,
-   "d": "Freezes troops, buildings and towers solid for 4 seconds.",
+   "d": "Freezes everything in the area.",
    "freeze": 4,
    "lead": 0.12
   },
   "goblindrill": {
-   "name": "Goblin Drill",
+   "name": "Burrow",
    "school": "building",
    "rarity": "epic",
    "cost": 4,
@@ -2192,7 +2192,7 @@
    "r": 14,
    "life": 10,
    "sz": 1.05,
-   "d": "Tunnels to anywhere in the arena, then lets out a Goblin every 3 seconds.",
+   "d": "Opens anywhere and lets out Leprechauns.",
    "tunnel": 1,
    "siege": 1,
    "drop": {
@@ -2210,7 +2210,7 @@
    ]
   },
   "hunter": {
-   "name": "Hunter",
+   "name": "Scatter Mage",
    "school": "troop",
    "rarity": "epic",
    "cost": 4,
@@ -2226,14 +2226,14 @@
    "r": 10,
    "m": 5,
    "sz": 0.95,
-   "d": "Fires 10 pellets in a spread. Up close, all of them land.",
+   "d": "Fires a spread. Best up close.",
    "air": 1,
    "pellets": 10,
    "shot": "pellet",
    "ps": 183
   },
   "runegiant": {
-   "name": "Rune Giant",
+   "name": "Runewood",
    "school": "troop",
    "rarity": "epic",
    "cost": 4,
@@ -2249,7 +2249,7 @@
    "r": 15,
    "m": 18,
    "sz": 1.34,
-   "d": "Walks to buildings and enchants 2 nearby troops. Every third hit they land does 220 extra.",
+   "d": "Attacks buildings. Powers up two nearby troops.",
    "only": 1,
    "rune": {
     "n": 2,
@@ -2258,7 +2258,7 @@
    }
   },
   "balloon": {
-   "name": "Balloon",
+   "name": "Puffball",
    "school": "troop",
    "rarity": "epic",
    "cost": 5,
@@ -2274,7 +2274,7 @@
    "r": 14,
    "m": 6,
    "sz": 1.25,
-   "d": "Drops huge bombs on buildings, and one more when it is shot down.",
+   "d": "Flies to buildings and drops heavy bombs.",
    "fly": 1,
    "only": 1,
    "bang": 240,
@@ -2282,7 +2282,7 @@
    "bangair": 1
   },
   "bowler": {
-   "name": "Bowler",
+   "name": "Skittler",
    "school": "troop",
    "rarity": "epic",
    "cost": 5,
@@ -2298,7 +2298,7 @@
    "r": 15,
    "m": 18,
    "sz": 1.28,
-   "d": "Rolls a boulder that knocks back everything in its path on the ground.",
+   "d": "Rolls a boulder that pushes ground troops back.",
    "lance": {
     "len": 150,
     "w": 18,
@@ -2309,7 +2309,7 @@
    "shot": "boulder"
   },
   "cannoncart": {
-   "name": "Cannon Cart",
+   "name": "Wagon",
    "school": "troop",
    "rarity": "epic",
    "cost": 5,
@@ -2325,7 +2325,7 @@
    "r": 13,
    "m": 6,
    "sz": 1.1,
-   "d": "A cannon on wheels. At half health the wheels break and it fights on as a building.",
+   "d": "A moving gun. Loses its wheels at half health.",
    "shot": "ball",
    "ps": 333,
    "at50": {
@@ -2335,7 +2335,7 @@
    }
   },
   "electrodragon": {
-   "name": "Electro Dragon",
+   "name": "Roc",
    "school": "troop",
    "rarity": "epic",
    "cost": 5,
@@ -2351,7 +2351,7 @@
    "r": 13,
    "m": 7,
    "sz": 1.1,
-   "d": "Its lightning jumps to 3 targets and stuns each of them.",
+   "d": "Its lightning stuns several enemies.",
    "fly": 1,
    "air": 1,
    "chain": {
@@ -2363,7 +2363,7 @@
    "ps": 1500
   },
   "axeman": {
-   "name": "Executioner",
+   "name": "Headsman",
    "school": "troop",
    "rarity": "epic",
    "cost": 5,
@@ -2379,7 +2379,7 @@
    "r": 11,
    "m": 4,
    "sz": 1.05,
-   "d": "His axe flies out and back, hitting everything on the way twice.",
+   "d": "Throws an axe that hits going out and coming back.",
    "air": 1,
    "lance": {
     "len": 130,
@@ -2390,7 +2390,7 @@
    "shot": "axe"
   },
   "prince": {
-   "name": "Prince",
+   "name": "Jouster",
    "school": "troop",
    "rarity": "epic",
    "cost": 5,
@@ -2406,12 +2406,12 @@
    "r": 12,
    "m": 6,
    "sz": 1.08,
-   "d": "Charges on horseback for double damage, and leaps the river.",
+   "d": "Charges for double damage. Jumps the river.",
    "charge": 2,
    "hop": 1
   },
   "void": {
-   "name": "Void",
+   "name": "Maw",
    "school": "spell",
    "rarity": "epic",
    "cost": 5,
@@ -2419,7 +2419,7 @@
    "rad": 50,
    "dmg": 696,
    "twr": 97,
-   "d": "Strikes 3 times. The fewer enemies are inside, the harder each strike hits.",
+   "d": "Hits three times. Stronger against fewer enemies.",
    "zone": 1,
    "waves": 3,
    "gap": 1,
@@ -2440,7 +2440,7 @@
    ]
   },
   "goblingiant": {
-   "name": "Goblin Giant",
+   "name": "Trenchcoat",
    "school": "troop",
    "rarity": "epic",
    "cost": 6,
@@ -2456,7 +2456,7 @@
    "r": 15,
    "m": 18,
    "sz": 1.36,
-   "d": "Heads for buildings with two Spear Goblins on his back, who jump off when he falls.",
+   "d": "Heads for buildings and throws horseshoes.",
    "only": 1,
    "gun": {
     "dmg": 81,
@@ -2475,7 +2475,7 @@
    ]
   },
   "lightning": {
-   "name": "Lightning",
+   "name": "Thunder",
    "school": "spell",
    "rarity": "epic",
    "cost": 6,
@@ -2483,13 +2483,13 @@
    "rad": 70,
    "dmg": 1057,
    "twr": 286,
-   "d": "Strikes the 3 enemies with the most health in the area and stuns them.",
+   "d": "Hits and stuns the three healthiest enemies.",
    "pick": 3,
    "stun": 0.5,
    "lead": 0.8
   },
   "electrogiant": {
-   "name": "Electro Giant",
+   "name": "Stormpine",
    "school": "troop",
    "rarity": "epic",
    "cost": 7,
@@ -2505,7 +2505,7 @@
    "r": 15,
    "m": 18,
    "sz": 1.4,
-   "d": "Anything that hits him up close gets shocked and stunned.",
+   "d": "Shocks anything that hits it up close.",
    "only": 1,
    "reflect": {
     "dmg": 192,
@@ -2514,7 +2514,7 @@
    }
   },
   "golem": {
-   "name": "Golem",
+   "name": "Behemoth",
    "school": "troop",
    "rarity": "epic",
    "cost": 8,
@@ -2530,7 +2530,7 @@
    "r": 15,
    "m": 20,
    "sz": 1.44,
-   "d": "The toughest troop of all. It explodes and splits into two Golemites.",
+   "d": "Extremely tough. Explodes and leaves two Calves.",
    "only": 1,
    "nova": {
     "dmg": 225,
@@ -2545,7 +2545,7 @@
    ]
   },
   "thelog": {
-   "name": "The Log",
+   "name": "Cauldron",
    "school": "spell",
    "rarity": "legendary",
    "cost": 2,
@@ -2553,7 +2553,7 @@
    "rad": 39,
    "dmg": 268,
    "twr": 44,
-   "d": "Rolls 10 tiles, hitting ground troops and pushing them back.",
+   "d": "Rolls forward and pushes ground troops back.",
    "own": 1,
    "roll": {
     "len": 202,
@@ -2562,7 +2562,7 @@
    }
   },
   "bandit": {
-   "name": "Bandit",
+   "name": "Imp",
    "school": "troop",
    "rarity": "legendary",
    "cost": 3,
@@ -2578,7 +2578,7 @@
    "r": 10,
    "m": 3,
    "sz": 0.94,
-   "d": "Dashes at enemies 3.5 to 6 tiles away for double damage. Nothing can hurt her in mid-dash.",
+   "d": "Dashes for double damage. Cannot be hit while dashing.",
    "dash": {
     "min": 70,
     "max": 120,
@@ -2588,7 +2588,7 @@
    }
   },
   "fisherman": {
-   "name": "Fisherman",
+   "name": "Jailer",
    "school": "troop",
    "rarity": "legendary",
    "cost": 3,
@@ -2604,7 +2604,7 @@
    "r": 10,
    "m": 10,
    "sz": 0.98,
-   "d": "Hooks a distant troop, reels it in and stuns it for 0.8 seconds, then leaves it slowed. He pulls himself to buildings instead.",
+   "d": "Hooks enemies and drags them in.",
    "hook": {
     "min": 70,
     "max": 140,
@@ -2614,7 +2614,7 @@
    "slowk": 0.65
   },
   "icewizard": {
-   "name": "Ice Wizard",
+   "name": "Frost Wizard",
    "school": "troop",
    "rarity": "legendary",
    "cost": 3,
@@ -2630,7 +2630,7 @@
    "r": 10,
    "m": 5,
    "sz": 0.95,
-   "d": "Every hit slows enemies by 35%, attacks included. He lands with a freezing burst.",
+   "d": "Slows with every hit. Freezing burst when he lands.",
    "air": 1,
    "splash": 30,
    "slow": 2.5,
@@ -2649,7 +2649,7 @@
    }
   },
   "miner": {
-   "name": "Miner",
+   "name": "Fiend",
    "school": "troop",
    "rarity": "legendary",
    "cost": 3,
@@ -2665,13 +2665,13 @@
    "r": 10,
    "m": 6,
    "sz": 0.95,
-   "d": "Digs to anywhere in the arena. Does much less to towers.",
+   "d": "Appears anywhere. Weak against towers.",
    "tunnel": 1,
    "siege": 1,
    "tw": 0.25
   },
   "royalghost": {
-   "name": "Royal Ghost",
+   "name": "Phantom",
    "school": "troop",
    "rarity": "legendary",
    "cost": 3,
@@ -2687,7 +2687,7 @@
    "r": 10,
    "m": 3,
    "sz": 0.98,
-   "d": "Invisible until he attacks, with a swing that hits an area. He floats over the river.",
+   "d": "Invisible until it attacks. Crosses the river.",
    "splash": 20,
    "cloak": {
     "after": 1.8
@@ -2695,7 +2695,7 @@
    "hop": 2
   },
   "electrowizard": {
-   "name": "Electro Wizard",
+   "name": "Storm Wizard",
    "school": "troop",
    "rarity": "legendary",
    "cost": 4,
@@ -2711,7 +2711,7 @@
    "r": 10,
    "m": 5,
    "sz": 0.95,
-   "d": "Shocks two targets at once and stuns them. His arrival zaps everything nearby.",
+   "d": "Stuns two enemies at once. Shocks when he lands.",
    "air": 1,
    "multi": 2,
    "stun": 0.5,
@@ -2726,7 +2726,7 @@
    }
   },
   "infernodragon": {
-   "name": "Inferno Dragon",
+   "name": "Cockatrice",
    "school": "troop",
    "rarity": "legendary",
    "cost": 4,
@@ -2742,7 +2742,7 @@
    "r": 12,
    "m": 5,
    "sz": 1.04,
-   "d": "A flying beam that grows hotter the longer it holds one target.",
+   "d": "Hurts more the longer it stares.",
    "fly": 1,
    "air": 1,
    "ramp": [
@@ -2752,7 +2752,7 @@
    ]
   },
   "lumberjack": {
-   "name": "Lumberjack",
+   "name": "Chopper",
    "school": "troop",
    "rarity": "legendary",
    "cost": 4,
@@ -2768,11 +2768,11 @@
    "r": 10,
    "m": 4,
    "sz": 0.96,
-   "d": "Very fast with a quick axe. He drops a bottle of Rage when he falls.",
+   "d": "Very fast. Drops a Brew when he dies.",
    "ragedrop": 1
   },
   "magicarcher": {
-   "name": "Magic Archer",
+   "name": "Beam Mage",
    "school": "troop",
    "rarity": "legendary",
    "cost": 4,
@@ -2788,7 +2788,7 @@
    "r": 10,
    "m": 3,
    "sz": 0.94,
-   "d": "His arrow flies 11 tiles and goes through everything on the way.",
+   "d": "Her beam hits everything in a line.",
    "air": 1,
    "lance": {
     "len": 220,
@@ -2798,7 +2798,7 @@
    "shot": "beam"
   },
   "motherwitch": {
-   "name": "Mother Witch",
+   "name": "Hex Witch",
    "school": "troop",
    "rarity": "legendary",
    "cost": 4,
@@ -2814,14 +2814,14 @@
    "r": 10,
    "m": 6,
    "sz": 0.95,
-   "d": "Curses her targets for 5 seconds. Any that fall become Cursed Hogs on your side.",
+   "d": "Cursed troops that die become your Toads.",
    "air": 1,
    "hogcurse": 5,
    "shot": "curse",
    "ps": 200
   },
   "nightwitch": {
-   "name": "Night Witch",
+   "name": "Bell Witch",
    "school": "troop",
    "rarity": "legendary",
    "cost": 4,
@@ -2837,7 +2837,7 @@
    "r": 11,
    "m": 4,
    "sz": 1,
-   "d": "Fights up close and sends out 2 Bats every 5 seconds.",
+   "d": "Fights up close and summons Flintwings.",
    "brood": "bats",
    "raise": 2,
    "every": 5,
@@ -2849,7 +2849,7 @@
    ]
   },
   "phoenix": {
-   "name": "Phoenix",
+   "name": "Firebird",
    "school": "troop",
    "rarity": "legendary",
    "cost": 4,
@@ -2865,7 +2865,7 @@
    "r": 11,
    "m": 2,
    "sz": 1.05,
-   "d": "Explodes when it falls and leaves an egg. If the egg survives 3.8 seconds, it is reborn once.",
+   "d": "Explodes when it dies and leaves a Nest.",
    "fly": 1,
    "air": 1,
    "nova": {
@@ -2881,7 +2881,7 @@
    ]
   },
   "goblinmachine": {
-   "name": "Goblin Machine",
+   "name": "Stamper",
    "school": "troop",
    "rarity": "legendary",
    "cost": 5,
@@ -2897,7 +2897,7 @@
    "r": 15,
    "m": 18,
    "sz": 1.26,
-   "d": "Punches up close and launches a rocket every 5 seconds at enemies 2.5 to 5 tiles away.",
+   "d": "Punches up close. Fires coins from range.",
    "gun": {
     "dmg": 304,
     "twr": 152,
@@ -2911,7 +2911,7 @@
    }
   },
   "graveyard": {
-   "name": "Graveyard",
+   "name": "Fairy Ring",
    "school": "spell",
    "rarity": "legendary",
    "cost": 5,
@@ -2919,7 +2919,7 @@
    "rad": 80,
    "dmg": 0,
    "twr": 0,
-   "d": "Skeletons climb out of the ground all around the area, one every half second.",
+   "d": "Sporelings rise around the ring. Play it anywhere.",
    "siege": 1,
    "zone": 1,
    "waves": 13,
@@ -2928,7 +2928,7 @@
    "lead": 2
   },
   "ronin": {
-   "name": "Ronin",
+   "name": "Fencer",
    "school": "troop",
    "rarity": "legendary",
    "cost": 5,
@@ -2944,11 +2944,11 @@
    "r": 12,
    "m": 6,
    "sz": 1.04,
-   "d": "Two blades and a parry: every 3.5 seconds he blocks a melee hit and returns double its damage.",
+   "d": "Blocks a close hit now and then, and returns double.",
    "parry": 3.5
   },
   "spiritempress": {
-   "name": "Spirit Empress",
+   "name": "Siren",
    "school": "troop",
    "rarity": "legendary",
    "cost": 3,
@@ -2964,11 +2964,11 @@
    "r": 10,
    "m": 5,
    "sz": 1,
-   "d": "Costs 3 Mana and fights on the ground. If you have 6 or more, she costs 6 and arrives on her flying dragon.",
+   "d": "Fights on foot. With enough Mana, flies in for more.",
    "grand": "spiritempressfly"
   },
   "lavahound": {
-   "name": "Lava Hound",
+   "name": "Tarasque",
    "school": "troop",
    "rarity": "legendary",
    "cost": 7,
@@ -2984,7 +2984,7 @@
    "r": 15,
    "m": 5,
    "sz": 1.4,
-   "d": "A huge flying tank that bursts into 6 Lava Pups.",
+   "d": "Huge flyer that hits buildings. Leaves six Hatchlings.",
    "fly": 1,
    "air": 1,
    "only": 1,
@@ -2998,7 +2998,7 @@
    ]
   },
   "littleprince": {
-   "name": "Little Prince",
+   "name": "Cadet",
    "school": "troop",
    "rarity": "champion",
    "cost": 4,
@@ -3014,7 +3014,7 @@
    "r": 10,
    "m": 4,
    "sz": 0.86,
-   "d": "Shoots faster and faster while he stands still. <b>On Deploy:</b> 3 seconds after he lands, his Guardienne charges in, then again every 30 seconds.",
+   "d": "Shoots faster while standing still. <b>On Deploy:</b> calls Nanny. Repeats.",
    "air": 1,
    "spool": [
     1.2,
@@ -3029,7 +3029,7 @@
    }
   },
   "goldenknight": {
-   "name": "Golden Knight",
+   "name": "Goldplate",
    "school": "troop",
    "rarity": "champion",
    "cost": 5,
@@ -3045,14 +3045,14 @@
    "r": 12,
    "m": 10,
    "sz": 1.06,
-   "d": "<b>On Deploy:</b> 3 seconds after he lands, he dashes from enemy to enemy, hitting up to 10 for 335 each, then again every 15 seconds.",
+   "d": "<b>On Deploy:</b> dashes from enemy to enemy. Repeats.",
    "auto": {
     "k": "dashing",
     "every": 15
    }
   },
   "mightyminer": {
-   "name": "Mighty Miner",
+   "name": "Driller",
    "school": "troop",
    "rarity": "champion",
    "cost": 5,
@@ -3068,7 +3068,7 @@
    "r": 12,
    "m": 6,
    "sz": 1.04,
-   "d": "His drill heats up on one target. <b>Retaliate:</b> as soon as he takes any damage, he leaves a bomb behind and pops up in the other lane, then again every 20 seconds.",
+   "d": "Drill gets stronger on one target. <b>Retaliate:</b> leaves a bomb and switches lanes. Repeats.",
    "ramp": [
     1,
     5,
@@ -3081,7 +3081,7 @@
    }
   },
   "skeletonking": {
-   "name": "Skeleton King",
+   "name": "Spore King",
    "school": "troop",
    "rarity": "champion",
    "cost": 5,
@@ -3097,7 +3097,7 @@
    "r": 15,
    "m": 10,
    "sz": 1.24,
-   "d": "Swings at whole groups and collects the souls of the fallen. <b>Retaliate:</b> as soon as he takes any damage, he raises 6 to 16 skeletons, then again every 25 seconds.",
+   "d": "Hits groups. <b>Retaliate:</b> raises Sporelings, more for each fallen troop. Repeats.",
    "splash": 26,
    "graves": 1,
    "auto": {
@@ -3107,7 +3107,7 @@
    }
   },
   "archerqueen": {
-   "name": "Archer Queen",
+   "name": "Enchantress",
    "school": "troop",
    "rarity": "champion",
    "cost": 6,
@@ -3123,7 +3123,7 @@
    "r": 10,
    "m": 6,
    "sz": 1.02,
-   "d": "<b>On Deploy:</b> 3 seconds after she lands, she turns invisible for 3.5 seconds and fires almost 3 times as fast, then again every 20 seconds.",
+   "d": "<b>On Deploy:</b> turns invisible and attacks much faster. Repeats.",
    "air": 1,
    "shot": "quarrel",
    "ps": 267,
@@ -3133,7 +3133,7 @@
    }
   },
   "goblinstein": {
-   "name": "Goblinstein",
+   "name": "Banker & Vault",
    "school": "troop",
    "rarity": "champion",
    "cost": 6,
@@ -3149,7 +3149,7 @@
    "r": 10,
    "m": 4,
    "sz": 0.92,
-   "d": "A doctor who stuns and his monster who hunts buildings. <b>On Deploy:</b> 3 seconds after they land, lightning joins the two and burns all between them, then again every 25 seconds.",
+   "d": "Banker stuns, Vault hits buildings. <b>On Deploy:</b> the chain between them burns enemies. Repeats.",
    "squad": [
     [
      "gsdoctor",
@@ -3169,7 +3169,7 @@
    }
   },
   "monk": {
-   "name": "Monk",
+   "name": "Sinner",
    "school": "troop",
    "rarity": "champion",
    "cost": 6,
@@ -3185,7 +3185,7 @@
    "r": 10,
    "m": 6,
    "sz": 0.98,
-   "d": "Every third hit is a 422 damage punch. <b>On Deploy:</b> 3 seconds after he lands, he takes 65% less damage for 4 seconds and sends shots back, then again every 20 seconds.",
+   "d": "Every third hit is heavy. <b>On Deploy:</b> takes less damage and reflects shots. Repeats.",
    "combo": {
     "dmg": 422,
     "knock": 36
@@ -3196,7 +3196,7 @@
    }
   },
   "bossbandit": {
-   "name": "Boss Bandit",
+   "name": "Broker",
    "school": "troop",
    "rarity": "champion",
    "cost": 7,
@@ -3212,7 +3212,7 @@
    "r": 12,
    "m": 4,
    "sz": 1.12,
-   "d": "Dashes for double damage. <b>Retaliate:</b> as soon as she takes any damage, she blinks 6 tiles back, unseen and ready to dash again, then again every 15 seconds.",
+   "d": "Dashes for double damage. <b>Retaliate:</b> vanishes and moves back. Repeats.",
    "dash": {
     "min": 70,
     "max": 120,
@@ -3243,11 +3243,11 @@
    "r": 12,
    "m": 6,
    "sz": 0.92,
-   "d": "<b>Ability:</b> every time you play it, it changes into another random card for the next time you play it, and costs what that card costs. That can be a champion or even a Boss Card, which costs 10 Mana. Stat changes and enchantments carry over. It counts as a troop, a spell and a building, all at once.",
+   "d": "<b>Ability:</b> becomes a new random card each time you play it, and costs what that card costs. Boss Cards cost 10 Mana. Keeps its buffs and enchantments. Counts as a troop, a spell and a building.",
    "morph": 1
   },
   "barbarianking": {
-   "name": "Barbarian King",
+   "name": "Troll King",
    "school": "troop",
    "rarity": "champion",
    "cost": 8,
@@ -3263,7 +3263,7 @@
    "r": 15,
    "m": 18,
    "sz": 1.36,
-   "d": "Enraged for good once your opponent plays 4 cards. <b>Retaliate:</b> as soon as he takes any damage, he drags nearby troops in and smashes them for 563, then again every 25 seconds.",
+   "d": "Gets angry after enough enemy cards. <b>Retaliate:</b> pulls troops in and smashes them. Repeats.",
    "fury": 4,
    "auto": {
     "k": "grab",
@@ -3272,7 +3272,7 @@
    }
   },
   "recruit": {
-   "name": "Royal Recruit",
+   "name": "Rustguard",
    "school": "troop",
    "rarity": "common",
    "cost": 1,
@@ -3293,7 +3293,7 @@
    "token": 1
   },
   "rascalboy": {
-   "name": "Rascal Boy",
+   "name": "Bully",
    "school": "troop",
    "rarity": "common",
    "cost": 2.5,
@@ -3313,7 +3313,7 @@
    "token": 1
   },
   "rascalgirl": {
-   "name": "Rascal Girl",
+   "name": "Inker",
    "school": "troop",
    "rarity": "common",
    "cost": 1.25,
@@ -3338,7 +3338,7 @@
    "token": 1
   },
   "bushgoblin": {
-   "name": "Bush Goblin",
+   "name": "Sprig",
    "school": "troop",
    "rarity": "rare",
    "cost": 1,
@@ -3360,7 +3360,7 @@
    "token": 1
   },
   "elixirgolemite": {
-   "name": "Elixir Golemite",
+   "name": "Bogling",
    "school": "troop",
    "rarity": "rare",
    "cost": 1,
@@ -3390,7 +3390,7 @@
    "token": 1
   },
   "elixirblob": {
-   "name": "Elixir Blob",
+   "name": "Mudlet",
    "school": "troop",
    "rarity": "rare",
    "cost": 0.4,
@@ -3414,7 +3414,7 @@
    "token": 1
   },
   "barbarian": {
-   "name": "Barbarian",
+   "name": "Troll",
    "school": "troop",
    "rarity": "common",
    "cost": 1,
@@ -3436,7 +3436,7 @@
    "token": 1
   },
   "goblinbrawler": {
-   "name": "Goblin Brawler",
+   "name": "Collector",
    "school": "troop",
    "rarity": "rare",
    "cost": 3,
@@ -3457,7 +3457,7 @@
    "token": 1
   },
   "golemite": {
-   "name": "Golemite",
+   "name": "Calf",
    "school": "troop",
    "rarity": "epic",
    "cost": 2,
@@ -3484,7 +3484,7 @@
    "token": 1
   },
   "lavapup": {
-   "name": "Lava Pup",
+   "name": "Hatchling",
    "school": "troop",
    "rarity": "legendary",
    "cost": 0.5,
@@ -3509,7 +3509,7 @@
    "token": 1
   },
   "phoenixegg": {
-   "name": "Phoenix Egg",
+   "name": "Nest",
    "school": "troop",
    "rarity": "legendary",
    "cost": 1.5,
@@ -3531,7 +3531,7 @@
    "token": 1
   },
   "phoenixreborn": {
-   "name": "Phoenix",
+   "name": "Firebird",
    "school": "troop",
    "rarity": "legendary",
    "cost": 3,
@@ -3559,7 +3559,7 @@
    "token": 1
   },
   "spiritempressfly": {
-   "name": "Spirit Empress",
+   "name": "Siren",
    "school": "troop",
    "rarity": "legendary",
    "cost": 6,
@@ -3583,7 +3583,7 @@
    "token": 1
   },
   "guardienne": {
-   "name": "Guardienne",
+   "name": "Nanny",
    "school": "troop",
    "rarity": "champion",
    "cost": 3,
@@ -3604,7 +3604,7 @@
    "token": 1
   },
   "gsdoctor": {
-   "name": "Goblinstein",
+   "name": "Banker",
    "school": "troop",
    "rarity": "champion",
    "cost": 3,
@@ -3633,7 +3633,7 @@
    "token": 1
   },
   "gsmonster": {
-   "name": "Goblinstein's Monster",
+   "name": "Vault",
    "school": "troop",
    "rarity": "champion",
    "cost": 3,
@@ -3670,7 +3670,7 @@
    "r": 12,
    "m": 6,
    "sz": 0.92,
-   "d": "<b>Ability:</b> every time you play it, it changes into another random card for the next time you play it, and costs what that card costs. That can be a champion or even a Boss Card, which costs 10 Mana. Stat changes and enchantments carry over. It counts as a troop, a spell and a building, all at once.",
+   "d": "<b>Ability:</b> becomes a new random card each time you play it, and costs what that card costs. Boss Cards cost 10 Mana. Keeps its buffs and enchantments. Counts as a troop, a spell and a building.",
    "morph": 1,
    "twin": "shapeshifter"
   },
@@ -3691,7 +3691,7 @@
    "r": 12,
    "m": 6,
    "sz": 0.92,
-   "d": "<b>Ability:</b> every time you play it, it changes into another random card for the next time you play it, and costs what that card costs. That can be a champion or even a Boss Card, which costs 10 Mana. Stat changes and enchantments carry over. It counts as a troop, a spell and a building, all at once.",
+   "d": "<b>Ability:</b> becomes a new random card each time you play it, and costs what that card costs. Boss Cards cost 10 Mana. Keeps its buffs and enchantments. Counts as a troop, a spell and a building.",
    "morph": 1,
    "twin": "shapeshifter"
   },
@@ -3712,12 +3712,12 @@
    "r": 12,
    "m": 6,
    "sz": 0.92,
-   "d": "<b>Ability:</b> every time you play it, it changes into another random card for the next time you play it, and costs what that card costs. That can be a champion or even a Boss Card, which costs 10 Mana. Stat changes and enchantments carry over. It counts as a troop, a spell and a building, all at once.",
+   "d": "<b>Ability:</b> becomes a new random card each time you play it, and costs what that card costs. Boss Cards cost 10 Mana. Keeps its buffs and enchantments. Counts as a troop, a spell and a building.",
    "morph": 1,
    "twin": "shapeshifter"
   },
   "darkmirror2": {
-   "name": "Dark Mirror",
+   "name": "Dark Echo",
    "school": "spell",
    "rarity": "legendary",
    "cost": 1,
@@ -3726,11 +3726,11 @@
    "dark": 1,
    "rad": 0,
    "dmg": 0,
-   "d": "An exact copy of the last card your opponent played, for the same Mana: its stats, buffs, debuffs and enchantments. It updates 1 second after they play. If that was a boss, it plays the boss for 10 Mana. It never starts in your opening hand, unless you have nothing else to draw.",
+   "d": "Copies the enemy's last card exactly, for the same Mana. Updates 1 second after they play. Boss Cards cost 10 Mana. Never starts in your opening hand, unless you have nothing else to draw.",
    "twin": "darkmirror"
   },
   "darkmirror3": {
-   "name": "Dark Mirror",
+   "name": "Dark Echo",
    "school": "spell",
    "rarity": "legendary",
    "cost": 1,
@@ -3739,11 +3739,11 @@
    "dark": 1,
    "rad": 0,
    "dmg": 0,
-   "d": "An exact copy of the last card your opponent played, for the same Mana: its stats, buffs, debuffs and enchantments. It updates 1 second after they play. If that was a boss, it plays the boss for 10 Mana. It never starts in your opening hand, unless you have nothing else to draw.",
+   "d": "Copies the enemy's last card exactly, for the same Mana. Updates 1 second after they play. Boss Cards cost 10 Mana. Never starts in your opening hand, unless you have nothing else to draw.",
    "twin": "darkmirror"
   },
   "darkmirror4": {
-   "name": "Dark Mirror",
+   "name": "Dark Echo",
    "school": "spell",
    "rarity": "legendary",
    "cost": 1,
@@ -3752,11 +3752,11 @@
    "dark": 1,
    "rad": 0,
    "dmg": 0,
-   "d": "An exact copy of the last card your opponent played, for the same Mana: its stats, buffs, debuffs and enchantments. It updates 1 second after they play. If that was a boss, it plays the boss for 10 Mana. It never starts in your opening hand, unless you have nothing else to draw.",
+   "d": "Copies the enemy's last card exactly, for the same Mana. Updates 1 second after they play. Boss Cards cost 10 Mana. Never starts in your opening hand, unless you have nothing else to draw.",
    "twin": "darkmirror"
   },
   "darkmirror5": {
-   "name": "Dark Mirror",
+   "name": "Dark Echo",
    "school": "spell",
    "rarity": "legendary",
    "cost": 1,
@@ -3765,11 +3765,11 @@
    "dark": 1,
    "rad": 0,
    "dmg": 0,
-   "d": "An exact copy of the last card your opponent played, for the same Mana: its stats, buffs, debuffs and enchantments. It updates 1 second after they play. If that was a boss, it plays the boss for 10 Mana. It never starts in your opening hand, unless you have nothing else to draw.",
+   "d": "Copies the enemy's last card exactly, for the same Mana. Updates 1 second after they play. Boss Cards cost 10 Mana. Never starts in your opening hand, unless you have nothing else to draw.",
    "twin": "darkmirror"
   },
   "darkmirror6": {
-   "name": "Dark Mirror",
+   "name": "Dark Echo",
    "school": "spell",
    "rarity": "legendary",
    "cost": 1,
@@ -3778,11 +3778,11 @@
    "dark": 1,
    "rad": 0,
    "dmg": 0,
-   "d": "An exact copy of the last card your opponent played, for the same Mana: its stats, buffs, debuffs and enchantments. It updates 1 second after they play. If that was a boss, it plays the boss for 10 Mana. It never starts in your opening hand, unless you have nothing else to draw.",
+   "d": "Copies the enemy's last card exactly, for the same Mana. Updates 1 second after they play. Boss Cards cost 10 Mana. Never starts in your opening hand, unless you have nothing else to draw.",
    "twin": "darkmirror"
   },
   "darkmirror7": {
-   "name": "Dark Mirror",
+   "name": "Dark Echo",
    "school": "spell",
    "rarity": "legendary",
    "cost": 1,
@@ -3791,11 +3791,11 @@
    "dark": 1,
    "rad": 0,
    "dmg": 0,
-   "d": "An exact copy of the last card your opponent played, for the same Mana: its stats, buffs, debuffs and enchantments. It updates 1 second after they play. If that was a boss, it plays the boss for 10 Mana. It never starts in your opening hand, unless you have nothing else to draw.",
+   "d": "Copies the enemy's last card exactly, for the same Mana. Updates 1 second after they play. Boss Cards cost 10 Mana. Never starts in your opening hand, unless you have nothing else to draw.",
    "twin": "darkmirror"
   },
   "darkmirror8": {
-   "name": "Dark Mirror",
+   "name": "Dark Echo",
    "school": "spell",
    "rarity": "legendary",
    "cost": 1,
@@ -3804,7 +3804,7 @@
    "dark": 1,
    "rad": 0,
    "dmg": 0,
-   "d": "An exact copy of the last card your opponent played, for the same Mana: its stats, buffs, debuffs and enchantments. It updates 1 second after they play. If that was a boss, it plays the boss for 10 Mana. It never starts in your opening hand, unless you have nothing else to draw.",
+   "d": "Copies the enemy's last card exactly, for the same Mana. Updates 1 second after they play. Boss Cards cost 10 Mana. Never starts in your opening hand, unless you have nothing else to draw.",
    "twin": "darkmirror"
   }
  },
@@ -3939,9 +3939,9 @@
  ],
  "CMD": {
   "towerprincess": {
-   "name": "Tower Princess Commander",
+   "name": "Sentry",
    "rarity": "common",
-   "d": "The standard tower. One arrow at a time, at anything in the air or on the ground.",
+   "d": "One steady shot at a time. Hits air and ground.",
    "k": "tower",
    "n": 1,
    "sp": 0,
@@ -3956,9 +3956,9 @@
    "ps": 267
   },
   "wizardcmd": {
-   "name": "Wizard Commander",
+   "name": "Pyro",
    "rarity": "rare",
-   "d": "Hurls the Wizard's fireballs. Every hit burns a whole group, but he fires 50% slower than Cannoneer Commander.",
+   "d": "Slow fireballs that burn groups.",
    "k": "tower",
    "n": 1,
    "sp": 0,
@@ -3974,9 +3974,9 @@
    "ps": 200
   },
   "witchcmd": {
-   "name": "Witch Commander",
+   "name": "Gardener",
    "rarity": "epic",
-   "d": "Splashes groups on a sturdier tower. Every 10 seconds a skeleton rises behind each of her towers.",
+   "d": "Hits groups. Grows a Sporeling behind each tower every 10 seconds.",
    "k": "tower",
    "n": 1,
    "sp": 0,
@@ -3993,9 +3993,9 @@
    "guard": 10
   },
   "royalchef": {
-   "name": "Royal Chef Commander",
+   "name": "Cook",
    "rarity": "epic",
-   "d": "Cooks a pancake for your healthiest troop, making it 10% stronger. He cooks far slower while attacking or after losing a tower, and stops if both fall.",
+   "d": "Feeds your healthiest troop stew, making it 10% stronger. Slower while attacking or after losing a tower. Stops if both fall.",
    "k": "tower",
    "n": 1,
    "sp": 0,
@@ -4017,9 +4017,9 @@
    }
   },
   "cannoneer": {
-   "name": "Cannoneer Commander",
+   "name": "Gunner",
    "rarity": "epic",
-   "d": "One heavy cannonball at a time, and each hit stuns for 0.25 seconds. Superb against big troops, poor against swarms.",
+   "d": "Slow, heavy shots with a short stun. Weak against crowds.",
    "k": "tower",
    "n": 1,
    "sp": 0,
@@ -4035,9 +4035,9 @@
    "ps": 333
   },
   "motherwitch": {
-   "name": "Mother Witch Tower Commander",
+   "name": "Hag",
    "rarity": "legendary",
-   "d": "Every enemy troop her towers defeat comes back as a Cursed Hog that charges their buildings for you.",
+   "d": "Enemy troops her towers beat become your Toads.",
    "k": "tower",
    "n": 1,
    "sp": 0,
@@ -4053,9 +4053,9 @@
    "hogs": 1
   },
   "daggerduchess": {
-   "name": "Dagger Duchess Commander",
+   "name": "Juggler",
    "rarity": "legendary",
-   "d": "Throws 8 daggers in a rush, then has to recharge them one at a time.",
+   "d": "Throws 8 knives fast, then picks them up one by one.",
    "k": "tower",
    "n": 1,
    "sp": 0,
@@ -4072,9 +4072,9 @@
    "charge": 0.9
   },
   "ken": {
-   "name": "Ken Commander",
+   "name": "Ken",
    "rarity": "champion",
-   "d": "Hits as hard as Tower Princess Commander, but attacks 35% slower. The first time his tower is hit, he drops a Rage that lasts all round. He attacks 30% faster in it, and your troops and buildings inside attack and move 30% faster too. Casts Goblin Curse on the closest enemy in range every 25 seconds, or every 15 with 1 more tile of range while in Rage. Half a second later, a Rage lands on the same spot.",
+   "d": "Strong, slow attacks. Drops a Brew when his tower is first hit, and attacks faster in it. Throws Fool's Gold and a Brew at the closest enemy every 25 seconds, or every 15 in the Brew.",
    "k": "tower",
    "n": 1,
    "sp": 0,
@@ -4098,36 +4098,36 @@
  "CMDEVO": {
   "towerprincess": {
    "n": "Twin Arrows",
-   "d": "Every shot also hits a second enemy in range."
+   "d": "Each shot also hits a second enemy."
   },
   "wizardcmd": {
-   "n": "Lingering Flames",
-   "d": "His fireballs leave burning ground for 3 seconds."
+   "n": "Hot Ground",
+   "d": "His fire burns the ground for 3 seconds."
   },
   "witchcmd": {
-   "n": "Grave Company",
-   "d": "3 skeletons rise behind each of her towers instead of 1."
+   "n": "Full Harvest",
+   "d": "Grows 3 Sporelings instead of 1."
   },
   "royalchef": {
-   "n": "Pancakes for All",
-   "d": "Every time he cooks, all of your troops in play get a pancake, not just one."
+   "n": "Seconds",
+   "d": "Every serving feeds all your troops."
   },
   "cannoneer": {
    "n": "Long Barrel",
-   "d": "His range is 3 tiles longer, so he can shoot across the bridge."
+   "d": "3 tiles more range."
   },
   "motherwitch": {
-   "n": "Cursed Herd",
-   "d": "Every enemy troop her towers defeat comes back as 2 Cursed Hogs instead of 1."
+   "n": "Twin Toads",
+   "d": "Each one becomes 2 Toads."
   },
   "daggerduchess": {
    "n": "Quick Hands",
-   "d": "She recharges her daggers twice as fast, and they deal 30% more damage."
+   "d": "Gets knives back twice as fast. They do 30% more damage."
   },
   "ken": {
    "every": 30,
-   "n": "Evolved Flasks",
-   "d": "His Goblin Curse and Rage are evolved, and every 30 seconds a Berserker appears behind each of his towers."
+   "n": "Better Brew",
+   "d": "His Fool's Gold and Brew are Unbound. A Whelp joins behind each tower every 30 seconds."
   }
  },
  "BOSS": {
@@ -4205,7 +4205,7 @@
    "n": "The Executioner",
    "tier": "gate",
    "ease": 1.08,
-   "crew": "Condemned Berserkers",
+   "crew": "Condemned Whelps",
    "hand": "Death Sentence",
    "field": "The Guillotine",
    "goons": [
@@ -4338,10 +4338,10 @@
    "cmd": "ken",
    "escort": 1,
    "mark": [
-    "Goblin Gift",
-    "Each time he defeats a Goblin from your 2 Mana Goblins card, a Goblin of his own walks out behind his King Tower, left and then right in turn. Goblins from other cards, and Spear Goblins, do not count."
+    "Leprechaun Gift",
+    "Each time he defeats a Leprechaun from your 2 Mana Leprechauns card, a Leprechaun of his own walks out behind his King Tower, left and then right in turn. Leprechauns from other cards, and Slingers, do not count."
    ],
-   "hand": "Goblin Draft",
+   "hand": "Leprechaun Draft",
    "field": "Raging Arena",
    "goons": [
     [
@@ -4355,13 +4355,13 @@
      ]
     ]
    ],
-   "tip": "Splash the Berserkers behind each Rune Giant first. On her own she is slow."
+   "tip": "Splash the Whelps behind each Runewood first. On her own she is slow."
   }
  },
  "NPCS": {
   "pip": {
    "n": "Pip Nettlefoot",
-   "t": "Goblin Ringleader",
+   "t": "Leprechaun Ringleader",
    "when": "early",
    "deck": [
     "goblins",
@@ -4381,8 +4381,8 @@
     "berserker",
     "goblinmachine"
    ],
-   "plan": "Cheap goblins, all at once, all the time.",
-   "tip": "Arrows or any splash clears the gang for less Mana than it cost him. Keep one ready for the Goblin Barrel.",
+   "plan": "Cheap leprechauns, all at once, all the time.",
+   "tip": "Needles or any splash clears the gang for less Mana than it cost him. Keep one ready for the Rainbow.",
    "hi": "Forty cousins, one plan. The plan is run at you.",
    "bye": "Scatter! Same time tomorrow!",
    "gloat": "We are keeping your shoes."
@@ -4409,8 +4409,8 @@
     "skeletons",
     "graveyard"
    ],
-   "plan": "Skeletons that will not stay buried, and a very large bomb.",
-   "tip": "Step away when his Giant Skeleton falls. The bomb hits harder than he does.",
+   "plan": "Shrooms that will not stay buried, and a very large bomb.",
+   "tip": "Step away when his Rotcap falls. The bomb hits harder than he does.",
    "hi": "I dug yours this morning. Nice view, plenty of shade.",
    "bye": "Ah well. The hole will keep.",
    "gloat": "Mind your head on the way down."
@@ -4445,7 +4445,7 @@
   },
   "tobb": {
    "n": "Tobb",
-   "t": "Giant's Best Friend",
+   "t": "Oak's Best Friend",
    "when": "early",
    "deck": [
     "archers",
@@ -4465,8 +4465,8 @@
     "bomber",
     "electrowizard"
    ],
-   "plan": "A Giant in front, everyone else hiding behind him.",
-   "tip": "Ignore the Giant at first. Beat the friends behind him, then pull him with a building.",
+   "plan": "An Oak in front, everyone else hiding behind it.",
+   "tip": "Ignore the Oak at first. Beat the friends behind it, then pull it with a building.",
    "hi": "This is Gerald. Gerald, say hello. Gerald says hello.",
    "bye": "Gerald is not crying. You are crying.",
    "gloat": "Good boy, Gerald!"
@@ -4493,7 +4493,7 @@
     "skeledragons",
     "lavahound"
    ],
-   "plan": "Not one of her troops touches the ground, so your Knights and Giants cannot reach them.",
+   "plan": "Not one of her troops touches the ground, so your Husks and Oaks cannot reach them.",
    "tip": "Bring at least 3 cards that can hit the air, and save them for her flyers.",
    "hi": "Look up. No, further up.",
    "bye": "Clipped! By a ground walker!",
@@ -4549,8 +4549,8 @@
     "icespirit",
     "miner"
    ],
-   "plan": "Hog Rider and Wall Breakers at your towers, and an Earthquake for any building in the way.",
-   "tip": "Do not lean on one building. Meet the Hog Rider with troops.",
+   "plan": "Wheeler and Stinkhorns at your towers, and a Stomp for any building in the way.",
+   "tip": "Do not lean on one building. Meet the Wheeler with troops.",
    "hi": "Lovely castle. Load-bearing walls, are they?",
    "bye": "Solid work. I respect it. I hate it.",
    "gloat": "Timber! Well. Masonry!"
@@ -4577,8 +4577,8 @@
     "skeletons",
     "motherwitch"
    ],
-   "plan": "A Giant to hold you in place while the Poison does its work.",
-   "tip": "Do not bunch up around the Giant. That is exactly where the Poison lands.",
+   "plan": "An Oak to hold you in place while the Nightshade does its work.",
+   "tip": "Do not bunch up around the Oak. That is exactly where the Nightshade lands.",
    "hi": "Say aah. Longer. Longer.",
    "bye": "A full recovery? Disgusting.",
    "gloat": "The treatment was a success. The patient, less so."
@@ -4605,8 +4605,8 @@
     "archers",
     "sparky"
    ],
-   "plan": "An X-Bow and a Mortar aimed at your towers, and machines to guard them.",
-   "tip": "Rush the X-Bow while it sets up, or send a Giant to soak the bolts.",
+   "plan": "A Riveter and a Kettle aimed at your towers, and machines to guard them.",
+   "tip": "Rush the Riveter while it sets up, or send an Oak to soak the rivets.",
    "hi": "Stand there. No, left. Perfect. Do not move.",
    "bye": "Back to the drawing board. Literally, you broke the desk.",
    "gloat": "Within tolerance."
@@ -4633,8 +4633,8 @@
     "minions",
     "megaknight"
    ],
-   "plan": "An order of heavy armor, led by a P.E.K.K.A that wins every duel.",
-   "tip": "Never duel the P.E.K.K.A. Distract it with cheap troops and attack the other lane.",
+   "plan": "An order of heavy armor, led by a Boiler that wins every duel.",
+   "tip": "Never duel the Boiler. Distract it with cheap troops and attack the other lane.",
    "hi": "I swore an oath to lose to no one. Nothing personal.",
    "bye": "Then I am free of it. Thank you.",
    "gloat": "The vow holds."
@@ -4690,7 +4690,7 @@
     "nightwitch"
    ],
    "plan": "Everything she plays makes more of something else.",
-   "tip": "Kill the makers, not the children. Go for the Witch and her buildings first.",
+   "tip": "Kill the makers, not the children. Go for the Spore Witch and her buildings first.",
    "hi": "Come in, dear. Mind the little ones.",
    "bye": "Out past their bedtime anyway.",
    "gloat": "More for the pot, my darlings."
@@ -4699,10 +4699,18 @@
  "CLASSES": {
   "squire": {
    "name": "Squire",
-   "up": "Choose from 3 starting decks instead of 2.",
-   "down": "Nothing. A steady place to begin.",
+   "up": "Every time you open a Regular Chest, you open a second one.",
+   "down": "You discard 1 card of your choice from your deck before your run begins.",
    "price": 0,
-   "drafts": 3
+   "twin": 1,
+   "toss": 1
+  },
+  "magistra": {
+   "name": "Magistra",
+   "up": "Tired of not being taken seriously enough, she studied for hours perfecting the best decks she possibly could- Consistency is the key. She has 6 strong and viable decks to choose from! Such amazing synergy caused all of the cards to be enchanted with Consistency.",
+   "down": "Bad news is good luck separating any of them.. They are all really tightly bond deck-mates!",
+   "price": 0,
+   "made": 1
   },
   "merchant": {
    "name": "Merchant",
@@ -4769,7 +4777,7 @@
   },
   "necromancer": {
    "name": "Necromancer",
-   "up": "Start with an army of the dead: Witch, Skeleton Army, Giant Skeleton and more.",
+   "up": "Start with an army of the dead: Spore Witch, Bloom, Rotcap and more.",
    "down": "The deck is always the same, and your towers have 15% less health.",
    "deck": [
     "skeletonarmy",
@@ -4787,11 +4795,17 @@
   "gambler": {
    "name": "Gambler",
    "up": "8 random cards of any rarity, and all of them are lucky: 20% chance of 1 Mana each time you play one.",
-   "down": "You get one deck, with no choice and no promise of a spell or a win condition.",
+   "down": "You choose from 6 decks, but they are completely random, with no promise of a spell or a win condition.",
    "price": 0,
-   "drafts": 1,
    "wild": 1,
    "lucky": 1
+  },
+  "enchanter": {
+   "name": "Enchanter",
+   "up": "Each time you enchant a card, another random card gets a random enchantment for free. Free enchantments never set off more.",
+   "down": "If you enchant nothing between two battles, 4 random cards from your deck or collection are exiled as the next battle begins. You always keep at least 4.",
+   "price": 0,
+   "weave": 1
   },
   "rogue": {
    "name": "Rogue",
@@ -4812,7 +4826,7 @@
   },
   "barry": {
    "name": "You're a Wizard Barry!",
-   "up": "Choose Wizard, Ice Wizard or Electro Wizard, and start with a spell, a troop and a spirit of the same kind. The wizard is Locked and Indestructible, and an evolved Wizard Commander holds your towers. While you have 2 or more wizards in play, your spells cost 1 less Mana.",
+   "up": "Choose Fire Wizard, Frost Wizard or Storm Wizard, and start with a spell, a troop and a flask of the same kind. The wizard is Locked and Indestructible, and an Unbound Pyro holds your towers. While you have 2 or more wizards in play, your spells cost 1 less Mana.",
    "down": "You start with only 4 cards, and every card in packs, chests and the shop is a spell.",
    "price": 0,
    "picks": [
@@ -4848,10 +4862,11 @@
    "spells": 1
   },
   "darkmirrors": {
-   "name": "Dark Mirror",
-   "up": "Start with 2 Dark Mirrors, a Mirror and the Dark Pendant artifact, all Locked and Indestructible. On Novice, those 3 cards are evolved. You choose from 2 decks.",
-   "down": "The other 5 cards are completely random, with no promise of a spell or a win condition. Mirrors do nothing until there is a card to copy.",
+   "name": "Dark Echo",
+   "up": "Start with 2 Dark Echoes, an Echo and the Dark Pendant artifact, all Locked and Indestructible. On Novice, those 3 cards are Unbound. You choose from 2 decks.",
+   "down": "The other 5 cards are completely random, with no promise of a spell or a win condition. Echoes do nothing until there is a card to copy.",
    "price": 0,
+   "drafts": 2,
    "bound": 1,
    "trio": [
     "darkmirror",
@@ -4864,7 +4879,7 @@
   },
   "shapeshift": {
    "name": "Shapeshifting",
-   "up": "Start with 4 Shapeshifters, all Locked and Indestructible. On Novice, they are all evolved.",
+   "up": "Start with 4 Shapeshifters, all Locked and Indestructible. On Novice, they are all Unbound.",
    "down": "They are the only cards you start with. The other 4 places in your deck fill up as you find cards.",
    "price": 0,
    "bound": 1,
@@ -4877,7 +4892,7 @@
   },
   "kensgrasp": {
    "name": "Ken's Grasp",
-   "up": "Ken Commander holds your towers, and some of your 9 start evolved, Ken included: 4 on Novice, 3 on Apprentice, 2 on Master, 1 on Extreme.",
+   "up": "Ken holds your towers, and some of your 9 start Unbound, Ken included: 4 on Novice, 3 on Apprentice, 2 on Master, 1 on Extreme.",
    "down": "All 9 are Locked and Indestructible, so nothing can swap, ban, discard or exile them. New cards and Commanders can join your collection, but never take their place.",
    "price": 0,
    "grasp": 1,
@@ -4896,6 +4911,7 @@
  "MODES": {
   "novice": {
    "name": "Novice",
+   "more": 2,
    "points": 0,
    "flat": 1,
    "lv": -1,
@@ -4915,6 +4931,7 @@
   },
   "apprentice": {
    "name": "Apprentice",
+   "more": 2,
    "points": 1,
    "might": 0.9,
    "climb": 0.025,
@@ -4936,7 +4953,7 @@
    "d": [
     "Opponents carry the runes, grimoires and artifacts of one prestige higher, from round 1.",
     "Bosses are 1 level higher, and grow faster with each prestige.",
-    "Mystic items are 3 times as likely in a boss chest, and more so with each prestige."
+    "After a boss, Mystic items are 3 times as likely as after other rounds, and more so with each prestige. Everywhere else they are half as likely as on Apprentice."
    ]
   },
   "extreme": {
@@ -4954,7 +4971,7 @@
    "mystic": 6,
    "d": [
     "Everything from Master, but bosses are 2 levels higher instead of 1, and grow the fastest.",
-    "Mystic items are 6 times as likely in a boss chest instead of 3.",
+    "After a boss, Mystic items are 6 times as likely instead of 3.",
     "Enemy Mana fills 4% faster.",
     "Normal opponents have 15% more castle health.",
     "Beating a boss heals half as much, and fallen towers stay down."
@@ -5029,12 +5046,12 @@
  },
  "GRIMS": {
   "evolve": [
-   "Evolve",
-   "Choose 1 of 4 cards. It evolves for good and gains an ability of its own."
+   "Unbind",
+   "Choose 1 of 4 cards. It becomes Unbound for good and gains an ability of its own."
   ],
   "frank": [
    "Frankenstein",
-   "2 random cards evolve for good, but another random card is banned."
+   "2 random cards become Unbound for good, but another random card is banned."
   ],
   "free": [
    "Buy 1 Get 1 Free",
@@ -5130,7 +5147,7 @@
   ],
   "confidence": [
    "Confidence",
-   "Exile every card that is not in your deck. If that exiles 10 cards or more, choose one of your Commanders to be evolved for good."
+   "Exile every card that is not in your deck. If that exiles 10 cards or more, choose one of your Commanders to be Unbound for good."
   ],
   "flyhigh": [
    "Fly High",
@@ -5194,7 +5211,7 @@
   "cmdtower": [
    "epic",
    "Command Tower",
-   "Your Commander is evolved while this artifact is in play."
+   "Your Commander is Unbound while this artifact is in play."
   ],
   "oak": [
    "rare",
@@ -5371,8 +5388,8 @@
   ],
   "egg": [
    "epic",
-   "Dragon Egg",
-   "Does nothing for 6 rounds. Then it hatches into a Baby Dragon with 5 enchantments."
+   "Griffin Egg",
+   "Does nothing for 6 rounds. Then it hatches into a Griffin with 5 enchantments."
   ],
   "bones": [
    "rare",
@@ -5582,6 +5599,11 @@
    "Skips the first group of goons before every boss.",
    1
   ],
+  "depths": [
+   "rare",
+   "The Depths",
+   "Every 4th card you exile enchants another random card for free."
+  ],
   "bossreveal": [
    "rare",
    "Boss Reveal",
@@ -5692,7 +5714,7 @@
   "nails": [
    "boss",
    "Coffin Nails",
-   "When every troop from one of your cards falls, 3 Skeletons climb out of the ground there. Once every 6 seconds at most.",
+   "When every troop from one of your cards falls, 3 Sporelings climb out of the ground there. Once every 6 seconds at most.",
    1
   ],
   "tongue": [
@@ -5758,13 +5780,13 @@
   "whistle": [
    "boss",
    "Drill Whistle",
-   "Every time you defeat a goblin troop, a Goblin runs out from behind your King Tower, on the left and then on the right.",
+   "Every time you defeat a Leprechaun troop, a Leprechaun runs out from behind your King Tower, on the left and then on the right.",
    1
   ],
   "portrait": [
    "boss",
    "Family Portrait",
-   "Every 60 seconds, a Rune Giant joins you at a bridge with 2 Berserkers behind her, at the left bridge and then at the right.",
+   "Every 60 seconds, a Runewood joins you at a bridge with 2 Whelps behind her, at the left bridge and then at the right.",
    1
   ]
  },
@@ -5882,7 +5904,7 @@
   ],
   "cmdtower": [
    "Command Tower",
-   "Your Commander is evolved while this artifact is in play."
+   "Your Commander is Unbound while this artifact is in play."
   ],
   "oak": [
    "Oak Shield",
@@ -6001,8 +6023,8 @@
    "All your cards gain 30%, but it melts by 3% every round until it is gone."
   ],
   "egg": [
-   "Dragon Egg",
-   "Does nothing for 6 rounds. Then it hatches into a Baby Dragon with 5 enchantments."
+   "Griffin Egg",
+   "Does nothing for 6 rounds. Then it hatches into a Griffin with 5 enchantments."
   ],
   "bones": [
    "Bone Collector",
@@ -6132,6 +6154,10 @@
    "Goon Repellent",
    "Skips the first group of goons before every boss."
   ],
+  "depths": [
+   "The Depths",
+   "Every 4th card you exile enchants another random card for free."
+  ],
   "bossreveal": [
    "Boss Reveal",
    "Round 3 and 6 bosses are now always visible."
@@ -6194,7 +6220,7 @@
   ],
   "nails": [
    "Coffin Nails",
-   "When every troop from one of your cards falls, 3 Skeletons climb out of the ground there. Once every 6 seconds at most."
+   "When every troop from one of your cards falls, 3 Sporelings climb out of the ground there. Once every 6 seconds at most."
   ],
   "tongue": [
    "Borrowed Tongue",
@@ -6238,11 +6264,11 @@
   ],
   "whistle": [
    "Drill Whistle",
-   "Every time you defeat a goblin troop, a Goblin runs out from behind your King Tower, on the left and then on the right."
+   "Every time you defeat a Leprechaun troop, a Leprechaun runs out from behind your King Tower, on the left and then on the right."
   ],
   "portrait": [
    "Family Portrait",
-   "Every 60 seconds, a Rune Giant joins you at a bridge with 2 Berserkers behind her, at the left bridge and then at the right."
+   "Every 60 seconds, a Runewood joins you at a bridge with 2 Whelps behind her, at the left bridge and then at the right."
   ]
  },
  "ENCHANT": [
@@ -6263,7 +6289,7 @@
   "wings"
  ],
  "ENAMES": {
-  "evo": "Evolved",
+  "evo": "Unbound",
   "lucky": "Lucky",
   "rich": "Rich",
   "free": "Buy 1 Get 1 Free",
@@ -6416,420 +6442,420 @@
  },
  "EVOS": {
   "icespirit": {
-   "n": "Snowball Effect",
-   "d": "Everything it freezes is slowed by 30% for 3 seconds afterwards."
+   "n": "Deep Chill",
+   "d": "After the freeze, enemies are 30% slower for 3 seconds."
   },
   "tombstone": {
-   "n": "Restless Ground",
-   "d": "After it breaks, one more skeleton climbs out every 2 seconds for 10 seconds."
+   "n": "Deep Roots",
+   "d": "After it breaks, a Sporeling rises every 2 seconds for 10 seconds."
   },
   "archers": {
-   "n": "Split Shot",
-   "d": "Every third arrow splits and hits a second enemy nearby for full damage."
+   "n": "Split Spark",
+   "d": "Every third shot also hits a second enemy."
   },
   "goblins": {
    "n": "Pickpocket",
-   "d": "The first hit each Goblin lands on a tower steals half a Mana from your opponent."
+   "d": "Their first hit on a tower steals half a Mana each."
   },
   "knight": {
    "n": "Last Stand",
-   "d": "The first time he would fall, he stays on 1 health and cannot be hurt for 2 seconds."
+   "d": "The first time he would die, he stays at 1 health and is safe for 2 seconds."
   },
   "minions": {
    "n": "Dive Bomb",
    "d": "Their first hit does triple damage."
   },
   "skeledragons": {
-   "n": "Undead Revival",
-   "d": "Each time one dies, its bones rattle on the ground for a second. 50% of the time they then fly up and become a new dragon 2 seconds later. It can happen any number of times."
+   "n": "Thaw",
+   "d": "When one dies, it has a 50% chance to come back 2 seconds later. This can repeat."
   },
   "speargoblins": {
-   "n": "Pin Down",
-   "d": "Each spear slows its target by 15%, up to 45%."
+   "n": "Heavy Shoes",
+   "d": "Each hit slows by 15%, up to 45%."
   },
   "arrows": {
    "n": "Fourth Wave",
-   "d": "A fourth wave lands 2 seconds later, wherever most enemies are standing."
+   "d": "A fourth wave lands where most enemies are."
   },
   "bomber": {
-   "n": "Bouncing Bomb",
-   "d": "His bomb bounces twice more, 2 tiles further each time."
+   "n": "Bouncer",
+   "d": "His bomb bounces twice more."
   },
   "tesla": {
-   "n": "Static Field",
-   "d": "Each time it pops up, it shocks everything in range and stuns it for half a second."
+   "n": "Jump Scare",
+   "d": "Shocks and stuns everything in range when it pops up."
   },
   "cannon": {
-   "n": "Grapeshot",
-   "d": "Shots carry on through the target and hit whatever is behind it for half damage."
+   "n": "Punch Through",
+   "d": "Shots pass through and hit whatever is behind for half damage."
   },
   "firespirit": {
-   "n": "Scorched Earth",
-   "d": "Leaves burning ground for 4 seconds where it lands."
+   "n": "Spill",
+   "d": "Leaves burning ground for 4 seconds."
   },
   "berserker": {
-   "n": "Blood Rush",
-   "d": "Each hit makes her attack 6% faster, up to 60%. It wears off after 3 seconds without a hit."
+   "n": "Tantrum",
+   "d": "Each hit makes the next 6% faster, up to 60%. Ends after 3 seconds without a hit."
   },
   "electrospirit": {
-   "n": "Closed Circuit",
-   "d": "If the chain hits 5 or more enemies, it goes round a second time."
+   "n": "Round Two",
+   "d": "If it hits 5 or more, the chain goes round again."
   },
   "skeletons": {
-   "n": "Never Only Three",
-   "d": "The first to die comes back to life after 1 second."
+   "n": "Regrow",
+   "d": "The first to die comes back after 1 second."
   },
   "bats": {
-   "n": "Vampires",
-   "d": "Each kill heals the whole swarm to full and adds one Bat, up to 7."
+   "n": "Bloodsuckers",
+   "d": "Each kill heals them all and adds one more, up to 7."
   },
   "giantsnowball": {
    "n": "Avalanche",
-   "d": "Enemies it knocks into each other or into a building are frozen for 1 second."
+   "d": "Enemies knocked into something freeze for 1 second."
   },
   "zap": {
-   "n": "Aftershock",
-   "d": "A second, weaker zap hits the same area 1.5 seconds later and stuns again."
+   "n": "Double Snap",
+   "d": "A weaker snap hits the same spot 1.5 seconds later."
   },
   "firecracker": {
    "n": "Finale",
-   "d": "Her sparks leave a trail that keeps burning for 2 seconds."
+   "d": "Her sparks leave a trail that burns for 2 seconds."
   },
   "goblingang": {
-   "n": "Reinforcements",
-   "d": "If all six are alive after 5 seconds, two more Goblins join them."
+   "n": "Lucky Nine",
+   "d": "If all survive 5 seconds, two more Leprechauns join."
   },
   "royaldelivery": {
-   "n": "Double Order",
-   "d": "The crate leaves 2 Royal Recruits instead of 1."
+   "n": "Two for One",
+   "d": "Drops 2 Rustguards."
   },
   "skeletonbarrel": {
-   "n": "Drop Zone",
-   "d": "It sheds one skeleton for every 3 tiles it flies."
+   "n": "Leaky Pod",
+   "d": "Drops a Sporeling every 3 tiles."
   },
   "mortar": {
-   "n": "Goblin Shells",
-   "d": "Every second shell leaves a Goblin where it lands."
+   "n": "Stowaway",
+   "d": "Every second shell leaves a Leprechaun."
   },
   "barbarians": {
-   "n": "War Cry",
-   "d": "While 3 or more are alive, all of them move and attack 30% faster."
+   "n": "Mob Rule",
+   "d": "30% faster while 3 or more are alive."
   },
   "minionhorde": {
-   "n": "Swarm Mind",
-   "d": "Splash damage and spells only hurt half of the horde at a time."
+   "n": "Spread Out",
+   "d": "Splash and spells only hurt half of them at once."
   },
   "rascals": {
-   "n": "Big Brother",
-   "d": "While the boy is alive, the girls take no damage."
+   "n": "Bodyguard",
+   "d": "While Bully lives, the Inkers take no damage."
   },
   "elitebarbarians": {
    "n": "Rivals",
    "d": "When one gets a kill, the other sprints for 3 seconds."
   },
   "royalgiant": {
-   "n": "Recoil",
-   "d": "Every shot pushes back enemy troops around him."
+   "n": "Backswing",
+   "d": "Every shot pushes back nearby enemies."
   },
   "royalrecruits": {
-   "n": "Shield Wall",
-   "d": "When a shield breaks, that Recruit charges forward and hits for double."
+   "n": "Break Rank",
+   "d": "When a shield breaks, that one charges for double damage."
   },
   "giant": {
-   "n": "Gentle Giant",
-   "d": "Friendly troops walking behind him take 30% less damage."
+   "n": "Shade",
+   "d": "Your troops behind it take 30% less damage."
   },
   "wizard": {
-   "n": "Flame Shield",
+   "n": "Hot Coat",
    "d": "Lands with a fire shield that explodes when it breaks."
   },
   "hogrider": {
-   "n": "Hammer Time",
+   "n": "Crash",
    "d": "His first hit on a building or tower stuns it for 1.5 seconds."
   },
   "musketeer": {
-   "n": "Sniper Rounds",
+   "n": "Long Shot",
    "d": "Her first 3 shots have double range and do 50% more damage."
   },
   "bombtower": {
-   "n": "Minefield",
-   "d": "Hides a mine in front of itself every 8 seconds."
+   "n": "Spore Mines",
+   "d": "Hides a mine in front every 8 seconds."
   },
   "fireball": {
    "n": "Meteor Shower",
-   "d": "Three small fireballs land around the edge a second later."
+   "d": "Three small blasts land around the edge."
   },
   "icegolem": {
    "n": "Frozen Heart",
-   "d": "When it shatters, it freezes enemies solid for 1 second before slowing them."
+   "d": "Freezes enemies for 1 second when it dies."
   },
   "earthquake": {
-   "n": "Fault Line",
-   "d": "Shakes for 2 seconds longer and moves slowly towards the enemy castle."
+   "n": "Long Walk",
+   "d": "Lasts 2 seconds longer and moves towards the enemy castle."
   },
   "furnace": {
    "n": "Stoked",
-   "d": "Sends out Fire Spirits twice as fast while an enemy is in range."
+   "d": "Sends Fire Flasks twice as fast when enemies are near."
   },
   "healspirit": {
-   "n": "Second Wind",
-   "d": "Healing beyond full health becomes a shield of up to 200."
+   "n": "Top Up",
+   "d": "Extra healing becomes a shield of up to 200."
   },
   "suspiciousbush": {
-   "n": "Whole Hedge",
-   "d": "It takes 3 hits to give the Goblins away instead of 1."
+   "n": "Thick Patch",
+   "d": "Takes 3 hits to reveal the Sprigs."
   },
   "dartgoblin": {
-   "n": "Poison Darts",
-   "d": "Each dart adds poison that builds up the longer he keeps shooting."
+   "n": "Earworm",
+   "d": "Each shot adds poison that builds up."
   },
   "elixirgolem": {
    "n": "Sweet Deal",
-   "d": "You gain the Mana when its pieces die, not your opponent."
+   "d": "You get the Mana from its pieces."
   },
   "megaminion": {
-   "n": "Armor Plating",
-   "d": "The first hit he takes from each enemy does nothing."
+   "n": "Thick Iron",
+   "d": "Ignores the first hit from each enemy."
   },
   "battlehealer": {
-   "n": "Sanctuary",
-   "d": "When she falls, she heals every friendly troop nearby for 500."
+   "n": "Last Light",
+   "d": "Heals nearby troops for 500 when it dies."
   },
   "battleram": {
-   "n": "Second Charge",
-   "d": "If the ram breaks early, the Barbarians charge the last few tiles for double damage."
+   "n": "Headbutt",
+   "d": "If the log breaks early, the Trolls charge for double damage."
   },
   "flyingmachine": {
    "n": "Barrel Roll",
-   "d": "Dodges the first shot fired at it every 5 seconds."
+   "d": "Dodges one shot every 5 seconds."
   },
   "goblincage": {
-   "n": "Double Locked",
-   "d": "A second Brawler jumps out 3 seconds after the first."
+   "n": "Backup",
+   "d": "A second Collector comes out 3 seconds later."
   },
   "goblindemolisher": {
-   "n": "Short Fuse",
-   "d": "When he runs, he drops lit dynamite behind him at every tile."
+   "n": "Hot Trail",
+   "d": "Drops explosives behind him as he runs."
   },
   "goblinhut": {
-   "n": "Open House",
-   "d": "Every fourth Goblin out is a Dart Goblin."
+   "n": "Live Music",
+   "d": "Every fourth troop out is a Fiddler."
   },
   "minipekka": {
-   "n": "Pancakes",
-   "d": "Each kill gives him 20% more health and damage, up to 5 times."
+   "n": "Win Streak",
+   "d": "Each kill gives 20% more health and damage, up to 5 times."
   },
   "miniongiant": {
-   "n": "Nursery",
-   "d": "Drops a Minion for every quarter of its health it loses."
+   "n": "Crumble",
+   "d": "Drops a Gargoyle for each quarter of health lost."
   },
   "valkyrie": {
    "n": "Whirlwind",
-   "d": "Every third spin pulls enemies in and hits them again."
+   "d": "Every third spin pulls enemies in and hits again."
   },
   "zappies": {
    "n": "Linked Up",
-   "d": "While they stand close together, their shots jump to a second target."
+   "d": "While close together, their shots jump to a second target."
   },
   "infernotower": {
-   "n": "Pilot Light",
-   "d": "Keeps half of its heat when it changes target."
+   "n": "Stay Hot",
+   "d": "Keeps half its heat when it changes target."
   },
   "royalhogs": {
-   "n": "Greased Pigs",
+   "n": "Full Throttle",
    "d": "Cannot be slowed, stunned or frozen."
   },
   "barbarianhut": {
-   "n": "Barracks",
-   "d": "The Barbarians come out carrying shields."
+   "n": "Toll Guards",
+   "d": "Its Trolls carry shields."
   },
   "goldmine": {
-   "n": "Mother Lode",
-   "d": "It earns 2 coins every 30 seconds instead of 1."
+   "n": "Double Pay",
+   "d": "Earns 2 coins at a time."
   },
   "elixircollector": {
    "n": "Overflow",
-   "d": "If it lasts until it wears out by itself, it pays 3 extra Mana."
+   "d": "Gives 3 extra Mana if it lasts to the end."
   },
   "rocket": {
    "n": "Crater",
-   "d": "Leaves a crater for 6 seconds. Enemies inside take 25% more damage."
+   "d": "Leaves a crater for 6 seconds. Enemies in it take 25% more damage."
   },
   "threemusketeers": {
-   "n": "All for One",
-   "d": "All three aim at the same target, and do 25% more when they do."
+   "n": "Team Up",
+   "d": "All three pick the same target and do 25% more damage."
   },
   "skeletonarmy": {
-   "n": "Skeleton General",
-   "d": "A shielded General leads them. While he stands, each fallen skeleton rises again once."
+   "n": "Big Cap",
+   "d": "A shielded leader joins. While it lives, each Sporeling comes back once."
   },
   "babydragon": {
    "n": "Tailwind",
-   "d": "Friendly troops flying near it move 30% faster, and so does it."
+   "d": "It and nearby friendly troops move 30% faster."
   },
   "witch": {
-   "n": "Grave Bargain",
-   "d": "She heals 60 each time one of her skeletons dies."
+   "n": "Compost",
+   "d": "Heals 60 each time one of her Sporelings dies."
   },
   "poison": {
-   "n": "Plague",
-   "d": "Enemies who die inside leave a small Poison cloud behind."
+   "n": "Spread",
+   "d": "Enemies that die inside leave a smaller cloud."
   },
   "darkmirror": {
-   "n": "Cheap Imitation",
-   "d": "Cards you play with it cost 1 less Mana than usual. The copy itself stays exact."
+   "n": "Cheap Copy",
+   "d": "The copy costs 1 less Mana."
   },
   "mirror": {
-   "n": "Two-Way Mirror",
-   "d": "The copy is 30% stronger instead of 10%, and it is lucky if the original card is."
+   "n": "Loud Echo",
+   "d": "The copy is 30% stronger instead of 10%, and lucky if the original is."
   },
   "giantskeleton": {
-   "n": "Dead Man's Switch",
-   "d": "A second bomb, half as strong, rolls towards the nearest tower."
+   "n": "Last Roll",
+   "d": "A second bomb rolls at the nearest tower for half damage."
   },
   "pekka": {
-   "n": "Soul Forge",
-   "d": "Every kill heals it, more for expensive cards."
+   "n": "Refuel",
+   "d": "Heals with every kill, more for costly cards."
   },
   "xbow": {
-   "n": "Quick Assembly",
-   "d": "Sets up in half the time and stays invisible until it fires."
+   "n": "Quick Set",
+   "d": "Sets up twice as fast, and is invisible until it fires."
   },
   "barbarianbarrel": {
-   "n": "Spare Barbarian",
-   "d": "A second Barbarian climbs out at the halfway point."
+   "n": "Two Trolls",
+   "d": "A second Troll gets out halfway."
   },
   "goblincurse": {
-   "n": "Goblin Kingdom",
-   "d": "Cursed enemies that cost 4 or more turn into Goblin Brawlers."
+   "n": "Big Debt",
+   "d": "Enemies that cost 4 or more become Collectors."
   },
   "rage": {
-   "n": "Bloodlust",
-   "d": "Your troops cannot drop below 1 health in the first 1.5 seconds."
+   "n": "Courage",
+   "d": "Your troops cannot die in the first 1.5 seconds."
   },
   "wallbreakers": {
-   "n": "Relay",
-   "d": "If one dies on the way, the other takes its bomb and hits for double."
+   "n": "Big Stink",
+   "d": "If one dies, the other hits for double."
   },
   "clone": {
-   "n": "Solid Copies",
-   "d": "Copies have 15% of the health instead of 1."
+   "n": "Thick Paper",
+   "d": "Copies have 15% health instead of 1."
   },
   "goblinbarrel": {
-   "n": "Decoy Barrel",
-   "d": "A second barrel with 1 Goblin in it lands beside the other tower."
+   "n": "Double Rainbow",
+   "d": "A second rainbow drops 1 Leprechaun beside the other tower."
   },
   "guards": {
-   "n": "Hand-Me-Downs",
-   "d": "Each gets a fresh shield once, 2 seconds after losing the first."
+   "n": "New Caps",
+   "d": "Each shield grows back once after 2 seconds."
   },
   "tornado": {
-   "n": "Eye of the Storm",
-   "d": "Pulls for 1 second longer, then flings everyone out for 200 damage."
+   "n": "Clean Sweep",
+   "d": "Pulls for 1 second longer, then throws enemies out for 200 damage."
   },
   "vines": {
    "n": "Thorns",
-   "d": "Grabbed enemies pass 30% of the damage they take to everyone near them."
+   "d": "Held enemies share 30% of the damage they take with others nearby."
   },
   "darkprince": {
    "n": "Trample",
-   "d": "Everything he charges through is hit, not just his target."
+   "d": "His charge hits everything in the way."
   },
   "freeze": {
    "n": "Shatter",
-   "d": "Frozen troops that die burst into ice for 150 damage."
+   "d": "Frozen troops that die burst for 150 damage."
   },
   "goblindrill": {
-   "n": "Deep Vein",
-   "d": "When it breaks, it digs down and pops up again beside the other tower at half health."
+   "n": "Back Door",
+   "d": "When it breaks, it reopens by the other tower at half health."
   },
   "hunter": {
-   "n": "Net Launcher",
-   "d": "Every fourth shot is also a net that holds its target for 2 seconds."
+   "n": "Tangle Hex",
+   "d": "Every fourth shot holds its target for 2 seconds."
   },
   "runegiant": {
    "n": "Third Rune",
-   "d": "Enchants 3 troops instead of 2, and the runes stay after the giant falls."
+   "d": "Powers up 3 troops, and it lasts after the tree dies."
   },
   "balloon": {
-   "n": "Bombs Away",
+   "n": "Spore Rain",
    "d": "Drops small bombs on troops it flies over."
   },
   "bowler": {
    "n": "Strike",
-   "d": "A boulder that hits 5 or more enemies comes back and hits them again."
+   "d": "If the boulder hits 5 or more, it rolls back and hits again."
   },
   "cannoncart": {
    "n": "Repair Kit",
-   "d": "After its wheels break, it heals 5% a second while nothing hits it."
+   "d": "With its wheels gone, it heals 5% a second when not being hit."
   },
   "electrodragon": {
    "n": "Storm Front",
-   "d": "Each jump of the lightning does 20% more than the last."
+   "d": "Each jump does 20% more damage."
   },
   "axeman": {
-   "n": "Hold the Axe",
-   "d": "His axe hovers at the end of its throw for 1 second, hitting whatever is there."
+   "n": "Hang Time",
+   "d": "His axe hovers for 1 second and keeps hitting."
   },
   "prince": {
    "n": "Unstoppable",
-   "d": "Slows, stuns and knockback cannot stop his charge."
+   "d": "Nothing can stop his charge."
   },
   "void": {
-   "n": "Black Hole",
-   "d": "Up to 3 enemies each take the full solo strike. Bigger groups take the middle one."
+   "n": "Big Bite",
+   "d": "Up to 3 enemies each take full damage."
   },
   "goblingiant": {
-   "n": "Bigger Backpack",
-   "d": "Carries 2 Dart Goblins as well as the Spear Goblins."
+   "n": "Deep Pockets",
+   "d": "Also carries 2 Fiddlers."
   },
   "lightning": {
    "n": "Storm Cloud",
-   "d": "The cloud stays for 3 seconds and strikes one more enemy that walks in."
+   "d": "The cloud stays for 3 seconds and strikes one more enemy."
   },
   "electrogiant": {
-   "n": "Overcharge",
-   "d": "Every 10 shocks, he lets out a blast that hits everything within 4 tiles."
+   "n": "Overload",
+   "d": "Every 10 shocks, it blasts everything within 4 tiles."
   },
   "golem": {
-   "n": "Nesting Doll",
-   "d": "Each Golemite splits into 2 small ones as well."
+   "n": "Big Family",
+   "d": "Each Calf splits into 2 smaller ones."
   },
   "ramrider": {
-   "n": "Lasso",
-   "d": "Snared troops are dragged along behind her."
+   "n": "Tow Rope",
+   "d": "Drags slowed troops behind it."
   },
   "princess": {
-   "n": "Tar Arrows",
-   "d": "Her arrows leave burning tar that slows enemies for 3 seconds."
+   "n": "Hot Tar",
+   "d": "Her shots leave burning tar that slows for 3 seconds."
   },
   "megaknight": {
-   "n": "Uppercut",
-   "d": "Every third hit launches small and medium troops back 4 tiles."
+   "n": "Punt",
+   "d": "Every third hit kicks small and medium troops back 4 tiles."
   },
   "sparky": {
-   "n": "Quick Charge",
-   "d": "Her first shot is ready as she lands."
+   "n": "Preloaded",
+   "d": "Its first shot is ready when it lands."
   },
   "thelog": {
-   "n": "Boomerang Log",
-   "d": "Rolls to the end, then rolls all the way back."
+   "n": "Roll Back",
+   "d": "Rolls to the end, then back again."
   },
   "bandit": {
    "n": "Chain Dash",
-   "d": "Killing something with a dash gets her another one straight away."
+   "d": "A dash kill gives her another dash."
   },
   "fisherman": {
-   "n": "Big Catch",
-   "d": "Whatever he hooks is stunned for 1.5 seconds and takes 25% more damage for 4."
+   "n": "Tight Chains",
+   "d": "Hooked enemies are stunned for 1.5 seconds and take 25% more damage for 4."
   },
   "icewizard": {
-   "n": "Deep Freeze",
-   "d": "His fifth hit on the same enemy freezes it for 1.5 seconds."
+   "n": "Cold Snap",
+   "d": "His fifth hit on an enemy freezes it for 1.5 seconds."
   },
   "miner": {
-   "n": "Gold Rush",
-   "d": "Each hit he lands on a tower earns you 1 coin, up to 8 coins a battle."
+   "n": "Tower Tax",
+   "d": "Each hit on a tower earns 1 coin, up to 8 a battle."
   },
   "royalghost": {
    "n": "Haunt",
@@ -6837,135 +6863,135 @@
   },
   "electrowizard": {
    "n": "Short Circuit",
-   "d": "Every tenth hit drains 1 Mana from your opponent."
+   "d": "Every tenth hit drains 1 enemy Mana."
   },
   "infernodragon": {
-   "n": "White Hot",
-   "d": "At full heat, his beam also burns everything within 2 tiles of its target."
+   "n": "Glare",
+   "d": "At full power, it also hurts everything within 2 tiles of its target."
   },
   "lumberjack": {
-   "n": "One More Swing",
-   "d": "His ghost fights on for 4 seconds inside the Rage he drops."
+   "n": "Last Swing",
+   "d": "His ghost fights for 4 seconds inside the Brew."
   },
   "magicarcher": {
-   "n": "Triple Arrow",
-   "d": "Fires 3 arrows in a narrow fan. The outer two do half damage."
+   "n": "Triple Beam",
+   "d": "Fires 3 beams. The outer two do half damage."
   },
   "motherwitch": {
-   "n": "Prize Hogs",
-   "d": "Her Cursed Hogs have double health and explode when they die."
+   "n": "Fat Toads",
+   "d": "Her Toads have double health and explode when they die."
   },
   "nightwitch": {
-   "n": "Blood Moon",
-   "d": "Every Bat that dies heals her for 10%. She releases 4 more when she falls."
+   "n": "Last Bell",
+   "d": "Each dead Flintwing heals her by 10%. Leaves 4 more when she dies."
   },
   "phoenix": {
    "n": "Eternal Flame",
-   "d": "The egg hatches in half the time, and the Phoenix can come back twice."
+   "d": "The Nest hatches twice as fast, and it can come back twice."
   },
   "goblinmachine": {
-   "n": "Rocket Barrage",
-   "d": "Fires 3 smaller rockets that each pick their own target."
+   "n": "Loose Change",
+   "d": "Fires 3 smaller shots at different targets."
   },
   "graveyard": {
-   "n": "Family Plot",
-   "d": "The last thing to climb out is a Giant Skeleton with half its health."
+   "n": "Big Finish",
+   "d": "The last to rise is a Rotcap with half health."
   },
   "ronin": {
-   "n": "Perfect Parry",
-   "d": "After a parry, his next hit does triple damage and heals him."
+   "n": "Riposte",
+   "d": "After a block, his next hit does triple damage and heals him."
   },
   "spiritempress": {
-   "n": "Dismount",
-   "d": "When her dragon falls, she lands and fights on. On foot, she starts with a 300 shield."
+   "n": "Dive",
+   "d": "If her serpent dies, she fights on foot. Played on foot, she starts with a 300 shield."
   },
   "spiritempressfly": {
-   "n": "Dismount",
-   "d": "When her dragon falls, she lands and fights on."
+   "n": "Dive",
+   "d": "When her serpent dies, she lands and fights on."
   },
   "lavahound": {
-   "n": "Molten Core",
-   "d": "Everything underneath it burns while it flies."
+   "n": "Lava Rain",
+   "d": "Burns everything beneath it."
   },
   "littleprince": {
-   "n": "Royal Guard",
-   "d": "His Guardienne arrives with him, and comes back every 20 seconds instead of 30."
+   "n": "Early Nanny",
+   "d": "Nanny lands with him, and returns every 20 seconds."
   },
   "goldenknight": {
    "n": "Golden Touch",
-   "d": "Every enemy his dash hits earns you 1 coin, up to 8 coins a battle."
+   "d": "Each enemy his dash hits earns 1 coin, up to 8 a battle."
   },
   "mightyminer": {
    "n": "Cave-In",
-   "d": "The bomb he leaves behind also stuns for 1.5 seconds and hits buildings for double."
+   "d": "His bomb stuns for 1.5 seconds and does double to buildings."
   },
   "skeletonking": {
-   "n": "Army of One",
-   "d": "He starts with 6 souls, and every tenth one raises a Guard."
+   "n": "Head Start",
+   "d": "Starts with 6 souls. Every tenth soul raises a Shelfcap."
   },
   "archerqueen": {
-   "n": "Royal Volley",
-   "d": "While she is invisible, every arrow goes through its target."
+   "n": "Star Pierce",
+   "d": "While invisible, her shots pass through enemies."
   },
   "goblinstein": {
-   "n": "Reanimated",
-   "d": "While the Doctor lives, his monster comes back once at half health."
+   "n": "Bailout",
+   "d": "While Banker lives, Vault comes back once at half health."
   },
   "monk": {
-   "n": "Inner Peace",
-   "d": "While he meditates, everyone near him takes 30% less damage too."
+   "n": "Shared Pain",
+   "d": "While protected, nearby friends take 30% less damage."
   },
   "bossbandit": {
    "n": "Getaway",
-   "d": "Leaves a decoy behind when she blinks. It explodes after 2 seconds."
+   "d": "Leaves a decoy that explodes after 2 seconds."
   },
   "shapeshifter": {
    "n": "Perfect Disguise",
-   "d": "It changes into evolved versions of cards."
+   "d": "Turns into Unbound cards."
   },
   "barbarianking": {
    "n": "Family Reunion",
-   "d": "His slam brings 2 Barbarians with it."
+   "d": "His smash brings 2 Trolls."
   },
   "shapeshifter2": {
    "n": "Perfect Disguise",
-   "d": "It changes into evolved versions of cards."
+   "d": "Turns into Unbound cards."
   },
   "shapeshifter3": {
    "n": "Perfect Disguise",
-   "d": "It changes into evolved versions of cards."
+   "d": "Turns into Unbound cards."
   },
   "shapeshifter4": {
    "n": "Perfect Disguise",
-   "d": "It changes into evolved versions of cards."
+   "d": "Turns into Unbound cards."
   },
   "darkmirror2": {
-   "n": "Cheap Imitation",
-   "d": "Cards you play with it cost 1 less Mana than usual. The copy itself stays exact."
+   "n": "Cheap Copy",
+   "d": "The copy costs 1 less Mana."
   },
   "darkmirror3": {
-   "n": "Cheap Imitation",
-   "d": "Cards you play with it cost 1 less Mana than usual. The copy itself stays exact."
+   "n": "Cheap Copy",
+   "d": "The copy costs 1 less Mana."
   },
   "darkmirror4": {
-   "n": "Cheap Imitation",
-   "d": "Cards you play with it cost 1 less Mana than usual. The copy itself stays exact."
+   "n": "Cheap Copy",
+   "d": "The copy costs 1 less Mana."
   },
   "darkmirror5": {
-   "n": "Cheap Imitation",
-   "d": "Cards you play with it cost 1 less Mana than usual. The copy itself stays exact."
+   "n": "Cheap Copy",
+   "d": "The copy costs 1 less Mana."
   },
   "darkmirror6": {
-   "n": "Cheap Imitation",
-   "d": "Cards you play with it cost 1 less Mana than usual. The copy itself stays exact."
+   "n": "Cheap Copy",
+   "d": "The copy costs 1 less Mana."
   },
   "darkmirror7": {
-   "n": "Cheap Imitation",
-   "d": "Cards you play with it cost 1 less Mana than usual. The copy itself stays exact."
+   "n": "Cheap Copy",
+   "d": "The copy costs 1 less Mana."
   },
   "darkmirror8": {
-   "n": "Cheap Imitation",
-   "d": "Cards you play with it cost 1 less Mana than usual. The copy itself stays exact."
+   "n": "Cheap Copy",
+   "d": "The copy costs 1 less Mana."
   }
  },
  "ITEM": {

@@ -4,9 +4,9 @@ const E=new Function(fs.readFileSync(path.join(R,'index.html'),'utf8').split('<s
 const o=[],t=(h,c,rows)=>o.push('\n## '+h+'\n','| '+c.join(' | ')+' |','|'+c.map(()=>'---').join('|')+'|',...rows.map(r=>'| '+r.map(x=>String(x??'').replace(/\|/g,'/').replace(/\n/g,' ')).join(' | ')+' |'));
 o.push('# ID tables','','Made by `node tools/make_ids.js` from the engine itself. The left column is what code and saves use; never rename those.');
 const card=k=>[ '`'+k+'`',E.C[k].name,E.C[k].rarity,E.C[k].cost??'',E.C[k].k,E.EVOS[k]?.n||'' ];
-t(`Cards players can own (${E.POOL.length})`,['ID','Name','Rarity','Mana','Kind (unit = troop, bld = building)','Evolution'],E.POOL.map(card));
-t('Not cards: bosses, summons and parts',['ID','Name','Rarity','Mana','Kind','Evolution'],Object.keys(E.C).filter(k=>!E.POOL.includes(k)).map(card));
-t('Commanders',['ID','Name','Rarity','Evolution'],Object.entries(E.CMD).map(([k,c])=>['`'+k+'`',c.name,c.rarity,E.CMDEVO[k].n+': '+E.CMDEVO[k].d]));
+t(`Cards players can own (${E.POOL.length})`,['ID','Name','Rarity','Mana','Kind (unit = troop, bld = building)','Unbound form'],E.POOL.map(card));
+t('Not cards: bosses, summons and parts',['ID','Name','Rarity','Mana','Kind','Unbound form'],Object.keys(E.C).filter(k=>!E.POOL.includes(k)).map(card));
+t('Commanders',['ID','Name','Rarity','Unbound form'],Object.entries(E.CMD).map(([k,c])=>['`'+k+'`',c.name,c.rarity,E.CMDEVO[k].n+': '+E.CMDEVO[k].d]));
 t('Bosses',['ID','Name','Tier (gate = rounds 3 and 6, final = round 9)','Boss Mark','Signature artifacts'],Object.entries(E.BOSS).map(([k,b])=>['`'+k+'`',b.n,b.tier,E.MARKOF[k]||'none (Goblin Gift is built into the fight)',Object.keys(E.SIG).filter(a=>E.SIG[a]==k).map(a=>'`'+a+'` '+E.GEMS[a][1]).join(', ')]));
 t('Normal opponents',['ID','Name','Title','Appears'],Object.entries(E.NPCS).map(([k,n])=>['`'+k+'`',n.n,n.t,n.when]));
 t('Classes',['ID','Name','Up','Down'],Object.entries(E.CLASSES).map(([k,c])=>['`'+k+'`',c.name,c.up,c.down]));

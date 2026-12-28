@@ -4,143 +4,143 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 
 ## Cards players can own (127)
 
-| ID | Name | Rarity | Mana | Kind (unit = troop, bld = building) | Evolution |
+| ID | Name | Rarity | Mana | Kind (unit = troop, bld = building) | Unbound form |
 |---|---|---|---|---|---|
-| `icespirit` | Ice Spirit | common | 1 | unit | Snowball Effect |
-| `tombstone` | Tombstone | common | 3 | bld | Restless Ground |
-| `archers` | Archers | common | 3 | unit | Split Shot |
-| `goblins` | Goblins | common | 2 | unit | Pickpocket |
-| `knight` | Knight | common | 3 | unit | Last Stand |
-| `minions` | Minions | common | 3 | unit | Dive Bomb |
-| `skeledragons` | Skeleton Dragons | common | 4 | unit | Undead Revival |
-| `speargoblins` | Spear Goblins | common | 2 | unit | Pin Down |
-| `giant` | Giant | rare | 5 | unit | Gentle Giant |
-| `wizard` | Wizard | rare | 5 | unit | Flame Shield |
-| `hogrider` | Hog Rider | rare | 4 | unit | Hammer Time |
-| `musketeer` | Musketeer | rare | 4 | unit | Sniper Rounds |
-| `bombtower` | Bomb Tower | rare | 4 | bld | Minefield |
-| `skeletonarmy` | Skeleton Army | epic | 3 | unit | Skeleton General |
-| `babydragon` | Baby Dragon | epic | 4 | unit | Tailwind |
-| `witch` | Witch | epic | 5 | unit | Grave Bargain |
-| `arrows` | Arrows | common | 3 | spell | Fourth Wave |
-| `fireball` | Fireball | rare | 4 | spell | Meteor Shower |
-| `ramrider` | Ram Rider | legendary | 5 | unit | Lasso |
-| `princess` | Princess | legendary | 3 | unit | Tar Arrows |
-| `poison` | Poison | epic | 4 | spell | Plague |
-| `bomber` | Bomber | common | 2 | unit | Bouncing Bomb |
-| `tesla` | Tesla | common | 4 | bld | Static Field |
-| `cannon` | Cannon | common | 3 | bld | Grapeshot |
-| `firespirit` | Fire Spirit | common | 1 | unit | Scorched Earth |
-| `berserker` | Berserker | common | 2 | unit | Blood Rush |
-| `icegolem` | Ice Golem | rare | 2 | unit | Frozen Heart |
-| `earthquake` | Earthquake | rare | 3 | spell | Fault Line |
-| `furnace` | Furnace | rare | 4 | unit | Stoked |
-| `darkmirror` | Dark Mirror | legendary | 1 | spell | Cheap Imitation |
-| `mirror` | Mirror | epic | 1 | spell | Two-Way Mirror |
-| `giantskeleton` | Giant Skeleton | epic | 6 | unit | Dead Man's Switch |
-| `pekka` | P.E.K.K.A | epic | 7 | unit | Soul Forge |
-| `xbow` | X-Bow | epic | 6 | bld | Quick Assembly |
-| `megaknight` | Mega Knight | legendary | 7 | unit | Uppercut |
-| `sparky` | Sparky | legendary | 6 | unit | Quick Charge |
-| `electrospirit` | Electro Spirit | common | 1 | unit | Closed Circuit |
-| `skeletons` | Skeletons | common | 1 | unit | Never Only Three |
-| `bats` | Bats | common | 2 | unit | Vampires |
-| `giantsnowball` | Giant Snowball | common | 2 | spell | Avalanche |
-| `zap` | Zap | common | 2 | spell | Aftershock |
-| `firecracker` | Firecracker | common | 3 | unit | Finale |
-| `goblingang` | Goblin Gang | common | 3 | unit | Reinforcements |
-| `royaldelivery` | Royal Delivery | common | 3 | spell | Double Order |
-| `skeletonbarrel` | Skeleton Barrel | common | 3 | unit | Drop Zone |
-| `mortar` | Mortar | common | 4 | bld | Goblin Shells |
-| `barbarians` | Barbarians | common | 5 | unit | War Cry |
-| `minionhorde` | Minion Horde | common | 5 | unit | Swarm Mind |
-| `rascals` | Rascals | common | 5 | unit | Big Brother |
-| `elitebarbarians` | Elite Barbarians | common | 6 | unit | Rivals |
-| `royalgiant` | Royal Giant | common | 6 | unit | Recoil |
-| `royalrecruits` | Royal Recruits | common | 7 | unit | Shield Wall |
-| `healspirit` | Heal Spirit | rare | 1 | unit | Second Wind |
-| `suspiciousbush` | Suspicious Bush | rare | 2 | unit | Whole Hedge |
-| `dartgoblin` | Dart Goblin | rare | 3 | unit | Poison Darts |
-| `elixirgolem` | Elixir Golem | rare | 3 | unit | Sweet Deal |
-| `megaminion` | Mega Minion | rare | 3 | unit | Armor Plating |
-| `battlehealer` | Battle Healer | rare | 4 | unit | Sanctuary |
-| `battleram` | Battle Ram | rare | 4 | unit | Second Charge |
-| `flyingmachine` | Flying Machine | rare | 4 | unit | Barrel Roll |
-| `goblincage` | Goblin Cage | rare | 4 | bld | Double Locked |
-| `goblindemolisher` | Goblin Demolisher | rare | 4 | unit | Short Fuse |
-| `goblinhut` | Goblin Hut | rare | 4 | bld | Open House |
-| `minipekka` | Mini P.E.K.K.A | rare | 4 | unit | Pancakes |
-| `miniongiant` | Minion Giant | rare | 4 | unit | Nursery |
-| `valkyrie` | Valkyrie | rare | 4 | unit | Whirlwind |
-| `zappies` | Zappies | rare | 4 | unit | Linked Up |
-| `infernotower` | Inferno Tower | rare | 5 | bld | Pilot Light |
-| `royalhogs` | Royal Hogs | rare | 5 | unit | Greased Pigs |
-| `barbarianhut` | Barbarian Hut | rare | 6 | bld | Barracks |
-| `goldmine` | Gold Mine | rare | 5 | bld | Mother Lode |
+| `icespirit` | Frost Flask | common | 1 | unit | Deep Chill |
+| `tombstone` | Deadwood | common | 3 | bld | Deep Roots |
+| `archers` | Students | common | 3 | unit | Split Spark |
+| `goblins` | Leprechauns | common | 2 | unit | Pickpocket |
+| `knight` | Husk | common | 3 | unit | Last Stand |
+| `minions` | Gargoyles | common | 3 | unit | Dive Bomb |
+| `skeledragons` | Harpies | common | 4 | unit | Thaw |
+| `speargoblins` | Slingers | common | 2 | unit | Heavy Shoes |
+| `giant` | Oak | rare | 5 | unit | Shade |
+| `wizard` | Fire Wizard | rare | 5 | unit | Hot Coat |
+| `hogrider` | Wheeler | rare | 4 | unit | Crash |
+| `musketeer` | Duellist | rare | 4 | unit | Long Shot |
+| `bombtower` | Toadstool | rare | 4 | bld | Spore Mines |
+| `skeletonarmy` | Bloom | epic | 3 | unit | Big Cap |
+| `babydragon` | Griffin | epic | 4 | unit | Tailwind |
+| `witch` | Spore Witch | epic | 5 | unit | Compost |
+| `arrows` | Needles | common | 3 | spell | Fourth Wave |
+| `fireball` | Comet | rare | 4 | spell | Meteor Shower |
+| `ramrider` | Buggy | legendary | 5 | unit | Tow Rope |
+| `princess` | Longbow | legendary | 3 | unit | Hot Tar |
+| `poison` | Nightshade | epic | 4 | spell | Spread |
+| `bomber` | Puffer | common | 2 | unit | Bouncer |
+| `tesla` | Coil | common | 4 | bld | Jump Scare |
+| `cannon` | Steam Gun | common | 3 | bld | Punch Through |
+| `firespirit` | Fire Flask | common | 1 | unit | Spill |
+| `berserker` | Whelp | common | 2 | unit | Tantrum |
+| `icegolem` | Mammoth | rare | 2 | unit | Frozen Heart |
+| `earthquake` | Stomp | rare | 3 | spell | Long Walk |
+| `furnace` | Stove | rare | 4 | unit | Stoked |
+| `darkmirror` | Dark Echo | legendary | 1 | spell | Cheap Copy |
+| `mirror` | Echo | epic | 1 | spell | Loud Echo |
+| `giantskeleton` | Rotcap | epic | 6 | unit | Last Roll |
+| `pekka` | Boiler | epic | 7 | unit | Refuel |
+| `xbow` | Riveter | epic | 6 | bld | Quick Set |
+| `megaknight` | Colossus | legendary | 7 | unit | Punt |
+| `sparky` | Blaster | legendary | 6 | unit | Preloaded |
+| `electrospirit` | Spark Flask | common | 1 | unit | Round Two |
+| `skeletons` | Sporelings | common | 1 | unit | Regrow |
+| `bats` | Flintwings | common | 2 | unit | Bloodsuckers |
+| `giantsnowball` | Snow Globe | common | 2 | spell | Avalanche |
+| `zap` | Snap | common | 2 | spell | Double Snap |
+| `firecracker` | Firework | common | 3 | unit | Finale |
+| `goblingang` | Lucky Seven | common | 3 | unit | Lucky Nine |
+| `royaldelivery` | Crate | common | 3 | spell | Two for One |
+| `skeletonbarrel` | Pod | common | 3 | unit | Leaky Pod |
+| `mortar` | Kettle | common | 4 | bld | Stowaway |
+| `barbarians` | Trolls | common | 5 | unit | Mob Rule |
+| `minionhorde` | Flock | common | 5 | unit | Spread Out |
+| `rascals` | Truants | common | 5 | unit | Bodyguard |
+| `elitebarbarians` | Brutes | common | 6 | unit | Rivals |
+| `royalgiant` | Willow | common | 6 | unit | Backswing |
+| `royalrecruits` | Rustguards | common | 7 | unit | Break Rank |
+| `healspirit` | Heal Flask | rare | 1 | unit | Top Up |
+| `suspiciousbush` | Clover | rare | 2 | unit | Thick Patch |
+| `dartgoblin` | Fiddler | rare | 3 | unit | Earworm |
+| `elixirgolem` | Bogback | rare | 3 | unit | Sweet Deal |
+| `megaminion` | Ironwing | rare | 3 | unit | Thick Iron |
+| `battlehealer` | Lantern | rare | 4 | unit | Last Light |
+| `battleram` | Loggers | rare | 4 | unit | Headbutt |
+| `flyingmachine` | Pilot | rare | 4 | unit | Barrel Roll |
+| `goblincage` | Gold Pot | rare | 4 | bld | Backup |
+| `goblindemolisher` | Tinker | rare | 4 | unit | Hot Trail |
+| `goblinhut` | Boot House | rare | 4 | bld | Live Music |
+| `minipekka` | Piston | rare | 4 | unit | Win Streak |
+| `miniongiant` | Grotesque | rare | 4 | unit | Crumble |
+| `valkyrie` | Whirler | rare | 4 | unit | Whirlwind |
+| `zappies` | Tin Mice | rare | 4 | unit | Linked Up |
+| `infernotower` | Lens | rare | 5 | bld | Stay Hot |
+| `royalhogs` | Scooters | rare | 5 | unit | Full Throttle |
+| `barbarianhut` | Troll Bridge | rare | 6 | bld | Toll Guards |
+| `goldmine` | Mint | rare | 5 | bld | Double Pay |
 | `elixircollector` | Mana Pump | rare | 5 | bld | Overflow |
-| `rocket` | Rocket | rare | 6 | spell | Crater |
-| `threemusketeers` | Three Musketeers | rare | 9 | unit | All for One |
-| `barbarianbarrel` | Barbarian Barrel | epic | 2 | spell | Spare Barbarian |
-| `goblincurse` | Goblin Curse | epic | 2 | spell | Goblin Kingdom |
-| `rage` | Rage | epic | 2 | spell | Bloodlust |
-| `wallbreakers` | Wall Breakers | epic | 2 | unit | Relay |
-| `clone` | Clone | epic | 3 | spell | Solid Copies |
-| `goblinbarrel` | Goblin Barrel | epic | 3 | spell | Decoy Barrel |
-| `guards` | Guards | epic | 3 | unit | Hand-Me-Downs |
-| `tornado` | Tornado | epic | 3 | spell | Eye of the Storm |
-| `vines` | Vines | epic | 3 | spell | Thorns |
-| `darkprince` | Dark Prince | epic | 4 | unit | Trample |
-| `freeze` | Freeze | epic | 4 | spell | Shatter |
-| `goblindrill` | Goblin Drill | epic | 4 | bld | Deep Vein |
-| `hunter` | Hunter | epic | 4 | unit | Net Launcher |
-| `runegiant` | Rune Giant | epic | 4 | unit | Third Rune |
-| `balloon` | Balloon | epic | 5 | unit | Bombs Away |
-| `bowler` | Bowler | epic | 5 | unit | Strike |
-| `cannoncart` | Cannon Cart | epic | 5 | unit | Repair Kit |
-| `electrodragon` | Electro Dragon | epic | 5 | unit | Storm Front |
-| `axeman` | Executioner | epic | 5 | unit | Hold the Axe |
-| `prince` | Prince | epic | 5 | unit | Unstoppable |
-| `void` | Void | epic | 5 | spell | Black Hole |
-| `goblingiant` | Goblin Giant | epic | 6 | unit | Bigger Backpack |
-| `lightning` | Lightning | epic | 6 | spell | Storm Cloud |
-| `electrogiant` | Electro Giant | epic | 7 | unit | Overcharge |
-| `golem` | Golem | epic | 8 | unit | Nesting Doll |
-| `thelog` | The Log | legendary | 2 | spell | Boomerang Log |
-| `bandit` | Bandit | legendary | 3 | unit | Chain Dash |
-| `fisherman` | Fisherman | legendary | 3 | unit | Big Catch |
-| `icewizard` | Ice Wizard | legendary | 3 | unit | Deep Freeze |
-| `miner` | Miner | legendary | 3 | unit | Gold Rush |
-| `royalghost` | Royal Ghost | legendary | 3 | unit | Haunt |
-| `electrowizard` | Electro Wizard | legendary | 4 | unit | Short Circuit |
-| `infernodragon` | Inferno Dragon | legendary | 4 | unit | White Hot |
-| `lumberjack` | Lumberjack | legendary | 4 | unit | One More Swing |
-| `magicarcher` | Magic Archer | legendary | 4 | unit | Triple Arrow |
-| `motherwitch` | Mother Witch | legendary | 4 | unit | Prize Hogs |
-| `nightwitch` | Night Witch | legendary | 4 | unit | Blood Moon |
-| `phoenix` | Phoenix | legendary | 4 | unit | Eternal Flame |
-| `goblinmachine` | Goblin Machine | legendary | 5 | unit | Rocket Barrage |
-| `graveyard` | Graveyard | legendary | 5 | spell | Family Plot |
-| `ronin` | Ronin | legendary | 5 | unit | Perfect Parry |
-| `spiritempress` | Spirit Empress | legendary | 3 | unit | Dismount |
-| `lavahound` | Lava Hound | legendary | 7 | unit | Molten Core |
-| `littleprince` | Little Prince | champion | 4 | unit | Royal Guard |
-| `goldenknight` | Golden Knight | champion | 5 | unit | Golden Touch |
-| `mightyminer` | Mighty Miner | champion | 5 | unit | Cave-In |
-| `skeletonking` | Skeleton King | champion | 5 | unit | Army of One |
-| `archerqueen` | Archer Queen | champion | 6 | unit | Royal Volley |
-| `goblinstein` | Goblinstein | champion | 6 | unit | Reanimated |
-| `monk` | Monk | champion | 6 | unit | Inner Peace |
-| `bossbandit` | Boss Bandit | champion | 7 | unit | Getaway |
+| `rocket` | Starfall | rare | 6 | spell | Crater |
+| `threemusketeers` | Three Duellists | rare | 9 | unit | Team Up |
+| `barbarianbarrel` | Roller | epic | 2 | spell | Two Trolls |
+| `goblincurse` | Fool's Gold | epic | 2 | spell | Big Debt |
+| `rage` | Brew | epic | 2 | spell | Courage |
+| `wallbreakers` | Stinkhorns | epic | 2 | unit | Big Stink |
+| `clone` | Doubles | epic | 3 | spell | Thick Paper |
+| `goblinbarrel` | Rainbow | epic | 3 | spell | Double Rainbow |
+| `guards` | Shelfcaps | epic | 3 | unit | New Caps |
+| `tornado` | Broom | epic | 3 | spell | Clean Sweep |
+| `vines` | Brambles | epic | 3 | spell | Thorns |
+| `darkprince` | Lancer | epic | 4 | unit | Trample |
+| `freeze` | Winter | epic | 4 | spell | Shatter |
+| `goblindrill` | Burrow | epic | 4 | bld | Back Door |
+| `hunter` | Scatter Mage | epic | 4 | unit | Tangle Hex |
+| `runegiant` | Runewood | epic | 4 | unit | Third Rune |
+| `balloon` | Puffball | epic | 5 | unit | Spore Rain |
+| `bowler` | Skittler | epic | 5 | unit | Strike |
+| `cannoncart` | Wagon | epic | 5 | unit | Repair Kit |
+| `electrodragon` | Roc | epic | 5 | unit | Storm Front |
+| `axeman` | Headsman | epic | 5 | unit | Hang Time |
+| `prince` | Jouster | epic | 5 | unit | Unstoppable |
+| `void` | Maw | epic | 5 | spell | Big Bite |
+| `goblingiant` | Trenchcoat | epic | 6 | unit | Deep Pockets |
+| `lightning` | Thunder | epic | 6 | spell | Storm Cloud |
+| `electrogiant` | Stormpine | epic | 7 | unit | Overload |
+| `golem` | Behemoth | epic | 8 | unit | Big Family |
+| `thelog` | Cauldron | legendary | 2 | spell | Roll Back |
+| `bandit` | Imp | legendary | 3 | unit | Chain Dash |
+| `fisherman` | Jailer | legendary | 3 | unit | Tight Chains |
+| `icewizard` | Frost Wizard | legendary | 3 | unit | Cold Snap |
+| `miner` | Fiend | legendary | 3 | unit | Tower Tax |
+| `royalghost` | Phantom | legendary | 3 | unit | Haunt |
+| `electrowizard` | Storm Wizard | legendary | 4 | unit | Short Circuit |
+| `infernodragon` | Cockatrice | legendary | 4 | unit | Glare |
+| `lumberjack` | Chopper | legendary | 4 | unit | Last Swing |
+| `magicarcher` | Beam Mage | legendary | 4 | unit | Triple Beam |
+| `motherwitch` | Hex Witch | legendary | 4 | unit | Fat Toads |
+| `nightwitch` | Bell Witch | legendary | 4 | unit | Last Bell |
+| `phoenix` | Firebird | legendary | 4 | unit | Eternal Flame |
+| `goblinmachine` | Stamper | legendary | 5 | unit | Loose Change |
+| `graveyard` | Fairy Ring | legendary | 5 | spell | Big Finish |
+| `ronin` | Fencer | legendary | 5 | unit | Riposte |
+| `spiritempress` | Siren | legendary | 3 | unit | Dive |
+| `lavahound` | Tarasque | legendary | 7 | unit | Lava Rain |
+| `littleprince` | Cadet | champion | 4 | unit | Early Nanny |
+| `goldenknight` | Goldplate | champion | 5 | unit | Golden Touch |
+| `mightyminer` | Driller | champion | 5 | unit | Cave-In |
+| `skeletonking` | Spore King | champion | 5 | unit | Head Start |
+| `archerqueen` | Enchantress | champion | 6 | unit | Star Pierce |
+| `goblinstein` | Banker & Vault | champion | 6 | unit | Bailout |
+| `monk` | Sinner | champion | 6 | unit | Shared Pain |
+| `bossbandit` | Broker | champion | 7 | unit | Getaway |
 | `shapeshifter` | Shapeshifter | champion | 0 | unit | Perfect Disguise |
-| `barbarianking` | Barbarian King | champion | 8 | unit | Family Reunion |
+| `barbarianking` | Troll King | champion | 8 | unit | Family Reunion |
 
 ## Not cards: bosses, summons and parts
 
-| ID | Name | Rarity | Mana | Kind | Evolution |
+| ID | Name | Rarity | Mana | Kind | Unbound form |
 |---|---|---|---|---|---|
-| `cursedhog` | Cursed Hog | common | 1 | unit |  |
-| `skeleton` | Skeleton | common | 1 | unit |  |
-| `deathbomb` | Bomb | common | 0 | spell |  |
+| `cursedhog` | Toad | common | 1 | unit |  |
+| `skeleton` | Sporeling | common | 1 | unit |  |
+| `deathbomb` | Spore | common | 0 | spell |  |
 | `bonewarden` | Bone Warden | legendary | 9 | unit |  |
 | `mimic` | Mimic | legendary | 9 | unit |  |
 | `executioner` | Executioner | legendary | 9 | unit |  |
@@ -152,45 +152,45 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `trapchest` | Cursed Chest | common | 0.5 | bld |  |
 | `snapper` | Snapper | common | 1 | unit |  |
 | `hydrahead` | Hydra Head | epic | 2 | bld |  |
-| `recruit` | Royal Recruit | common | 1 | unit |  |
-| `rascalboy` | Rascal Boy | common | 2.5 | unit |  |
-| `rascalgirl` | Rascal Girl | common | 1.25 | unit |  |
-| `bushgoblin` | Bush Goblin | rare | 1 | unit |  |
-| `elixirgolemite` | Elixir Golemite | rare | 1 | unit |  |
-| `elixirblob` | Elixir Blob | rare | 0.4 | unit |  |
-| `barbarian` | Barbarian | common | 1 | unit |  |
-| `goblinbrawler` | Goblin Brawler | rare | 3 | unit |  |
-| `golemite` | Golemite | epic | 2 | unit |  |
-| `lavapup` | Lava Pup | legendary | 0.5 | unit |  |
-| `phoenixegg` | Phoenix Egg | legendary | 1.5 | unit |  |
-| `phoenixreborn` | Phoenix | legendary | 3 | unit |  |
-| `spiritempressfly` | Spirit Empress | legendary | 6 | unit | Dismount |
-| `guardienne` | Guardienne | champion | 3 | unit |  |
-| `gsdoctor` | Goblinstein | champion | 3 | unit |  |
-| `gsmonster` | Goblinstein's Monster | champion | 3 | unit |  |
+| `recruit` | Rustguard | common | 1 | unit |  |
+| `rascalboy` | Bully | common | 2.5 | unit |  |
+| `rascalgirl` | Inker | common | 1.25 | unit |  |
+| `bushgoblin` | Sprig | rare | 1 | unit |  |
+| `elixirgolemite` | Bogling | rare | 1 | unit |  |
+| `elixirblob` | Mudlet | rare | 0.4 | unit |  |
+| `barbarian` | Troll | common | 1 | unit |  |
+| `goblinbrawler` | Collector | rare | 3 | unit |  |
+| `golemite` | Calf | epic | 2 | unit |  |
+| `lavapup` | Hatchling | legendary | 0.5 | unit |  |
+| `phoenixegg` | Nest | legendary | 1.5 | unit |  |
+| `phoenixreborn` | Firebird | legendary | 3 | unit |  |
+| `spiritempressfly` | Siren | legendary | 6 | unit | Dive |
+| `guardienne` | Nanny | champion | 3 | unit |  |
+| `gsdoctor` | Banker | champion | 3 | unit |  |
+| `gsmonster` | Vault | champion | 3 | unit |  |
 | `shapeshifter2` | Shapeshifter | champion | 0 | unit | Perfect Disguise |
 | `shapeshifter3` | Shapeshifter | champion | 0 | unit | Perfect Disguise |
 | `shapeshifter4` | Shapeshifter | champion | 0 | unit | Perfect Disguise |
-| `darkmirror2` | Dark Mirror | legendary | 1 | spell | Cheap Imitation |
-| `darkmirror3` | Dark Mirror | legendary | 1 | spell | Cheap Imitation |
-| `darkmirror4` | Dark Mirror | legendary | 1 | spell | Cheap Imitation |
-| `darkmirror5` | Dark Mirror | legendary | 1 | spell | Cheap Imitation |
-| `darkmirror6` | Dark Mirror | legendary | 1 | spell | Cheap Imitation |
-| `darkmirror7` | Dark Mirror | legendary | 1 | spell | Cheap Imitation |
-| `darkmirror8` | Dark Mirror | legendary | 1 | spell | Cheap Imitation |
+| `darkmirror2` | Dark Echo | legendary | 1 | spell | Cheap Copy |
+| `darkmirror3` | Dark Echo | legendary | 1 | spell | Cheap Copy |
+| `darkmirror4` | Dark Echo | legendary | 1 | spell | Cheap Copy |
+| `darkmirror5` | Dark Echo | legendary | 1 | spell | Cheap Copy |
+| `darkmirror6` | Dark Echo | legendary | 1 | spell | Cheap Copy |
+| `darkmirror7` | Dark Echo | legendary | 1 | spell | Cheap Copy |
+| `darkmirror8` | Dark Echo | legendary | 1 | spell | Cheap Copy |
 
 ## Commanders
 
-| ID | Name | Rarity | Evolution |
+| ID | Name | Rarity | Unbound form |
 |---|---|---|---|
-| `towerprincess` | Tower Princess Commander | common | Twin Arrows: Every shot also hits a second enemy in range. |
-| `wizardcmd` | Wizard Commander | rare | Lingering Flames: His fireballs leave burning ground for 3 seconds. |
-| `witchcmd` | Witch Commander | epic | Grave Company: 3 skeletons rise behind each of her towers instead of 1. |
-| `royalchef` | Royal Chef Commander | epic | Pancakes for All: Every time he cooks, all of your troops in play get a pancake, not just one. |
-| `cannoneer` | Cannoneer Commander | epic | Long Barrel: His range is 3 tiles longer, so he can shoot across the bridge. |
-| `motherwitch` | Mother Witch Tower Commander | legendary | Cursed Herd: Every enemy troop her towers defeat comes back as 2 Cursed Hogs instead of 1. |
-| `daggerduchess` | Dagger Duchess Commander | legendary | Quick Hands: She recharges her daggers twice as fast, and they deal 30% more damage. |
-| `ken` | Ken Commander | champion | Evolved Flasks: His Goblin Curse and Rage are evolved, and every 30 seconds a Berserker appears behind each of his towers. |
+| `towerprincess` | Sentry | common | Twin Arrows: Each shot also hits a second enemy. |
+| `wizardcmd` | Pyro | rare | Hot Ground: His fire burns the ground for 3 seconds. |
+| `witchcmd` | Gardener | epic | Full Harvest: Grows 3 Sporelings instead of 1. |
+| `royalchef` | Cook | epic | Seconds: Every serving feeds all your troops. |
+| `cannoneer` | Gunner | epic | Long Barrel: 3 tiles more range. |
+| `motherwitch` | Hag | legendary | Twin Toads: Each one becomes 2 Toads. |
+| `daggerduchess` | Juggler | legendary | Quick Hands: Gets knives back twice as fast. They do 30% more damage. |
+| `ken` | Ken | champion | Better Brew: His Fool's Gold and Brew are Unbound. A Whelp joins behind each tower every 30 seconds. |
 
 ## Bosses
 
@@ -208,10 +208,10 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 
 | ID | Name | Title | Appears |
 |---|---|---|---|
-| `pip` | Pip Nettlefoot | Goblin Ringleader | early |
+| `pip` | Pip Nettlefoot | Leprechaun Ringleader | early |
 | `marrow` | Old Marrow | Gravedigger | early |
 | `neve` | Sister Neve | Frostbinder | early |
-| `tobb` | Tobb | Giant's Best Friend | early |
+| `tobb` | Tobb | Oak's Best Friend | early |
 | `skree` | Captain Skree | Skymaster | mid |
 | `ember` | Ember Quill | Pyromancer | mid |
 | `dagna` | Dagna Rockfist | Wrecker | mid |
@@ -225,21 +225,23 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 
 | ID | Name | Up | Down |
 |---|---|---|---|
-| `squire` | Squire | Choose from 3 starting decks instead of 2. | Nothing. A steady place to begin. |
+| `squire` | Squire | Every time you open a Regular Chest, you open a second one. | You discard 1 card of your choice from your deck before your run begins. |
+| `magistra` | Magistra | Tired of not being taken seriously enough, she studied for hours perfecting the best decks she possibly could- Consistency is the key. She has 6 strong and viable decks to choose from! Such amazing synergy caused all of the cards to be enchanted with Consistency. | Bad news is good luck separating any of them.. They are all really tightly bond deck-mates! |
 | `merchant` | Merchant | Start with 40 coins. | Regular Chests hold 5 fewer coins. |
 | `paladin` | Paladin | Your towers have 40% more health, and standing towers heal 15% after every normal win. | Your Mana fills 5% slower. |
 | `warlock` | Warlock | Your Mana fills 10% faster. | Beating a boss heals standing towers by 50% instead of fully, and fallen towers stay down. |
 | `runesmith` | Runesmith | Start with an Enhanced Rune Pack: choose 2 of 7 runes. | The shop never sells grimoires. You can only find them in chests. |
 | `archivist` | Archivist | Start with 2 random artifacts. | The shop never sells cards. You can only find them in chests. |
 | `packrat` | Packrat | Start with an Enhanced Card Pack: choose 2 of 7 cards. Your collection holds 24 cards instead of 8. | Your towers have 10% less health. |
-| `necromancer` | Necromancer | Start with an army of the dead: Witch, Skeleton Army, Giant Skeleton and more. | The deck is always the same, and your towers have 15% less health. |
-| `gambler` | Gambler | 8 random cards of any rarity, and all of them are lucky: 20% chance of 1 Mana each time you play one. | You get one deck, with no choice and no promise of a spell or a win condition. |
+| `necromancer` | Necromancer | Start with an army of the dead: Spore Witch, Bloom, Rotcap and more. | The deck is always the same, and your towers have 15% less health. |
+| `gambler` | Gambler | 8 random cards of any rarity, and all of them are lucky: 20% chance of 1 Mana each time you play one. | You choose from 6 decks, but they are completely random, with no promise of a spell or a win condition. |
+| `enchanter` | Enchanter | Each time you enchant a card, another random card gets a random enchantment for free. Free enchantments never set off more. | If you enchant nothing between two battles, 4 random cards from your deck or collection are exiled as the next battle begins. You always keep at least 4. |
 | `rogue` | Rogue | Your deck is 7 cards, so your best ones come back sooner. | One less answer in battle, and your collection holds 2 cards instead of 8. |
 | `underdog` | Underdog | Nothing at all. This one is meant to be hard. | You start with Underdog, an artifact you can never sell or lose. All of your cards have half their stats, for good. |
-| `barry` | You're a Wizard Barry! | Choose Wizard, Ice Wizard or Electro Wizard, and start with a spell, a troop and a spirit of the same kind. The wizard is Locked and Indestructible, and an evolved Wizard Commander holds your towers. While you have 2 or more wizards in play, your spells cost 1 less Mana. | You start with only 4 cards, and every card in packs, chests and the shop is a spell. |
-| `darkmirrors` | Dark Mirror | Start with 2 Dark Mirrors, a Mirror and the Dark Pendant artifact, all Locked and Indestructible. On Novice, those 3 cards are evolved. You choose from 2 decks. | The other 5 cards are completely random, with no promise of a spell or a win condition. Mirrors do nothing until there is a card to copy. |
-| `shapeshift` | Shapeshifting | Start with 4 Shapeshifters, all Locked and Indestructible. On Novice, they are all evolved. | They are the only cards you start with. The other 4 places in your deck fill up as you find cards. |
-| `kensgrasp` | Ken's Grasp | Ken Commander holds your towers, and some of your 9 start evolved, Ken included: 4 on Novice, 3 on Apprentice, 2 on Master, 1 on Extreme. | All 9 are Locked and Indestructible, so nothing can swap, ban, discard or exile them. New cards and Commanders can join your collection, but never take their place. |
+| `barry` | You're a Wizard Barry! | Choose Fire Wizard, Frost Wizard or Storm Wizard, and start with a spell, a troop and a flask of the same kind. The wizard is Locked and Indestructible, and an Unbound Pyro holds your towers. While you have 2 or more wizards in play, your spells cost 1 less Mana. | You start with only 4 cards, and every card in packs, chests and the shop is a spell. |
+| `darkmirrors` | Dark Echo | Start with 2 Dark Echoes, an Echo and the Dark Pendant artifact, all Locked and Indestructible. On Novice, those 3 cards are Unbound. You choose from 2 decks. | The other 5 cards are completely random, with no promise of a spell or a win condition. Echoes do nothing until there is a card to copy. |
+| `shapeshift` | Shapeshifting | Start with 4 Shapeshifters, all Locked and Indestructible. On Novice, they are all Unbound. | They are the only cards you start with. The other 4 places in your deck fill up as you find cards. |
+| `kensgrasp` | Ken's Grasp | Ken holds your towers, and some of your 9 start Unbound, Ken included: 4 on Novice, 3 on Apprentice, 2 on Master, 1 on Extreme. | All 9 are Locked and Indestructible, so nothing can swap, ban, discard or exile them. New cards and Commanders can join your collection, but never take their place. |
 
 ## Difficulty modes
 
@@ -247,14 +249,14 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 |---|---|---|
 | `novice` | Novice | Enemy Mana fills 12% slower. Bosses are 1 level lower, and their castles have 25% less health. Your standing towers heal 15% after every normal win. Bosses and opponents grow more slowly with each prestige. |
 | `apprentice` | Apprentice | The standard game. |
-| `master` | Master | Opponents carry the runes, grimoires and artifacts of one prestige higher, from round 1. Bosses are 1 level higher, and grow faster with each prestige. Mystic items are 3 times as likely in a boss chest, and more so with each prestige. |
-| `extreme` | Extreme | Everything from Master, but bosses are 2 levels higher instead of 1, and grow the fastest. Mystic items are 6 times as likely in a boss chest instead of 3. Enemy Mana fills 4% faster. Normal opponents have 15% more castle health. Beating a boss heals half as much, and fallen towers stay down. |
+| `master` | Master | Opponents carry the runes, grimoires and artifacts of one prestige higher, from round 1. Bosses are 1 level higher, and grow faster with each prestige. After a boss, Mystic items are 3 times as likely as after other rounds, and more so with each prestige. Everywhere else they are half as likely as on Apprentice. |
+| `extreme` | Extreme | Everything from Master, but bosses are 2 levels higher instead of 1, and grow the fastest. After a boss, Mystic items are 6 times as likely instead of 3. Enemy Mana fills 4% faster. Normal opponents have 15% more castle health. Beating a boss heals half as much, and fallen towers stay down. |
 
 ## Enchantments (flags on a card)
 
 | Flag | Name |
 |---|---|
-| `evo` | Evolved |
+| `evo` | Unbound |
 | `lucky` | Lucky |
 | `rich` | Rich |
 | `free` | Buy 1 Get 1 Free |
@@ -270,7 +272,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `opener` | Opener |
 | `wings` | Flying |
 
-## Artifacts (107, GEMS in code)
+## Artifacts (108, GEMS in code)
 
 | ID | Name | Rarity | Text | Looking Glass can triple it |
 |---|---|---|---|---|
@@ -281,7 +283,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `widehat` | Wide Brim Hat | common | Your spells cover 15% more area. | yes |
 | `breath` | Deep Breath | common | Start every battle with 2 more Mana. | yes |
 | `underdog` | Underdog | legendary | The stats of all your cards, in your deck and your collection, are set to 50%. Nothing can change that, and this artifact cannot be sold, swapped or lost. |  |
-| `cmdtower` | Command Tower | epic | Your Commander is evolved while this artifact is in play. |  |
+| `cmdtower` | Command Tower | epic | Your Commander is Unbound while this artifact is in play. |  |
 | `oak` | Oak Shield | rare | Your troops that cost 5 Mana or more ignore the first hit they take. | yes |
 | `ruleof3` | Rule of Three | rare | Cards that cost 3 Mana gain 15%. | yes |
 | `featherweight` | Featherweight | rare | While your deck averages 3 Mana or less, your Mana fills 15% faster. | yes |
@@ -311,7 +313,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `slayer` | Giant Slayer | rare | In boss rounds, all your cards gain 6% for each boss you have beaten this run. | yes |
 | `demon` | Speed Demon | epic | Beat a round before par and your Mana fills 2% faster for good. A slower win takes 2% back. | yes |
 | `melting` | Melting Crown | epic | All your cards gain 30%, but it melts by 3% every round until it is gone. | yes |
-| `egg` | Dragon Egg | epic | Does nothing for 6 rounds. Then it hatches into a Baby Dragon with 5 enchantments. |  |
+| `egg` | Griffin Egg | epic | Does nothing for 6 rounds. Then it hatches into a Griffin with 5 enchantments. |  |
 | `bones` | Bone Collector | rare | All your cards gain 1% for every 100 enemies you have beaten this run. | yes |
 | `vault` | Are You Interested? | rare | Interest pays 2 coins for every 5 you have, up to 20 a round. | yes |
 | `tipjar` | Tip Jar | common | After every win, 3 coins for each side tower still standing. | yes |
@@ -348,6 +350,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `altar` | Blood Altar | epic | After every boss, one of your cards is exiled and all the others gain 10% for good. | yes |
 | `shackle` | Broken Shackle | rare | Boss restrictions start 45 seconds late. | yes |
 | `goonoff` | Goon Repellent | common | Skips the first group of goons before every boss. | yes |
+| `depths` | The Depths | rare | Every 4th card you exile enchants another random card for free. |  |
 | `bossreveal` | Boss Reveal | rare | Round 3 and 6 bosses are now always visible. |  |
 | `headhunt` | Head Hunter | epic | Every boss you beat leaves its Boss Card behind. |  |
 | `smoke` | Smoke Bomb | common | Sell it, and the next boss has no arena effect. |  |
@@ -368,7 +371,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `orbe` | Epic Chaos Orb | epic | Becomes a random epic artifact, and changes after every round. |  |
 | `orbl` | Legendary Chaos Orb | legendary | Becomes a random legendary artifact, and changes after every round. |  |
 | `spade` | Sexton's Spade | boss | Every 11 seconds, buries the enemy troop on foot that is closest to your towers. It climbs out 5 seconds later with 25% less health. | yes |
-| `nails` | Coffin Nails | boss | When every troop from one of your cards falls, 3 Skeletons climb out of the ground there. Once every 6 seconds at most. | yes |
+| `nails` | Coffin Nails | boss | When every troop from one of your cards falls, 3 Sporelings climb out of the ground there. Once every 6 seconds at most. | yes |
 | `tongue` | Borrowed Tongue | boss | Copies every 6th card your opponent plays. The copy fights for you. | yes |
 | `maw` | Toothed Purse | boss | Every 28 seconds it opens. Out come 2 Mana, or 3 Snappers that fight for you. | yes |
 | `warrant` | Death Warrant | boss | The 2 strongest cards in your opponent's deck are locked for the whole battle. | yes |
@@ -379,8 +382,8 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `knots` | Knotted Strings | boss | Every card your opponent plays has a 50% chance to land in the wrong lane. | yes |
 | `candle` | Snuffed Candle | boss | Enemies cannot see your troops for the first 1.5 seconds after they land. | yes |
 | `rollcall` | Roll Call | boss | Every 45 seconds, the 2 strongest troops you lost since the last call come back as shades, with 30% of their health. | yes |
-| `whistle` | Drill Whistle | boss | Every time you defeat a goblin troop, a Goblin runs out from behind your King Tower, on the left and then on the right. | yes |
-| `portrait` | Family Portrait | boss | Every 60 seconds, a Rune Giant joins you at a bridge with 2 Berserkers behind her, at the left bridge and then at the right. | yes |
+| `whistle` | Drill Whistle | boss | Every time you defeat a Leprechaun troop, a Leprechaun runs out from behind your King Tower, on the left and then on the right. | yes |
+| `portrait` | Family Portrait | boss | Every 60 seconds, a Runewood joins you at a bridge with 2 Whelps behind her, at the left bridge and then at the right. | yes |
 
 ## Relics
 
@@ -421,8 +424,8 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 
 | ID | Name | Text |
 |---|---|---|
-| `evolve` | Evolve | Choose 1 of 4 cards. It evolves for good and gains an ability of its own. |
-| `frank` | Frankenstein | 2 random cards evolve for good, but another random card is banned. |
+| `evolve` | Unbind | Choose 1 of 4 cards. It becomes Unbound for good and gains an ability of its own. |
+| `frank` | Frankenstein | 2 random cards become Unbound for good, but another random card is banned. |
 | `free` | Buy 1 Get 1 Free | Choose 1 of 4 cards. In each battle its first play costs 1 more Mana, but its second play is free. |
 | `drain` | Mana Drain | Choose 1 of 4 cards. When it dies, your opponent loses 1 Mana. |
 | `rich` | Rich | Choose 1 of 4 cards to become rich. After every round, a rich card in your deck has a 1 in 32 chance to pay 20 coins, or 2 if time ran out. |
@@ -446,7 +449,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `vigilance` | Vigilance | Choose 1 or 2 of 4 cards. Each one becomes Afraid and gains 30%. Afraid is a permanent enchantment that removes all other permanent enchantments and keeps new ones away. |
 | `ban` | Ban | Choose 1 of 4 cards to ban. |
 | `ban2` | Ban 2x | Choose 1 of 4 cards to ban, twice. |
-| `confidence` | Confidence | Exile every card that is not in your deck. If that exiles 10 cards or more, choose one of your Commanders to be evolved for good. |
+| `confidence` | Confidence | Exile every card that is not in your deck. If that exiles 10 cards or more, choose one of your Commanders to be Unbound for good. |
 | `flyhigh` | Fly High | A random troop card with 2 or more rarities gains the Flying enchantment. |
 | `oneonly` | The One and Only | After the next round, a random single card in the shop has every enchantment there is. Until then, you can't hold single cards. If you buy it, this grimoire is exiled for the rest of the run. |
 | `galore` | Artifact Galore | Exile all of your cards and set your coins to -100. Then receive 4 blessed cards at random, with 5 enchantments each. You now have 10 artifact slots instead of 5, and 2 boss artifact slots instead of 1. This grimoire is then exiled for the rest of the run. |

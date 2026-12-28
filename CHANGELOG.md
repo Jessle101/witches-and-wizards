@@ -1,3 +1,17 @@
+# Change log: card redesign, step 1: names and text (28 December 2026, branch card-redesign)
+
+Made from v1.30 (0d414f5). Text only. No stats, costs, counts, behavior or art changed. Old saves and runs keep working, because every ID is the same.
+
+- **Cards:** new names for 125 of 127 cards (Mana Pump and Shapeshifter keep theirs) and all their summoned pieces. New, shorter card text.
+- **Commanders:** Sentry, Pyro, Gardener, Cook, Gunner, Hag, Juggler and Ken. The word "Commander" is no longer part of their names.
+- **"Evolved" is now "Unbound":** 92 of the 127 forms have new names, and all have new text. The effects are the same.
+- **Everything that mentions a card:** opponents, bosses and their lines, artifacts, classes, made decks, tips, tutorial, Library, stats and achievements. Dragon Egg is now Griffin Egg, Goblin Gift is Leprechaun Gift, Goblin Draft is Leprechaun Draft. The achievement Natural Selection is now Break Free (same ID).
+- **Under the hood:** `isGoblin` looked for "goblin" in a card's name. It now uses a fixed list of IDs, `LEPRECHAUNS`, with exactly the same cards. A new Leprechaun troop must be added to that list. New helper `many()` for plurals (Calves, Echoes).
+
+**Known and left for later:** the art is still the old art. Lucky Seven still has 6 troops. The Bone Warden raises Sporelings, because he shares that ID with the cards.
+
+---
+
 # Change log: v94, Version 1.30 (28 December 2026)
 
 Made from v93 (Version 1.26). Old saves and runs keep working. **The doubled Mystic odds on Novice and Apprentice from Version 1.26 are included** and did not change again.
