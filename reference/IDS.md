@@ -2,7 +2,7 @@
 
 Made by `node tools/make_ids.js` from the engine itself. The left column is what code and saves use; never rename those.
 
-## Cards players can own (127)
+## Cards players can own (135)
 
 | ID | Name | Rarity | Mana | Kind (unit = troop, bld = building) | Unbound form |
 |---|---|---|---|---|---|
@@ -123,6 +123,14 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `ronin` | Fencer | legendary | 5 | unit | Riposte |
 | `spiritempress` | Siren | legendary | 3 | unit | Dive |
 | `lavahound` | Tarasque | legendary | 7 | unit | Lava Rain |
+| `ashdragon` | Ash Dragon | legendary | 7 | unit | Volcano |
+| `stonedragon` | Stone Dragon | legendary | 8 | unit | Mountain Range |
+| `stormdragon` | Storm Dragon | legendary | 6 | unit | Eye of the Storm |
+| `golddragon` | Gold Dragon | legendary | 6 | unit | Hoard |
+| `moondragon` | Moon Dragon | legendary | 5 | unit | Eclipse |
+| `winddragon` | Wind Dragon | legendary | 5 | unit | Hurricane |
+| `dragonegg` | Dragon Egg | legendary | 5 | bld | Mother Is Coming |
+| `dragonfire` | Dragonfire | legendary | 6 | spell | Forge |
 | `littleprince` | Cadet | champion | 4 | unit | Early Nanny |
 | `goldenknight` | Goldplate | champion | 5 | unit | Golden Touch |
 | `mightyminer` | Driller | champion | 5 | unit | Cave-In |
@@ -165,6 +173,8 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `phoenixegg` | Nest | legendary | 1.5 | unit |  |
 | `phoenixreborn` | Firebird | legendary | 3 | unit |  |
 | `spiritempressfly` | Siren | legendary | 6 | unit | Dive |
+| `drake` | Drake | legendary | 4 | unit |  |
+| `volcano` | Volcano | legendary | 7 | bld |  |
 | `guardienne` | Nanny | champion | 3 | unit |  |
 | `gsdoctor` | Banker | champion | 3 | unit |  |
 | `gsmonster` | Vault | champion | 3 | unit |  |
@@ -273,7 +283,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `veil` | Invisible |
 | `wings` | Flying |
 
-## Artifacts (122, GEMS in code)
+## Artifacts (123, GEMS in code)
 
 | ID | Name | Rarity | Text | Looking Glass can triple it |
 |---|---|---|---|---|
@@ -345,6 +355,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `fullsteam` | Full Steam | rare | Each Steamworks machine in play makes all of them 8% faster, up to 40%. |  |
 | `fineprint` | Fine Print | rare | Demons cost 1 less Mana, but each one takes 3% of your weakest tower's health. Each kill gives 0.5% back. |  |
 | `witching` | Witching Hour | rare | After you play a spell, your Coven troops are 50% faster for 5 seconds. |  |
+| `dragoncrown` | Dragon Crown | legendary | When an Elder Dragon dies, its power over the arena stays for the rest of the battle. |  |
 | `encore` | Encore | rare | Every 3rd spell you play is cast twice. |  |
 | `paper` | Paper Armor | rare | Your troops deal 30% more damage but have 20% less health. | yes |
 | `bloodmoney` | Blood Money | epic | 20 coins after every win, but your towers lose 5% of their health. | yes |

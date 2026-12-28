@@ -2997,6 +2997,183 @@
     ]
    ]
   },
+  "ashdragon": {
+   "name": "Ash Dragon",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 7,
+   "k": "unit",
+   "n": 1,
+   "hp": 3500,
+   "dmg": 250,
+   "cd": 1.8,
+   "first": 1,
+   "range": 70,
+   "see": 150,
+   "sp": 15,
+   "r": 16,
+   "m": 15,
+   "sz": 1.45,
+   "d": "While it lives, the river burns. Enemies who cross it catch fire.",
+   "fly": 1,
+   "air": 1,
+   "only": 1,
+   "splash": 40,
+   "shot": "fire",
+   "ps": 133,
+   "realm": "ash"
+  },
+  "stonedragon": {
+   "name": "Stone Dragon",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 8,
+   "k": "unit",
+   "n": 1,
+   "hp": 6600,
+   "dmg": 420,
+   "cd": 2.4,
+   "first": 1,
+   "range": 32,
+   "see": 150,
+   "sp": 15,
+   "r": 17,
+   "m": 24,
+   "sz": 1.45,
+   "d": "While it lives, your towers take 40% less damage.",
+   "only": 1,
+   "bulk": 1,
+   "realm": "stone"
+  },
+  "stormdragon": {
+   "name": "Storm Dragon",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 6,
+   "k": "unit",
+   "n": 1,
+   "hp": 2600,
+   "dmg": 200,
+   "cd": 1.6,
+   "first": 0.6,
+   "range": 80,
+   "see": 110,
+   "sp": 20,
+   "r": 14,
+   "m": 8,
+   "sz": 1.35,
+   "d": "While it lives, lightning strikes a random enemy every 3 seconds.",
+   "fly": 1,
+   "air": 1,
+   "shot": "zap",
+   "ps": 1500,
+   "realm": "storm"
+  },
+  "golddragon": {
+   "name": "Gold Dragon",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 6,
+   "k": "unit",
+   "n": 1,
+   "hp": 3800,
+   "dmg": 350,
+   "cd": 1.7,
+   "first": 0.6,
+   "range": 32,
+   "see": 110,
+   "sp": 20,
+   "r": 15,
+   "m": 16,
+   "sz": 1.35,
+   "d": "While it lives, both players make Mana 50% faster.",
+   "realm": "gold"
+  },
+  "moondragon": {
+   "name": "Moon Dragon",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 1600,
+   "dmg": 190,
+   "cd": 1.5,
+   "first": 0.6,
+   "range": 90,
+   "see": 110,
+   "sp": 20,
+   "r": 12,
+   "m": 6,
+   "sz": 1.25,
+   "d": "While it lives, it is night. Enemy towers see 2 tiles less.",
+   "fly": 1,
+   "air": 1,
+   "shot": "star",
+   "ps": 267,
+   "realm": "moon"
+  },
+  "winddragon": {
+   "name": "Wind Dragon",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 1500,
+   "dmg": 230,
+   "cd": 1.3,
+   "first": 0.4,
+   "range": 32,
+   "see": 150,
+   "sp": 30,
+   "r": 12,
+   "m": 5,
+   "sz": 1.25,
+   "d": "While it lives, your troops move 20% faster and enemies 20% slower.",
+   "fly": 1,
+   "air": 1,
+   "only": 1,
+   "realm": "wind"
+  },
+  "dragonegg": {
+   "name": "Dragon Egg",
+   "school": "building",
+   "rarity": "legendary",
+   "cost": 5,
+   "k": "bld",
+   "n": 1,
+   "hp": 1300,
+   "dmg": 0,
+   "cd": 1,
+   "first": 0,
+   "range": 80,
+   "sp": 0,
+   "r": 18,
+   "life": 0,
+   "sz": 1.15,
+   "d": "Friends near it attack 25% faster. If it lasts 30 seconds, a Drake hatches.",
+   "warm": 80,
+   "egg": 30
+  },
+  "dragonfire": {
+   "name": "Dragonfire",
+   "school": "spell",
+   "rarity": "legendary",
+   "cost": 6,
+   "k": "spell",
+   "rad": 16,
+   "dmg": 1000,
+   "twr": 250,
+   "d": "A beam of fire down the lane that splits at every enemy it hits.",
+   "own": 1,
+   "roll": {
+    "len": 320,
+    "v": 230,
+    "sky": 1,
+    "forks": 3
+   }
+  },
   "littleprince": {
    "name": "Cadet",
    "school": "troop",
@@ -3582,6 +3759,57 @@
    "ps": 200,
    "token": 1
   },
+  "drake": {
+   "name": "Drake",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 2000,
+   "dmg": 200,
+   "cd": 1.5,
+   "first": 0.5,
+   "range": 60,
+   "see": 110,
+   "sp": 20,
+   "r": 13,
+   "m": 7,
+   "sz": 1.15,
+   "d": "",
+   "fly": 1,
+   "air": 1,
+   "splash": 24,
+   "shot": "fire",
+   "ps": 200,
+   "token": 1
+  },
+  "volcano": {
+   "name": "Volcano",
+   "school": "building",
+   "rarity": "legendary",
+   "cost": 7,
+   "k": "bld",
+   "n": 1,
+   "hp": 3000,
+   "dmg": 0,
+   "cd": 1,
+   "first": 0,
+   "range": 0,
+   "sp": 0,
+   "r": 19,
+   "life": 15,
+   "sz": 1.4,
+   "d": "",
+   "erupt": {
+    "every": 0.5,
+    "dmg": 350,
+    "twr": 120,
+    "rad": 36
+   },
+   "realm": "ash",
+   "token": 1
+  },
   "guardienne": {
    "name": "Nanny",
    "school": "troop",
@@ -3926,6 +4154,14 @@
   "ronin",
   "spiritempress",
   "lavahound",
+  "ashdragon",
+  "stonedragon",
+  "stormdragon",
+  "golddragon",
+  "moondragon",
+  "winddragon",
+  "dragonegg",
+  "dragonfire",
   "littleprince",
   "goldenknight",
   "mightyminer",
@@ -5561,6 +5797,11 @@
    "Witching Hour",
    "After you play a spell, your Coven troops are 50% faster for 5 seconds."
   ],
+  "dragoncrown": [
+   "legendary",
+   "Dragon Crown",
+   "When an Elder Dragon dies, its power over the arena stays for the rest of the battle."
+  ],
   "encore": [
    "rare",
    "Encore",
@@ -6219,6 +6460,10 @@
   "witching": [
    "Witching Hour",
    "After you play a spell, your Coven troops are 50% faster for 5 seconds."
+  ],
+  "dragoncrown": [
+   "Dragon Crown",
+   "When an Elder Dragon dies, its power over the arena stays for the rest of the battle."
   ],
   "encore": [
    "Encore",
@@ -7068,6 +7313,38 @@
   "archerqueen": {
    "n": "Star Pierce",
    "d": "While invisible, her shots pass through enemies."
+  },
+  "ashdragon": {
+   "n": "Volcano",
+   "d": "When it dies, it curls up into a volcano. For 15 seconds the river keeps burning and rocks rain on the enemy side."
+  },
+  "stonedragon": {
+   "n": "Mountain Range",
+   "d": "At half health it lies down across the whole arena and crushes everything in its way. For 15 seconds no enemy can walk past. Then it gets up fully healed."
+  },
+  "stormdragon": {
+   "n": "Eye of the Storm",
+   "d": "Friends within 3 tiles of it cannot be hurt. Every 3 seconds, lightning strikes every enemy outside that eye."
+  },
+  "golddragon": {
+   "n": "Hoard",
+   "d": "Gains +1 for every coin you own, up to +40. Each enemy it beats pays 1 coin, up to 8 a battle."
+  },
+  "moondragon": {
+   "n": "Eclipse",
+   "d": "For 10 seconds every enemy stops to look up, even the ones that arrive late. The hit that wakes one does triple damage. Repeats every 25 seconds."
+  },
+  "winddragon": {
+   "n": "Hurricane",
+   "d": "Has twice the health and circles the edge of the arena. It drags every enemy troop it meets along with it and batters the towers it passes."
+  },
+  "dragonegg": {
+   "n": "Mother Is Coming",
+   "d": "If anyone breaks the egg, a random Unbound Elder Dragon comes looking for them."
+  },
+  "dragonfire": {
+   "n": "Forge",
+   "d": "Splitting no longer weakens it. It also forges your own troops, wherever they are: each gets a shield as big as its health and hits 50% harder for 10 seconds."
   },
   "goblinstein": {
    "n": "Bailout",

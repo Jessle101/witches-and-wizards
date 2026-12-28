@@ -1,3 +1,25 @@
+# Change log: Elder Dragons, a new family (29 December 2026, not on GitHub yet)
+
+**8 new cards, all Legendary.** While a dragon lives, it has a power over the whole arena. Only one of each dragon can be out at a time: the card comes back once the dragon is gone.
+
+| Card | Mana | Health | Damage | What it does | Unbound |
+|---|---|---|---|---|---|
+| Ash Dragon | 7 | 3500 | 250 | The river burns. Enemies who cross it take 80 a second for 4 seconds | **Volcano:** when it dies, it becomes a volcano. For 15 seconds the river keeps burning and rocks rain on the enemy side |
+| Stone Dragon | 8 | 6600 | 420 | Your towers take 40% less damage | **Mountain Range:** at half health it lies down across the whole arena and crushes everything in its way. No enemy can walk past for 15 seconds. Then it gets up fully healed |
+| Storm Dragon | 6 | 2600 | 200 | Lightning hits a random enemy every 3 seconds for 200, or 60 on towers | **Eye of the Storm:** friends within 3 tiles cannot be hurt, and every enemy outside the eye is struck |
+| Gold Dragon | 6 | 3800 | 350 | Both players make Mana 50% faster | **Hoard:** +1 for every coin you own, up to +40. Each enemy it beats pays 1 coin, up to 8 a battle |
+| Moon Dragon | 5 | 1600 | 190 | It is night. Enemy towers see 2 tiles less | **Eclipse:** every enemy stops to look up for 10 seconds. The hit that wakes one does triple damage. Repeats every 25 seconds |
+| Wind Dragon | 5 | 1500 | 230 | Your troops move 20% faster, enemies 20% slower | **Hurricane:** twice the health. Circles the arena, drags enemy troops along and batters towers |
+| Dragon Egg | 5 | 1300 | none | Friends within 4 tiles attack 25% faster. After 30 seconds a Drake hatches (2000 health, 200 damage, flies) | **Mother Is Coming:** if anyone breaks the egg, a random Unbound Elder Dragon comes |
+| Dragonfire | 6 | none | 1000 | A beam that splits at every enemy it hits, up to 3 times. Each split does half. 250 to towers | **Forge:** splits no longer weaken it. All your troops get a shield as big as their health and hit 50% harder for 10 seconds |
+
+- **Dragon Crown**, a new Legendary artifact: when an Elder Dragon dies, its arena power stays for the rest of the battle. The shop offers it from 2 Elder Dragons.
+- **The arena changes:** lava in the river, stone around towers, storm clouds, falling gold, night, wind. Small round pictures at the right edge show whose powers are at work.
+- Card details show each dragon's Arena Power and the limit of one at a time.
+- *Choices: stats were raised or lowered after test battles, so some differ from the card sheet (Stone, Gold and Dragonfire went up). Opponents count as owning 20 coins for Hoard, and so does everybody in a Casual match. Like the other family artifacts, Dragon Crown does not work in multiplayer.*
+
+---
+
 # Change log: card redesign, step 13: family artifacts, Invisible and Main Castle (29 December 2026)
 
 - **14 family artifacts**, one for each card family: Jackpot, Mulch, Troll Blood, Stone Drop, Shield Wall, Old Growth, Joyride, Mixology, Wild Weather, Stampede, Full Steam, Fine Print, Witching Hour and Encore. All are Rare. The shop only offers one when you own at least 2 cards it works with. Every number is in `KIT_`.

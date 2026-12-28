@@ -1,7 +1,7 @@
 #!/bin/bash
 # Rule tests. Run from anywhere. Needs only node. Takes about 5 minutes.
 cd "$(dirname "$0")/.."; bad=0
-for t in t47 t48 t49 t51 t57 t60 t70 t73 t76 t77 t78 t79 t80 t81 t82 t83 t84 t91 t93 t94 t95 dog_test chest_test shelf_test grasp_test duel; do
+for t in t47 t48 t49 t51 t57 t60 t70 t73 t76 t77 t78 t79 t80 t81 t82 t83 t84 t91 t93 t94 t95 t97 dog_test chest_test shelf_test grasp_test duel; do
   o=$(timeout 120 node tests/$t.js 2>&1); c=$?
   if [ $c -ne 0 ] || echo "$o" | grep -qE "FAIL|[1-9][0-9]* failed"; then bad=1; echo "FAIL $t"; echo "$o" | grep -A3 FAIL | head -12; else echo "ok   $t"; fi
 done
