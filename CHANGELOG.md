@@ -1,3 +1,15 @@
+# Change log: card redesign, step 5: Gargoyle and Armour art (29 December 2026, branch card-redesign)
+
+Drawings only. The engine is unchanged.
+
+- New art for the 5 Gargoyle cards. Their spit is now water, and so is the Hydra Heads', because they share that shot.
+- New art for the 13 Armour cards, Rustguard and Nanny. Headsman throws a crescent axe.
+- The Squire class keeps the old knight picture as a drawing of its own.
+- Trolls: the rock is now held low, away from the face.
+- `hollowSuit()` and `barding()` are the shared bodies for Armour.
+
+---
+
 # Change log: card redesign, step 4: Troll art and a new Puffball (28 December 2026, branch card-redesign)
 
 Drawings only. The engine is unchanged.
