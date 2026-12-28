@@ -1,3 +1,14 @@
+# Change log: card redesign, step 6: Trees, Riders and Flasks (29 December 2026, branch card-redesign)
+
+Drawings only. The engine is unchanged.
+
+- New art for the 4 Trees, 5 Riders and 4 Flasks.
+- Willow throws a rock and Buggy fires a harpoon.
+- Tobb's friend Gerald is now an Oak, to match his title.
+- Shared bodies: `trunk()`, `racer()`, `wheel()` and `bottle()`.
+
+---
+
 # Change log: card redesign, step 5: Gargoyle and Armour art (29 December 2026, branch card-redesign)
 
 Drawings only. The engine is unchanged.
