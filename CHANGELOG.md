@@ -1,3 +1,15 @@
+# Change log: card redesign, step 11: Commanders (29 December 2026, branch card-redesign)
+
+Drawings and two labels. No rules changed. Ken is unchanged.
+
+- New art for the Sentry, Pyro, Gardener, Cook, Gunner, Hag and Juggler.
+- The Hag has her own picture. She shares the ID `motherwitch` with the Hex Witch card and used to share its drawing. `cmdPic()` picks the right one.
+- The Gardener's shots are water drops, and the Cook serves bowls of stew.
+- On a tower, the Juggler's knives are the counter above the tower.
+- The Juggler's "Daggers" label now says "Knives", to match the card text.
+
+---
+
 # Change log: card redesign, step 10: Spells, Demon Dragons and Leprosy (29 December 2026, branch card-redesign)
 
 Names, text and drawings. No rules, damage or timing changed.
