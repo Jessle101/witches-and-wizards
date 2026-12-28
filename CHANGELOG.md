@@ -1,3 +1,14 @@
+# Change log: card redesign, step 9: Coven and Shapeshifter (29 December 2026, branch card-redesign)
+
+Drawings only. No rules or text changed.
+
+- New art for the 14 Coven cards, the Bully, the Inker, the Toad and the Shapeshifter.
+- New shots for the Students, Duellists, Spore Witch, Hex Witch, Enchantress and Inkers.
+- Pictures that borrow these drawings change with them: the wizard and witch Commanders, the opponent Barry and the Shapeshifter class.
+- Shared parts: `caster()`, `crook()`, `wand_()` and `mote()`.
+
+---
+
 # Change log: card redesign, step 8: Steamworks and Demons (29 December 2026, branch card-redesign)
 
 Drawings only. No rules or text changed.
