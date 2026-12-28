@@ -4499,7 +4499,7 @@ function leave_(){ask('Log Out?','This device goes back to the very beginning. Y
  ask('Not Saved Online','Your newest progress could not be saved to your account. If you log out now, it is lost.','Log Out Anyway',out,'','Stay')})}
 async function out(){frozen=true;clearTimeout(timer);const t=A.user?.at;if(t&&!A.user.out)await Promise.race([req('/auth/v1/logout?scope=local',{},{token:t}),new Promise(f=>setTimeout(f,3000))]);A={user:null,wait:null};keep();try{localStorage.removeItem(SLOT.k)}catch{}location.reload()}
 // ---------- the screens ----------
-const BOTS='If too few players are online, multiplayer may use bots that appear under a real player\'s name, picture and flair.';
+const BOTS='If too few players are online, Casual multiplayer may use bots that appear under a real player\'s name, picture and flair.';
 const field=(id,label,type,more='',hint='')=>`<label class="fld" for="${id}"><b>${label}</b><input id="${id}" type="${type}" ${more} autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="${id}_e">${hint?`<small>${hint}</small>`:''}<em id="${id}_e" role="alert"></em></label>`;
 const bad=(id,t)=>{const e=$(id+'_e');if(!e)return;e.textContent=t||'';$(id)?.setAttribute('aria-invalid',!!t)};
 const PASS='minlength="8" maxlength="72"',NEW=field('p1','Password','password',`autocomplete="new-password" ${PASS}`,'At least 8 characters, with a small letter, a capital letter, a number and a symbol such as ! or ?')+field('p2','Confirm Password','password',`autocomplete="new-password" ${PASS}`);
@@ -4759,7 +4759,7 @@ function lootPool(part){const I=E.ITEM,C_=E.CHEST,S=lootS,P=E.PRIZE,speed=`<div 
  return part=='packs'?packs():part=='more'?other():chests()}
 // how multiplayer works, and the notice about bots
 const duels=()=>fold_('royalrecruits','Casual',MP.info(),1)
- +fold_('clone','Bots',`<p>${ACC.BOTS}</p><ul class="slots"><li>This only happens with Random Opponent, after at least 31 seconds without a match. Friends who join with a lobby code are always real.</li><li>The bot plays by itself. The player it is named after is not there, and nothing about their account changes.</li><li>A bot's skill is Hard, Excruciating or Impossible. It never gets stronger cards or more Mana than the rules allow.</li></ul><h4>Your account</h4><p>Every account can be used this way unless its owner opts out. You can opt out at any time in your profile settings on mystix.games.</p>`,1)
+ +fold_('clone','Bots',`<p>${ACC.BOTS}</p><ul class="slots"><li>Bots are only in Casual. Competitive never has bots.</li><li>This only happens with Random Opponent, after at least 31 seconds without a match. Friends who join with a lobby code are always real.</li><li>The bot plays by itself. The player it is named after is not there, and nothing about their account changes.</li><li>A bot's skill is Hard, Excruciating or Impossible. It never gets stronger cards or more Mana than the rules allow.</li></ul><h4>Your account</h4><p>Every account can be used this way unless its owner opts out. You can opt out at any time in your profile settings on mystix.games.</p>`,1)
  +fold_('twinthrones','Competitive','<p>Coming soon.</p>');
 // who the bosses used to be
 let whoOn=null;

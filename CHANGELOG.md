@@ -12,7 +12,7 @@ Everyone plays a run of their own at the same time. Your own solo run waits and 
 ## Medals (Competitive)
 - Everyone starts at 0. Wins give medals and losses cost some, more against stronger players and in longer modes. A win always gives at least 5, and nobody goes below 0.
 - Ranks: Novice from 0, Apprentice from 200, Master from 500, Extreme from 900 medals. The average of a match's players sets its difficulty.
-- The server counts them, only when the players' results agree. Bots never play in Competitive. The same two players count at most 5 times a day.
+- The server counts them, only when the players' results agree. Bots never play in Competitive, only in Casual, and the Library and the Create Account screen now say so. The same two players count at most 5 times a day.
 - Leaving a Competitive match counts as a loss.
 
 ## Stats and 5 new achievements (55 in total)
