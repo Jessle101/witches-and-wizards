@@ -225,7 +225,8 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 
 | ID | Name | Up | Down |
 |---|---|---|---|
-| `squire` | Squire | Choose from 3 starting decks instead of 2. | Nothing. A steady place to begin. |
+| `squire` | Squire | Every time you open a Regular Chest, you open a second one. | You discard 1 card of your choice from your deck before your run begins. |
+| `magistra` | Magistra | Tired of not being taken seriously enough, she studied for hours perfecting the best decks she possibly could- Consistency is the key. She has 6 strong and viable decks to choose from! Such amazing synergy caused all of the cards to be enchanted with Consistency. | Bad news is good luck separating any of them.. They are all really tightly bond deck-mates! |
 | `merchant` | Merchant | Start with 40 coins. | Regular Chests hold 5 fewer coins. |
 | `paladin` | Paladin | Your towers have 40% more health, and standing towers heal 15% after every normal win. | Your Mana fills 5% slower. |
 | `warlock` | Warlock | Your Mana fills 10% faster. | Beating a boss heals standing towers by 50% instead of fully, and fallen towers stay down. |
@@ -233,9 +234,10 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `archivist` | Archivist | Start with 2 random artifacts. | The shop never sells cards. You can only find them in chests. |
 | `packrat` | Packrat | Start with an Enhanced Card Pack: choose 2 of 7 cards. Your collection holds 24 cards instead of 8. | Your towers have 10% less health. |
 | `necromancer` | Necromancer | Start with an army of the dead: Witch, Skeleton Army, Giant Skeleton and more. | The deck is always the same, and your towers have 15% less health. |
-| `gambler` | Gambler | 8 random cards of any rarity, and all of them are lucky: 20% chance of 1 Mana each time you play one. | You get one deck, with no choice and no promise of a spell or a win condition. |
+| `gambler` | Gambler | 8 random cards of any rarity, and all of them are lucky: 20% chance of 1 Mana each time you play one. | You choose from 6 decks, but they are completely random, with no promise of a spell or a win condition. |
+| `enchanter` | Enchanter | Each time you enchant a card, another random card gets a random enchantment for free. Free enchantments never set off more. | If you enchant nothing between two battles, 4 random cards from your deck or collection are exiled as the next battle begins. You always keep at least 4. |
 | `rogue` | Rogue | Your deck is 7 cards, so your best ones come back sooner. | One less answer in battle, and your collection holds 2 cards instead of 8. |
-| `underdog` | Underdog | Nothing at all. This one is meant to be hard. | You start with Underdog, an artifact you can never sell or lose. All of your cards have half their stats, for good. |
+| `underdog` | Underdog | Nothing at all. This one is meant to be hard. | You start with Underdog, an artifact you can never sell or lose. All of your cards are set to -10, for good. |
 | `barry` | You're a Wizard Barry! | Choose Wizard, Ice Wizard or Electro Wizard, and start with a spell, a troop and a spirit of the same kind. The wizard is Locked and Indestructible, and an evolved Wizard Commander holds your towers. While you have 2 or more wizards in play, your spells cost 1 less Mana. | You start with only 4 cards, and every card in packs, chests and the shop is a spell. |
 | `darkmirrors` | Dark Mirror | Start with 2 Dark Mirrors, a Mirror and the Dark Pendant artifact, all Locked and Indestructible. On Novice, those 3 cards are evolved. You choose from 2 decks. | The other 5 cards are completely random, with no promise of a spell or a win condition. Mirrors do nothing until there is a card to copy. |
 | `shapeshift` | Shapeshifting | Start with 4 Shapeshifters, all Locked and Indestructible. On Novice, they are all evolved. | They are the only cards you start with. The other 4 places in your deck fill up as you find cards. |
@@ -247,8 +249,8 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 |---|---|---|
 | `novice` | Novice | Enemy Mana fills 12% slower. Bosses are 1 level lower, and their castles have 25% less health. Your standing towers heal 15% after every normal win. Bosses and opponents grow more slowly with each prestige. |
 | `apprentice` | Apprentice | The standard game. |
-| `master` | Master | Opponents carry the runes, grimoires and artifacts of one prestige higher, from round 1. Bosses are 1 level higher, and grow faster with each prestige. Mystic items are 3 times as likely in a boss chest, and more so with each prestige. |
-| `extreme` | Extreme | Everything from Master, but bosses are 2 levels higher instead of 1, and grow the fastest. Mystic items are 6 times as likely in a boss chest instead of 3. Enemy Mana fills 4% faster. Normal opponents have 15% more castle health. Beating a boss heals half as much, and fallen towers stay down. |
+| `master` | Master | Opponents carry the runes, grimoires and artifacts of one prestige higher, from round 1. Bosses are 1 level higher, and grow faster with each prestige. After a boss, Mystic items are 3 times as likely as after other rounds, and more so with each prestige. Everywhere else they are half as likely as on Apprentice. |
+| `extreme` | Extreme | Everything from Master, but bosses are 2 levels higher instead of 1, and grow the fastest. After a boss, Mystic items are 6 times as likely instead of 3. Enemy Mana fills 4% faster. Normal opponents have 15% more castle health. Beating a boss heals half as much, and fallen towers stay down. |
 
 ## Enchantments (flags on a card)
 
@@ -270,7 +272,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `opener` | Opener |
 | `wings` | Flying |
 
-## Artifacts (107, GEMS in code)
+## Artifacts (108, GEMS in code)
 
 | ID | Name | Rarity | Text | Looking Glass can triple it |
 |---|---|---|---|---|
@@ -280,39 +282,39 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `trowel` | Mason's Trowel | common | Your buildings last 40% longer. | yes |
 | `widehat` | Wide Brim Hat | common | Your spells cover 15% more area. | yes |
 | `breath` | Deep Breath | common | Start every battle with 2 more Mana. | yes |
-| `underdog` | Underdog | legendary | The stats of all your cards, in your deck and your collection, are set to 50%. Nothing can change that, and this artifact cannot be sold, swapped or lost. |  |
+| `underdog` | Underdog | legendary | All of your cards, in your deck and your collection, are set to -10. Nothing can change that, and this artifact cannot be sold, swapped or lost. |  |
 | `cmdtower` | Command Tower | epic | Your Commander is evolved while this artifact is in play. |  |
 | `oak` | Oak Shield | rare | Your troops that cost 5 Mana or more ignore the first hit they take. | yes |
-| `ruleof3` | Rule of Three | rare | Cards that cost 3 Mana gain 15%. | yes |
+| `ruleof3` | Rule of Three | rare | Cards that cost 3 Mana gain +3. | yes |
 | `featherweight` | Featherweight | rare | While your deck averages 3 Mana or less, your Mana fills 15% faster. | yes |
 | `heavycrown` | Heavy Crown | epic | Cards that cost 6 Mana or more cost 1 less. | yes |
-| `peasant` | Peasant Uprising | rare | Common cards gain 4% for each common card in your deck. | yes |
-| `fullcourt` | Full Court | rare | With a common, a rare, an epic and a legendary card in your deck, all your cards gain 12%. | yes |
+| `peasant` | Peasant Uprising | rare | Common cards gain +1 for each common card in your deck. | yes |
+| `fullcourt` | Full Court | rare | With a common, a rare, an epic and a legendary card in your deck, all your cards gain +3. | yes |
 | `pendant` | Dark Pendant | epic | Boss Cards cost 5 Mana instead of 10. |  |
 | `middleclass` | Middle Class | rare | With 4 or more rare cards in your deck, your Mana fills 12% faster. | yes |
-| `purplereign` | Purple Reign | epic | Epic cards gain 6% for each epic card in your deck. | yes |
-| `livinglegend` | Living Legend | epic | If your deck has only one legendary card, it gains 40%. | yes |
-| `kingsguard` | King's Guard | epic | With a champion card in your deck, all your other cards gain 10%. | yes |
-| `humble` | Humble Beginnings | rare | With no legendary or champion cards in your deck, all your cards gain 15%. | yes |
-| `split` | Split Personality | rare | Cards with more than one rarity gain 20%. | yes |
+| `purplereign` | Purple Reign | epic | Epic cards gain +2 for each epic card in your deck. | yes |
+| `livinglegend` | Living Legend | epic | If your deck has only one legendary card, it gains +8. | yes |
+| `kingsguard` | King's Guard | epic | With a champion card in your deck, all your other cards gain +2. | yes |
+| `humble` | Humble Beginnings | rare | With no legendary or champion cards in your deck, all your cards gain +3. | yes |
+| `split` | Split Personality | rare | Cards with more than one rarity gain +4. | yes |
 | `stamps` | Stamp Collection | common | After every win, 2 coins for each different rarity in your deck. | yes |
-| `silence` | Vow of Silence | rare | With no spells in your deck, your troops gain 20%. | yes |
-| `spellslinger` | Spellslinger | rare | Spells gain 8% for each spell in your deck. | yes |
-| `flock` | The Flock | rare | Flyers gain 5% for each flyer in your deck. | yes |
-| `lonewolf` | Lone Wolf | epic | If your deck has only one win condition, it gains 35%. | yes |
-| `shelf` | Empty Shelf | rare | All your cards gain 3% for each empty space in your collection, up to 10 spaces. | yes |
-| `hoarder` | Hoarder | epic | All your cards gain 1% for each card you own. | yes |
-| `bare` | Bare Bones | rare | Cards with no runes and no enchantments gain 25%. | yes |
-| `overdressed` | Overdressed | rare | Cards gain 6% for each enchantment on them. | yes |
+| `silence` | Vow of Silence | rare | With no spells in your deck, your troops gain +4. | yes |
+| `spellslinger` | Spellslinger | rare | Spells gain +2 for each spell in your deck. | yes |
+| `flock` | The Flock | rare | Flyers gain +1 for each flyer in your deck. | yes |
+| `lonewolf` | Lone Wolf | epic | If your deck has only one win condition, it gains +7. | yes |
+| `shelf` | Empty Shelf | rare | All your cards gain +1 for each empty space in your collection, up to 10 spaces. | yes |
+| `hoarder` | Hoarder | epic | All your cards gain +1 for each card you own. | yes |
+| `bare` | Bare Bones | rare | Cards with no runes and no enchantments gain +5. | yes |
+| `overdressed` | Overdressed | rare | Cards gain +2 for each enchantment on them. | yes |
 | `trophy` | Trophy Rack | rare | Your cards deal 1% more damage for every tower you have destroyed this run. | yes |
-| `bookworm` | Bookworm | rare | Your spells gain 3% each time you use a grimoire. | yes |
-| `streak` | Clean Streak | rare | All your cards gain 3% for each round in a row won without losing a tower. | yes |
-| `blackbook` | Black Book | epic | All your cards gain 4% for each of your banned cards. | yes |
-| `slayer` | Giant Slayer | rare | In boss rounds, all your cards gain 6% for each boss you have beaten this run. | yes |
+| `bookworm` | Bookworm | rare | Your spells gain +1 each time you use a grimoire. | yes |
+| `streak` | Clean Streak | rare | All your cards gain +1 for each round in a row won without losing a tower. | yes |
+| `blackbook` | Black Book | epic | All your cards gain +1 for each of your banned cards. | yes |
+| `slayer` | Giant Slayer | rare | In boss rounds, all your cards gain +2 for each boss you have beaten this run. | yes |
 | `demon` | Speed Demon | epic | Beat a round before par and your Mana fills 2% faster for good. A slower win takes 2% back. | yes |
-| `melting` | Melting Crown | epic | All your cards gain 30%, but it melts by 3% every round until it is gone. | yes |
+| `melting` | Melting Crown | epic | All your cards gain +6, but it loses 1 every round until it is gone. | yes |
 | `egg` | Dragon Egg | epic | Does nothing for 6 rounds. Then it hatches into a Baby Dragon with 5 enchantments. |  |
-| `bones` | Bone Collector | rare | All your cards gain 1% for every 100 enemies you have beaten this run. | yes |
+| `bones` | Bone Collector | rare | All your cards gain +1 for every 100 enemies you have beaten this run. | yes |
 | `vault` | Are You Interested? | rare | Interest pays 2 coins for every 5 you have, up to 20 a round. | yes |
 | `tipjar` | Tip Jar | common | After every win, 3 coins for each side tower still standing. | yes |
 | `windowshop` | Window Shopper | common | The first reroll in every shop is free. | yes |
@@ -322,7 +324,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `echo` | Echo Chamber | epic | Every 8th card you play is played twice. Champions do not count. | yes |
 | `secondwind` | Second Wind | rare | Your first troop to die in each battle comes back with half its health. Groups do not count. | yes |
 | `laststand` | Last Stand | rare | Losing a side tower gives you 4 Mana, and your other towers attack 30% faster. | yes |
-| `finale` | Grand Finale | rare | After 2:00, your troops gain 20%. | yes |
+| `finale` | Grand Finale | rare | After 2:00, your troops gain +4. | yes |
 | `insurance` | Insurance | common | When a troop that costs 5 Mana or more dies, 10% chance to get 2 Mana back. | yes |
 | `alarm` | Alarm Bell | common | Your King Tower starts every battle awake. |  |
 | `tripwire` | Tripwire | common | Every 30 seconds, the next enemy on a bridge is stunned for 2 seconds. | yes |
@@ -334,20 +336,21 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `blindfold` | Blindfold | epic | Every chest holds a bonus item, but you cannot see enemy decks before a fight. |  |
 | `wings` | Wings | legendary | All your troops of one rarity can fly. It picks a different rarity after every round, out of the ones you own a troop of. That can even be your Boss Card. |  |
 | `flightschool` | Flight School | mystic | <b>When Bought:</b> Exile all your other artifacts. Then random cards join your collection until it is full or there are no more cards in the game. <b>Passive Ability:</b> Every troop card in your deck and collection has the Flying enchantment. |  |
-| `cthrone` | Cursed Throne | legendary | All your cards gain 50%, but your towers have half as much health. |  |
+| `cthrone` | Cursed Throne | legendary | All your cards gain +10, but your towers have half as much health. |  |
 | `headstart` | Headstart | rare | Start every round with 3 extra Mana, but new cards from packs arrive banned. | yes |
 | `greedy` | Greedy | rare | Chests hold double coins, but running out of time ends your run. Bosses get a time limit too: 4:00. | yes |
 | `smart` | Money Smart | rare | Doubles all coins that do not come from chests or sales, but your collection holds 8 fewer cards. | yes |
 | `pump` | Mana Collection | rare | Once 2X Mana starts, yours fills at 2.5X instead. But you start every battle with 4 less Mana. |  |
-| `seesaw` | Seesaw | common | At the start of each battle, one card in your deck gains 25% and another loses 15%. | yes |
+| `seesaw` | Seesaw | common | At the start of each battle, one card in your deck gains +5 and another loses 3. | yes |
 | `tug` | Tug of War | rare | In each battle, one card in your deck costs 1 less Mana and another costs 1 more. | yes |
 | `twinfates` | Twin Fates | rare | In each battle, two cards in your deck swap Mana costs. |  |
-| `feast` | Feast or Famine | rare | The card that costs the most in your deck gains 30%. The one that costs the least loses 15%. | yes |
-| `soulswap` | Soul Swap | epic | After every win, one of your cards gains an enchantment and another loses one, or 10% if it has none. |  |
-| `devil` | Devil's Deck | epic | After every win, one of your cards gains 25% for good and another is banned. | yes |
-| `altar` | Blood Altar | epic | After every boss, one of your cards is exiled and all the others gain 10% for good. | yes |
+| `feast` | Feast or Famine | rare | The card that costs the most in your deck gains +6. The one that costs the least loses 3. | yes |
+| `soulswap` | Soul Swap | epic | After every win, one of your cards gains an enchantment and another loses one, or loses 2 if it has none. |  |
+| `devil` | Devil's Deck | epic | After every win, one of your cards gains +5 for good and another is banned. | yes |
+| `altar` | Blood Altar | epic | After every boss, one of your cards is exiled and all the others gain +2 for good. | yes |
 | `shackle` | Broken Shackle | rare | Boss restrictions start 45 seconds late. | yes |
 | `goonoff` | Goon Repellent | common | Skips the first group of goons before every boss. | yes |
+| `depths` | The Depths | rare | Every 4th card you exile enchants another random card for free. |  |
 | `bossreveal` | Boss Reveal | rare | Round 3 and 6 bosses are now always visible. |  |
 | `headhunt` | Head Hunter | epic | Every boss you beat leaves its Boss Card behind. |  |
 | `smoke` | Smoke Bomb | common | Sell it, and the next boss has no arena effect. |  |
@@ -362,7 +365,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `stone` | Philosopher's Stone | legendary | Runes you use are twice as strong. | yes |
 | `chance` | Second Chance | legendary | Lose a battle and you get to fight it again. Then this shatters. |  |
 | `twinthrones` | Twin Thrones | legendary | Your Castle Commander leads two Boss Cards at once. |  |
-| `kingsfeast` | Feast for Kings | legendary | While a Boss Card is assigned to your Castle Commander, every card in your deck is Hungry. Hungry cards gain 2% for every other card you discard, sell or exile. |  |
+| `kingsfeast` | Feast for Kings | legendary | While a Boss Card is assigned to your Castle Commander, every card in your deck is Hungry. Hungry cards gain +1 for every other card you discard, sell or exile. |  |
 | `orbc` | Simple Chaos Orb | common | Becomes a random common artifact, and changes after every round. |  |
 | `orbr` | Rare Chaos Orb | rare | Becomes a random rare artifact, and changes after every round. |  |
 | `orbe` | Epic Chaos Orb | epic | Becomes a random epic artifact, and changes after every round. |  |
@@ -400,17 +403,17 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 
 | ID | Name | Text |
 |---|---|---|
-| `buff` | Buff | Choose 1 of 4 cards. Its stats rise by 10%. |
-| `better` | Better Buff | Choose 1 of 4 cards. Its stats rise by 20%, but 2 other random cards in your deck or collection lose 5%. |
-| `consistency` | Consistency | Choose 1 of 4 cards in your deck. It becomes Locked and Indestructible, and gains 5% for each round in a row it is used. |
-| `enhance` | Enhance | A random card in your deck or collection gains 15% to its stats. |
-| `commonground` | Common Ground | Every common card you own gains 8%. |
-| `royal` | Royal Treatment | Choose 1 of 4 legendary or champion cards. Its stats rise by 25%. |
+| `buff` | Buff | Choose 1 of 4 cards. It gains +2. |
+| `better` | Better Buff | Choose 1 of 4 cards. It gains +4, but 2 other random cards in your deck or collection lose 1. |
+| `consistency` | Consistency | Choose 1 of 4 cards in your deck. It becomes Locked and Indestructible, and gains +1 for each round in a row it is used. |
+| `enhance` | Enhance | A random card in your deck or collection gains +3. |
+| `commonground` | Common Ground | Every common card you own gains +2. |
+| `royal` | Royal Treatment | Choose 1 of 4 legendary or champion cards. It gains +5. |
 | `promotion` | Promotion | Choose 1 of 4 cards. It becomes a random card you do not own that is one rarity higher, up to legendary. Stat changes and enchantments carry over. |
-| `buff2` | Buff 2x | 2 random cards in your deck or collection gain 10% to their stats. |
-| `overpowered` | Overpowered | A random card in your deck or collection gains 50%. Every other card you own loses 5%. |
+| `buff2` | Buff 2x | 2 random cards in your deck or collection gain +2 each. |
+| `overpowered` | Overpowered | A random card in your deck or collection gains +10. Every other card you own loses 1. |
 | `unlocked` | Unlocked | Choose 1 of 4 banned cards and unban it. |
-| `unlocked3` | Unlocked 3x | Unbans up to 3 random cards. For each one, a random card in your deck or collection loses 5%. |
+| `unlocked3` | Unlocked 3x | Unbans up to 3 random cards. For each one, a random card in your deck or collection loses 1. |
 | `bonanza` | Unban Bonanza | 5% chance to unban every one of your banned cards. |
 | `enchant` | Enchant | Choose 1 of 4 cards, then choose any enchantment to give it. |
 | `unenchant` | UnEnchant | Choose 1 of 4 enchanted cards and remove one of its enchantments. |
@@ -432,18 +435,18 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `lucky2` | Lucky 2x | 2 random cards in your deck become lucky: 20% chance of 1 Mana each time you play one. Then choose 1 of 4 cards to ban. |
 | `blessed` | Blessed | A random card you do not own joins you with 5 random enchantments, past the usual limit. They can be any except Cursed, Wild and Heroic. |
 | `ethereal` | Ethereal | Choose 1 of 4 cards to become Ethereal. It takes no space in your deck or collection, so you can hold one more card. |
-| `hungry` | Hungry | Choose 1 of 4 cards to become Hungry. It gains 2% for every other card you discard, sell or exile. |
+| `hungry` | Hungry | Choose 1 of 4 cards to become Hungry. It gains +1 for every other card you discard, sell or exile. |
 | `mender` | Mender | Choose 1 of 4 cards to become Mender. Each time you play it, your weakest tower heals 1% of its full health for every Mana it costs. |
 | `glass` | Glass | Choose 1 of 4 cards to become Glass. It deals 40% more damage but has 25% less health. |
 | `doubled` | Doubled | Choose 1 of 4 cards to become Doubled. Each time you play it, there is a 10% chance that a second one follows for free. |
 | `wild` | Wild | Choose 1 of 4 cards to become Wild. It is a common, rare, epic and legendary card, all at once. |
 | `hero` | Heroic | Choose 1 of 4 cards to become Heroic. It is a champion card as well as its own rarity, so it counts toward the champion cards your deck can hold. |
-| `cursed` | Cursed | Choose 1 of 4 cards to become Cursed. It is 50% stronger, but each time you play it your weakest tower loses 2% of its full health. It can never destroy the tower. |
+| `cursed` | Cursed | Choose 1 of 4 cards to become Cursed. It gains +10, but each time you play it your weakest tower loses 2% of its full health. It can never destroy the tower. |
 | `opener` | Opener | Choose 1 of 4 cards to become Opener. It is always in your starting hand, and its first play of each battle costs 1 less Mana. |
 | `spectrum` | Spectrum | For each rarity you own, a random card of that rarity gains a random enchantment. |
-| `purge` | Peasant Purge | Bans every common card you own. All of your other cards gain 20%. |
+| `purge` | Peasant Purge | Bans every common card you own. All of your other cards gain +4. |
 | `whitegirl` | Basic White Girl | Removes all enchantments from a card including permanent enchantments. Then sets coins to 0. Now you're basic and broke, a true basic white girl. |
-| `vigilance` | Vigilance | Choose 1 or 2 of 4 cards. Each one becomes Afraid and gains 30%. Afraid is a permanent enchantment that removes all other permanent enchantments and keeps new ones away. |
+| `vigilance` | Vigilance | Choose 1 or 2 of 4 cards. Each one becomes Afraid and gains +6. Afraid is a permanent enchantment that removes all other permanent enchantments and keeps new ones away. |
 | `ban` | Ban | Choose 1 of 4 cards to ban. |
 | `ban2` | Ban 2x | Choose 1 of 4 cards to ban, twice. |
 | `confidence` | Confidence | Exile every card that is not in your deck. If that exiles 10 cards or more, choose one of your Commanders to be evolved for good. |
@@ -468,7 +471,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `grimoireS` | Special Grimoire Pack | 30 | Choose 1 of 3 grimoires. |
 | `grimoireE` | Enhanced Grimoire Pack | 50 | Choose 2 of 7 grimoires. |
 | `artifact` | Artifact | 30 | Stays on the shelf until you beat the next boss. |
-| `hire` | Hire a Commander | 80 | A random Commander you do not own: 50% rare, 40% epic, 9.9% legendary, 0.1% champion. They stay for the whole run, 10% stronger than usual. |
+| `hire` | Hire a Commander | 80 | A random Commander you do not own: 50% rare, 40% epic, 9.9% legendary, 0.1% champion. They stay for the whole run, at +2. |
 | `artifact1` | Random Artifact |  | A single artifact. |
 | `commander` | Commander | 0 | A random Commander you do not own. |
 | `mystic` | Mystic Bonus | 0 | A Mystic grimoire or artifact. |

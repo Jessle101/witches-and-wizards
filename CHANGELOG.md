@@ -9,6 +9,22 @@ Everyone plays a run of their own at the same time. Your own solo run waits and 
 - **Endless:** up to 10 players, 2 lives, and the last one standing wins. Everyone has the same class, starting deck, difficulty and extra perk: a locked, indestructible Command Tower, a champion of choice, or the same random Boss Card.
 - **Casual lobbies** now hold up to 10 players (was 8). New rules: format, time before a duel, difficulty, class and deck, extra perk and extra coins.
 
+## Card strength is now +1 and -1 instead of levels and %
+- Every card starts at 0, which is not shown. Each 5% of extra health and damage is now +1, and each 5% less is -1. The badge shows +X in lime green or -X in red.
+- **Overpowered:** the chosen card gets +10 and every other card gets -1.
+- The Percent or Levels choice in Settings is gone. New there, under Screen: **Color Blind Mode**, which turns pluses blue and minuses orange.
+- Strengths that were not a multiple of 5% were rounded up first:
+  - Common Ground, Spellslinger: 8% to 10% (+2). Purple Reign, Giant Slayer, Overdressed: 6% to 10% (+2).
+  - Full Court: 12% to 15% (+3).
+  - Peasant Uprising, Black Book: 4% to 5% (+1). Empty Shelf, Clean Streak, Bookworm: 3% to 5% (+1).
+  - Hungry: 2% to 5% (+1) for each card eaten.
+  - Hoarder: 1% to 5% (+1) for each card. Bone Collector: 1% to 5% (+1) for every 100 troops.
+  - Melting Crown still starts at +6, but now loses 1 each round (was 3%).
+- Boosts during a battle (evolved Mini P.E.K.K.A., Royal Chef, Mirror) are now added to a card's strength instead of multiplied.
+- Cards in old runs keep their strength, rounded to whole points. Saves are not changed.
+- The achievement for a 100% stronger card now reads "Get a card to +20." It needs the same strength as before.
+- Not changed: percentages that are not card strength, such as chances, Mana and attack speed, tower health and "12% more damage" artifacts. Boss levels and opponents stay too.
+
 ## Starting decks are random again
 - Every class that chose from the 6 made decks now chooses from 6 random ones. Each has exactly one win condition and one spell, and the rest are random troops and buildings.
 - The odds for each card are the old ones, from v0.85: Common 50%, Rare 35%, Epic 12%, Legendary 2.9%, Champion 0.1%.

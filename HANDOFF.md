@@ -158,7 +158,7 @@ Only use the words Exile and Discard for cards leaving the run. Never "gone for 
 | `run.T`, `T_` | Statistics of this run / of all time |
 | Pack IDs | `basic` = Card Pack. `S` = Special, `E` = Enhanced (`runeS`, `grimoireE`). `artifact` = the shop's artifact, `artifact1` = Random Artifact |
 
-All names: `reference/IDS.md`. Text there can hold `{10}`, `{=50}` or `{{a||b}}`: that is how the game switches between percent and levels.
+All names: `reference/IDS.md`. Card strength is stored in percent (`buff`) and shown in points: 1 point is 5% (`pts`, `amt`, `signed`, `pct` in the engine). Every strength must be a multiple of 5. Colors are `--plus` and `--minus`, and the class `cb` on `<html>` is Color Blind Mode (`OPT.cb`). Tests: `tests/t95.js`, `tests/browser/points.py`.
 
 ### 3.4 Library keys (saved in `seen`)
 
