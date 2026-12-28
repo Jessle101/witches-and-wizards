@@ -1,3 +1,14 @@
+# Change log: card redesign, step 8: Steamworks and Demons (29 December 2026, branch card-redesign)
+
+Drawings only. No rules or text changed.
+
+- New art for the 12 Steamworks and 7 Demons.
+- Changing looks kept: the Blaster's gauge climbs as it charges, the Lens and Driller heat up, the Coil rises from its hatch, the Mana Pump's tank fills, the Fencer's blade glints when a block is ready.
+- The Kettle fires boiling water, the Riveter fires rivets, and the Jailer's hook line is steel.
+- Shared parts: `gauge_()`, `bolts()`, `steam()`, `devil()`, `horns_()` and `emberEye()`.
+
+---
+
 # Change log: card redesign, step 7: Sky Beasts and Great Beasts (29 December 2026, branch card-redesign)
 
 Drawings, and one word in a tip. No rules changed.
