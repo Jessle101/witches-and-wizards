@@ -9,6 +9,16 @@ Everyone plays a run of their own at the same time. Your own solo run waits and 
 - **Endless:** up to 10 players, 2 lives, and the last one standing wins. Everyone has the same class, starting deck, difficulty and extra perk: a locked, indestructible Command Tower, a champion of choice, or the same random Boss Card.
 - **Casual lobbies** now hold up to 10 players (was 8). New rules: format, time before a duel, difficulty, class and deck, extra perk and extra coins.
 
+## Starting decks are random again
+- Every class that chose from the 6 made decks now chooses from 6 random ones. Each has exactly one win condition and one spell, and the rest are random troops and buildings.
+- The odds for each card are the old ones, from v0.85: Common 50%, Rare 35%, Epic 12%, Legendary 2.9%, Champion 0.1%.
+- Rogue's decks have 7 cards. Gambler, Dark Mirror, You're a Wizard Barry!, Shapeshifting, Necromancer and Ken's Grasp keep their own starts.
+
+## New class: Magistra
+- After the Squire in the list, with her own picture. There are now 17 classes, and Jack of All Trades asks for all 17. Players who already earned it keep it.
+- Only she can choose the 6 made decks. All 8 cards start with Consistency: Locked, Indestructible, and stronger after every round you win.
+- *What follows from that:* new cards only ever go to your collection, and never into your deck. Nothing can ban, discard or exile her deck, and the Executioner cannot lock its cards from the start. Commanders and Boss Cards can still change.
+
 ## Medals (Competitive)
 - Everyone starts at 0. Wins give medals and losses cost some, more against stronger players and in longer modes. A win always gives at least 5, and nobody goes below 0.
 - Ranks: Novice from 0, Apprentice from 200, Master from 500, Extreme from 900 medals. The average of a match's players sets its difficulty.

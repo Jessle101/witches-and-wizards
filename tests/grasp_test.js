@@ -11,5 +11,5 @@ T('every effect forced by hand leaves the nine alone',()=>{for(const [k,L] of [[
 T('the Executioner can lock them for one fight only',()=>{const r=mk('extreme');r.at=8;r.foes[8].boss='executioner';r.used={berserker:9};A.ok(E.doomed(r).includes('berserker'));whole(r)});
 // How evolved Ken curses is covered by t47.js
 T('full fights on every round',()=>{for(const m of ['novice','extreme'])for(const at of [0,2,8]){const r=mk(m);r.at=at;r.evoCmds=['ken'];const b=E.start(r,true,false);let i=0;while(!b.over&&i++<60*60){E.step(b,1/60);b.fx.length=0}A.ok(b.ents.every(e=>e.hp===e.hp))}});
-T('other classes are as before',()=>{for(const k in E.CLASSES)if(!['kensgrasp','barry','shapeshift','darkmirrors'].includes(k)){const r=E.newRun(k);E.pickDeck(r,0);A.equal(r.cmd,'towerprincess');A.ok(r.own.every(e=>!e.inv&&!e.locked&&!e.evo))}});
+T('other classes are as before',()=>{for(const k in E.CLASSES)if(!['kensgrasp','barry','shapeshift','darkmirrors','magistra'].includes(k)){const r=E.newRun(k);E.pickDeck(r,0);A.equal(r.cmd,'towerprincess');A.ok(r.own.every(e=>!e.inv&&!e.locked&&!e.evo))}});
 console.log(n+' tests, '+bad+' failed');

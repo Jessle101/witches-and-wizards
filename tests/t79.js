@@ -17,5 +17,5 @@ for(const k of ['oneonly','galore']){const r=open('g:'+k);ok(k+' is offered',r.q
 {const r=open('a:flightschool',r=>r.arts.push({k:'oak'})),c=r.coins;E.choose(r,'sell');ok('or it sells for 100',r.coins==c+100&&r.arts.length==1&&!r.queue.length)}
 {const r=mk();r.arts=[{k:'flightschool'}];r.galore=1;r.onlyGone=1;ok('nothing left, nothing promised',!E.mysteries(r).length,E.mysteries(r))}
 {const r=mk();win(r);r.chest.mystic='a:flightschool';const z=JSON.parse(JSON.stringify(r));E.openChest(z);E.emptyChest(z);ok('survives a save',z.queue.some(q=>q.p=='mystic'&&q.x=='a:flightschool'))}
-{const K=Object.keys(E.CLASSES);ok('class order',K.length==16&&K.slice(0,2).join()=='squire,merchant'&&K.slice(-3).includes('kensgrasp'),K)}
+{const K=Object.keys(E.CLASSES);ok('class order',K.length==17&&K.slice(0,3).join()=='squire,magistra,merchant'&&K.slice(-3).includes('kensgrasp'),K)}
 console.log(n+' tests, '+f+' failed');
