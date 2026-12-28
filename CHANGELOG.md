@@ -1,3 +1,12 @@
+# Change log: v95, Version 1.30, release (29 December 2026)
+
+Everything for 1.30 in one version. The details are in the sections below.
+- **Card redesign:** new names, texts and pictures for the cards and Commanders. Nothing about how they play changed with it, and old saves keep working.
+- **Multiplayer:** Standard, Boss Mode and Endless with medals, Casual Endless, and Add Bot in Casual lobbies.
+- **Card strength** in +1 and -1 instead of levels and %, and Color Blind Mode.
+- **The Magistra** and random starting decks (already live in 1.27).
+- **The apps** ask for the VIP goals.
+
 # Change log: card redesign, step 12: last old names (29 December 2026, branch card-redesign)
 
 Labels and code notes only. No rules changed.
