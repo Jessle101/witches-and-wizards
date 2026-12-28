@@ -450,4 +450,4 @@ Achievements: `ACHS` (id, name, how, icon, goal, test), `award()` runs in every 
 Wide PC screens: one CSS block, "PC: use the whole width", at the end of the last stylesheet (from 1000 x 520 px). `.pcl` and `.pcr` wrap the left and right column in `map`, `shop`, `lobby` and `maker`. On phones they are `display:contents`, so they do not exist there: never select their children with `>` from outside. Any new screen should use the width on a PC too (the owner's rule).
 
 ### v1.27 (94)
-Live on `main`. Version 1.26 plus only the `magistra` class and the random starting decks from this branch. Version 1.30 is therefore build 95.
+Live on `main`. Version 1.26 plus only the `magistra` class and the random starting decks from this branch. Version 1.29 is build 95 (branch `v1.29`: everything finished for 1.30, without the card redesign), so Version 1.30 must be 96 or higher.
