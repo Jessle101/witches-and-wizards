@@ -143,7 +143,7 @@ Only use the words Exile and Discard for cards leaving the run. Never "gone for 
 | `executioner` | The **boss**. The card called Executioner is **`axeman`** |
 | `elixircollector` | The card **Mana Pump**. The artifact `pump` is called Mana Collection. `run.pump` belongs to that artifact |
 | `elixirgolem`, `elixirblob` ... | Keep "Elixir" in their names on purpose |
-| `skeledragons` | Skeleton Dragons |
+| `skeledragons` | Demon Dragons |
 | `kengreat` / `ken` / `kensgrasp` | Boss Ken the Great / Ken Commander / the class Ken's Grasp |
 | `motherwitch` | Both a card and a Commander. That is why Commanders are `c:motherwitch` in the Library |
 | `bonewarden`, `mimic`, `hydra` ... | One ID for the boss, its body and its Boss Card |
@@ -152,7 +152,7 @@ Only use the words Exile and Discard for cards leaving the run. Never "gone for 
 | `wings` / `flyhigh` / `e.wings` / `e.fledge` / `c.wing` | The artifact / the grimoire Fly High / permanent wings / wings for this fight only / the body that wears them |
 | `oneonly`, `run.only`, `run.onlyGone`, `o.only` | The One and Only: the grimoire / waiting for the next shop / exiled / the card on the shelf |
 | `aerie` | Battle flag: your Boss Card flies |
-| `REVIVE` | Undead Revival, the evolution of Skeleton Dragons |
+| `REVIVE` | Reborn, the Unbound form of Demon Dragons |
 | `gob`, `gobOf` | A card Ken has drafted as Goblins for one fight. The real card is kept underneath |
 | `luck` | Loaded Dice. Doubles chances through `odds()` |
 | `run.T`, `T_` | Statistics of this run / of all time |
@@ -162,7 +162,9 @@ All names: `reference/IDS.md`. Text there can hold `{10}`, `{=50}` or `{{a||b}}`
 
 ### 3.3b Card names since the card redesign
 
-IDs still use the old names: `goblins` is Leprechauns, `pekka` is Boiler, `lavahound` is Tarasque. The full list is in `reference/IDS.md`. "Evolved" is **Unbound** for players, but still `evo`, `EVOS` and `CMDEVO` in code. Older parts of this file use the old names.
+IDs still use the old names: `goblins` is Leprechauns, `pekka` is Boiler, `lavahound` is Tarasque. The full list is in `reference/IDS.md`. "Evolved" is **Unbound** for players, but still `evo`, `EVOS` and `CMDEVO` in code. Older parts of this file use the old names. Commanders were renamed too: `towerprincess` is Sentry, `royalchef` is Cook, `daggerduchess` is Juggler. `motherwitch` is the Hex Witch as a card and the Hag as a Commander: `cmdPic()` picks the Hag's drawing (`SP.hag`).
+
+**Card art.** Every card and Commander except Ken was redrawn. Families share helpers: `lep`, `shr`, `trl`, `hollowSuit`, `hulk`, `devil`, `caster`. A helper used by a troop drawing must also be listed in `HELP` inside `loopOf`, or its animation loop is wrong. Spells fly from the castle in `throwSpell()`, with one entry per spell in `FLY`. It is drawing only: when a spell lands is still decided by `flight()` in the engine.
 
 ### 3.4 Library keys (saved in `seen`)
 

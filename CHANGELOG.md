@@ -1,3 +1,14 @@
+# Change log: card redesign, step 12: last old names (29 December 2026, branch card-redesign)
+
+Labels and code notes only. No rules changed.
+
+- "Crown Tower Damage" is now "Tower Damage".
+- Ken's stats say "Leprosy" instead of "Fool's Gold". Nothing else about Ken changed.
+- Notes in the code use the new card names. IDs keep the old ones, because saves depend on them.
+- HANDOFF.md explains the new art helpers, the spell flights and the renamed Commanders.
+
+---
+
 # Change log: card redesign, step 11: Commanders (29 December 2026, branch card-redesign)
 
 Drawings and two labels. No rules changed. Ken is unchanged.
