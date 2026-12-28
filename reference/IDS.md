@@ -333,15 +333,15 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `chain` | Chain Reaction | rare | Beat 5 enemies within half a second to gain 1 Mana. | yes |
 | `vane` | Weathervane | rare | Each battle marks one lane. Beat 12 Mana worth of enemies there, and your troops in that lane are 20% faster until the end. | yes |
 | `jackpot` | Jackpot | rare | Every 7th Leprechaun hit does triple damage. The 7th jackpot of a battle pays 7 coins. |  |
-| `compost` | Compost | rare | When 2 Shrooms die near each other within 3 seconds, a Sporeling grows. |  |
+| `compost` | Mulch | rare | When 2 Shrooms die near each other within 3 seconds, a Sporeling grows. |  |
 | `trollblood` | Troll Blood | rare | The more hurt a Troll is, the faster it is, up to 50%. Each kill heals it by 10%. |  |
 | `stonedrop` | Stone Drop | rare | Gargoyles land like boulders. They deal their damage to ground enemies and stun them for half a second. |  |
 | `shieldwall` | Shield Wall | rare | Armour troops take 15% less damage for each other one near them, up to 60%. |  |
 | `oldgrowth` | Old Growth | rare | Trees gain 2% health and damage every second, up to 60%. |  |
-| `throttle` | Full Throttle | rare | Riders speed up as they travel. After 10 tiles they are 50% faster and their next hit does double damage. |  |
+| `throttle` | Joyride | rare | Riders speed up as they travel. After 10 tiles they are 50% faster and their next hit does double damage. |  |
 | `mixology` | Mixology | rare | When 2 different Flasks burst together, they mix into something new. There are 6 mixes. |  |
 | `weather` | Wild Weather | rare | Every 4th hit from a Sky Beast sets off its element: wind, lightning, stone, fire or rain. |  |
-| `trample` | Trample | rare | Great Beasts crush ground troops they touch, for 5% of their own full health every second. |  |
+| `trample` | Stampede | rare | Great Beasts crush ground troops they touch, for 5% of their own full health every second. |  |
 | `fullsteam` | Full Steam | rare | Each Steamworks machine in play makes all of them 8% faster, up to 40%. |  |
 | `fineprint` | Fine Print | rare | Demons cost 1 less Mana, but each one takes 3% of your weakest tower's health. Each kill gives 0.5% back. |  |
 | `witching` | Witching Hour | rare | After you play a spell, your Coven troops are 50% faster for 5 seconds. |  |

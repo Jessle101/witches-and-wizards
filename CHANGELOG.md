@@ -1,7 +1,7 @@
-# Change log: card redesign, step 13: family artifacts, Invisible and Main Castle (29 December 2026, not uploaded yet)
+# Change log: card redesign, step 13: family artifacts, Invisible and Main Castle (29 December 2026)
 
-- **14 family artifacts**, one for each card family: Jackpot, Compost, Troll Blood, Stone Drop, Shield Wall, Old Growth, Full Throttle, Mixology, Wild Weather, Trample, Full Steam, Fine Print, Witching Hour and Encore. All are Rare. The shop only offers one when you own at least 2 cards it works with. Every number is in `KIT_`.
-- **Invisible**, a new enchantment: enemies cannot target the card until it attacks. Area damage still hits it.
+- **14 family artifacts**, one for each card family: Jackpot, Mulch, Troll Blood, Stone Drop, Shield Wall, Old Growth, Joyride, Mixology, Wild Weather, Stampede, Full Steam, Fine Print, Witching Hour and Encore. All are Rare. The shop only offers one when you own at least 2 cards it works with. Every number is in `KIT_`.
+- **Invisible**, a new enchantment: enemies cannot target the card until it attacks. Area damage still hits it. It turns up a quarter as often as other enchantments (`VEILODDS`).
 - Card details now show the card's family.
 - "King Tower" is now "Main Castle" everywhere.
 - Ken's two jokes about fool's gold now say Leprosy.

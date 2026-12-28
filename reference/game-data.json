@@ -5503,7 +5503,7 @@
   ],
   "compost": [
    "rare",
-   "Compost",
+   "Mulch",
    "When 2 Shrooms die near each other within 3 seconds, a Sporeling grows."
   ],
   "trollblood": [
@@ -5528,7 +5528,7 @@
   ],
   "throttle": [
    "rare",
-   "Full Throttle",
+   "Joyride",
    "Riders speed up as they travel. After 10 tiles they are 50% faster and their next hit does double damage."
   ],
   "mixology": [
@@ -5543,7 +5543,7 @@
   ],
   "trample": [
    "rare",
-   "Trample",
+   "Stampede",
    "Great Beasts crush ground troops they touch, for 5% of their own full health every second."
   ],
   "fullsteam": [
@@ -6173,7 +6173,7 @@
    "Every 7th Leprechaun hit does triple damage. The 7th jackpot of a battle pays 7 coins."
   ],
   "compost": [
-   "Compost",
+   "Mulch",
    "When 2 Shrooms die near each other within 3 seconds, a Sporeling grows."
   ],
   "trollblood": [
@@ -6193,7 +6193,7 @@
    "Trees gain 2% health and damage every second, up to 60%."
   ],
   "throttle": [
-   "Full Throttle",
+   "Joyride",
    "Riders speed up as they travel. After 10 tiles they are 50% faster and their next hit does double damage."
   ],
   "mixology": [
@@ -6205,7 +6205,7 @@
    "Every 4th hit from a Sky Beast sets off its element: wind, lightning, stone, fire or rain."
   ],
   "trample": [
-   "Trample",
+   "Stampede",
    "Great Beasts crush ground troops they touch, for 5% of their own full health every second."
   ],
   "fullsteam": [

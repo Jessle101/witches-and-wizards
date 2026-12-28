@@ -1335,15 +1335,15 @@ const GEMS={
  vane:['rare','Weathervane','Each battle marks one lane. Beat 12 Mana worth of enemies there, and your troops in that lane are 20% faster until the end.',1],
  // families: one artifact each, and each one is a different way to play
  jackpot:['rare','Jackpot',`Every ${KIT_.jackpot.every}th Leprechaun hit does triple damage. The 7th jackpot of a battle pays ${KIT_.jackpot.pays} coins.`],
- compost:['rare','Compost',`When 2 Shrooms die near each other within ${KIT_.compost.secs} seconds, a Sporeling grows.`],
+ compost:['rare','Mulch',`When 2 Shrooms die near each other within ${KIT_.compost.secs} seconds, a Sporeling grows.`],
  trollblood:['rare','Troll Blood',`The more hurt a Troll is, the faster it is, up to ${KIT_.trollblood.fury*100}%. Each kill heals it by ${KIT_.trollblood.heal*100}%.`],
  stonedrop:['rare','Stone Drop',`Gargoyles land like boulders. They deal their damage to ground enemies and stun them for half a second.`],
  shieldwall:['rare','Shield Wall',`Armour troops take ${KIT_.shieldwall.each*100}% less damage for each other one near them, up to ${KIT_.shieldwall.each*KIT_.shieldwall.most*100}%.`],
  oldgrowth:['rare','Old Growth',`Trees gain ${KIT_.oldgrowth.each*100}% health and damage every second, up to ${KIT_.oldgrowth.each*KIT_.oldgrowth.most*100}%.`],
- throttle:['rare','Full Throttle',`Riders speed up as they travel. After ${KIT_.throttle.road/20} tiles they are ${KIT_.throttle.speed*100}% faster and their next hit does double damage.`],
+ throttle:['rare','Joyride',`Riders speed up as they travel. After ${KIT_.throttle.road/20} tiles they are ${KIT_.throttle.speed*100}% faster and their next hit does double damage.`],
  mixology:['rare','Mixology',`When 2 different Flasks burst together, they mix into something new. There are 6 mixes.`],
  weather:['rare','Wild Weather',`Every ${KIT_.weather.every}th hit from a Sky Beast sets off its element: wind, lightning, stone, fire or rain.`],
- trample:['rare','Trample',`Great Beasts crush ground troops they touch, for ${KIT_.trample.share*100}% of their own full health every second.`],
+ trample:['rare','Stampede',`Great Beasts crush ground troops they touch, for ${KIT_.trample.share*100}% of their own full health every second.`],
  fullsteam:['rare','Full Steam',`Each Steamworks machine in play makes all of them ${KIT_.fullsteam.each*100}% faster, up to ${KIT_.fullsteam.each*KIT_.fullsteam.most*100}%.`],
  fineprint:['rare','Fine Print',`Demons cost 1 less Mana, but each one takes ${KIT_.fineprint.pay*100}% of your weakest tower's health. Each kill gives ${KIT_.fineprint.back*100}% back.`],
  witching:['rare','Witching Hour',`After you play a spell, your Coven troops are ${KIT_.witching.fast*100}% faster for ${KIT_.witching.secs} seconds.`],
@@ -1593,7 +1593,7 @@ const room4=(e,run)=>ENCHANT.filter(k=>fits(e,k,run)); // which enchantments a c
 const SUGAR=10; // coins from Sugar Daddy each time a card loses its last enchantment
 const TAME=new Set(['cursed','wild','hero']); // a blessing never brings these
 const bless=e=>{for(const k of ENCHANT)if(!TAME.has(k)&&suits(e.id,k))e[k]=1}; // everything it can use, past any limit
-const GIFTS=5,gifts=id=>shuf(ENCHANT.filter(k=>!TAME.has(k)&&suits(id,k))).slice(0,GIFTS); // what the Blessed grimoire puts on its card
+const GIFTS=5,gifts=id=>shuf(drawn(ENCHANT.filter(k=>!TAME.has(k)&&suits(id,k)))).slice(0,GIFTS); // what the Blessed grimoire puts on its card
 const full=e=>ENCHANT.every(k=>e[k]||TAME.has(k)||!suits(e.id,k));
 const bare=(run,e,K)=>{if(!worn(e).length)return 0;for(const k of K){e[k]=0;if(k=='hungry')e.fed=0}return worn(e).length||!run.sugar?0:earn(run,SUGAR*run.sugar)};
 // The permanent ones. Only Basic White Girl and Afraid can take them off. The nine of Ken's Grasp are Locked and Indestructible through their class, so those two stay.
@@ -1602,8 +1602,10 @@ const unperm=(run,e)=>{for(const k of perms(run,e))if(e.gob&&(k=='inv'||k=='lock
 const scare=(run,e)=>{unperm(run,e);e.afraid=1}; // Afraid clears the others and keeps new ones away
 const INSURED={sold:1,exiled:10},payout=(run,L,out)=>{const n=L.filter(e=>e?.insured).length;return n?earn(run,n*(out?INSURED.exiled:INSURED.sold)):0},paid=n=>n?` Insurance pays you ${n} ${n>1?'coins':'coin'}.`:'',saleOf=e=>scrapOf(e)+(e.insured?INSURED.sold:0);
 // Every card in a card pack has a small chance to arrive with an enchantment, and a tiny one to arrive with two of those. In percent.
+// Invisible is rarer than the other enchantments: wherever one is handed out at random, it is only in the draw this often
+const VEILODDS=.25,drawn=L=>{const Q=L.filter(k=>k!='veil'||rand()<VEILODDS);return Q.length?Q:L};
 const CHARMED={one:5,two:1,of:ENCHANT.filter(k=>k!='drain')};
-const charm=(o,run)=>{const z=rand()*100/(run?.luck||1),n=z<CHARMED.two?2:z<CHARMED.two+CHARMED.one?1:0;if(n&&o.id)o.fx=shuf(CHARMED.of.filter(k=>suits(o.id,k))).slice(0,n);return o};
+const charm=(o,run)=>{const z=rand()*100/(run?.luck||1),n=z<CHARMED.two?2:z<CHARMED.two+CHARMED.one?1:0;if(n&&o.id)o.fx=shuf(drawn(CHARMED.of.filter(k=>suits(o.id,k)))).slice(0,n);return o};
 const dealt=o=>{const e=entry(o.id);for(const k of o.fx||[])e[k]=1;return e};
 const name=id=>C[id].name;
 // keep the deck legal: no banned cards, and 8 cards whenever 8 are available
@@ -1684,7 +1686,7 @@ function openChest(run){const c=run.chest;if(c.open)return;c.open=1;run.coins+=c
 // Spellbinder and Divine Favor pay out before the packs are opened, so they always work on cards you already have
 const AIMS={evo:'evolve',wings:'flyhigh'};
 function boons(run,c){const U=usable(run);
- for(let i=0;i<(run.binder||0);i++){const K=ENCHANT.filter(k=>U.some(e=>fits(e,k,run)));if(K.length){const k=rnd(K);run.queue.push({t:'aim',k:'grimoire',x:AIMS[k]||k,by:'binder',from:hand4(U.filter(e=>fits(e,k,run)))})}}
+ for(let i=0;i<(run.binder||0);i++){const K=ENCHANT.filter(k=>U.some(e=>fits(e,k,run)));if(K.length){const k=rnd(drawn(K));run.queue.push({t:'aim',k:'grimoire',x:AIMS[k]||k,by:'binder',from:hand4(U.filter(e=>fits(e,k,run)))})}}
  for(let i=0;i<(run.favor||0);i++)if(fromBoss(c)&&rand()*100<odds(run,FAVOR)){const o=U.filter(e=>!full(e));if(o.length)run.queue.push({t:'aim',k:'artifact',x:'favor',by:'favor',from:shuf(o).slice(0,2).map(e=>e.id)})}}
 function emptyChest(run){const c=run.chest;run.chest=null;run.stage='shop';run.next=c.next||null;if(!c.twin){boons(run,c);woven(run,()=>bargains(run,!!fromBoss(c)),1);turnOrbs(run);run.free=(c.quick?1:0)+pow(run,'windowshop');run.rolls=run.deals=run.mends=run.fixed=0}if(c.lord)run.queue.push({t:'lord',k:c.lord});for(const p of inside(c))run.queue.push(p=='mystic'?{t:'open',p,x:c.mystic}:{t:'open',p});run.tally={kind:c.kind,coins:c.coins,rich:c.rich||0,gold:c.gold||0,pays:c.pays||[],bonus:extras(c),parts:[],on:{p:0,was:tallySnap(run),took:[]}}}
 // Ken the Great drafts once you say you are ready for him, never earlier: it would give him away
@@ -1714,7 +1716,7 @@ function tallyShut(run){const T=run.tally,o=T?.on;if(!o)return T;delete T.on;con
  for(const e of run.own){const q=w.own[e.id];if(!q){P.add.push(e.id);continue}if(q==JSON.stringify(e))continue;const b=JSON.parse(q),d=pct(e)-pct(b),more=worn(e).length-worn(b).length+perms(run,e).length-perms(run,b).length;(e.ban&&!b.ban?P.ban:d>0||!d&&(more>0||b.ban&&!e.ban||e.stuck>b.stuck)?P.up:d<0||more<0?P.down:P.other).push(e.id)}
  P.gone=Object.keys(w.own).filter(k=>!run.own.some(e=>e.id==k));if(P.p||[...P.up,...P.down,...P.ban,...P.other,...P.add,...P.gone].length)T.parts.push(P);return T}
 // Enchanter and The Depths. f = anything that can enchant or exile. A card that arrives enchanted does not count, and a free enchantment never sets off another one
-function gift(run,by,not,at){const K=e=>ENCHANT.filter(k=>!TAME.has(k)&&k!='drain'&&fits(e,k,run)),L=usable(run).filter(e=>!not.includes(e)&&K(e).length);if(!L.length)return;const e=rnd(L),k=rnd(K(e));e[k]=1;tidy(run);run.queue.splice(at,0,{t:'note',title:`${name(e.id)} is enchanted for free`,text:`${by}: it is ${k=='free'?'Buy 1 Get 1 Free':ENAMES[k]} now.${k=='evo'?` ${EVOS[e.id].n}: ${evoText(e.id)}`:EXTRA[k]?' '+EXTRA[k][1]:''}`,ids:[e.id],parry:[]})}
+function gift(run,by,not,at){const K=e=>ENCHANT.filter(k=>!TAME.has(k)&&k!='drain'&&fits(e,k,run)),L=usable(run).filter(e=>!not.includes(e)&&K(e).length);if(!L.length)return;const e=rnd(L),k=rnd(drawn(K(e)));e[k]=1;tidy(run);run.queue.splice(at,0,{t:'note',title:`${name(e.id)} is enchanted for free`,text:`${by}: it is ${k=='free'?'Buy 1 Get 1 Free':ENAMES[k]} now.${k=='evo'?` ${EVOS[e.id].n}: ${evoText(e.id)}`:EXTRA[k]?' '+EXTRA[k][1]:''}`,ids:[e.id],parry:[]})}
 function woven(run,f,end){if(run.duel)return f();const was=new Map(run.own.map(e=>[e,worn(e)])),out=(run.gone||[]).length;f();const got=run.own.filter(e=>was.has(e)&&worn(e).some(k=>!was.get(e).includes(k))),at=()=>end?run.queue.length:run.queue[0]?.t=='note'?1:0;
  if(got.length&&classOf(run).weave){run.wove=1;gift(run,'Enchanter',got,at())}
  const d=gemOf(run,'depths'),n=(run.gone||[]).length-out;if(d&&n>0)for(d.n=(d.n||0)+n;d.n>=DEEP;d.n-=DEEP)gift(run,'The Depths',[],at())}
