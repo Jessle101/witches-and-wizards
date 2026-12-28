@@ -1,4 +1,31 @@
-# Change log: Elder Dragons, a new family (29 December 2026, not on GitHub yet)
+# Change log: v96, Version 1.31 (29 December 2026)
+
+Two new families, 20 new cards and 2 new artifacts. The game now has 147 cards. Also in this version: the 14 family artifacts, Invisible and Main Castle, which were finished after 1.30 went live.
+
+## Arcana, a new family
+
+**12 new cards. Each does one thing on the left and the opposite on the right.** Played on your left, a card is upright and gold. On your right it is reversed and violet. In multiplayer both players use their own left and right. While you drag one, the arena shows both halves and says what it will do.
+
+| Card | Mana | Left | Right | Unbound |
+|---|---|---|---|---|
+| The Fool (Common) | 2 | Nobody sees him until he attacks | Every enemy near him chases him | **Leap of Faith:** when he dies, he gets up in the other lane as the other Fool |
+| The Chariot (Rare) | 3 | Friends near it keep up | Knocks enemies out of its way | **No Brakes:** runs over every ground troop for 300 damage each |
+| The Star (Epic) | 3 | Its shots also heal your weakest troop nearby | Its shots slow enemies | **Falling Star:** crashes into the healthiest enemy troop for 500 |
+| Judgement (Epic) | 4 | Brings back your last fallen troop | Finishes enemies under 25% health | **Last Trumpet:** when it dies, 2 troops come back and enemies near it under half health die |
+| The Lovers (Epic) | 4 | Friends inside take half damage for 6 seconds | Enemies inside fight for you for 4 seconds | **Till Death:** the friend in the middle comes back once, or the enemy in the middle stays yours |
+| Strength (Epic) | 5 | Friends near her do 30% more damage | Enemies near her do 30% less | **Lionheart:** friends near her survive the first deadly hit |
+| Wheel of Fortune (Epic) | 5 | Each hit is stronger than the last | The first hit does triple damage | **Spin Again:** comes back whole, explodes or pays 3 Mana |
+| Death (Legendary) | 2 | Friends inside cannot die for 4 seconds | Enemy troops under 30% health die | **Death's Due:** 1 Mana for each, up to 3 |
+| The Hanged Man (Legendary) | 4 | Half the damage he takes heals your weakest tower | Half of it hurts enemies near him | **Trading Places:** whoever beats him hangs for 6 seconds and takes 600 |
+| The Tower (Legendary) | 4 | Armed Pages jump out as it loses health | Burning Pages jump out | **Lightning Strikes Twice:** 500 to enemies near it, and it stands up again once |
+| The Sun (Legendary) | 6 | Heals your troops and towers in its lane | Burns enemies in its lane | **High Noon:** after 8 seconds, both lanes and both effects |
+| The World (Legendary) | 6 | Pushes enemies near it away | Pulls them in | **World's End:** 1000 damage to every enemy in its lane when it dies |
+
+- **Cut the Deck**, a new Epic artifact: an Arcana card played in the other lane than your last one pays back 1 Mana. The shop offers it from 2 Arcana cards.
+- *Choices: Judgement never brings back Elder Dragons, Pages or a troop that already came back once. The Main Castle belongs to neither lane, so The Sun only reaches it once High Noon lights both lanes, and World's End never does. Boss Cards cannot be taken by Death or The Lovers. Cut the Deck does not work in multiplayer, like the other family artifacts.*
+
+## Elder Dragons, a new family
+
 
 **8 new cards, all Legendary.** While a dragon lives, it has a power over the whole arena. Only one of each dragon can be out at a time: the card comes back once the dragon is gone.
 

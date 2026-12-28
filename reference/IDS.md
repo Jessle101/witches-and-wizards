@@ -2,7 +2,7 @@
 
 Made by `node tools/make_ids.js` from the engine itself. The left column is what code and saves use; never rename those.
 
-## Cards players can own (135)
+## Cards players can own (147)
 
 | ID | Name | Rarity | Mana | Kind (unit = troop, bld = building) | Unbound form |
 |---|---|---|---|---|---|
@@ -131,6 +131,18 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `winddragon` | Wind Dragon | legendary | 5 | unit | Hurricane |
 | `dragonegg` | Dragon Egg | legendary | 5 | bld | Mother Is Coming |
 | `dragonfire` | Dragonfire | legendary | 6 | spell | Forge |
+| `arfool` | The Fool | common | 2 | unit | Leap of Faith |
+| `arstar` | The Star | epic | 3 | unit | Falling Star |
+| `archariot` | The Chariot | rare | 3 | unit | No Brakes |
+| `arjudge` | Judgement | epic | 4 | unit | Last Trumpet |
+| `arstrength` | Strength | epic | 5 | unit | Lionheart |
+| `arhanged` | The Hanged Man | legendary | 4 | unit | Trading Places |
+| `arwheel` | Wheel of Fortune | epic | 5 | unit | Spin Again |
+| `arworld` | The World | legendary | 6 | unit | World's End |
+| `artower` | The Tower | legendary | 4 | bld | Lightning Strikes Twice |
+| `arsun` | The Sun | legendary | 6 | bld | High Noon |
+| `arlovers` | The Lovers | epic | 4 | spell | Till Death |
+| `ardeath` | Death | legendary | 2 | spell | Death's Due |
 | `littleprince` | Cadet | champion | 4 | unit | Early Nanny |
 | `goldenknight` | Goldplate | champion | 5 | unit | Golden Touch |
 | `mightyminer` | Driller | champion | 5 | unit | Cave-In |
@@ -175,6 +187,8 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `spiritempressfly` | Siren | legendary | 6 | unit | Dive |
 | `drake` | Drake | legendary | 4 | unit |  |
 | `volcano` | Volcano | legendary | 7 | bld |  |
+| `arpage` | Page | legendary | 1.2 | unit |  |
+| `arpyre` | Burning Page | legendary | 1.2 | unit |  |
 | `guardienne` | Nanny | champion | 3 | unit |  |
 | `gsdoctor` | Banker | champion | 3 | unit |  |
 | `gsmonster` | Vault | champion | 3 | unit |  |
@@ -283,7 +297,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `veil` | Invisible |
 | `wings` | Flying |
 
-## Artifacts (123, GEMS in code)
+## Artifacts (124, GEMS in code)
 
 | ID | Name | Rarity | Text | Looking Glass can triple it |
 |---|---|---|---|---|
@@ -355,6 +369,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `fullsteam` | Full Steam | rare | Each Steamworks machine in play makes all of them 8% faster, up to 40%. |  |
 | `fineprint` | Fine Print | rare | Demons cost 1 less Mana, but each one takes 3% of your weakest tower's health. Each kill gives 0.5% back. |  |
 | `witching` | Witching Hour | rare | After you play a spell, your Coven troops are 50% faster for 5 seconds. |  |
+| `cutdeck` | Cut the Deck | epic | Play an Arcana card in the other lane than your last one, and it pays back 1 Mana. |  |
 | `dragoncrown` | Dragon Crown | legendary | When an Elder Dragon dies, its power over the arena stays for the rest of the battle. |  |
 | `encore` | Encore | rare | Every 3rd spell you play is cast twice. |  |
 | `paper` | Paper Armor | rare | Your troops deal 30% more damage but have 20% less health. | yes |
