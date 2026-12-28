@@ -1,3 +1,13 @@
+# Change log: card redesign, step 4: Troll art and a new Puffball (28 December 2026, branch card-redesign)
+
+Drawings only. The engine is unchanged.
+
+- New art for the 10 Troll cards and the single Troll. `trl()` is the shared body for this family.
+- Puffball has a new design: a floating, jellyfish-like shroom with a sleepy face.
+- Brew is a broken clay jug. Its froth stays purple, to match Ken the Great's potion and his fight.
+
+---
+
 # Change log: card redesign, step 3: Shroom art (28 December 2026, branch card-redesign)
 
 Drawings only. The engine is unchanged.
