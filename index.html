@@ -4051,7 +4051,7 @@ let T_=statsOf();
 let seen=new Set; // every card, Commander (c:id) and Boss Card you ever had
 const STAYS=E.PERMS; // permanent enchantments: only Basic White Girl and Afraid remove them
 const holds=r=>r.stage=='draft'?[]:[...new Set([...r.cmds.filter(k=>E.CMDEVO[k]&&E.evolved(r,k)).map(k=>'w:'+k),...r.own.map(e=>real(e.id)),...r.own.filter(e=>e.evo&&E.EVOS[e.id]).map(e=>'v:'+real(e.id)),...E.ENCHANT.filter(k=>r.own.some(e=>e[k])).map(k=>'n:'+k),...STAYS.filter(k=>r.own.some(e=>e[k])).map(k=>'p:'+k),...(r.arts||[]).flatMap(a=>['a:'+a.k,...(a.as?['a:'+a.as]:[])]),...r.cmds.map(k=>'c:'+k),...(r.lords||[]),...(r.tried||[]),...['heroic','noble','regal','sorcery','combo'].filter(k=>r[k]).map(k=>'t:'+k)])];
-const jot=()=>{if(!ui.bk){ui.bk=1;for(const k in ui.fallen||{})seen.add('b:'+k)}seen.add('k:king').add('c:towerprincess');if(!run)return;const N=run.noted=run.noted||[];for(const k of holds(run))if(!N.includes(k)){N.push(k);seen.add(k)}};
+const jot=()=>{ui.gray??=1;if(!ui.bk){ui.bk=1;for(const k in ui.fallen||{})seen.add('b:'+k)}seen.add('k:king').add('c:towerprincess');if(!run)return;const N=run.noted=run.noted||[];for(const k of holds(run))if(!N.includes(k)){N.push(k);seen.add(k)}};
 const record_=()=>({seen:[...seen],run,best,bests,clears,cls,mode,points,sound,music,ui,bought,look,eco:1,stats:T_});
 const save=()=>{if(tut||bot||mp||ACC.frozen)return;jot();watchRun();try{localStorage.setItem(SLOT.k,JSON.stringify(record_()))}catch{}ACC.touch()};
 // ---------- Cosmetics: name, price in Prestige Points, a line about it ----------
@@ -4075,7 +4075,9 @@ const load=d=>{try{d=d?.run!==undefined?d:JSON.parse(localStorage.getItem(SLOT.k
  if(run)for(const e of run.own)if(e.stuck){if(e.gob)e.gob.locked=e.gob.inv=1;e.locked=e.inv=1} // Consistency cards from before they were Locked
  if(run){E.sync(run);if(run.chest?.rich&&!run.chest.rich.ids)run.chest.rich=null;if(!run.draft)E.tidy(run);if(run.lords?.length&&!run.lord&&!run.queue.some(q=>q.t=='throne'))run.lord=run.lords[0];for(const o of run.shop||[])if(o.p=='single')o.cost??=E.askFor(o.id)} // cards on the shelf before prices were random
  {const ok=every();if(d.seen?.includes('p:wings'))d.seen.push('n:wings'); // Flying used to be permanent
- seen=new Set((d.seen||[]).filter(k=>ok.includes(k)));if(!d.seen&&run&&run.stage!='draft')for(const k of [...(run.last||[]),...(run.gone||[])])if(E.POOL.includes(k))seen.add(k)}jot(); // older saves only know the run in progress
+ seen=new Set((d.seen||[]).filter(k=>ok.includes(k)));
+  // Up to v0.86 "Reveal All in Library" marked everything as found for good. Once per save, such a list goes back to what the records show. ui.gray keeps the old list.
+  const U_=d.ui??={};if(!U_.gray&&seen.size>=ok.length-5){U_.gray=[...seen];const S_=statsOf(d.stats),R_=run||{};seen=new Set([...Object.keys(S_.cards),...Object.keys(S_.items),...Object.keys(S_.cmd).map(k=>'c:'+k),...Object.keys(S_.foe),...Object.keys(U_.fallen||{}).map(k=>'b:'+k),...(R_.noted||[]),...(R_.last||[]),...(R_.gone||[])].filter(k=>ok.includes(k)))}if(!d.seen&&run&&run.stage!='draft')for(const k of [...(run.last||[]),...(run.gone||[])])if(E.POOL.includes(k))seen.add(k)}jot(); // older saves only know the run in progress
  points=d.points||0;best=d.best||0;bests={};for(const k in d.bests||{})bests[k.includes(':')?k:k+':apprentice']=d.bests[k];clears=d.clears||{};mode=E.MODES[d.mode]?d.mode:'apprentice';cls=E.CLASSES[d.cls]?d.cls:'squire';sound=d.sound!==false;T_=statsOf(d.stats);music=d.music??sound;ui=d.ui||{};BUS.v={...ui.vol};E.units(ui.lv);bought=d.bought||[];
  if(!d.eco)for(const k in E.CLASSES)if(priceOf(k)&&(d.cls==k||run?.cls==k||Object.keys(bests).some(b=>b.split(':')[0]==k)))bought.push('class.'+k); // whoever already played a class keeps it
  if(!hasClass(cls))cls='squire';for(const k in look)if(d.look?.[k]&&(WARES[k].items[d.look[k]]?.[1]===0||bought.includes(k+'.'+d.look[k])))look[k]=d.look[k];wearAll(true)};
@@ -4240,7 +4242,7 @@ addEventListener('keydown',e=>{if(!catching)return;if(!catching.x.isConnected){c
 const NET={url:'https://swqddtrgnvhjjuehucfh.supabase.co',key:'sb_publishable_HVFoKe3kvL4MPWFCxslU6Q_RAn8czWN'};
 // The game itself still reads and writes the save under KEY. An account only copies it up and down: everything about that is in here.
 const ACC=(()=>{
-const BUILD=88; // the same number as `game` in apps/version.json: raise both with every release
+const BUILD=89; // the same number as `game` in apps/version.json: raise both with every release
 const AK='witches-and-wizards-account',MAXN=15,GAP=60,MINN=3,NAME=/^[A-Za-z0-9 \u3005\u3041-\u3096\u309D\u309E\u30A1-\u30FA\u30FC-\u30FE\u3131-\u3163\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7A3]+$/,OURS=/^(admin|administrator|moderator|mod|support|staff|official|system|developer|owner|guest|yourname)[0-9]*$/;
 // user: {id,name,at,exp,rt = the login, rev and sum = the online save this device last matched, sent, out = must log in again}. wait: a sign-up that still needs its code
 const read=()=>{try{const a=JSON.parse(localStorage.getItem(AK));return{user:a?.user||null,wait:a?.wait||null}}catch{return{user:null,wait:null}}};
@@ -4380,7 +4382,7 @@ async function need(){if(looking)return false;if(navigator.onLine===false){cut()
 return{bar,site,SITE,need,cut,who,safe,touch,pass,register,login,leave:leave_,start:()=>{if(A.wait&&NET.url)code();else sync()},get name(){return A.user?.name},get frozen(){return frozen}}})();
 function title(gain=0){STAGE.quit();bars(false);demo();if(page=='stats')page='game';if(!ACC.pass())return;
  const tile=(id,k,n,d)=>`<button class="alt mt" id="${id}">${cvs(k,50,47)}<span><b>${n}</b><small>${d}</small></span></button>`;
- show(`<nav class="corner">${ACC.bar()}</nav><div class="logo"><div class="duo">${cvs('witch',190,180)}${cvs('wizard',190,180)}</div><h1>Witches and Wizards</h1><p class="beta">Version 1.1</p></div>
+ show(`<nav class="corner">${ACC.bar()}</nav><div class="logo"><div class="duo">${cvs('witch',190,180)}${cvs('wizard',190,180)}</div><h1>Witches and Wizards</h1><p class="beta">Version 1.11</p></div>
  <div class="menu"><div class="play">${run?`<button class="go" id="cont">Continue<small>${run.cls?E.CLASSES[run.cls].name+', ':''}${place(run.prestige,run.at)}</small></button><button class="alt" id="new">New Run</button>`:'<button class="go" id="new">Start a Run</button>'}<button class="alt" id="multi">${cvs('royalrecruits',58,55)}<span><b>Multiplayer</b><small>Play with friends or a random opponent</small></span></button></div>
  <div class="mts">${tile('cards','grimoire','Library','Cards and items')}${tile('stats','crown_','Stats',best?`Best: ${place(Math.floor(best/E.ROUNDS),best%E.ROUNDS)}`:'Your records')}<button class="alt mt" id="cos"><span class="ppc">${cvs('pp',50,47)}</span><span><b>Prestige Shop</b><small><i id="ppn">${points}</i> ${points==1?'point':'points'}</small></span></button></div>
  <div class="minis"><button id="how">${cvs('knight',28,27)}Tutorial</button><button id="bot">${cvs('minipekka',28,27)}Watch a Bot</button><button id="gaze">${EYE}Spectate</button><button class="gear_" id="set">${GEAR}Settings</button></div></div>`,
@@ -4489,8 +4491,8 @@ const ledger=k=>{if(k.startsWith('b:')){const id=k.slice(2);return{id,name:E.BOS
 // takes the color out of a drawing and darkens it, in place
 let pad;function dull(c){pad??=document.createElement('canvas');pad.width=c.width;pad.height=c.height;pad.getContext('2d').drawImage(c,0,0);const x=c.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='saturation';x.fillStyle='#808080';x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='destination-in';x.drawImage(pad,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='#2a273038';x.fillRect(0,0,c.width,c.height);x.restore()}
 // both big buttons ask twice, and the second time Yes and No trade places
-// Reveal Entire Library shows everything until you leave the Library. It never changes `seen`, which holds what you really unlocked.
-let revealed=false;const known=k=>revealed||seen.has(k),REVEAL='Reveal Entire Library';
+// Reveal Everything shows everything until you leave the Library. It never changes `seen`, which holds what you really unlocked.
+let revealed=false;const known=k=>revealed||seen.has(k),REVEAL='Reveal Everything';
 // ---------- Bosses & Lore ----------
 const GATE=k=>E.BOSS[k].tier=='gate',met=k=>known('b:'+k),nth=n=>n==1?'once':n==2?'twice':n+' times',num=n=>+n.toFixed(1);
 const slab_=(id,kind,name,t)=>line(id,kind,name,t,'','div').replace('"pick"','"pick fact"');
