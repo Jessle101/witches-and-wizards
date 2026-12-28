@@ -2,7 +2,7 @@
 > ## Branch `v1.30`: work in progress, not released
 > The live game is still Version 1.26 on `main`. **Never push or merge to `main` without the owners' yes:** it goes live at once, and every installed app updates.
 >
-> **This branch** is Version 1.30 (internal build 94), made from Version 1.26 (build 93). It has the whole source. What is new is at the top of [CHANGELOG.md](CHANGELOG.md).
+> **This branch** is Version 1.30 (internal build 95), made from Version 1.26 (build 93). It has the whole source. What is new is at the top of [CHANGELOG.md](CHANGELOG.md).
 >
 > ### Adding your own Version 1.30 work (for developers and their Claude)
 > 1. Make your own branch from `v1.30`, for example `v1.30-yourname`. Don't push to `v1.30` itself.

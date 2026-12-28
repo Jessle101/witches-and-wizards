@@ -138,9 +138,9 @@ Made from v1.30 (0d414f5). Text only. No stats, costs, counts, behavior or art c
 
 ---
 
-# Change log: v94, Version 1.30 (28 December 2026)
+# Change log: v95, Version 1.30 (28 December 2026)
 
-Made from v93 (Version 1.26). Old saves and runs keep working. **The doubled Mystic odds on Novice and Apprentice from Version 1.26 are included** and did not change again.
+Made from v93 (Version 1.26). The build number is 95, because Version 1.27 is 94. Version 1.27 (the Magistra and the random starting decks) is already live and is included here. Old saves and runs keep working. **The doubled Mystic odds on Novice and Apprentice from Version 1.26 are included** and did not change again.
 
 ## Three new multiplayer modes, in Competitive and in Casual lobbies
 Everyone plays a run of their own at the same time. Your own solo run waits and comes back untouched. A match never changes it and pays no Prestige Points.
