@@ -1,3 +1,14 @@
+# Change log: card redesign, step 3: Shroom art (28 December 2026, branch card-redesign)
+
+Drawings only. The engine is unchanged.
+
+- New art for the 12 Shroom cards and their 2 pieces. Bombs are now puffballs, for Puffer, Toadstool, Puffball and everything else that drops one.
+- Fairy Ring glows mint. The Bone Warden and Madam Hollow now have Sporelings, because they share that drawing.
+- Gold Pot: the hand is gone, and there is more gold.
+- `shr()` is the shared body for this family.
+
+---
+
 # Change log: card redesign, step 2: Leprechaun art (28 December 2026, branch card-redesign)
 
 Drawings only. The engine is unchanged.
