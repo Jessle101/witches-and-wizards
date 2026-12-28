@@ -101,10 +101,10 @@ The Library picks up new artifacts, grimoires, runes and cards by itself, as `??
 | Players see | Code | Watch out |
 |---|---|---|
 | Mana | `nectar` | From an old garden theme. Never show "nectar" |
-| King Tower | `keep`, `KEEP`, `hp.k` | |
+| Main Castle | `keep`, `KEEP`, `hp.k` | |
 | Side towers | `SIDE`, `hp.l`, `hp.r` | |
 | Commander (on the side towers) | `CMD`, `run.cmd`, `run.cmds`; `c:` in the Library | |
-| Castle Commander | the King Tower's Commander | Formerly "King Tower Commander". Use only "Castle Commander" |
+| Castle Commander | the Main Castle's Commander | Formerly "King Tower Commander". Use only "Castle Commander" |
 | Boss Card | `lord`, `run.lord`, `run.lords`; `lord2` with Twin Thrones | Not the boss itself |
 | Artifact | `GEMS`, `run.arts`, `gem`. Pack items use `artifact` | `ARTS` = all artifacts **plus** relics |
 | Relic | `RELICS`, shelf item `relic` | Lasts the whole run, takes no artifact slot |

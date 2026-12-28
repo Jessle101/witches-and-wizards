@@ -16,7 +16,7 @@ def rest(r,name):
 FAST=_s[_s.index('FAST="')+6:].split('"\n')[0]
 BOT="""window.__lose=0;window.__seen={};setInterval(()=>{const M=__t.MP,scr=document.getElementById('scr'),R=M.R,B=__t.B;if(!R)return;const q=document.querySelector('#ask .go');if(q&&!/Leave/.test(q.textContent))return q.click();
  if(M.on){if(!M.watching&&!B?.over)for(let i=0;i<4;i++)if(Math.random()<.5&&M.play(B,0,Math.random()*4|0,40+Math.random()*280,[350,420,120][Math.random()*3|0]))break;return}
- if(__t.live){if(B&&!B.over&&B.t>.4){const L=window.__lose>0;if(L)window.__lose--;B.over={win:!L,how:L?'Your King Tower fell':'You broke their King Tower'};B.t=60}return}
+ if(__t.live){if(B&&!B.over&&B.t>.4){const L=window.__lose>0;if(L)window.__lose--;B.over={win:!L,how:L?'Your Main Castle fell':'You broke their Main Castle'};B.t=60}return}
  if(R.phase!='build'||/waiting|bench/.test(scr.className))return;const h=scr.querySelector('h2')?.textContent;if(h)__seen[h]=1;
  const v=s=>[...scr.querySelectorAll(s)].filter(x=>!x.disabled&&(x.offsetParent||x.offsetWidth)&&!/bk|quit/.test(x.id)),any=L=>L[Math.random()*L.length|0];
  const g=v('.go'),o=v('button:not(.go)');if(g.length&&Math.random()<.6)return any(g).click();if(o.length&&Math.random()<.8)return any(o).click();scr.click();v('canvas').slice(0,2).forEach(c=>c.click())},70)"""

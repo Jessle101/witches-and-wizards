@@ -270,9 +270,10 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `hero` | Heroic |
 | `cursed` | Cursed |
 | `opener` | Opener |
+| `veil` | Invisible |
 | `wings` | Flying |
 
-## Artifacts (108, GEMS in code)
+## Artifacts (122, GEMS in code)
 
 | ID | Name | Rarity | Text | Looking Glass can triple it |
 |---|---|---|---|---|
@@ -326,11 +327,25 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `laststand` | Last Stand | rare | Losing a side tower gives you 4 Mana, and your other towers attack 30% faster. | yes |
 | `finale` | Grand Finale | rare | After 2:00, your troops gain +4. | yes |
 | `insurance` | Insurance | common | When a troop that costs 5 Mana or more dies, 10% chance to get 2 Mana back. | yes |
-| `alarm` | Alarm Bell | common | Your King Tower starts every battle awake. |  |
+| `alarm` | Alarm Bell | common | Your Main Castle starts every battle awake. |  |
 | `tripwire` | Tripwire | common | Every 30 seconds, the next enemy on a bridge is stunned for 2 seconds. | yes |
 | `scrap` | Scrap Yard | common | Your buildings give back 1 Mana when their time runs out. | yes |
 | `chain` | Chain Reaction | rare | Beat 5 enemies within half a second to gain 1 Mana. | yes |
 | `vane` | Weathervane | rare | Each battle marks one lane. Beat 12 Mana worth of enemies there, and your troops in that lane are 20% faster until the end. | yes |
+| `jackpot` | Jackpot | rare | Every 7th Leprechaun hit does triple damage. The 7th jackpot of a battle pays 7 coins. |  |
+| `compost` | Compost | rare | When 2 Shrooms die near each other within 3 seconds, a Sporeling grows. |  |
+| `trollblood` | Troll Blood | rare | The more hurt a Troll is, the faster it is, up to 50%. Each kill heals it by 10%. |  |
+| `stonedrop` | Stone Drop | rare | Gargoyles land like boulders. They deal their damage to ground enemies and stun them for half a second. |  |
+| `shieldwall` | Shield Wall | rare | Armour troops take 15% less damage for each other one near them, up to 60%. |  |
+| `oldgrowth` | Old Growth | rare | Trees gain 2% health and damage every second, up to 60%. |  |
+| `throttle` | Full Throttle | rare | Riders speed up as they travel. After 10 tiles they are 50% faster and their next hit does double damage. |  |
+| `mixology` | Mixology | rare | When 2 different Flasks burst together, they mix into something new. There are 6 mixes. |  |
+| `weather` | Wild Weather | rare | Every 4th hit from a Sky Beast sets off its element: wind, lightning, stone, fire or rain. |  |
+| `trample` | Trample | rare | Great Beasts crush ground troops they touch, for 5% of their own full health every second. |  |
+| `fullsteam` | Full Steam | rare | Each Steamworks machine in play makes all of them 8% faster, up to 40%. |  |
+| `fineprint` | Fine Print | rare | Demons cost 1 less Mana, but each one takes 3% of your weakest tower's health. Each kill gives 0.5% back. |  |
+| `witching` | Witching Hour | rare | After you play a spell, your Coven troops are 50% faster for 5 seconds. |  |
+| `encore` | Encore | rare | Every 3rd spell you play is cast twice. |  |
 | `paper` | Paper Armor | rare | Your troops deal 30% more damage but have 20% less health. | yes |
 | `bloodmoney` | Blood Money | epic | 20 coins after every win, but your towers lose 5% of their health. | yes |
 | `blindfold` | Blindfold | epic | Every chest holds a bonus item, but you cannot see enemy decks before a fight. |  |
@@ -376,13 +391,13 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `maw` | Toothed Purse | boss | Every 28 seconds it opens. Out come 2 Mana, or 3 Snappers that fight for you. | yes |
 | `warrant` | Death Warrant | boss | The 2 strongest cards in your opponent's deck are locked for the whole battle. | yes |
 | `guillotine` | The Little Guillotine | boss | Every 22 seconds a blade falls where most of their troops are. It takes 40% of their health, and finishes off anything under 30%. Bosses lose 12%. | yes |
-| `severed` | Severed Head | boss | A Hydra Head grows in front of your King Tower. Cut it down, and 2 grow back 18 seconds later. | yes |
+| `severed` | Severed Head | boss | A Hydra Head grows in front of your Main Castle. Cut it down, and 2 grow back 18 seconds later. | yes |
 | `bell` | Drowned Bell | boss | Every 22 seconds the river floods for 6 seconds. Enemy troops on foot in the water are slowed and drown. | yes |
 | `crossbar` | The Crossbar | boss | Every 55 seconds, the enemy troop closest to your towers changes sides for good. Bosses cannot be turned. | yes |
 | `knots` | Knotted Strings | boss | Every card your opponent plays has a 50% chance to land in the wrong lane. | yes |
 | `candle` | Snuffed Candle | boss | Enemies cannot see your troops for the first 1.5 seconds after they land. | yes |
 | `rollcall` | Roll Call | boss | Every 45 seconds, the 2 strongest troops you lost since the last call come back as shades, with 30% of their health. | yes |
-| `whistle` | Drill Whistle | boss | Every time you defeat a Leprechaun troop, a Leprechaun runs out from behind your King Tower, on the left and then on the right. | yes |
+| `whistle` | Drill Whistle | boss | Every time you defeat a Leprechaun troop, a Leprechaun runs out from behind your Main Castle, on the left and then on the right. | yes |
 | `portrait` | Family Portrait | boss | Every 60 seconds, a Runewood joins you at a bridge with 2 Whelps behind her, at the left bridge and then at the right. | yes |
 
 ## Relics
@@ -443,6 +458,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `hero` | Heroic | Choose 1 of 4 cards to become Heroic. It is a champion card as well as its own rarity, so it counts toward the champion cards your deck can hold. |
 | `cursed` | Cursed | Choose 1 of 4 cards to become Cursed. It gains +10, but each time you play it your weakest tower loses 2% of its full health. It can never destroy the tower. |
 | `opener` | Opener | Choose 1 of 4 cards to become Opener. It is always in your starting hand, and its first play of each battle costs 1 less Mana. |
+| `veil` | Invisible | Choose 1 of 4 cards to become Invisible. Enemies cannot target it until it attacks. Area damage can still hit it. |
 | `spectrum` | Spectrum | For each rarity you own, a random card of that rarity gains a random enchantment. |
 | `purge` | Peasant Purge | Bans every common card you own. All of your other cards gain +4. |
 | `whitegirl` | Basic White Girl | Removes all enchantments from a card including permanent enchantments. Then sets coins to 0. Now you're basic and broke, a true basic white girl. |

@@ -812,7 +812,7 @@ const BOSS={
   goons:[[['first',1]],[['second',1]],[['royalghost',2]]],tip:'Watch for both tricks at once. Keep a troop in each lane so you can see what is coming.'},
  // A final boss like the others. His Commander never changes and is always Unbound. He drafts 4 of your cards as Leprechauns, and his arena rages. even: his Mana fills exactly as fast as the player's, on every difficulty.
  kengreat:{n:'Ken the Great',tier:'final',ease:1,even:1,crew:'Family Visit',cmd:'ken',escort:1,
-  mark:['Leprechaun Gift','Each time he defeats a Leprechaun from your 2 Mana Leprechauns card, a Leprechaun of his own walks out behind his King Tower, left and then right in turn. Leprechauns from other cards, and Slingers, do not count.'],
+  mark:['Leprechaun Gift','Each time he defeats a Leprechaun from your 2 Mana Leprechauns card, a Leprechaun of his own walks out behind his Main Castle, left and then right in turn. Leprechauns from other cards, and Slingers, do not count.'],
   hand:'Leprechaun Draft',rule:()=>'Before the fight, 4 of your cards turn into plain Leprechauns that cost 2 Mana. They are Locked and Indestructible, so you cannot swap them out. Once the fight is over, every card turns back exactly as it was.',
   fixed:()=>`His Commander is always Ken, and always Unbound. ${CMDEVO.ken.d}`,field:'Raging Arena',arena:()=>'The whole arena is soaked in Brew. His troops, buildings and towers move and attack 30% faster. It does not touch yours, and it deals no damage.',
   goons:[[['runegiant',1],['berserker',3]]],tip:'Splash the Whelps behind each Runewood first. On her own she is slow.'}};
@@ -947,7 +947,7 @@ function stat(e,mul=1){const c={...C[e.id]},q=Math.max(.25,1+pct(e)/100),p=mul*q
  if(c.k=='spell')for(const k of ['slow','freeze','hides','ground','hold'])if(c[k])c[k]*=q;
  c.leechF=c.feast||0;if((e.wings||e.fledge)&&c.k=='unit'&&!c.fly)c.fly=c.wing=1; // wings: a card that never flew before now does
  if(e.evo&&EVOS[e.id]){c.evo=1;EVOS[e.id].f(c,p)}
- if(e.glass&&!e.frail&&suits(e.id,'glass')){if(c.squad)c.glass=1;else glaze(c)}for(const k of BRANDS)if(e[k])c[k]=e[k];
+ if(e.glass&&!e.frail&&suits(e.id,'glass')){if(c.squad)c.glass=1;else glaze(c)}if(e.veil&&suits(e.id,'veil')){c.veil=1;c.hide=VEIL}for(const k of BRANDS)if(e[k])c[k]=e[k];
  if(e.might)mighty(c,1+e.might/100);if(e.wide&&c.rad)c.rad*=Math.sqrt(1+e.wide/100); // Trophy Rack and Wide Brim Hat, on spells
  return c}
 // ---------- Unbound forms: every card has its own. ----------
@@ -1192,7 +1192,8 @@ const EXTRA={
  wild:['Wild','It is a common, rare, epic and legendary card, all at once.'],
  hero:['Heroic','It is a champion card as well as its own rarity, so it counts toward the champion cards your deck can hold.'],
  cursed:['Cursed',`It gains +${CURSE.up/5}, but each time you play it your weakest tower loses ${CURSE.cost*100}% of its full health. It can never destroy the tower.`],
- opener:['Opener','It is always in your starting hand, and its first play of each battle costs 1 less Mana.']};
+ opener:['Opener','It is always in your starting hand, and its first play of each battle costs 1 less Mana.'],
+ veil:['Invisible','Enemies cannot target it until it attacks. Area damage can still hit it.']};
 const GRIMS={
  evolve:['Unbind','Choose 1 of 4 cards. It becomes Unbound for good and gains an ability of its own.'],
  frank:['Frankenstein','2 random cards become Unbound for good, but another random card is banned.'],
@@ -1235,6 +1236,35 @@ const ARTS={
  small:['Small Binder','Your collection holds 8 more cards.'],
  medium:['Medium Binder','Your collection holds 16 more cards.'],
  large:['Large Binder','Your collection has no limit.']};
+// ---------- Families ----------
+// Which cards belong together. A family does nothing by itself: its playstyle lives in one artifact, and CLAN says which.
+const FAMILY={
+ Leprechauns:'goblins speargoblins goblingang dartgoblin suspiciousbush bushgoblin goblincage goblinbrawler goblindemolisher goblinhut goblincurse goblinbarrel goblindrill goblingiant goblinmachine goblinstein gsdoctor gsmonster',
+ Shrooms:'skeletons skeleton skeletonarmy tombstone skeletonbarrel bomber bombtower giantskeleton guards wallbreakers balloon graveyard skeletonking',
+ Trolls:'barbarians barbarian elitebarbarians barbarianhut battleram barbarianbarrel berserker lumberjack rage bowler barbarianking',
+ Gargoyles:'minions minionhorde bats megaminion miniongiant',
+ Armour:'knight royalrecruits recruit royaldelivery royalghost prince darkprince princess valkyrie battlehealer axeman megaknight goldenknight littleprince guardienne',
+ Trees:'giant royalgiant runegiant electrogiant',
+ Riders:'hogrider ramrider royalhogs cannoncart flyingmachine',
+ Flasks:'firespirit icespirit electrospirit healspirit',
+ 'Sky Beasts':'babydragon electrodragon infernodragon phoenix phoenixegg phoenixreborn spiritempress spiritempressfly',
+ 'Great Beasts':'golem golemite icegolem elixirgolem elixirgolemite elixirblob lavahound lavapup',
+ Steamworks:'pekka minipekka sparky zappies tesla cannon mortar xbow infernotower furnace goldmine elixircollector',
+ Demons:'bandit bossbandit miner mightyminer fisherman monk ronin skeledragons',
+ Coven:'wizard icewizard electrowizard witch nightwitch motherwitch cursedhog archers firecracker musketeer threemusketeers hunter magicarcher rascals rascalboy rascalgirl archerqueen',
+ Spells:'arrows fireball poison earthquake giantsnowball zap rocket clone tornado vines freeze void lightning thelog mirror darkmirror'};
+const FAM={};for(const f in FAMILY)for(const id of FAMILY[f].split(' '))FAM[id]=f;
+const famOf=id=>FAM[C[id]?.twin||id]||'';
+const CLAN={jackpot:'Leprechauns',compost:'Shrooms',trollblood:'Trolls',stonedrop:'Gargoyles',shieldwall:'Armour',oldgrowth:'Trees',throttle:'Riders',mixology:'Flasks',weather:'Sky Beasts',trample:'Great Beasts',fullsteam:'Steamworks',fineprint:'Demons',witching:'Coven',encore:'Spells'};
+const CLANOF=Object.fromEntries(Object.entries(CLAN).map(([k,f])=>[f,k]));
+// Every number of the family artifacts. secs = seconds, near = units (20 is a tile), shares are of 1.
+const KIT_={jackpot:{every:7,times:3,pays:7},compost:{near:40,secs:3},trollblood:{fury:.5,heal:.1},stonedrop:{share:1,r:28,stun:.5},shieldwall:{each:.15,most:4,near:40},oldgrowth:{each:.02,most:30},throttle:{road:200,speed:.5,hit:1},
+ mixology:{near:60,secs:4},weather:{every:4},trample:{share:.05},fullsteam:{each:.08,most:5},fineprint:{pay:.03,back:.005},witching:{fast:.5,secs:5},encore:{every:3}};
+const CLANMIN=2; // cards of a family you need before the shop offers its artifact
+const inClan=(k,id)=>k=='encore'?C[id].k=='spell':famOf(id)==CLAN[k]; // Encore counts every spell, whatever its family
+const clanSize=(run,k)=>usable(run).filter(e=>inClan(k,e.id)).length;
+const clanNow=(k,D)=>{const L=[...new Set(D.filter(e=>inClan(k,e.id)).map(e=>C[e.id].name))];return L.length?`In your deck: ${L.join(', ')}.`:`No ${CLAN[k]=='Armour'?'Armour cards':CLAN[k]} in your deck right now.`};
+
 // ---------- Artifacts ----------
 // You own up to 5 at once and can sell them again. Relics (further down) are for the whole run and take no slot.
 // rarity, name, what it does, and 1 if Looking Glass can triple it. pow() below says how strong an artifact is right now: 0 when you do not have it, usually 1, or 3 when tripled.
@@ -1298,11 +1328,26 @@ const GEMS={
  laststand:['rare','Last Stand','Losing a side tower gives you 4 Mana, and your other towers attack 30% faster.',1],
  finale:['rare','Grand Finale','After 2:00, your troops gain +4.',1],
  insurance:['common','Insurance','When a troop that costs 5 Mana or more dies, 10% chance to get 2 Mana back.',1],
- alarm:['common','Alarm Bell','Your King Tower starts every battle awake.'],
+ alarm:['common','Alarm Bell','Your Main Castle starts every battle awake.'],
  tripwire:['common','Tripwire','Every 30 seconds, the next enemy on a bridge is stunned for 2 seconds.',1],
  scrap:['common','Scrap Yard','Your buildings give back 1 Mana when their time runs out.',1],
  chain:['rare','Chain Reaction','Beat 5 enemies within half a second to gain 1 Mana.',1],
  vane:['rare','Weathervane','Each battle marks one lane. Beat 12 Mana worth of enemies there, and your troops in that lane are 20% faster until the end.',1],
+ // families: one artifact each, and each one is a different way to play
+ jackpot:['rare','Jackpot',`Every ${KIT_.jackpot.every}th Leprechaun hit does triple damage. The 7th jackpot of a battle pays ${KIT_.jackpot.pays} coins.`],
+ compost:['rare','Compost',`When 2 Shrooms die near each other within ${KIT_.compost.secs} seconds, a Sporeling grows.`],
+ trollblood:['rare','Troll Blood',`The more hurt a Troll is, the faster it is, up to ${KIT_.trollblood.fury*100}%. Each kill heals it by ${KIT_.trollblood.heal*100}%.`],
+ stonedrop:['rare','Stone Drop',`Gargoyles land like boulders. They deal their damage to ground enemies and stun them for half a second.`],
+ shieldwall:['rare','Shield Wall',`Armour troops take ${KIT_.shieldwall.each*100}% less damage for each other one near them, up to ${KIT_.shieldwall.each*KIT_.shieldwall.most*100}%.`],
+ oldgrowth:['rare','Old Growth',`Trees gain ${KIT_.oldgrowth.each*100}% health and damage every second, up to ${KIT_.oldgrowth.each*KIT_.oldgrowth.most*100}%.`],
+ throttle:['rare','Full Throttle',`Riders speed up as they travel. After ${KIT_.throttle.road/20} tiles they are ${KIT_.throttle.speed*100}% faster and their next hit does double damage.`],
+ mixology:['rare','Mixology',`When 2 different Flasks burst together, they mix into something new. There are 6 mixes.`],
+ weather:['rare','Wild Weather',`Every ${KIT_.weather.every}th hit from a Sky Beast sets off its element: wind, lightning, stone, fire or rain.`],
+ trample:['rare','Trample',`Great Beasts crush ground troops they touch, for ${KIT_.trample.share*100}% of their own full health every second.`],
+ fullsteam:['rare','Full Steam',`Each Steamworks machine in play makes all of them ${KIT_.fullsteam.each*100}% faster, up to ${KIT_.fullsteam.each*KIT_.fullsteam.most*100}%.`],
+ fineprint:['rare','Fine Print',`Demons cost 1 less Mana, but each one takes ${KIT_.fineprint.pay*100}% of your weakest tower's health. Each kill gives ${KIT_.fineprint.back*100}% back.`],
+ witching:['rare','Witching Hour',`After you play a spell, your Coven troops are ${KIT_.witching.fast*100}% faster for ${KIT_.witching.secs} seconds.`],
+ encore:['rare','Encore',`Every ${KIT_.encore.every}rd spell you play is cast twice.`],
  // risky deals
  paper:['rare','Paper Armor','Your troops deal 30% more damage but have 20% less health.',1],
  bloodmoney:['epic','Blood Money','20 coins after every win, but your towers lose 5% of their health.',1],
@@ -1355,13 +1400,13 @@ const GEMS={
  maw:['boss','Toothed Purse',`Every ${SIGS.maw[0]} seconds it opens. Out come 2 Mana, or 3 Snappers that fight for you.`,1],
  warrant:['boss','Death Warrant',`The ${SIGS.struck} strongest cards in your opponent's deck are locked for the whole battle.`,1],
  guillotine:['boss','The Little Guillotine',`Every ${SIGS.guillotine[0]} seconds a blade falls where most of their troops are. It takes ${SIGS.cut*100}% of their health, and finishes off anything under 30%. Bosses lose 12%.`,1],
- severed:['boss','Severed Head',`A Hydra Head grows in front of your King Tower. Cut it down, and ${SIGS.heads} grow back ${SIGS.head[0]} seconds later.`,1],
+ severed:['boss','Severed Head',`A Hydra Head grows in front of your Main Castle. Cut it down, and ${SIGS.heads} grow back ${SIGS.head[0]} seconds later.`,1],
  bell:['boss','Drowned Bell',`Every ${SIGS.bell[0]} seconds the river floods for 6 seconds. Enemy troops on foot in the water are slowed and drown.`,1],
  crossbar:['boss','The Crossbar',`Every ${SIGS.crossbar[0]} seconds, the enemy troop closest to your towers changes sides for good. Bosses cannot be turned.`,1],
  knots:['boss','Knotted Strings',`Every card your opponent plays has a ${SIGS.knots}% chance to land in the wrong lane.`,1],
  candle:['boss','Snuffed Candle',`Enemies cannot see your troops for the first ${SIGS.unseen} seconds after they land.`,1],
  rollcall:['boss','Roll Call',`Every ${SIGS.rollcall[0]} seconds, the ${SIGS.names} strongest troops you lost since the last call come back as shades, with ${SIGS.shade*100}% of their health.`,1],
- whistle:['boss','Drill Whistle',`Every time you defeat a Leprechaun troop, a Leprechaun runs out from behind your King Tower, on the left and then on the right.`,1],
+ whistle:['boss','Drill Whistle',`Every time you defeat a Leprechaun troop, a Leprechaun runs out from behind your Main Castle, on the left and then on the right.`,1],
  portrait:['boss','Family Portrait',`Every ${SIGS.portrait[0]} seconds, a Runewood joins you at a bridge with ${SIGS.kids} Whelps behind her, at the left bridge and then at the right.`,1]};
 // whose they are, and the chance in percent that a beaten boss leaves one
 const SIG={spade:'bonewarden',nails:'bonewarden',tongue:'mimic',maw:'mimic',warrant:'executioner',guillotine:'executioner',severed:'hydra',bell:'hydra',crossbar:'puppetking',knots:'puppetking',candle:'shades',rollcall:'shades',whistle:'kengreat',portrait:'kengreat'},DROP=50;
@@ -1372,7 +1417,7 @@ const seat=run=>{let a;while(seated_(run)<seatsOf(run)&&(a=run.arts.find(a=>SIG[
 for(const k in GEMS)ARTS[k]=[GEMS[k][1],GEMS[k][2]];
 // an orb never turns into these: they need time, take something away, or would do nothing in one round
 const STUCKART=new Set(['underdog']),glued=a=>STUCKART.has(a.k)||!!a.fix; // artifacts that never leave. `fix`: this one came Locked with the class
-const TOOWILD=new Set(['underdog','flightschool',...Object.keys(ORBS),'lookglass','egg','melting','chance','smoke','streak','demon','bookworm','depths','smart','headstart','greedy','altar','twinthrones','kingsfeast']);
+const TOOWILD=new Set(['underdog','flightschool',...Object.keys(ORBS),'lookglass','egg','melting','chance','smoke','streak','demon','bookworm','depths','smart','headstart','greedy','altar','twinthrones','kingsfeast',...Object.keys(CLAN)]);
 const FLAGS=['headstart','greedy','smart','appeal','pump','counter','binder','favor','sugar']; // these also have a switch of their own on the run
 const gemOf=(run,k)=>run?.arts?.find(a=>a.k==k||a.as==k),trips=a=>!!GEMS[a.as||a.k]?.[3];
 const pow=(run,k)=>{const a=gemOf(run,k);return!a?0:GEMS[k][3]&&run.arts.some(g=>g.k=='lookglass'&&g.on==a.k)?3:1};
@@ -1421,7 +1466,7 @@ function outfit(run,masked=false){const dress=e=>masked&&C[e.id].morph?{...e,for
  if(P('pendant'))for(const e of L)e.forms?.forEach(f=>{if(C[f.id].boss)f.price=DARK.pendant});
  if(feasting(run))for(const e of L){seated(e);e.forms?.forEach(seated)}
  const tag=e=>{const c=C[e.id],k=key(e);if(c.mirror||c.grand)return;if(F.twinfates){const i=F.twinfates.indexOf(k);if(i>=0&&was[F.twinfates[1-i]]!=null)e.price=was[F.twinfates[1-i]]}
-  let s=0;if(F.tug?.[0]==k)s-=P('tug');if(F.tug?.[1]==k)s+=P('tug');if(old(e)>=6)s-=P('heavycrown');if(s)e.shift=s};for(const e of L){tag(e);e.forms?.forEach(tag)}
+  let s=0;if(F.tug?.[0]==k)s-=P('tug');if(F.tug?.[1]==k)s+=P('tug');if(old(e)>=6)s-=P('heavycrown');if(inClan('fineprint',e.id))s-=P('fineprint');if(s)e.shift=s};for(const e of L){tag(e);e.forms?.forEach(tag)}
  if(P('flightschool'))for(const e of L){e.fledge=1;e.forms?.forEach(f=>f.fledge=1)}
  const wq=wingOf(run);if(wq)for(const e of L)if(isRar(run,e,wq)){e.fledge=1;e.forms?.forEach(f=>f.fledge=1)}
  const cost=e=>stat(e).cost,is=(e,q)=>isRar(run,e,q),of=q=>L.filter(e=>is(e,q)).length,spell=e=>spellish(e.id,e.of),fly=e=>!!C[e.id].fly||troop(e)&&!!(e.wings||e.fledge),sum=(n,f)=>L.filter(f).length;
@@ -1441,13 +1486,14 @@ const manaUp=run=>(run.eff||0)+(pow(run,'featherweight')&&average(outfit(run))<=
 // what the battle itself needs to know
 const gearOf=run=>{const dog=run.arts.some(a=>a.k=='underdog'),P=k=>dog&&['paper','trophy','finale'].includes(k)?0:pow(run,k),boss=isBoss(run.at);return{luck:run.luck||1,whet:.12*P('whetstone'),reach:10*P('quiver'),tail:.15*P('tailwind'),stay:.4*P('trowel'),oak:P('oak'),paper:P('paper'),might:.01*P('trophy')*(run.stats?.towers||0),finale:.2*P('finale'),
  echo:P('echo'),wind:P('secondwind'),last:P('laststand'),insure:10*P('insurance'),alarm:P('alarm'),trip:P('tripwire'),aerie:wingOf(run)=='boss'?1:0,scrap:P('scrap'),chain:P('chain'),vane:P('vane'),late:boss?45*P('shackle'):0,goons:P('goonoff'),
+ ...Object.fromEntries(Object.keys(CLAN).map(k=>[k,P(k)])),
  ...Object.fromEntries(Object.keys(SIG).map(k=>[k,k=='warrant'?0:P(k)])),kin:Object.keys(SIG).some(P)?Math.max(1,1+outfit(run).reduce((a,e)=>a+pct(e),0)/Math.max(1,run.deck.length)/100):0}};
 // how an artifact is doing at the moment, in a few words
 function gemNow(run,a){const k=a.as||a.k,P=pow(run,k)||1,F=fates(run),D=outfit(run),n=q=>D.filter(q).length,nm=id=>C[id].name,pc=v=>`Now +${amt(v)}.`,list=q=>{const L=D.filter(q);return L.length?`Now: ${L.map(e=>nm(e.id)).join(', ')}.`:'No card in your deck counts right now.'},spells=n(e=>spellish(e.id,e.of)),hit=k=>D.filter(e=>e.gains?.some(g=>g[0]==k)),is=(e,q)=>isRar(run,e,q),on=k=>hit(k).length?'Active.':'Not active.';
  const T={wings:()=>{const q=wingOf(run);if(!q)return'You have no troops it can lift.';if(q=='boss')return`Next battle: your Boss Card flies, ${run.lord?nm(run.lord):'if you have one assigned'}.`;const L=D.filter(e=>troop(e)&&is(e,q));return`Next battle: your ${q} troops fly${L.length?`, ${L.map(e=>nm(e.id)).join(', ')}`:', but none are in your deck'}.`},kingsfeast:()=>{if(!run.lord)return'Not active: no Boss Card is assigned to your Castle Commander.';const b=D.filter(e=>e.hungry&&e.fed).sort((x,y)=>y.fed-x.fed)[0];return b?`Active, thanks to ${nm(run.lord)}. Best fed: ${nm(b.id)}, +${amt(whole(b.fed))}.`:`Active, thanks to ${nm(run.lord)}. Nothing eaten yet.`},pendant:()=>run.deck.some(k=>C[k].dark||C[k].morph)?'Active.':'Neither Dark Echo nor Shapeshifter is in your deck.',middleclass:()=>{const v=n(e=>is(e,'rare'));return`Rare cards in your deck: ${v}. ${v>=4?'Active.':'Not active.'}`},purplereign:()=>pc(10*P*n(e=>is(e,'epic'))),livinglegend:()=>{const L=D.filter(e=>is(e,'legendary'));return L.length==1?`Now: ${nm(L[0].id)}.`:`Not active: your deck has ${L.length||'no'} legendary cards.`},kingsguard:()=>on('kingsguard'),humble:()=>on('humble'),split:()=>`Now: ${hit('split').length} of the ${D.length} cards in your deck.`,stamps:()=>`Right now it would pay ${stampPay(run)} coins.`,cmdtower:()=>`Now: ${CMD[run.cmd].name}. ${CMDEVO[run.cmd].n}: ${CMDEVO[run.cmd].d}`,ruleof3:()=>list(e=>stat(e).cost==3),featherweight:()=>{const v=average(D);return`Your average is ${v.toFixed(1)}. ${v<=3?'Active.':'Not active.'}`},heavycrown:()=>list(e=>e.shift<0),peasant:()=>pc(5*P*n(e=>is(e,'common'))),fullcourt:()=>{const m=WHEEL.filter(q=>!D.some(e=>is(e,q)));return hit('fullcourt').length?'Active.':`Not active. Missing: ${m.join(', ')}.`},silence:()=>spells?`Not active: ${spells} ${spells>1?'spells':'spell'} in your deck.`:'Active.',spellslinger:()=>pc(10*P*spells),flock:()=>pc(5*P*n(e=>C[e.id].fly)),lonewolf:()=>{const w=D.filter(e=>WINS.has(e.id));return w.length==1?`Now: ${nm(w[0].id)}.`:`Not active: your deck has ${w.length||'no'} win conditions.`},
   shelf:()=>pc(5*P*spare(run)),hoarder:()=>pc(5*P*usable(run).length),bare:()=>`Now: ${hit('bare').length} of the ${D.length} cards in your deck.`,overdressed:()=>`Now: ${hit('overdressed').length} of the ${D.length} cards in your deck.`,trophy:()=>`Now +${P*run.stats.towers}% damage.`,bookworm:()=>pc(5*P*(a.n||0)),streak:()=>pc(5*P*(a.n||0)),blackbook:()=>pc(5*P*run.own.filter(e=>e.ban).length),slayer:()=>`Now +${amt(10*P*(run.slain||0))} in boss rounds.`,demon:()=>`Now ${2*P*(a.n||0)}% faster.`,melting:()=>pc(5*P*Math.ceil(a.n/5)),egg:()=>`Hatches in ${a.n} ${a.n>1?'rounds':'round'}.`,bones:()=>pc(5*P*Math.floor(run.stats.kills/100))+` ${run.stats.kills} beaten so far.`,
   flightschool:()=>`Your troops that can fly: ${usable(run).filter(e=>C[e.id].k=='unit').length}.`,depths:()=>`${a.n||0} of ${DEEP} cards exiled toward the next one.`,gravetax:()=>`${a.n||0} of 25 toward the next coin.`,vault:()=>`Right now it would pay ${interest(run)} coins. The most is ${INTEREST.most*(1+P)}.`,seesaw:()=>F.seesaw?`Next battle: ${nm(F.seesaw[0])} +${amt(25*P)}, ${nm(F.seesaw[1])} -${amt(15*P)}.`:'',tug:()=>F.tug?`Next battle: ${nm(F.tug[0])} costs ${P} less, ${nm(F.tug[1])} costs ${P} more.`:'',twinfates:()=>F.twinfates?`Next battle: ${nm(F.twinfates[0])} and ${nm(F.twinfates[1])} swap costs.`:'No two cards with different costs.',feast:()=>{const H=hit('feast'),q=v=>H.find(e=>e.gains.some(g=>g[0]=='feast'&&g[1]*v>0));return H.length>1?`Next battle: ${nm(q(1).id)} +${amt(30*P)}, ${nm(q(-1).id)} -${amt(15*P)}.`:''},counter:()=>`Now ${counterOf(run)}% faster.`,lookglass:()=>a.on?`Tripling ${ARTS[a.on][0]}.`:'You have no artifact it can triple yet.',smoke:()=>isBoss(run.at)?'A boss is next!':'',dice:()=>''};
- return(P>1?'Tripled! ':'')+(T[k]?.()||'')}
+ return(P>1?'Tripled! ':'')+(CLAN[k]?clanNow(k,D):T[k]?.()||'')}
 const FATED=['wings','seesaw','tug','twinfates','feast'];
 const fateText=run=>FATED.filter(k=>pow(run,k)).map(k=>[k,gemNow(run,gemOf(run,k)).replace('Tripled! ','').replace('Next battle: ','').replace(/^./,x=>x.toUpperCase())]).filter(x=>x[1]);
 
@@ -1488,7 +1534,7 @@ const RELICS=['efficiency','heroic','noble','regal','sorcery','combo','small','m
  ONE={common:[35,2,6],rare:[25,4,8],epic:[20,9,17],legendary:[15,18,38],champion:[5,39,65]}, // a card on the shelf: chance in percent, lowest and highest price
  SCRAP={common:1,rare:2,epic:3,legendary:4,champion:5}, // buying and selling single cards
  STALL={gem:3,single:3,pack:3},HEAT={usual:[['common',42],['rare',40],['epic',15],['legendary',3]],boss:[['common',20],['rare',42],['epic',28],['legendary',10]]};
-const wanted=(run,k)=>SIG[k]||STUCKART.has(k)||GEMS[k][0]=='mystic'||run.artsGone?.includes(k)?false:k=='twinthrones'||k=='kingsfeast'?!!run.lords?.length:k=='lookglass'?run.arts.some(trips):true;
+const wanted=(run,k)=>SIG[k]||STUCKART.has(k)||GEMS[k][0]=='mystic'||run.artsGone?.includes(k)?false:CLAN[k]?clanSize(run,k)>=CLANMIN:k=='twinthrones'||k=='kingsfeast'?!!run.lords?.length:k=='lookglass'?run.arts.some(trips):true;
 const rollGem=(run,T,skip=[])=>{const ok=Object.keys(GEMS).filter(k=>!run.arts.some(a=>a.k==k)&&!skip.includes(k)&&wanted(run,k)),r=roll(T),L=ok.filter(k=>GEMS[k][0]==r);return rnd(L.length?L:ok)};
 const askFor=id=>{const [,lo,hi]=ONE[C[id].rarity];return lo+(rand()*(hi-lo+1)|0)};
 const rollOne=(run,skip)=>{const by={};for(const k of poolOf(run))if(!run.own.some(e=>e.id==k)&&!run.gone?.includes(k)&&!skip.includes(k))(by[C[k].rarity]??=[]).push(k);const R=Object.keys(by);if(!R.length)return null;const id=rnd(by[roll(R.map(q=>[q,ONE[q][0]*100/R.reduce((a,x)=>a+ONE[x][0],0)]))]);return charm({id,cost:askFor(id)},run)};
@@ -1539,7 +1585,7 @@ const usable=run=>run.own.filter(e=>!e.ban);
 // Enchantments. A card holds two at most, wherever they come from. Buy 1 Get 1 Free takes none of that space, so it can be a third.
 // With the Sorcery artifact a card holds three, but then Buy 1 Get 1 Free takes a space like any other. Consistency holds a card but is not one of them.
 const ENCHANT=['evo','lucky','rich','free','drain',...Object.keys(EXTRA),'wings'],MOST=2,SORCERY=3,
- suits=(id,k)=>{const c=C[id];return k=='wings'?c.k=='unit'&&!c.fly:k=='drain'?c.k!='spell':k=='glass'?c.k!='spell'&&!!(c.dmg||c.squad||c.bang||c.nova):k=='doubled'||k=='hero'?c.rarity!='champion':k!='opener'||!c.mirror}, // some cards have no use for some of them
+ suits=(id,k)=>{const c=C[id];return k=='wings'?c.k=='unit'&&!c.fly:k=='drain'?c.k!='spell':k=='glass'?c.k!='spell'&&!!(c.dmg||c.squad||c.bang||c.nova):k=='veil'?c.k!='spell'&&!c.cloak&&!c.burrow&&(c.k=='unit'||!!c.dmg):k=='doubled'||k=='hero'?c.rarity!='champion':k!='opener'||!c.mirror}, // some cards have no use for some of them
 worn=e=>ENCHANT.filter(q=>e[q]),
  fits=(e,k,run)=>!e[k]&&suits(e.id,k)&&!(run?.duel&&SOLO.has(k))&&!(k=='hero'&&(e.stuck||e.locked)&&run?.deck?.filter(id=>id!=e.id&&isKing(run,id)).length>=champs(run))&&(run?.combo?true:run?.sorcery?worn(e).length<SORCERY:k=='free'||worn(e).filter(q=>q!='free').length<MOST);
 const COUNTER=2,counterOf=run=>COUNTER*usable(run).length*(run.counter||0); // Counterplay: percent more Mana for each card in the deck and collection. Banned cards do not count
@@ -1759,7 +1805,7 @@ function step1(run,x){const q=run.queue[0],more=e=>pct(e)?`It is now at ${signed
   if(k=='large'){run.big=1;note('Large Binder','Your collection has no limit.')}
 }}
 
-// Level 11 towers: side towers 3052 health, King Tower 4824. A boss's side towers use the health of its own Commander. Everyone else's towers are always a share of these,
+// Level 11 towers: side towers 3052 health, Main Castle 4824. A boss's side towers use the health of its own Commander. Everyone else's towers are always a share of these,
 // whoever stands on them, so only the player's Commander changes how much health a side tower has.
 const WAKE=3.5; // seconds for a woken keep to start firing
 const SIDE=3052,KEEP=4824;
@@ -1775,12 +1821,53 @@ const refund=(b,n,x,y,why='')=>{const S=b.sides[0];S.nectar=Math.min(10,S.nectar
 const gearFor=(b,s)=>b.pvp?b.sides[s].gear:s?null:b.gear;
 // every body of yours is fitted out once, the moment it appears, helpers included
 function kitOut(b){for(const u of b.ents){const G=gearFor(b,u.s);if(!G||u.kind=='tower'||u.decoy)continue;const late=G.finale&&b.t>=SURGE[0];
- if(!u.dressed){u.dressed=1;const unit=u.kind=='unit';
+ if(!u.dressed){u.dressed=1;clanUp(u,G);const unit=u.kind=='unit';
   if(G.candle&&unit)u.hide=Math.max(u.hide||0,SIGS.unseen*G.candle);if(G.might)mighty(u,1+G.might);if(!unit){if(G.stay&&u.life)u.life*=1+G.stay;continue}
   if(G.whet&&u.dmg&&u.range<40)mighty(u,1+G.whet);if(G.reach&&u.dmg&&u.range>=40)u.range+=G.reach;if(G.tail&&u.fly)u.sp*=1+G.tail;
   if(G.paper){mighty(u,1+.3*G.paper);const q=Math.max(.1,1-.2*G.paper);u.hp*=q;u.max*=q;if(u.shield)u.shield*=q}}
  if(late&&u.kind=='unit'&&!u.fin){u.fin=1;boost(u,1+G.finale)}}}
+// ---------- Families at work. u.clan is the artifact a body answers to, given to it by kitOut the moment it appears. ----------
+function clanUp(u,G){const k=CLANOF[famOf(u.type)];if(!k||!G[k]||k=='encore')return;u.clan=k;if(k=='stonedrop'&&u.kind=='unit'&&u.wait>0&&!u.down&&!u.drop)u.drop={dmg:u.dmg*KIT_.stonedrop.share,r:KIT_.stonedrop.r,stun:KIT_.stonedrop.stun}}
+// how much faster a body works
+function clanPace(b,u){const k=u.clan;return k=='trollblood'?1+KIT_.trollblood.fury*(1-Math.max(0,u.hp)/u.max):k=='fullsteam'?b.steam||1:k=='witching'&&b.witch>b.t?1+KIT_.witching.fast:1}
+const steamy=(b,u)=>u.clan=='fullsteam'?b.steam||1:1;
+function clanTick(b,u,dt){
+ if(u.clan=='oldgrowth'&&(u.grown||0)<KIT_.oldgrowth.most&&(u.gro=(u.gro||0)+dt)>=1){u.gro-=1;const n=u.grown||0,q=KIT_.oldgrowth.each,f=(1+q*(n+1))/(1+q*n);u.grown=n+1;u.max*=f;u.hp*=f;mighty(u,f);if(u.grown%10==0)cry(b,u.x,u.y-u.r,`+${Math.round(u.grown*q*100)}%`,'#8df09a')}
+ if(u.clan=='trample'&&(u.gro=(u.gro||0)+dt)>=.5){u.gro-=.5;for(const o of b.ents)if(o.s!=u.s&&o.kind=='unit'&&o.hp>0&&!o.sunk&&!o.decoy&&!(o.wait>0)&&!aloft(o)&&hyp(o.x-u.x,o.y-u.y)<u.r+o.r+6)hurt(b,o,u.max*KIT_.trample.share/2)}}
+// before a hit lands: what it is worth
+function clanHit(b,a,e,d){if(a.clan!='jackpot'||!(e.hp>0)&&!a.splash)return d;const S=b.sides[a.s],K=KIT_.jackpot,n=S.jack=(S.jack||0)+1;if(n%K.every)return d;
+ cry(b,e.x,e.y-14,'Jackpot!');if(n==K.every*7)paydirt(b,a,K.pays);return d*K.times}
+const FLASK={firespirit:'F',icespirit:'I',electrospirit:'S',healspirit:'H'};
+// the 6 mixes: fire and frost, fire and spark, frost and spark, heal and fire, heal and frost, heal and spark
+const MIXES={
+ FI:(b,s,x,y)=>{for(const o of around(b,x,y,60,o=>o.s!=s))stun(o,2);b.fx.push({t:'nova',x,y,r:60});cry(b,x,y,'Steam!','#e8f4ff')},
+ FS:(b,s,x,y,q)=>{blast(b,s,x,y,50,400*q,{air:1});cry(b,x,y,'Boom!','#ffb347')},
+ IS:(b,s,x,y,q)=>{b.fx.push({t:'nova',x,y,r:70});for(const o of around(b,x,y,70,o=>o.s!=s)){hurt(b,o,150*q*(o.kind=='tower'?.35:1));slowed(o,{slow:4,slowk:.5,chill:1})}cry(b,x,y,'Hail!','#9fe4ff')},
+ FH:(b,s,x,y)=>{for(const o of around(b,x,y,70,o=>o.s==s&&o.kind=='unit'))o.haste=Math.max(o.haste||0,6);b.fx.push({t:'heal',x,y,r:70});cry(b,x,y,'Fury!','#ff9a6b')},
+ HI:(b,s,x,y,q)=>{for(const o of around(b,x,y,70,o=>o.s==s&&o.kind=='unit'&&!o.decoy))o.shield=Math.max(o.shield||0,250*q);b.fx.push({t:'heal',x,y,r:70});cry(b,x,y,'Ice Shields!','#bfe6ff')},
+ HS:(b,s,x,y)=>{const S=b.sides[s];S.nectar=Math.min(10,S.nectar+1);cry(b,x,y,'Recharge! +1 Mana','#7fe4ff')}};
+const ELEMENT={
+ babydragon:(b,a,x,y)=>{b.fx.push({t:'nova',x,y,r:45});for(const o of around(b,x,y,45,o=>o.s!=a.s))shove(o,a.x,a.y,34)},
+ electrodragon:(b,a,x,y,e,q)=>{for(const o of around(b,x,y,90,o=>o.s!=a.s&&o!=e&&!(o.hide>0)).sort((m,n)=>hyp(m.x-x,m.y-y)-hyp(n.x-x,n.y-y)||m.id-n.id).slice(0,3)){b.fx.push({t:'zap',x:o.x+12,y:o.y-90,tx:o.x,ty:o.y});hurt(b,o,120*q*(o.kind=='tower'?.35:1))}},
+ infernodragon:(b,a,x,y,e)=>{if(e.hp>0)stun(e,.5)},
+ phoenix:(b,a,x,y,e,q)=>burn(b,a.s,x,y,34,70*q,3),
+ spiritempress:(b,a,x,y,e,q)=>mendAll(b,a.s,a.x,a.y,{n:150*q,r:70})};
+ELEMENT.phoenixreborn=ELEMENT.phoenix;ELEMENT.spiritempressfly=ELEMENT.spiritempress;
+// after a hit has landed at x, y
+function clanAfter(b,a,e,x,y){
+ if(a.clan=='weather'&&ELEMENT[a.type]&&(a.sky=(a.sky||0)+1)%KIT_.weather.every==0)ELEMENT[a.type](b,a,x,y,e,a.q||1);
+ if(a.clan=='mixology'&&FLASK[a.type]){const K=KIT_.mixology,k=FLASK[a.type],L=(b.mix||[]).filter(m=>b.t-m.t<K.secs),i=L.findIndex(m=>m.k!=k&&m.s==a.s&&hyp(m.x-x,m.y-y)<K.near);
+  if(i<0)L.push({k,x,y,t:b.t,s:a.s});else{const m=L.splice(i,1)[0];MIXES[[k,m.k].sort().join('')](b,a.s,x,y,a.q||1)}b.mix=L}}
+function clanKill(b,by){if(by.clan=='trollblood'&&by.hp>0&&by.max){by.hp=Math.min(by.max,by.hp+by.max*KIT_.trollblood.heal);b.fx.push({t:'heal',x:by.x,y:by.y,r:14})}if(by.clan=='fineprint')toll(b,by.s,KIT_.fineprint.back)}
+// Compost: the first body leaves a mark for a few seconds, the second one turns it into a new Sporeling
+function sprout(b,e){const K=KIT_.compost,L=(b.mulch||[]).filter(m=>b.t-m.t<K.secs),i=L.findIndex(m=>m.s==e.s&&hyp(m.x-e.x,m.y-e.y)<K.near);
+ if(i<0)L.push({s:e.s,x:e.x,y:e.y,t:b.t});else{L.splice(i,1);const k=kid({q:e.q||1},'skeleton');k.deploy=.6;k.grp=0;b.born.push(...bodies(e.s,k,e.x,e.y,1));b.fx.push({t:'raise',x:e.x,y:e.y})}b.mulch=L}
+const wallOf=(b,e)=>{const K=KIT_.shieldwall;let n=0;for(const o of b.ents)if(o!=e&&o.clan=='shieldwall'&&o.s==e.s&&o.kind=='unit'&&o.hp>0&&!(o.wait>0)&&hyp(o.x-e.x,o.y-e.y)-o.r-e.r<=K.near&&++n>=K.most)break;return 1-K.each*n};
+// a spell has just been played from your hand
+function spun(b,s,c,x,y,G){if(G.witching)b.witch=b.t+KIT_.witching.secs;
+ if(G.encore){const S=b.sides[s];if((S.spun=(S.spun||0)+1)%KIT_.encore.every==0){if(!b.sim)later(b,s,x,y,1,(b,p)=>twin(b,p.s,c,p.x,p.y));cry(b,x,y,'Encore!','#e3b5ff')}}}
 function tricks(b,dt){const G=b.gear,S=b.sides[0];kitOut(b);if(G.kin)keepsakes(b,dt);
+ if(G.fullsteam){let n=0;for(const u of b.ents)if(u.clan=='fullsteam'&&!u.s&&u.hp>0&&!(u.wait>0))n++;b.steam=1+KIT_.fullsteam.each*Math.min(KIT_.fullsteam.most,n)}
  if(b.held&&b.t>=G.late){b.rules=b.held;b.held=null;for(const k of b.lateLock||[]){const i=S.hand.findIndex(e=>e.id==k);if(i>=0){S.hand=S.hand.map((e,j)=>j==i?S.q[0]:e).filter(Boolean);S.q=S.q.slice(1)}else S.q=S.q.filter(e=>e.id!=k);b.fx.push({t:'cut',k})}cry(b,180,300,'The Shackle Snaps!','#ff6b88')}
  if(G.trip&&(b.trip=Math.max(0,b.trip-dt))==0){const u=b.ents.find(u=>u.s==1&&u.kind=='unit'&&u.hp>0&&!u.decoy&&!u.sunk&&!(u.wait>0)&&!u.boss&&u.y>RIV[0]&&u.y<RIV[1]&&BR.some(x=>Math.abs(x-u.x)<BW+4));if(u){stun(u,2*G.trip);b.trip=30;b.fx.push({t:'zap',x:u.x-18,y:u.y,tx:u.x+18,ty:u.y});cry(b,u.x,u.y,'Tripped!')}}}
 // ---------- What the bosses left you, at work ----------
@@ -1837,7 +1924,7 @@ function canPlace(b,s,c,x,y){x=fit(c,x);y=fit(c,y);const h=c.two?20:c.k=='bld'?3
  return c.k=='spell'||!b.ents.some(e=>e.sp==0&&e.hp>0&&Math.abs(e.x-x)<half(e)+h&&Math.abs(e.y-y)<half(e)+h)}
 // bodies of one card, set out in a ring, or packed in a disc when there are many
 const FORM={2:[[-1,0],[1,0]],3:[[0,-1.15],[-1,.6],[1,.6]],4:[[-1,-1],[1,-1],[-1,1],[1,1]]};
-const BLANK=(()=>{const K=new Set;for(const k in C)if(C[k].k!='spell')for(const q in C[k])K.add(q);for(const q of 'base id s kind type cmd keep x y max atk wait age look tgt nap drain venom leech leechF burst echo grp q run face rt sunk ab jw alert gk gkd jp hide lock heat sc flash swing frozen meal fed haste vine hogt hogby hogq guard gt daggers dag charging recharge gs cl ga up pu gobt gobby gobq ground ench enchd rn eh clone fn mad pt frz shell cn link lt decoy trick ven hex slow slowk chill stack souls evo tick dm onfire onstrike onhit onkill ondie onbreak onhurl ondash onblink onshock onsoul onup next pass last safe cover ward half hits armor thornt mark und lh spr tail firm bull dodge dg rush rusht cd0 done aged pf plague plagueby plaguen shat shatn hogx gobbig hot big down land hooked las lasby pin dart ice5 took risen gen mum reg tr ox oy trod n2 n3 n4 n10 pt1 pierce fan hover strikeback surge circuit pilot stoked keep again dug giftown old oldd sn holds good dove woke nq family glass undying headhunter regrowing strings shadowed strung drafted cavein ready run0 life struck dressed fin oak base graved wing'.split(' '))K.add(q);const o=JSON.parse('{'+[...K].map(k=>JSON.stringify(k)+':null').join()+'}');for(const k in o)o[k]=undefined;return o})();
+const BLANK=(()=>{const K=new Set;for(const k in C)if(C[k].k!='spell')for(const q in C[k])K.add(q);for(const q of 'base id s kind type cmd keep x y max atk wait age look tgt nap drain venom leech leechF burst echo grp q run face rt sunk ab jw alert gk gkd jp hide lock heat sc flash swing frozen meal fed haste vine hogt hogby hogq guard gt daggers dag charging recharge gs cl ga up pu gobt gobby gobq ground ench enchd rn eh clone fn mad pt frz shell cn link lt decoy trick ven hex slow slowk chill stack souls evo tick dm onfire onstrike onhit onkill ondie onbreak onhurl ondash onblink onshock onsoul onup next pass last safe cover ward half hits armor thornt mark und lh spr tail firm bull dodge dg rush rusht cd0 done aged pf plague plagueby plaguen shat shatn hogx gobbig hot big down land hooked las lasby pin dart ice5 took risen gen mum reg tr ox oy trod n2 n3 n4 n10 pt1 pierce fan hover strikeback surge circuit pilot stoked keep again dug giftown old oldd sn holds good dove woke nq family glass undying headhunter regrowing strings shadowed strung drafted clan veil road grown gro sky cavein ready run0 life struck dressed fin oak base graved wing'.split(' '))K.add(q);const o=JSON.parse('{'+[...K].map(k=>JSON.stringify(k)+':null').join()+'}');for(const k in o)o[k]=undefined;return o})();
 const TOUCH=.25; // seconds from being placed to touching the ground
 const bodies=(s,c,x,y,n=c.n)=>[...Array(n)].map((_,i)=>{const a=i*2.4,q=c.r*1.05*Math.sqrt(i),h=c.gapx||c.r,f=n>1&&FORM[n];let w=(c.deploy||1)+(n==c.n?i*(c.lag||0):0);
   if(c.line)x=Math.max(c.line*(n-1)/2+10,Math.min(W-10-c.line*(n-1)/2,x));
@@ -1850,23 +1937,23 @@ const kid=(u,id)=>{const c=boost(stat(entry(id)),u.q||1);if(!C[id].token)c.deplo
 const helper=u=>kid(u,u.spawns||u.brood||'skeleton'),brood=(b,u)=>{const k=helper(u);return u.next?.(b,u,k)||k};
 // one card can put several kinds of troop on the field
 function deploy(b,s,c,x,y){if(!c.squad)return spawn(b,s,c,x,y);const q=c.hp/C[c.id].hp;
- for(const [id,n,dx,dy] of c.squad){const k=boost(stat(entry(id)),q);k.cd/=C[c.id].cd/c.cd;k.grp=c.grp;k.drain=c.drain;k.leechF=c.leechF;k.evo=c.evo;k.oak=c.oak;k.base=c.base;for(const m of BRANDS)if(c[m])k[m]=c[m];if(c.glass)glaze(k);if(c.wing&&!k.fly)k.fly=k.wing=1;c.sq?.(k,id);b.ents.push(...bodies(s,k,x+dx,y+dy*(s?-1:1),n))}}
+ for(const [id,n,dx,dy] of c.squad){const k=boost(stat(entry(id)),q);k.cd/=C[c.id].cd/c.cd;k.grp=c.grp;k.drain=c.drain;k.leechF=c.leechF;k.evo=c.evo;k.oak=c.oak;k.base=c.base;for(const m of BRANDS)if(c[m])k[m]=c[m];if(c.glass)glaze(k);if(c.veil&&suits(id,'veil')){k.veil=1;k.hide=VEIL}if(c.wing&&!k.fly)k.fly=k.wing=1;c.sq?.(k,id);b.ents.push(...bodies(s,k,x+dx,y+dy*(s?-1:1),n))}}
 // spells fly out from the caster's keep
 const flight=(s,c,x,y)=>c.lead||.35+(c.ps?hyp(x-180,y-(s?60:H-60))/c.ps:.2);
 // The card as it stands right now: Buy 1 Get 1 Free makes the first play of a battle cost 1 more and the second nothing
 // Echo stands for the last card its owner played, at +2 and 1 Mana dearer
 const tier=(S,e,m,x)=>{const g=C[e.id].grand;return g&&S.nectar>=C[g].cost+x?stat({...e,id:g},m):stat(e,m)}; // Siren: 6 Mana if you have it, otherwise 3
 // The Mimic's marked cards wear whatever was on the last card you played
-const effOf=(S,e)=>{const o=S.spy;if(!e.copycat||!o)return e;const n={...e,buff:e.buff+pct(o)-(o.cursed&&e.cursed?CURSE.up:0)+COPY*e.copycat};if(o.cursed&&!e.cursed)n.buff-=CURSE.up;for(const k of ['evo','lucky','drain','mender','glass','doubled','cursed'])if(o[k]&&suits(e.id,k))n[k]=1;return n};
+const effOf=(S,e)=>{const o=S.spy;if(!e.copycat||!o)return e;const n={...e,buff:e.buff+pct(o)-(o.cursed&&e.cursed?CURSE.up:0)+COPY*e.copycat};if(o.cursed&&!e.cursed)n.buff-=CURSE.up;for(const k of ['evo','lucky','drain','mender','glass','doubled','cursed','veil'])if(o[k]&&suits(e.id,k))n[k]=1;return n};
 // Dark Echo: what the opponent played last, kept exactly as it was. Bosses always cost 10, or 5 with Dark Pendant.
 const DARK={lag:1,boss:10,pendant:5},shown=(b,s,c,e,mul)=>{const O=b.sides[1-s];O.dq=[...O.dq,{t:b.t+DARK.lag,c:{...c,cost:c.base??c.cost},e,mul}]},seenBy=S=>S.dark,cut=(e,n)=>Math.max(0,n-(e.evo?1:0)),mirrorOf=(S,e)=>C[e.id].dark?seenBy(S,e)?.e:S.prev;
 const reflect=(S,e)=>{const o=seenBy(S,e);if(!o)return{...C.darkmirror,id:'darkmirror',cost:99};return{...e.frail?{...stat({...o.e,frail:1},o.mul),}:o.c,cost:cut(e,o.c.boss?S.pendant?DARK.pendant:DARK.boss:o.c.cost)}};
 const faceOf=(S,e)=>{e=effOf(S,e);let c;if(C[e.id].dark){c=reflect(S,e);if(c.cost==99||c.boss){c.base=c.cost;return c}}else if(C[e.id].mirror){if(!S.prev)return{...C.mirror,id:'mirror',cost:99};
   c=tier(S,e.frail?S.prev:{...S.prev,buff:S.prev.buff+pct(e)+(e.evo?30:10)},S.mul,1);c.cost=Math.min(10,c.cost+1)}else c=tier(S,e,S.mul,0);c.base=c.cost;if(e.free){const n=S.used[e.of||e.id]||0;if(n==0)c.cost++;if(n==1)c.cost=0}if(e.opener&&!C[e.id].mirror&&!S.used[e.of||e.id])c.cost=Math.max(0,c.cost-OPENER);return c};
 const cardOf=(S,e)=>{const c=faceOf(S,e);if(S.hat&&c.cost<99&&spellish(e.id,e.of))c.cost=Math.max(0,c.cost-1);return c};
-// your weakest tower heals or pays. The King Tower only goes first when it is clearly the weakest.
-function toll(b,s,k){const T=towers(b,s).sort((x,y)=>x.hp/x.max-y.hp/y.max||(x.keep?1:0)-(y.keep?1:0))[0];if(!T||k>0&&T.hp>=T.max)return;
- if(k>0){T.hp=Math.min(T.max,T.hp+T.max*k);b.fx.push({t:'heal',x:T.x,y:T.y,r:26})}else{T.hp=Math.max(1,T.hp+T.max*k);T.flash=.12;shout(b,T,`Cursed: -${Math.round(-T.max*k)}`,'#d07bff')}}
+// your weakest tower heals or pays. The Main Castle only goes first when it is clearly the weakest.
+function toll(b,s,k,why='Cursed'){const T=towers(b,s).sort((x,y)=>x.hp/x.max-y.hp/y.max||(x.keep?1:0)-(y.keep?1:0))[0];if(!T||k>0&&T.hp>=T.max)return;
+ if(k>0){T.hp=Math.min(T.max,T.hp+T.max*k);b.fx.push({t:'heal',x:T.x,y:T.y,r:26})}else{T.hp=Math.max(1,T.hp+T.max*k);T.flash=.12;shout(b,T,`${why}: -${Math.round(-T.max*k)}`,'#d07bff')}}
 // Doubled: the second one lands a moment later, as close to the first as there is space
 function twin(b,s,c,x,y){if(b.over)return;c={...c,grp:uid++};let p=null;if(c.k!='bld')p={x,y};else for(let r=1;r<8&&!p;r++)for(let i=-r;i<=r&&!p;i++)for(let j=-r;j<=r&&!p;j++)if(Math.max(Math.abs(i),Math.abs(j))==r&&canPlace(b,s,c,x+i*TILE,y+j*TILE))p={x:fit(c,x+i*TILE),y:fit(c,y+j*TILE)};if(p)cast(b,s,c,p.x,p.y)}
 function hurl(b,s,c,x,y,t=flight(s,c,x,y)){
@@ -1880,13 +1967,13 @@ function play(b,s,i,x,y){const S=b.sides[s],e=S.hand[i],c=cardOf(S,e),D=C[e.id].
  if(s==1&&b.gear.knots&&!b.sim&&rand()*100<SIGS.knots*b.gear.knots*(b.gear.luck||1)){const z=fit(c,W-x);if(Math.abs(z-x)>30&&canPlace(b,s,c,z,y)){x=z;cry(b,x,y,'Wrong Lane!','#ff9fc0')}}
  S.nectar-=c.cost;S.played++;S.used={...S.used,[own]:(S.used[own]||0)+1};if((K.lucky||e.evo&&C[e.id].mirror&&!D&&S.prev?.lucky)&&rand()*100<LUCKY*(s?1:b.gear.luck||1)){S.nectar=Math.min(10,S.nectar+1);b.fx.push({t:'lucky',x,y})}c.grp=uid++;if(!b.sim){WHO=s?'':own;c.who=WHO;if(!s&&b.log){b.log.mana+=c.cost;b.log.dear=Math.max(b.log.dear,c.cost)}}if(gearFor(b,s)?.oak&&c.k=='unit'&&c.base>=5)c.oak=gearFor(b,s).oak;if(!b.sim&&!S.shown.some(o=>o.id==e.id))S.shown=[...S.shown,e];if(!C[e.id].mirror)S.prev=e;S.wait[i]=b.t<SURGE[0]?2:1;const back=turned(S,e);S.hand[i]=S.q.shift()||back;if(S.hand[i]!==back){if(C[own].rarity=='champion')S.out=[...S.out,{e:back,g:c.grp}];else S.q.push(back)}
  for(const o of b.ents)if(o.fury&&o.s!=s&&o.hp>0&&!(o.wait>0)&&!o.mad){o.fn=(o.fn||0)+1;if(o.fn>=o.fury){o.mad=1;b.fx.push({t:'mad',x:o.x,y:o.y})}}
- shown(b,s,c,D?D.e:C[e.id].mirror?S.prev:K,D?D.mul:S.mul);b.sides[1-s].spy=e;if(K.mender)toll(b,s,MEND*c.base);if(K.cursed)toll(b,s,-CURSE.cost);
+ shown(b,s,c,D?D.e:C[e.id].mirror?S.prev:K,D?D.mul:S.mul);b.sides[1-s].spy=e;if(K.mender)toll(b,s,MEND*c.base);if(K.cursed)toll(b,s,-CURSE.cost);if(!D&&gearFor(b,s)?.fineprint&&inClan('fineprint',c.id))toll(b,s,-KIT_.fineprint.pay,'Fine Print');
  if(K.doubled&&!b.sim&&C[own].rarity!='champion'&&rand()*100<DOUBLED*(s?1:b.gear.luck||1)){later(b,s,x,y,.7,(b,p)=>twin(b,p.s,c,p.x,p.y));shout(b,{x,y},'Doubled!','#ffb347')}
  if(!s&&b.gear.echo&&C[own].rarity!='champion'&&++S.echo>=8){S.echo=0;if(!b.sim)for(let q=0;q<b.gear.echo;q++)later(b,s,x,y,.7+q*.5,(b,p)=>twin(b,p.s,c,p.x,p.y));cry(b,x,y,'Echo!','#7fe4ff')}
  if(s==0&&b.arena){const r=b.rule;if(b.rules.includes('bonewarden'))b.deal={...b.deal,[c.grp]:back.id};
   if(r.doom==e.id){r.doom=null;r.doomT=b.num.doom;b.fx.push({t:'rule',w:'spared',k:e.id,txt:'Spared!',x,y:y-16,c:'#8df09a'})}
   if(r.fake==e.id){r.fake=null;r.fakeT=b.num.fake;b.fx.push({t:'rule',w:'fakeplay',k:e.id,txt:'It Was a Mimic!',x,y,c:'#ff6b88'});mimicry(b,c,x,y,'');return true}}
- cast(b,s,c,x,y);
+ cast(b,s,c,x,y);if(c.k=='spell'){const G=gearFor(b,s);if(G)spun(b,s,c,x,y,G)}
  if(s==1&&b.gear.tongue&&(b.k_said=(b.k_said||0)+1)>=SIGS.tongue){b.k_said=0;for(let q=0;q<b.gear.tongue;q++)parrot(b,c,x,y)}
  if(s==0&&b.num.copy&&!c.boss&&b.rules.includes('mimic')&&++b.rule.n>=b.num.copy){b.rule.n=0;mimicry(b,c,x,y)}
  return true}
@@ -1952,7 +2039,7 @@ const slowed=(o,c)=>{if(firm(o))return;o.slowk=Math.min(o.slow>0?o.slowk||1:1,c.
 const slam=(b,u,h)=>{b.fx.push({t:h.air?'nova':'slam',x:u.x,y:u.y,r:h.r});for(const o of b.ents)if(o.s!=u.s&&o.hp>0&&(h.air||!aloft(o))&&hyp(o.x-u.x,o.y-u.y)<h.r+o.r){hurt(b,o,h.dmg*(o.kind=='tower'&&u.tw||1),u);if(h.knock)shove(o,u.x,u.y,h.knock);if(h.stun)stun(o,h.stun);if(h.slow)slowed(o,h)}};
 const mendAll=(b,s,x,y,h)=>{b.fx.push({t:'heal',x,y,r:h.r});for(const o of b.ents)if(o.s==s&&o.kind=='unit'&&o.hp>0&&!o.decoy&&hyp(o.x-x,o.y-y)<h.r+o.r){if(h.over&&o.hp+h.n>o.max)o.shield=Math.max(o.shield||0,Math.min(h.over,o.hp+h.n-o.max));o.hp=Math.min(o.max,o.hp+h.n)}};
 // fly through the air to a spot beside a target, and hit it on arrival
-const lunge=(u,o,v,dmg)=>{const L=hyp(o.x-u.x,o.y-u.y)||1,q=Math.max(0,L-u.r-o.r)/L;u.jp={x:u.x,y:u.y,tx:u.x+(o.x-u.x)*q,ty:u.y+(o.y-u.y)*q,t:0,T:Math.max(.12,L*q/v),e:o,dmg,dash:1}};
+const lunge=(u,o,v,dmg)=>{unveil(u);const L=hyp(o.x-u.x,o.y-u.y)||1,q=Math.max(0,L-u.r-o.r)/L;u.jp={x:u.x,y:u.y,tx:u.x+(o.x-u.x)*q,ty:u.y+(o.y-u.y)*q,t:0,T:Math.max(.12,L*q/v),e:o,dmg,dash:1}};
 const REEL={stun:.8,slow:2.5,slowk:.65,chill:1}; // what being reeled in does: a stun, then slower walking and attacks
 const haul=(o,x,y,v)=>{const L=hyp(o.x-x,o.y-y);o.jp={x:o.x,y:o.y,tx:x,ty:y,t:0,T:Math.max(.12,L/v),drag:1};o.lock=0;o.run=0;o.jw=0};
 // Which of the other side's troops would turn towards a card placed here?
@@ -1964,7 +2051,7 @@ const whose=by=>by&&(by.type||by.kind)?by.s?'':by.kind=='tower'?'~t':C[by.type]?
 function note_(b,e,n,by){const L=b.log,m=Math.min(n,e.shield>0?e.shield:e.hp);if(!(m>0)||n>=e.max*9&&!by)return;if(!e.s){L.taken+=m;if(e.kind=='tower')L.thurt+=m;return}const k=whose(by);if(!k)return;L.dealt+=m;if(e.kind=='tower')L.tower+=m;if(by?.kind=='tower'&&!by.keep)(L.cm??=[0,0])[0]+=m;const q=L.by[k]=L.by[k]||[0,0,0];q[0]+=m;if(e.kind=='tower')q[2]+=m}
 function hurt(b,e,n,by,deep){if(e.hp<=0||e.sunk&&!deep||e.jp?.dash)return;if(e.hex>0)n*=1.25;if(e.shell>0)n*=.35;if(e.shadowed&&b.magic&&n<e.max*9)n*=DULL**e.shadowed;
  // Unbound forms that soften or shrug off a hit (a body that ends itself always gets its way)
- if(e.mark>b.t)n*=1.25;if(e.cover>b.t)n*=.7;
+ if(e.mark>b.t)n*=1.25;if(e.cover>b.t)n*=.7;if(e.clan=='shieldwall'&&e.kind=='unit'&&n>0&&n<e.max*9)n*=wallOf(b,e);
  if(n<e.max*9){if(e.safe>b.t)return;if(e.ward&&b.ents.some(o=>o.type==e.ward&&o.grp==e.grp&&o.hp>0))return;
   if(e.half&&(!by||by.splash)&&(e.id+Math.floor(b.t*2))%2)return;
   if(e.oak>0&&n>0){e.oak--;e.flash=.12;shout(b,e,'Blocked!','#dfe7ef');return}
@@ -1989,7 +2076,7 @@ function hurt(b,e,n,by,deep){if(e.hp<=0||e.sunk&&!deep||e.jp?.dash)return;if(e.h
   if(b.log&&!b.sim&&e.s){const k=whose(by);if(k&&e.kind=='unit'){(b.log.by[k]=b.log.by[k]||[0,0,0])[1]++;if(by?.kind=='tower'&&!by.keep)(b.log.cm??=[0,0])[1]++}}if(!e.s&&e.who)WHO=e.who;
   const K=b.sides[1-e.s];if(e.kind=='unit'){K.kills++;if(!e.decoy)for(const o of b.ents)if(o.graves&&o!=e&&o.hp>0){o.gs=Math.min(10,(o.gs||0)+1);o.onsoul?.(b,o)}}
   if(by?.strings&&by.hp>0&&by.s!=e.s&&e.kind=='unit'&&!e.decoy&&!e.clone&&!e.boss&&!e.strung&&C[e.type]&&e.type!='phoenixegg'){const k=boost(stat(entry(e.type)),e.q||1);k.deploy=.6;k.drop=k.healdrop=k.tunnel=k.auto=null;for(const u of bodies(by.s,k,e.x,e.y,1)){u.hp*=RISE[by.strings];u.shield=0;u.strung=1;u.grp=0;b.born.push(u)}b.fx.push({t:'raise',x:e.x,y:e.y});shout(b,e,'Strings!','#ff9fc0')}
-  if(!e.decoy&&e.kind!='tower'&&by?.onkill&&by.hp>0&&by!=e)by.onkill(b,by,e);if(e.ondie&&!e.clone)e.ondie(b,e);
+  if(by?.clan&&by.s!=e.s&&!e.decoy)clanKill(b,by);if(e.clan=='compost'&&e.kind=='unit'&&!e.clone)sprout(b,e);if(!e.decoy&&e.kind!='tower'&&by?.onkill&&by.hp>0&&by!=e)by.onkill(b,by,e);if(e.ondie&&!e.clone)e.ondie(b,e);
   if(e.kind=='unit'&&!e.decoy){if(e.plague>b.t)zone(b,e.plagueby,e.x,e.y,{id:'poison',rad:34,dmg:46*e.plaguen,twr:10*e.plaguen,waves:4,slow:1.1,slowk:.85});if(e.shat>b.t&&e.frozen>0)blast(b,1-e.s,e.x,e.y,45,e.shatn,{nova:1,air:1})}
   if(e.gift&&!e.clone){const G=e.giftown?b.sides[e.s]:K;G.nectar=Math.min(10,G.nectar+e.gift);b.fx.push({t:'gift',x:e.x,y:e.y,n:e.gift})}
   if(e.mine&&!e.s)paydirt(b,e,1);
@@ -2010,7 +2097,7 @@ function hurt(b,e,n,by,deep){if(e.hp<=0||e.sunk&&!deep||e.jp?.dash)return;if(e.h
   if(e.bang)b.pend.push({c:{...C.deathbomb,id:'deathbomb',dmg:e.bang,twr:e.bangt||e.bang,rad:e.bangr||30,floor:e.bangair?0:1,knock:e.bangk||0},s:e.s,x:e.x,y:e.y,t:3});
   if(e.trick)b.born.push({id:uid++,s:e.s,kind:'unit',type:'decoy',decoy:1,cost:0,x:e.x,y:e.y,r:e.r,hp:e.trick*e.max/C[e.type].hp,max:e.trick*e.max/C[e.type].hp,dmg:0,cd:9,atk:9,range:0,sp:.001,life:4,wait:0,face:e.face});
   if(e.burst){b.fx.push({t:'boom',x:e.x,y:e.y,r:42});for(const o of b.ents)if(o.s!=e.s&&o.hp>0&&hyp(o.x-e.x,o.y-e.y)<42+o.r)hurt(b,o,(40+e.max*.16)*(o.kind=='tower'?.4:1))}}}
-function strike(b,a,e,dmg,x,y){
+function strike(b,a,e,dmg,x,y){if(a.clan)dmg=clanHit(b,a,e,dmg);
  if(a.ench>0){a.eh=(a.eh||0)+1;if(a.eh%3==0){dmg+=a.enchd;b.fx.push({t:'boom',x,y,r:14})}}
  const hitOne=(o,m=1)=>{if(a.hogcurse&&o.kind=='unit'){o.hogt=a.hogcurse;o.hogby=a.s;o.hogq=a.q}
   hurt(b,o,dmg*m*(o.kind=='tower'&&a.tw||1),a);if(a.slow)slowed(o,a);if(a.freeze)stun(o,a.freeze);if(a.stun)stun(o,a.stun);if(a.hexes)o.hex=a.hexes;a.onhit?.(b,a,o,dmg*m);
@@ -2022,11 +2109,13 @@ function strike(b,a,e,dmg,x,y){
  else if(e.shell>0&&a.shot&&a.hp>0&&a.id){b.shots.push({a:{s:e.s,air:1,hp:1,r:0,type:e.type,shot:a.shot},e:a,x:e.x,y:e.y,d:dmg,k:a.shot,v:a.ps||270})}
  else if(e.hp>0)hitOne(e);
  if(a.shards){const S=a.shards,g=at2(y-a.y,x-a.x);for(let i=0;i<S.n;i++){const z=g+(i-(S.n-1)/2)*.2;b.rolls.push({s:a.s,a,x,y,dx:cs(z),dy:sn(z),left:S.len,v:200,w:S.w,dmg,k:'ember',hit:[]})}}
- a.onstrike?.(b,a,e,dmg,x,y);
+ a.onstrike?.(b,a,e,dmg,x,y);if(a.clan)clanAfter(b,a,e,x,y);
  if(a.mend)mendAll(b,a.s,a.suicide?x:a.x,a.suicide?y:a.y,a.mend);
  if(a.leechF&&a.hp>0)a.hp=Math.min(a.max,a.hp+dmg*a.leechF)}
+// Invisible: hidden until the first attack of any kind. The Archer Queen's own cloak goes on for as long as it lasts
+const VEIL=1e6,unveil=u=>{if(u.veil){u.veil=0;u.hide=u.frz>0?u.frz:0}};
 // one attack leaving a body, in whatever shape that body attacks
-function fire(b,u,e,d){const from={x:u.x,y:u.y-u.r*(u.kind=='tower'?1.6:.6)},g=at2(e.y-u.y,e.x-u.x);u.onfire?.(b,u,e,d);
+function fire(b,u,e,d){unveil(u);const from={x:u.x,y:u.y-u.r*(u.kind=='tower'?1.6:.6)},g=at2(e.y-u.y,e.x-u.x);u.onfire?.(b,u,e,d);
  if(u.pierce&&u.frz>0){b.rolls.push({s:u.s,a:u,x:u.x,y:u.y,dx:cs(g),dy:sn(g),left:170,v:300,w:7,dmg:d,k:'beam',hit:[]});return}
  if(u.ramp){b.fx.push({t:'beam',x:u.x,y:u.y-(u.kind=='bld'?22:8),tx:e.x,ty:e.y,n:Math.min(2,Math.floor((u.heat||0)/2))});return strike(b,u,e,d,e.x,e.y)}
  if(u.pellets){for(let i=0;i<u.pellets;i++){const z=g+(i-(u.pellets-1)/2)*.075;b.rolls.push({s:u.s,a:u,x:u.x+cs(z)*u.r,y:u.y+sn(z)*u.r,dx:cs(z),dy:sn(z),left:130,v:u.ps,w:3,stop:1,dmg:d,k:'pellet',hit:[]})}return}
@@ -2046,7 +2135,7 @@ const ABIL={
  summon(b,u){const n=6+(u.gs||0);u.gs=0;for(let i=0;i<n;i++){const a=i*2.4,q=24+46*Math.sqrt(i/n),k=kid(u,'skeleton');k.deploy=.6+i*.12;spawn(b,u.s,k,u.x+cs(a)*q,u.y+sn(a)*q,1)}return true},
  link(b,u){u.link=3.5;u.lt=0;return true},
  blink(b,u,hit){let e=u.tgt;if(!e||e.hp<=0||gap(u,e)>40){if(!hit)return false;if(!(e?.hp>0))e={x:u.x,y:u.y+(u.s?9:-9)}}const L=hyp(e.x-u.x,e.y-u.y)||1;b.fx.push({t:'poof',x:u.x,y:u.y,s:u.s});u.onblink?.(b,u);u.x=Math.max(u.r,Math.min(W-u.r,u.x-(e.x-u.x)/L*120));u.y=Math.max(12,Math.min(H-12,u.y-(e.y-u.y)/L*120));if(u.y>RIV[0]&&u.y<RIV[1])u.y=u.s?RIV[0]-4:RIV[1]+4;u.hide=1;u.lock=0;u.jw=0;return true},
- grab(b,u,hit){const F=foesNear(b,u,110).filter(o=>o.kind=='unit');if(!F.length&&!hit)return false;for(const o of F)if(!o.boss){const L=hyp(o.x-u.x,o.y-u.y)||1,d=u.r+o.r;if(L>d)haul(o,u.x+(o.x-u.x)/L*d,u.y+(o.y-u.y)/L*d,220)}
+ grab(b,u,hit){const F=foesNear(b,u,110).filter(o=>o.kind=='unit');if(!F.length&&!hit)return false;unveil(u);for(const o of F)if(!o.boss){const L=hyp(o.x-u.x,o.y-u.y)||1,d=u.r+o.r;if(L>d)haul(o,u.x+(o.x-u.x)/L*d,u.y+(o.y-u.y)/L*d,220)}
   b.pend.push({c:{id:'kingsmash',token:1,k:'spell',dmg:563*(u.q||1),twr:419*(u.q||1),rad:40},s:u.s,x:u.x,y:u.y,t:.6});b.fx.push({t:'nova',x:u.x,y:u.y,r:110});if(u.family){const m=parent(u);later(b,u.s,u.x,u.y,.7,(b,p)=>birth(b,m,'barbarian',p.x,p.y,2))}return true}};
 // ---------- Spells that do more than damage. Returns true when there is nothing left for the ordinary blast to do. ----------
 function special(b,p,c){const inR=o=>o.hp>0&&hyp(o.x-p.x,o.y-p.y)<c.rad+o.r,foe=o=>o.s!=p.s&&inR(o)&&!o.sunk,q=c.dmg&&C[c.id]?.dmg?c.dmg/C[c.id].dmg:1;
@@ -2070,7 +2159,7 @@ function cook(b,S,dt){const c=CMD[S.cmd].chef,T=towers(b,S.s).filter(t=>!t.keep)
  const eats=b.ents.filter(u=>u.s==S.s&&u.kind=='unit'&&u.hp>0&&!u.decoy&&!u.meal&&(S.cmdEvo?!u.sunk:u.hp>u.max*c.least&&!u.boss&&!(u.wait>0))).sort((x,y)=>(x.fed||0)-(y.fed||0)||y.hp-x.hp).slice(0,S.cmdEvo?999:1);if(!eats.length)return;S.cook=0;for(const eat of eats){
  const t=T.sort((x,y)=>hyp(x.x-eat.x,x.y-eat.y)-hyp(y.x-eat.x,y.y-eat.y))[0];eat.meal=1;b.shots.push({a:t,e:eat,x:t.x,y:t.y-30,d:0,k:'pancake',v:260,feed:1+c.by})}}
 const lordAt=S=>180+(S.lordX?50:-50);
-// A player's Boss Card walks out from behind the King Tower every minute, one side and then the other, for free.
+// A player's Boss Card walks out from behind the Main Castle every minute, one side and then the other, for free.
 // A boss does the same, but with Boss Buff: the first comes 3 seconds into the round, and every fifth minute a whole group comes, split between both sides: 2, then 4, 8, 14 and so on.
 const BUFF={first:3,every:60,big:5},bossPack=m=>{const k=m/BUFF.big;return m&&k%1==0?2+k*(k-1):1};
 function march(b,S,id,mul,n){for(let i=0;i<n;i++){const right=n>1?i%2:S.lordX,k_={...entry(id),fledge:!S.s&&b.gear.aerie?1:0},j=n>1?i>>1:0,x=180+(right?1:-1)*(50+j%4*32),d=14+(j>>2)*15,y=S.s?d:H-d;spawn(b,S.s,stat(k_,mul),x,y);if(!i&&rand()*100<LUCKY*(S.s?1:b.gear.luck||1)){S.nectar=Math.min(10,S.nectar+1);b.fx.push({t:'lucky',x,y:y+(S.s?26:-26)})}b.fx.push({t:'lord',k:id,s:S.s,x,y,n,i})}if(n<2)S.lordX^=1}
@@ -2096,11 +2185,12 @@ function step(b,dt){if(b.over)return;for(const S of b.sides)if(S.guild)S.hat=b.e
   if(u.regrowing&&u.hp<u.max)u.hp=Math.min(u.max,u.hp+u.max*HEALS*u.regrowing*dt);
   if(u.life){u.hp-=u.max/u.life*dt;if(u.hp<=0){u.aged=1;u.hp=1e-6;hurt(b,u,1);continue}}
   if(u.kind=='unit'&&!u.sunk){if(u.x<5)u.x=5;else if(u.x>W-5)u.x=W-5;if(u.y<5)u.y=5;else if(u.y>H-5)u.y=H-5}
-  if(u.hex>0)u.hex-=dt;if(u.ground>0)u.ground-=dt;if(u.hide>0)u.hide-=dt;if(u.haste>0)u.haste-=dt;if(u.alert>0)u.alert-=dt;if(u.hogt>0)u.hogt-=dt;if(u.gobt>0)u.gobt-=dt;if(u.pt>0)u.pt-=dt;if(u.shell>0)u.shell-=dt;if(u.frz>0)u.frz-=dt;if(u.ench>0)u.ench-=dt;if(u.vine>0)u.vine-=dt;
+  if(u.hex>0)u.hex-=dt;if(u.ground>0)u.ground-=dt;if(u.veil)u.hide=VEIL;else if(u.hide>0)u.hide-=dt;if(u.haste>0)u.haste-=dt;if(u.alert>0)u.alert-=dt;if(u.hogt>0)u.hogt-=dt;if(u.gobt>0)u.gobt-=dt;if(u.pt>0)u.pt-=dt;if(u.shell>0)u.shell-=dt;if(u.frz>0)u.frz-=dt;if(u.ench>0)u.ench-=dt;if(u.vine>0)u.vine-=dt;
   if(u.decoy)continue;
   if(u.frozen>0){u.frozen-=dt;continue}
   if(u.nap>0){u.nap-=dt;continue}
   if(u.tick){u.tick(b,u,dt);if(u.hp<=0)continue}
+  if(u.clan)clanTick(b,u,dt);
   // Gardener: a Sporeling climbs out behind each of her towers
   // Ken: Leprosy on whoever is closest. With nobody in his range he holds on to it
   if(u.ken&&u.evo&&(u.bt=(u.bt??KENEVO.every)-dt)<=0){u.bt+=KENEVO.every;const S=b.sides[u.s];b.born.push(...bodies(u.s,stat(entry('berserker'),S.mul*S.boost),u.x,u.y+(u.s?-28:28),1));b.fx.push({t:'cast',x:u.x,y:u.y-20,s:u.s})} // a plain Whelp behind each of his towers
@@ -2112,27 +2202,27 @@ function step(b,dt){if(b.over)return;for(const S of b.sides)if(S.guild)S.hat=b.e
   if(u.daggers&&u.dag<u.daggers&&u.atk<=0){u.charging+=dt*(u.s?rage:b.sides[0].zeal);if(u.charging>=u.recharge-1e-6){u.charging=0;u.dag++}}
   if(u.hatch&&(u.hatch-=dt)<=0){b.born.push(...bodies(u.s,{...kid(u,'phoenixreborn'),grp:u.grp,evo:u.evo,...(u.again?{leave:[['phoenixegg',1]],pass:k=>{k.hatch=1.9}}:{})},u.x,u.y,1));b.fx.push({t:'raise',x:u.x,y:u.y});u.hp=0;continue}
   if(u.at50&&u.hp<=u.max/2){const a=u.at50;u.at50=0;Object.assign(u,a);if(!u.sp)solid=b.ents.filter(o=>o.sp==0);u.lock=0;u.tgt=null;b.fx.push({t:'crack',x:u.x,y:u.y})}
-  if(u.mine&&(u.mt-=dt)<=0){u.mt+=u.mine;if(!u.s)paydirt(b,u,u.rich2?2:1)}
-  if(u.pump&&(u.pu=(u.pu??u.pump)-dt)<=0){u.pu+=u.pump;const O=b.sides[u.s];O.nectar=Math.min(10,O.nectar+1);b.fx.push({t:'gift',x:u.x,y:u.y,n:1})}
+  if(u.mine&&(u.mt-=dt*steamy(b,u))<=0){u.mt+=u.mine;if(!u.s)paydirt(b,u,u.rich2?2:1)}
+  if(u.pump&&(u.pu=(u.pu??u.pump)-dt*steamy(b,u))<=0){u.pu+=u.pump;const O=b.sides[u.s];O.nectar=Math.min(10,O.nectar+1);b.fx.push({t:'gift',x:u.x,y:u.y,n:1})}
   // Colossus in the air, a dash, or being dragged
   if(u.jp){const j=u.jp;j.t+=dt;const q=Math.min(1,j.t/j.T);u.x=j.x+(j.tx-j.x)*q;u.y=j.y+(j.ty-j.y)*q;if(q>=1){u.jp=null;if(j.drag){u.lock=0;if(u.hooked){const big=u.hooked>1;u.hooked=0;stun(u,big?1.5:REEL.stun);slowed(u,REEL);if(big)u.mark=b.t+4;b.fx.push({t:'reel',x:u.x,y:u.y,r:u.r+12})}}else{u.lock=0;u.tgt=null;u.atk=Math.max(u.atk,.5);if(j.dash){if(j.e?.hp>0){hurt(b,j.e,j.dmg,u);u.ondash?.(b,u,j.e);b.fx.push({t:'boom',x:j.e.x,y:j.e.y,r:18})}}else slam(b,u,u.leap)}}continue}
   // Champions use their ability 3 seconds after landing (On Deploy) or as soon as something hurts them (Retaliate), then again whenever its timer runs out
   if(u.auto&&(u.auto.hit&&u.ab==null?u.struck&&!(u.wait>0):(u.ab=(u.ab??3)-dt)<=0)&&ABIL[u.auto.k](b,u,u.ab==null)){u.ab=u.auto.every-(u.wait>0?u.wait:0);b.fx.push({t:'cast',x:u.x,y:u.y,s:u.s});if(u.wait>0)continue}
   if(u.gk>0){const o=foesNear(b,u,110).filter(o=>!aloft(o)&&!u.gkd.includes(o.id)).sort((x,y)=>gap(u,x)-gap(u,y))[0];if(o){u.gkd=[...u.gkd,o.id];u.gk--;if(Math.abs(o.x-u.x)>3)u.face=o.x>u.x?1:-1;lunge(u,o,220,335*(u.q||1));continue}u.gk=0}
-  if(u.link>0){u.link-=dt;if((u.lt-=dt)<=0){u.lt=.5;const m=b.ents.find(o=>o.type=='gsmonster'&&o.grp==u.grp&&o.hp>0)||u,dx=m.x-u.x,dy=m.y-u.y,L=dx*dx+dy*dy||1;b.fx.push({t:'zap',x:u.x,y:u.y-10,tx:m.x+(m==u?.1:0),ty:m.y-14});for(const o of b.ents)if(o.s!=u.s&&o.hp>0&&!o.sunk){const q=Math.max(0,Math.min(1,((o.x-u.x)*dx+(o.y-u.y)*dy)/L));if(hyp(o.x-u.x-dx*q,o.y-u.y-dy*q)<20+o.r)hurt(b,o,(o.kind=='tower'?23:94)*(u.q||1))}}}
+  if(u.link>0){unveil(u);u.link-=dt;if((u.lt-=dt)<=0){u.lt=.5;const m=b.ents.find(o=>o.type=='gsmonster'&&o.grp==u.grp&&o.hp>0)||u,dx=m.x-u.x,dy=m.y-u.y,L=dx*dx+dy*dy||1;b.fx.push({t:'zap',x:u.x,y:u.y-10,tx:m.x+(m==u?.1:0),ty:m.y-14});for(const o of b.ents)if(o.s!=u.s&&o.hp>0&&!o.sunk){const q=Math.max(0,Math.min(1,((o.x-u.x)*dx+(o.y-u.y)*dy)/L));if(hyp(o.x-u.x-dx*q,o.y-u.y-dy*q)<20+o.r)hurt(b,o,(o.kind=='tower'?23:94)*(u.q||1))}}}
   if(u.cloak){if(u.lock)u.cl=0;else{u.cl=(u.cl??9)+dt;if(u.cl>=u.cloak.after)u.hide=.1}}
   if(u.rune){for(const o of b.ents)if(o.s==u.s&&o.ench>0&&hyp(o.x-u.x,o.y-u.y)<u.rune.r*1.6)o.ench=.6;if((u.rn=(u.rn??1)-dt)<=0){u.rn=1;const n=b.ents.filter(o=>o.s==u.s&&o.ench>0&&o.hp>0).length;if(n<u.rune.n)for(const o of b.ents.filter(o=>o.s==u.s&&o!=u&&o.kind=='unit'&&o.hp>0&&o.dmg&&!(o.wait>0)&&!(o.ench>0)&&!o.rune&&hyp(o.x-u.x,o.y-u.y)<u.rune.r).sort((x,y)=>y.dmg-x.dmg).slice(0,u.rune.n-n)){o.ench=.6;o.enchd=u.rune.dmg;o.eh=0;b.fx.push({t:'fed',x:o.x,y:o.y})}}}
 
   // Coil: up while there is something to hit, underground and out of reach when there is not
   if(u.burrow){const near=b.ents.some(o=>canAim(u,o)&&gap(u,o)<=u.range);const low=u.up<1;u.up=Math.max(0,Math.min(1,u.up+(near?dt:-dt)/u.burrow));if(low&&u.up>=1)u.onup?.(b,u);u.sunk=u.up<=0?1:0;if(u.up<1){u.lock=0;u.tgt=null;continue}}
   let k=u.kind=='tower'?u.s?rage:b.sides[0].zeal:1,go=1;if(b.vane?.on&&!u.s&&u.kind=='unit'&&(u.x>=180?1:0)==b.vane.lane)k*=1+.2*b.gear.vane;if(u.slow>0){u.slow-=dt;go=u.slowk||.6}let ice=1;if(u.chill>0){u.chill-=dt;ice=.65} // every slow holds back walking; ice holds back attacks and spawning too
-  if(u.haste>0||u.mad)k*=1.3;u.atk-=dt*k*ice*(u.frz>0?2.8:1);if(u.frz>0)go*=.75;if(u.spr>b.t)go*=1.6;if(u.tail>b.t)go*=1.3;
+  if(u.clan){k*=clanPace(b,u);if(u.road)go*=1+KIT_.throttle.speed*u.road/KIT_.throttle.road}if(u.haste>0||u.mad)k*=1.3;u.atk-=dt*k*ice*(u.frz>0?2.8:1);if(u.frz>0)go*=.75;if(u.spr>b.t)go*=1.6;if(u.tail>b.t)go*=1.3;
   if(u.aura)for(const o of b.ents)if(o.s==u.s&&o!=u&&o.kind=='unit'&&hyp(o.x-u.x,o.y-u.y)<u.aura)o.haste=.5;
   if(u.heal&&(u.mend=(u.mend||0)-dt*k)<=0){const R=u.kind=='bld'?u.range:Math.max(55,u.range),near=b.ents.filter(o=>o.s==u.s&&o.kind=='unit'&&o.hp>0&&!o.decoy&&gap(u,o)<R);
    if(near.some(o=>o!=u&&o.hp<o.max)){for(const o of near)o.hp=Math.min(o.max,o.hp+u.heal);u.mend=u.cd;u.swing=.25;b.fx.push({t:'heal',x:u.x,y:u.y,r:R})}}
   // a rider's own weapon, aimed at troops while the mount goes for buildings
   if(u.gun){const G=u.gun;u.ga=(u.ga??G.first)-dt*k*ice;if(u.ga<=0){let o=null,bd=G.range;for(const q of b.ents)if(q.s!=u.s&&(q.kind=='unit'||!G.slow)&&q.hp>0&&!(q.hide>0)&&!q.sunk&&!(q.wait>0)){const d=gap(u,q);if(d<bd&&d>=(G.min||0)){bd=d;o=q}}
-   if(o){u.ga=G.cd;const T=G.spread?b.ents.filter(q=>q.s!=u.s&&q.hp>0&&!(q.hide>0)&&!q.sunk&&!(q.wait>0)&&gap(u,q)<G.range&&gap(u,q)>=(G.min||0)).sort((x,y)=>gap(u,x)-gap(u,y)).slice(0,G.n):null;for(let i=0;i<(G.n||1);i++){if(T)o=T[i%T.length];b.shots.push({a:{onhit:G.onhit,mum:u.id,s:u.s,air:1,type:u.type,hp:1,r:0,slow:G.slow,slowk:G.slowk,splash:G.splash,tw:G.twr?G.twr/G.dmg:0,shot:G.shot||'bola'},e:G.splash?{x:o.x,y:o.y,r:0,hp:0,s:o.s}:o,x:u.x+(i?8:-8)*(G.n>1),y:u.y-u.r,d:G.dmg,k:G.shot||'bola',v:G.v||240})}}}}
+   if(o){u.ga=G.cd;unveil(u);const T=G.spread?b.ents.filter(q=>q.s!=u.s&&q.hp>0&&!(q.hide>0)&&!q.sunk&&!(q.wait>0)&&gap(u,q)<G.range&&gap(u,q)>=(G.min||0)).sort((x,y)=>gap(u,x)-gap(u,y)).slice(0,G.n):null;for(let i=0;i<(G.n||1);i++){if(T)o=T[i%T.length];b.shots.push({a:{onhit:G.onhit,clan:u.clan,mum:u.id,s:u.s,air:1,type:u.type,hp:1,r:0,slow:G.slow,slowk:G.slowk,splash:G.splash,tw:G.twr?G.twr/G.dmg:0,shot:G.shot||'bola'},e:G.splash?{x:o.x,y:o.y,r:0,hp:0,s:o.s}:o,x:u.x+(i?8:-8)*(G.n>1),y:u.y-u.r,d:G.dmg,k:G.shot||'bola',v:G.v||240})}}}}
   if(u.raise&&(u.rt-=dt*k*ice*(u.stoked&&u.lock?2:1))<=0){u.rt=u.every;if(u.brood)spawn(b,u.s,brood(b,u),u.x,Math.max(12,Math.min(H-12,u.y+(u.s?u.r+9:-u.r-9))),u.raise);else for(let i=0;i<u.raise;i++){const a=i/u.raise*6.283+.785;spawn(b,u.s,brood(b,u),u.x+cs(a)*26,u.y+sn(a)*22,1)}b.fx.push({t:'raise',x:u.x,y:u.y})}
   if(!u.dmg&&!u.spawns&&!u.pop)continue;
   if(u.spawns){if(u.wakeup&&!b.ents.some(o=>o.s!=u.s&&o.kind!='tower'&&o.hp>0&&!(o.hide>0)&&gap(u,o)<=u.wakeup)){u.atk=Math.max(u.atk,.3);continue}if(u.atk<=0){u.atk=u.cd;spawn(b,u.s,brood(b,u),u.x,Math.max(12,Math.min(H-12,u.y+(u.s?u.r+10:-u.r-10))),u.sn||1)}continue}
@@ -2150,17 +2240,17 @@ function step(b,dt){if(b.over)return;for(const S of b.sides)if(S.guild)S.hat=b.e
     if(u.ramp)d=u.dmg*u.ramp[Math.min(2,Math.floor(u.heat/2))];
     if(u.combo&&(u.cn=(u.cn||0)+1)>=3){u.cn=0;d=u.combo.dmg;if(e.kind=='unit'&&!e.boss){const D=hyp(e.x-u.x,e.y-u.y)||1;e.x+=(e.x-u.x)/D*u.combo.knock;e.y+=(e.y-u.y)/D*u.combo.knock;e.run=0}b.fx.push({t:'boom',x:e.x,y:e.y,r:18})}
     if(u.spool){u.sc++;u.atk=u.spool[Math.min(2,Math.floor(u.sc/3))]*u.cd/1.2}
-    if(u.dm)d=u.dm(b,u,e,d);u.done=1;fire(b,u,e,d);if(u.suicide)hurt(b,u,u.max*9);if(u.recoil){const L=hyp(e.x-u.x,e.y-u.y)||1;u.x-=(e.x-u.x)/L*u.recoil;u.y-=(e.y-u.y)/L*u.recoil}}}
+    if(u.road){d*=1+KIT_.throttle.hit*u.road/KIT_.throttle.road;if(u.road>=KIT_.throttle.road)cry(b,e.x,e.y-14,'Crash!','#ffb347');u.road=0}if(u.dm)d=u.dm(b,u,e,d);u.done=1;fire(b,u,e,d);if(u.suicide)hurt(b,u,u.max*9);if(u.recoil){const L=hyp(e.x-u.x,e.y-u.y)||1;u.x-=(e.x-u.x)/L*u.recoil;u.y-=(e.y-u.y)/L*u.recoil}}}
   else if(u.sp){
    const J=u.leap||u.dash||(e.boss?0:u.hook);if(J){const d=gap(u,e);if(d>=(u.hot?20:J.min)&&d<=J.max){u.jw=(u.jw||0)+dt*k;if(Math.abs(e.x-u.x)>3)u.face=e.x>u.x?1:-1;if(u.jw>=J.wind||u.hot){u.jw=0;
      if(u.dash){u.hot=0;lunge(u,e,J.v,J.dmg);continue}
-     if(u.hook){const D=hyp(e.x-u.x,e.y-u.y)||1;b.fx.push({t:'hook',x:u.x,y:u.y-6,tx:e.x,ty:e.y});if(e.kind=='unit'&&!e.boss){const n=u.r+e.r+2;haul(e,u.x+(e.x-u.x)/D*n,u.y+(e.y-u.y)/D*n,250);e.hooked=u.big?2:1}else haul(u,e.x-(e.x-u.x)/D*(u.r+e.r+2),e.y-(e.y-u.y)/D*(u.r+e.r+2),250);continue}
-     const L=hyp(e.x-u.x,e.y-u.y),q=d/L;u.jp={x:u.x,y:u.y,tx:u.x+(e.x-u.x)*q,ty:u.y+(e.y-u.y)*q,t:0,T:.5}}continue}u.jw=0}
+     if(u.hook){unveil(u);const D=hyp(e.x-u.x,e.y-u.y)||1;b.fx.push({t:'hook',x:u.x,y:u.y-6,tx:e.x,ty:e.y});if(e.kind=='unit'&&!e.boss){const n=u.r+e.r+2;haul(e,u.x+(e.x-u.x)/D*n,u.y+(e.y-u.y)/D*n,250);e.hooked=u.big?2:1}else haul(u,e.x-(e.x-u.x)/D*(u.r+e.r+2),e.y-(e.y-u.y)/D*(u.r+e.r+2),250);continue}
+     const L=hyp(e.x-u.x,e.y-u.y),q=d/L;unveil(u);u.jp={x:u.x,y:u.y,tx:u.x+(e.x-u.x)*q,ty:u.y+(e.y-u.y)*q,t:0,T:.5}}continue}u.jw=0}
    let tx=e.x,ty=e.y;
    if(!u.fly&&!u.hop){const up=u.y>MID,cross=(u.y>=RIV[0]-6&&u.y<=RIV[1]+6)||(e.y>MID)!=up;
     if(cross){const bx=(b.rule.shut<0||u.y>RIV[0]&&u.y<RIV[1]?BR:[BR[1-b.rule.shut]]).reduce((p,q)=>Math.abs(q-u.x)+Math.abs(q-tx)*.5<Math.abs(p-u.x)+Math.abs(p-tx)*.5?q:p),dir=u.y>=RIV[0]-6&&u.y<=RIV[1]+6?(e.y>u.y?1:-1):(up?-1:1);
      if(Math.abs(u.x-bx)>BW-u.r*.5){tx=bx;ty=u.y>MID?RIV[1]+8:RIV[0]-8}else{tx=bx+(u.x-bx)*.8;ty=u.y+dir*50}}}
-   const dx=tx-u.x,dy=ty-u.y,L=hyp(dx,dy)||1,v=u.sp*k*go*dt*(u.charge&&u.run>=RUNUP?2:1);if(u.charge)u.run+=v;u.x+=dx/L*v;u.y+=dy/L*v;if(Math.abs(dx)>6)u.face=dx>0?1:-1;
+   const dx=tx-u.x,dy=ty-u.y,L=hyp(dx,dy)||1,v=u.sp*k*go*dt*(u.charge&&u.run>=RUNUP?2:1);if(u.charge)u.run+=v;if(u.clan=='throttle')u.road=Math.min(KIT_.throttle.road,(u.road||0)+v);u.x+=dx/L*v;u.y+=dy/L*v;if(Math.abs(dx)>6)u.face=dx>0?1:-1;
    if(!u.fly)for(const o of solid)if(o.sp==0&&o.hp>0&&o!=e&&!o.sunk){const ox=u.x-o.x,oy=u.y-o.y,D=hyp(ox,oy)||1,m=o.r+u.r*.7;if(D<m){u.x=o.x+ox/D*m;u.y=o.y+oy/D*m;const sg=(ox*dy-oy*dx>=0?1:-1);u.x+=-oy/D*v*sg;u.y+=ox/D*v*sg}}}}
  // keep bodies apart and out of the stream
  const U=b.ents.filter(e=>e.kind=='unit'&&e.hp>0&&!e.sunk);
@@ -2186,11 +2276,11 @@ function step(b,dt){if(b.over)return;for(const S of b.sides)if(S.guild)S.hat=b.e
  b.magic=false;b.pend=b.pend.filter(p=>p.t>0);b.ents=b.ents.filter(e=>e.hp>0);if(b.born.length){b.ents.push(...b.born);b.born=[]}
  const kp=[0,1].map(s=>b.ents.some(e=>e.keep&&e.s==s));
  if(b.pvp){if(!kp[0]||!kp[1]||b.limit&&b.t>=b.limit-1e-6)b.over=verdict(b,kp)}
- else if(!kp[0]||!kp[1])b.over={win:!kp[1],how:kp[1]?'Your King Tower fell':'Their King Tower fell'};
+ else if(!kp[0]||!kp[1])b.over={win:!kp[1],how:kp[1]?'Your Main Castle fell':'Their Main Castle fell'};
  else if(b.limit&&b.t>=b.limit)b.over=b.strict?{win:false,how:'Time ran out, and Greedy ends the run'}:{win:true,late:1,how:'Time ran out'}}
 
 // ---------- Two players ----------
-// Who won: a fallen King Tower, or at the end of the time more side towers, or else a healthier castle. Win is seen from side 0
+// Who won: a fallen Main Castle, or at the end of the time more side towers, or else a healthier castle. Win is seen from side 0
 function verdict(b,kp){if(kp[0]!=kp[1])return{win:kp[0],by:'king'};if(!kp[0])return{win:false,draw:1,by:'both'};
  const n=[0,1].map(s=>towers(b,s).length),h=[0,1].map(s=>Math.round(b.ents.reduce((a,e)=>a+(e.kind=='tower'&&e.s==s?Math.max(0,e.hp)/e.max:0),0)*1000));
  return n[0]!=n[1]?{win:n[0]>n[1],by:'towers'}:h[0]!=h[1]?{win:h[0]>h[1],by:'health'}:{win:false,draw:1,by:'even'}}
@@ -2329,7 +2419,7 @@ function start(run,ai=false,smart=false){let [mul,flow,th,slip]=DIFF[run.at];con
  return battle({gear:G,rules:late?[]:R,held:late?R:null,lateLock:late?locked:[],arena:f.boss||'',crew:f.boss?crewOf(run):[],enter:f.boss?enterAt(levelOf(run)):0,num:rulesFor(run),locked:late?[]:locked,limit:limitOf(run),strict:run.greedy,me:{guild:classOf(run).spells||0,deck:outfit(run,true).filter(e=>late||!locked.includes(e.id)).map(e=>e.inv?{...e,inv:0,locked:0}:e),cmd:run.cmd,cmdEvo:evolved(run)?1:0,lord:run.lord,lord2:pow(run,'twinthrones')&&run.lord2!=run.lord?run.lord2:null,boost:boostOf(run,run.cmd),hp:run.hp,wall:castle(run).hp,hit:castle(run).hit,eff:manaUp(run),extra:HEADSTART*(run.headstart||0)+2*pow(run,'breath'),pump:run.pump,pendant:pow(run,'pendant'),counter:isBoss(run.at)?counterOf(run):0,ai,smart,think:.8},foe:{eff,extra:head?HEADSTART:0,deck:gone.length?d.filter(e=>!gone.includes(e.id)):d,cmd:f.c,cmdEvo:BOSS[f.boss]?.cmd?1:0,mul,flow:flow*gait,hpx:foeHp(run.prestige,isBoss(run.at),modeOf(run)),hit:foeHit(run),think:th,slip,boss:f.boss,bossk:1+.12*(levelOf(run)-1),smart:true}})}
 const layoutFoe=(c,x,y)=>bodies(1,c,x,y);
 const layout=(c,x,y)=>{if(!c.squad)return bodies(0,c,x,y);const o=[];for(const [id,n,dx,dy] of c.squad){const k=stat(entry(id));if(c.wing&&!k.fly)k.fly=k.wing=1;o.push(...bodies(0,k,x+dx,y+dy,n))}return o};
-return{levy,raceOn,castoff,toppled,nextChest,scout,shuf,duel,duelStep,duelPlay,keepsake,tellOf,duelKit,fair,DUEL_ARTS,perms,PERMS,poolOf,WIZARDS,saleOf,MYSTIC,slotsOf,seatsOf,grounded,galoreOk,schoolOf:c=>c.morph?'Troop, Spell and Building':SCHOOLS[c.school],winged,wingOf,wingable,duals,ONLY,REVIVE,layoutFoe,HEAT,REROLL,nextRoll,pts,signed,whole,amt,draftGobs,kenDraft,tallyShut,INTRUDE,echoOf,bound,isGoblin,freeGobs,kenDeck,ESCORT,HIRE,PLAIN,KEN,WAVE1,WAVEGAP,shown:shown_,many,CMDEVO,evolved,CAP,BIND,STUCKART,glued,SIG,heldFast,GRASP,KENEVO,SIGS,DROP,packed,fitsIn,claim,struck,askFor,COMMANDER,MYSTERY,mysticOdds,castle,KEEPUP,mysteries,PRIZE,chestFor,inside,fromBoss,MIGHT,mightAt,mightOf,foeCmd,kenOdds,EXTRA,MARKS,MARKOF,marksOf,LAYER,brand,takes,suits,mirrorOf,DARK,shapes,rars,isRar,isKing,scrapOf,filled,effOf,surge,ENCHANT,MOST,fits,CHARMED,charm,dealt,LORD,lordAt,BUFF,bossPack,levelOf,arenaText,crewOf,crewText,enterAt,wavesOf,buried,numbers,NPCS,DISCARD,binCost,canBin,bin,ABIL,layout,kid,hurl,MODES,modeOf,rulesFor,ruleText,CLASSES,classOf,sizeOf,BOSS,rulesOf,doomed,puppet,fury,fit,rush,SURGE,WAKE,ROUNDS,isBoss,loadout,arm,FOE_ARMS,pickDeck,STARTERS,starterName,draftDeck,rollDeck,rollFoes,hintFor,PACE,parOf,pace,tilt,lootOdds,CHEST,SHOP,TIERS,ITEM,canPick,useful,rollPick,room,canDrop,shows,RUNES,GRIMS,ARTS,RARE,RANK,EVOS,evoText,hand4,room4,counterOf,ROUND,PUMP,speed,DEAL,WINS,worn,isChamp,champs,crowned,SLOTS,PRICE,ORBS,GEMS,gemOf,pow,trips,sync,capOf,gainArt,sellArt,resale,triple,outfit,fates,fateText,gemNow,manaUp,average,interest,INTEREST,BENCH,benchCost,mendT,raiseT,hurtT,downT,RELICS,RELIC,ONE,SCRAP,stock,rollGem,rollRelic,kindOf,full_,tag,blocked,hold,sellable,sellCard,loot,rescue,harvest,VANE,ENAMES,preview,rerollCost,reroll,RICH,pct,deckOf,cardOf,rollPack,winRound,openChest,emptyChest,extras,choose,buy,usable,tidy,CMD,SCHOOLS,limitOf,foeDeck,foeHp,CMD_PRICE,HIRE,BOOST,boostOf,unowned,hireRoll,buyCmd,cmdPrice,GREEDY,SIDE,KEEP,pulls,cfg,TILE,COLS,ROWS,snap,W,H,RIV,BR,BW,C,DIFF,START,POOL,newRun,foeOf,stat,battle,start,step,play,canPlace,entry,sideTower,rnd}})();
+return{levy,raceOn,castoff,toppled,nextChest,scout,shuf,duel,duelStep,duelPlay,keepsake,tellOf,duelKit,fair,DUEL_ARTS,perms,PERMS,poolOf,WIZARDS,saleOf,MYSTIC,slotsOf,seatsOf,grounded,galoreOk,schoolOf:c=>c.morph?'Troop, Spell and Building':SCHOOLS[c.school],winged,wingOf,wingable,duals,ONLY,REVIVE,layoutFoe,HEAT,REROLL,nextRoll,pts,signed,whole,amt,draftGobs,kenDraft,tallyShut,INTRUDE,echoOf,bound,isGoblin,freeGobs,kenDeck,ESCORT,HIRE,PLAIN,KEN,WAVE1,WAVEGAP,shown:shown_,many,CMDEVO,evolved,CAP,BIND,STUCKART,glued,SIG,heldFast,GRASP,KENEVO,SIGS,DROP,packed,fitsIn,claim,struck,askFor,COMMANDER,MYSTERY,mysticOdds,castle,KEEPUP,mysteries,PRIZE,chestFor,inside,fromBoss,MIGHT,mightAt,mightOf,foeCmd,kenOdds,EXTRA,MARKS,MARKOF,marksOf,LAYER,brand,takes,suits,mirrorOf,DARK,shapes,rars,isRar,isKing,scrapOf,filled,effOf,surge,ENCHANT,FAMILY,famOf,CLAN,CLANOF,KIT_,CLANMIN,MIXES,MOST,fits,CHARMED,charm,dealt,LORD,lordAt,BUFF,bossPack,levelOf,arenaText,crewOf,crewText,enterAt,wavesOf,buried,numbers,NPCS,DISCARD,binCost,canBin,bin,ABIL,layout,kid,hurl,MODES,modeOf,rulesFor,ruleText,CLASSES,classOf,sizeOf,BOSS,rulesOf,doomed,puppet,fury,fit,rush,SURGE,WAKE,ROUNDS,isBoss,loadout,arm,FOE_ARMS,pickDeck,STARTERS,starterName,draftDeck,rollDeck,rollFoes,hintFor,PACE,parOf,pace,tilt,lootOdds,CHEST,SHOP,TIERS,ITEM,canPick,useful,rollPick,room,canDrop,shows,RUNES,GRIMS,ARTS,RARE,RANK,EVOS,evoText,hand4,room4,counterOf,ROUND,PUMP,speed,DEAL,WINS,worn,isChamp,champs,crowned,SLOTS,PRICE,ORBS,GEMS,gemOf,pow,trips,sync,capOf,gainArt,sellArt,resale,triple,outfit,fates,fateText,gemNow,manaUp,average,interest,INTEREST,BENCH,benchCost,mendT,raiseT,hurtT,downT,RELICS,RELIC,ONE,SCRAP,stock,rollGem,rollRelic,kindOf,full_,tag,blocked,hold,sellable,sellCard,loot,rescue,harvest,VANE,ENAMES,preview,rerollCost,reroll,RICH,pct,deckOf,cardOf,rollPack,winRound,openChest,emptyChest,extras,choose,buy,usable,tidy,CMD,SCHOOLS,limitOf,foeDeck,foeHp,CMD_PRICE,HIRE,BOOST,boostOf,unowned,hireRoll,buyCmd,cmdPrice,GREEDY,SIDE,KEEP,pulls,cfg,TILE,COLS,ROWS,snap,W,H,RIV,BR,BW,C,DIFF,START,POOL,newRun,foeOf,stat,battle,start,step,play,canPlace,entry,sideTower,rnd}})();
 </script>
 <script>
 // ---------- Drawing. Every creature is drawn in a box about 40 units wide, centred on 0,0, facing right. ----------
@@ -2606,6 +2696,7 @@ trophy_(){pa('M-14 -22H14V-10C14 1 7 7 0 7S-14 1-14 -10Z','#ffd45e',2.2);pa('M-1
  hero(){pa('M-15-9L-8 0L0-15L8 0L15-9L12 9H-12Z',W,2.4);pa('M-12 9H12V15H-12Z','#ffe9a0',2.4);el(0,-15,3,3,'#ffe9a0',0,1.800);el(0,4,2.600,2.600,INK,0,0)},
  cursed(){pa('M-13-3Q-13-17 0-17Q13-17 13-3Q13 5 7 7V15H-7V7Q-13 5-13-3Z',W,2.4);el(-5,-3,3.4,3.8,INK,0,0);el(5,-3,3.4,3.8,INK,0,0);pa('M-2.500 15V10M2.500 15V10',0,1.8)},
  opener(){pa('M-3-16H5V11H11V17H-9V11H-3V-7H-10V-12Q-4-12-3-16Z',W,2.4)},
+ veil(){pa('M-17 0Q0-17 17 0Q0 17-17 0Z',W,2.4);el(0,0,6,6,'#8f9bf0',0,2);el(0,0,2.4,2.4,INK,0,0);pa('M-14 14L14-14',0,7);pa('M-14 14L14-14',0,3.2,W)},
  undying(){pa('M0-1Q-10-13-15-3Q-17 9-6 7Q0 5 0-1Q0-7 6-9Q17-11 15 1Q10 11 0-1Z',0,7);pa('M0-1Q-10-13-15-3Q-17 9-6 7Q0 5 0-1Q0-7 6-9Q17-11 15 1Q10 11 0-1Z',0,3.6,W)},
  copycat(){pa('M-14-8Q0-14 14-8Q15 10 0 15Q-15 10-14-8Z',W,2.4);pa('M0-11.500Q13-13 14-8Q15 10 0 15Z','#e0b0ff',1.4);el(-6,-1,3,2.2,INK,0,0);el(6,-1,3,2.2,INK,0,0);pa('M-6 7Q0 11 6 7',0,2)},
  headhunter(){pa('M3-15V16',0,6);pa('M3-15V16',0,2.8,'#c98d5a');pa('M5-13Q-15-19-15-1Q-8 5 5-1Z',W,2.4)},
@@ -2613,7 +2704,7 @@ trophy_(){pa('M-14 -22H14V-10C14 1 7 7 0 7S-14 1-14 -10Z','#ffd45e',2.2);pa('M-1
  gift(){pa('M-15-3H15V17H-15Z','#3f9a4a',2);pa('M-18-10H18V-2H-18Z','#57bd62',2);pa('M-3.500-10H3.500V17H-3.500Z','#ffd45e',1.400);pa('M0-10Q-15-20-11-9Q-7-6 0-10Q7-6 11-9Q15-20 0-10Z','#ffe27a',1.700)},
  strings(){pa('M-14-14L14-6M14-14L-14-6',0,6);pa('M-14-14L14-6M14-14L-14-6',0,3,W);pa('M-12-6V9M0-10V4M12-6V9',0,2);el(0,8,5,5,W);el(-12,12,3.500,3.500,W);el(12,12,3.500,3.500,W)},
  shadowed(){pa('M7-16A16 16 0 1 0 15 9A13 13 0 0 1 7-16Z',W,2.4)}};
- const B={ethereal:['#7a86d8','#424b94'],hungry:['#d9702a','#873f10'],mender:['#2f9c66','#175a38'],glass:['#3f9fb5','#1f5c6b'],doubled:['#c98f45','#7a5220'],wild:['#c93fa4','#7a1f62'],hero:['#d9a21f','#7f560c'],cursed:['#6b35a8','#3a1766'],opener:['#93a02a','#565e10']};
+ const B={ethereal:['#7a86d8','#424b94'],hungry:['#d9702a','#873f10'],mender:['#2f9c66','#175a38'],glass:['#3f9fb5','#1f5c6b'],doubled:['#c98f45','#7a5220'],wild:['#c93fa4','#7a1f62'],hero:['#d9a21f','#7f560c'],cursed:['#6b35a8','#3a1766'],opener:['#93a02a','#565e10'],veil:['#5b67c9','#2c3577']};
  for(const k in G){SP['fx_'+k]=G[k];if(B[k])SP[k]=()=>book(B[k][0],B[k][1],()=>{g.scale(.56,.56);G[k]()})}}
 
 // ---------------- The rest of the cards ----------------
@@ -3112,6 +3203,22 @@ function draw(b,cv,dt,ghost){const c=cv.getContext('2d',{alpha:false}),d=cv.widt
  orb=(a,b,c)=>{pa('M-11 14H11L14 20H-14Z','#8a5a34');el(0,-2,17,17,b,0,2);g.save();g.beginPath();g.arc(0,-2,16,0,7);g.clip();pa('M-16-2Q-8-14 2-6Q12 2 4 8Q-4 12-6 5Q-6 0 0 0',0,5,a);pa('M-10-16Q6-22 14-8Q18 6 8 14',0,3.6,c);g.restore();el(-6,-10,4,2.6,'#ffffffcc',-.6,0);spark(12,-16,5,a);spark(-15,10,3.6,c)};
  const skull=(x,y,k)=>at(x,y,0,k,()=>{pa('M-9-3Q-10-13 0-13Q10-13 9-3Q9 2 6 3V8H-6V3Q-9 2-9-3Z','#f4eedd',1.8);el(-4,-3,2.7,3,INK,0,0);el(4,-3,2.7,3,INK,0,0);pa('M-2 4V8M2 4V8',0,1.3)}),card=(c,r,x=0,y=0,k=1)=>at(x,y,r,k,()=>{pa('M-9-13H9Q11-13 11-11V11Q11 13 9 13H-9Q-11 13-11 11V-11Q-11-13-9-13Z',c,1.9);pa('M-7-9H7V3H-7Z','#ffffff55',1.1)});
  Object.assign(SP,{
+
+ // families
+ jackpot(){pa('M-21-13H15V17H-21Z','#3f9a5a',2);pa('M-21-13Q-3-25 15-13Z','#ffc93c',1.8);pa('M-17-7H11V8H-17Z','#fff7e0',1.6);for(const x of [-12,-3,6])word('7',x,6,13,'#ff5f5f');under('M15 2H21V-9','#c3cfdd',2.4);el(21,-12,4,4,'#ff5f5f',0,1.5);pa('M-13 12H7',0,2.4);coin(-10,19,4);coin(0,21,4);coin(9,18,4)},
+ compost(){pa('M-22 19Q-19 6-7 8Q0 0 8 8Q20 6 22 19Z','#6d4a30',2);pa('M-13 14L-9 12M3 13L8 15M-2 17L1 16',0,1.8,'#a8713c');under('M-1 9V-3','#f4eedd',5);pa('M-15-2Q-14-20-1-20Q13-20 13-2Q-1 3-15-2Z','#d9695a',2);el(-7,-9,2.8,2.4,'#fff',0,0);el(3,-13,3,2.6,'#fff',0,0);el(7,-6,2,1.8,'#fff',0,0);under('M15 8V2','#f4eedd',2.6);pa('M9 3Q9-5 15-5Q21-5 21 3Q15 5 9 3Z','#ffb06b',1.5)},
+ trollblood(){pa('M-7-20H7V-12L14 1Q18 18 0 20Q-18 18-14 1L-7-12Z','#cfe6ff66',2);pa('M-13 3Q-6-1 0 3Q7 6 13 2Q17 16 0 18Q-17 16-13 3Z','#4fae5a',1.2);pa('M-6-25H6V-18H-6Z','#a8713c',1.7);el(-5,10,2,2,'#b9f0a0',0,0);el(4,7,1.6,1.6,'#b9f0a0',0,0);el(3,13,2.2,2.2,'#b9f0a0',0,0);up(17,-10,.8,'#ff8a5a')},
+ stonedrop(){for(const [x,l] of [[-12,9],[0,12],[12,9]])under(`M${x}-23V${-23+l}`,'#c3cfdd',2);pa('M0-6Q-9-13-22-7Q-16-4-16 2Q-10 1-7 6H7Q10 1 16 2Q16-4 22-7Q9-13 0-6Z','#8d94a6',2);pa('M-8-4L-6-11L-2-7H2L6-11L8-4Q8 9 0 10Q-8 9-8-4Z','#a9b0c0',1.8);el(-3,-1,1.7,1.9,'#ffb347',0,1);el(3,-1,1.7,1.9,'#ffb347',0,1);pa('M-3 5L0 3L3 5',0,1.4);pa('M-21 20L-13 14L-8 18L0 12L8 18L13 14L21 20Z','#d9b27a',1.7)},
+ shieldwall(){const sh=(x,y,c)=>at(x,y,0,1,()=>{pa('M-9-13Q0-17 9-13V3Q8 12 0 16Q-8 12-9 3Z',c,1.9);pa('M0-14V15M-9-3H9',0,1.6,'#ffffff88')});sh(-13,0,'#5a7fb8');sh(13,0,'#5a7fb8');sh(0,4,'#8fb4ea')},
+ oldgrowth(){under('M0 20V-2','#8a5a34',7);under('M-8 21Q-4 17 0 17Q5 17 9 21','#8a5a34',3);pa('M-17 0Q-24-12-12-15Q-8-25 2-22Q14-24 15-13Q24-8 16 1Q8 7 0 3Q-10 7-17 0Z','#5fae4a',2);pa('M-11-5Q-8-11-2-9M4-14Q10-14 11-8',0,1.8,'#a5e07a');up(0,-6,.95,'#ffe07a')},
+ throttle(){el(2,2,18,18,'#4a5164',0,2.2);el(2,2,13,13,'#f7f2e6',0,1.8);for(let i=0;i<7;i++){const a=2.4+i*.76;pa(`M${2+Math.cos(a)*12} ${2+Math.sin(a)*12}L${2+Math.cos(a)*9} ${2+Math.sin(a)*9}`,0,1.8)}pa('M0 4L12-5L4 5Z','#ff5f5f',1.4);el(2,3,2.6,2.6,INK,0,0);for(const [y,l] of [[-10,8],[-2,5],[7,7]])under(`M-24 ${y}H${-24+l}`,'#ffb347',2.2)},
+ mixology(){const fl=(x,r,c)=>at(x,-3,r,1,()=>{pa('M-3-15H3V-6L8 4Q9 10 0 10Q-9 10-8 4L-3-6Z','#dff0ff',1.8);pa('M-7 2H7Q9 9 0 9Q-9 9-7 2Z',c,1);pa('M-4-18H4V-14H-4Z','#a8713c',1.4)});fl(-10,.5,'#ff8a3a');fl(10,-.5,'#5fc3f5');star(9,5,2.2,'#ffe07a',0,14,0,1.4)},
+ weather(){pa('M-19 2Q-25-9-13-11Q-9-22 3-18Q14-20 15-9Q24-5 17 3Q8 6 0 4Q-11 7-19 2Z','#cfe0f5',2);pa('M2 4L-6 14H0L-4 24L9 11H3L8 4Z','#ffe04a',1.7);pa('M-14 9L-17 16M14 8L11 15',0,3,'#5fc3f5');pa('M-12-4Q-6-9 0-4T10-5',0,1.7,'#8fa6cc')},
+ trample(){pa('M-15 4Q-15-12 0-13Q15-12 15 4Q14 16 0 16Q-14 16-15 4Z','#9a7352',2);for(const x of [-10,0,10])pa(`M${x-5}-9Q${x}-23 ${x+5}-9Q${x}-5 ${x-5}-9Z`,'#f4eedd',1.6);pa('M-7 4Q0 0 7 4',0,1.6,'#6d4a30');pa('M-22 21L-15 17L-9 21M9 21L15 17L22 21',0,2.4,'#d9b27a')},
+ fullsteam(){el(0,4,16,16,'#c98f45',0,2.2);el(0,4,11,11,'#fff7e0',0,1.7);pa('M-8 8Q-9-4 0-5',0,2.4,'#5fae4a');pa('M0-5Q9-4 8 8',0,2.4,'#ff5f5f');pa('M-1 6L8-1L2 8Z',INK,1);for(const [x,y,r] of [[-14,-14,5],[-6,-19,6],[4,-18,5],[13,-15,6]])el(x,y,r,r*.85,'#ffffff',0,1.6);for(const a of [0,1.57,3.14,4.71])el(Math.cos(a+.78)*13.500,4+Math.sin(a+.78)*13.500,1.4,1.4,INK,0,0)},
+ fineprint(){pa('M-15-20H12Q17-20 16-15V16Q16 21 11 21H-14Q-17 20-15 15Z','#f3e6c4',2);word('PACT',0,-8,11,'#c8303a');for(const [y,w] of [[-3,20],[1,16],[5,20],[9,12]])pa(`M-10 ${y}H${-10+w}`,0,1.1,'#a58f68');pa('M-9 15Q-5 11-3 15T3 14',0,1.7,'#5a1420');el(10,15,6,5.8,'#c8303a',0,1.6);pa('M6.500 11L8 7.500L10 11L12 7.500L13.500 11',0,1.6)},
+ witching(){pa('M7-22A17 17 0 1 0 19 8A14 14 0 0 1 7-22Z','#ffe9a0',2);pa('M-15 15L-9 13Q-7-4-1-14Q3-12 1-7Q6 2 9 12L16 14Q0 22-15 15Z','#6b4fd0',1.9);pa('M-9 12Q0 16 9 11.500L8.500 8Q0 12-8 8.500Z','#ffc93c',1.3);star(5,3.6,1.5,'#fff',17,-14,0,1.1);star(4,2.6,1.1,'#fff',-17,-10,0,1)},
+ encore(){at(-5,2,-.25,1,()=>star(5,13,5.5,'#b98cff',0,0,0,1.9));at(8,-3,.2,1,()=>star(5,13,5.5,'#ffe07a',0,0,0,1.9));word('x2',9,21,14,'#fff')},
  whetstone(){pa('M-20 6L-8-2H20L10 8V17H-20Z','#8d94a6');pa('M-20 6H10L20-2M10 8V17',0,1.5);at(2,6,.95,1,()=>sword(25))},
  quiver(){at(0,2,.35,1,()=>{for(const x of [-6,0,6]){under(`M${x} 0V-20`,'#c98a4a',2);pa(`M${x-4}-23L${x}-18L${x+4}-23L${x+4}-17L${x}-12L${x-4}-17Z`,x?'#ff6b6b':'#fff',1.3)}pa('M-10-7H10L8 18Q0 22-8 18Z','#8a5a34');pa('M-10-7H10L9.500-1H-9.500Z','#ffc93c',1.5);pa('M-6 6L6 12M6 6L-6 12',0,1.6,'#e0b45c')})},
  oak(){pa('M-17-14Q0-22 17-14V2Q15 15 0 21Q-15 15-17 2Z','#a8713c',2);pa('M-9-17V16M0-19V20M9-17V16',0,1.3,'#6d4a30');pa('M-17-5H17',0,5);pa('M-17-5H17',0,2.4,'#c3cfdd');el(0,-5,5,5,'#c3cfdd',0,1.6);pa('M-6 10Q-10 2-2 2Q0-1 3 2Q10 2 6 10Q0 14-6 10Z','#5fae4a',1.4)},
@@ -3986,12 +4093,12 @@ kengreat:{
  goons2:['Three more Whelps. Do you know what one good rock costs? *One?*','Another tree. Another three. I only have weekends for so many.','Look at them march. They get that from me.'],
  enter:['*KEN! THE! GREAT!* ... You can clap. The men used to clap.','I came down in person. I never came home in person. Funny, that.','*The men come first.* I like my men too much. And now they are all out of the way.','Hold my potion. No. Do not hold my potion.'],
  tower:['Down it goes! Somebody tell the men! ... Somebody tell anybody!','One tower! I would have had that framed. She would have hung it.','See? *Great.* It is in the name.'],
- tower2:['Both of them! This is what the drills were for!','Nothing left but the King Tower. I know what an empty tower feels like.'],
+ tower2:['Both of them! This is what the drills were for!','Nothing left but the Main Castle. I know what an empty castle feels like.'],
  hurt:['That was the nursery tower! They grew up in that tower!','Careful! I only just got her handprints off that wall. I did not *want* them off.','Fine. FINE. I have more Brew where that came from.'],
  hurt2:['Now it is just me in here. It was already just me in here.','Both towers. She took the good furniture, and you took the *rest.*','Do you know what I still owe on that tower?'],
  slain:['I will walk it off! I walk everything off!','That was a warm-up! The men know my warm-ups!','I am only lying down because I am tired. Of everything.'],
  back:['And I am back! See? I *can* come back! Tell her that!','One minute. That is all I ever needed. One more minute.','Round two! Straighten up, men! ... Right. No men.'],
- calm:['*The men come first.* I like my men too much. I had it put on a banner. She used it as a rag.','Morning drills, noon drills, night drills. When was I meant to notice she had packed?','Trolls are easy. You shout, and they are happy. Marriage is not like that.','She enchants every third hit. I used to count along. One. Two. ...','A third of my gold goes to Whelps. They still call her first.','You have good form. Would you like a uniform? I have two hundred spare.','People ask why I throw fool\'s gold at everyone. It is because I cannot throw it at a calendar.','I forgot our anniversary. In my defense, there was a parade. It was *my* parade.','{most} again? Good soldier. I would have given it a medal.','I still cook for five. The Whelps come every second weekend. On the others, I eat for five.'],
+ calm:['*The men come first.* I like my men too much. I had it put on a banner. She used it as a rag.','Morning drills, noon drills, night drills. When was I meant to notice she had packed?','Trolls are easy. You shout, and they are happy. Marriage is not like that.','She enchants every third hit. I used to count along. One. Two. ...','A third of my gold goes to Whelps. They still call her first.','You have good form. Would you like a uniform? I have two hundred spare.','People ask why I throw Leprosy at everyone. It is because I cannot throw it at a calendar.','I forgot our anniversary. In my defense, there was a parade. It was *my* parade.','{most} again? Good soldier. I would have given it a medal.','I still cook for five. The Whelps come every second weekend. On the others, I eat for five.'],
  gloat:['Look at that! *That* is why they call me Great!','You are losing to a man who cried at breakfast.','The men would love this! I will write to the men!','Left, right, left, right. Easy! Why was home never this easy?','I am winning. Quick, does anybody have her address?'],
  crack:['You hit like her lawyer.','Do not look at the photograph. I said, do *not* look at it.','She said I was never there. I was there! I was asleep, in full armor, but I was *there!*','I am not crying. It is the potion. It is purple, look.','I should have come home. One night. Just the *one.*'],
  fury:['*BREW!* It is the only thing in this house that still works!','~THE MEN COME FIRST! THE MEN COME FIRST! THE MEN...~ ... are not coming, are they.','~I PAID FOR THOSE ROCKS!~','I drank all of it. ~All of it.~ I can see the *runes* on everything!','~WHY DOES SHE ENCHANT EVERYBODY ELSE?~'],
@@ -3999,7 +4106,7 @@ kengreat:{
  low:['You are nearly done! Stand tall. I always tell the men to stand tall.','One more push! ... I miss having somebody to shout that with.'],
  rush2:['Double time! *Double time!* Ha! I still have it!'],rush4:['It is late. I should have been home hours ago. *Years* ago.'],
  relic:{whistle:'That is *my* whistle! ... Blow it again. No, louder. *From the belly.*',portrait:'Where did you get that picture? ... Is she smiling in it? *Do not tell me.*'},
- special:{goblins:'Leprechauns! I drafted those! They are *my* men now, and you are using them wrong.',runegiant:'*Mama Runewood?* You brought her HERE? How do I look? ~HOW DO I LOOK?~',berserker:'That is my kid! Zip up your coat! Does your mother know you are here?',rage:'That is my brand. That is my *exact* brand.',goblincurse:'You throw fool\'s gold too? We could have been such good friends.',barbarians:'The men! ... Whose side are you on? The *men!*',elitebarbarians:'The men! ... Whose side are you on? The *men!*',royalrecruits:'Six of them, in a perfect line. I am so proud. Stop them.',giant:'Big. Gentle. Slow to forgive. ... No reason. I am fine.',healspirit:'That will not fix it. Trust me. I tried the big bottle.',mirror:'Turn that around. I know what I look like.',barbarianking:'He kept his crown *and* his wife. How? ~How?~'},
+ special:{goblins:'Leprechauns! I drafted those! They are *my* men now, and you are using them wrong.',runegiant:'*Mama Runewood?* You brought her HERE? How do I look? ~HOW DO I LOOK?~',berserker:'That is my kid! Zip up your coat! Does your mother know you are here?',rage:'That is my brand. That is my *exact* brand.',goblincurse:'You throw Leprosy too? We could have been such good friends.',barbarians:'The men! ... Whose side are you on? The *men!*',elitebarbarians:'The men! ... Whose side are you on? The *men!*',royalrecruits:'Six of them, in a perfect line. I am so proud. Stop them.',giant:'Big. Gentle. Slow to forgive. ... No reason. I am fine.',healspirit:'That will not fix it. Trust me. I tried the big bottle.',mirror:'Turn that around. I know what I look like.',barbarianking:'He kept his crown *and* his wife. How? ~How?~'},
  lord:{any:'You walk a boss on a lead? Mine walked out.',kengreat:'Is that ME? Do my shoulders really do that?'},
  over:['Dismissed, {cls}. Go home. *Go home.* I mean it.','Round {r}! That is good. I will tell the Whelps about you on Saturday.','I won. ... It is so quiet when I win.','Great fight! Same time tomorrow? Please?'],
  watch:{lane:['Always the {side}! I drilled the men on the *{side}* for a year.'],most:['*{most}* does everything for you. Say thank you to it. Say it *often.*'],spells:['You love from a distance. I mean fight. You *fight* from a distance.'],back:['You keep them close to home first. ... That is good. That is how you do it.']},
@@ -4282,7 +4389,7 @@ const ACHS=[
 ['monsterslayer','Monster Slayer','Beat 1,000 enemies.','skeletons',1000,()=>N0('kills')],
 ['deeppockets','Deep Pockets','Hold 250 coins at once.','rich',250,()=>T_.rec.purse?.v||0],
 ['onaroll','On a Roll','Win 10 battles in a row.','dice',10,()=>T_.rec.streak?.v||0],
-['tooclose','Too Close','Win with your King Tower below 5% health.','laststand',1,()=>T_.rec.close&&T_.rec.close.v<5?1:0],
+['tooclose','Too Close','Win with your Main Castle below 5% health.','laststand',1,()=>T_.rec.close&&T_.rec.close.v<5?1:0],
 ['isthatall','Is That All?','Beat a boss in less than a minute.','executioner',1,()=>T_.rec.bfast&&T_.rec.bfast.v<60?1:0],
 ['lightweight','Lightweight','Win with an average Mana Cost of 2.2 or less.','icespirit',1,()=>T_.rec.cheap&&T_.rec.cheap.v<=2.2?1:0],
 ['heavyweight','Heavyweight','Win with an average Mana Cost of 5 or more.','golem',1,()=>(T_.rec.dear?.v||0)>=5?1:0],
@@ -4400,7 +4507,7 @@ const FX=[
  ['evo','Unbound','#c77bff','fxevo',e=>E.evoText(e.id)],
  ['free','Buy 1 Get 1 Free','#ff7a5c','fxfree',()=>'In each battle the first play costs 1 more Mana and the second is free.'],
  ['drain','Mana Drain','#46b4ff','fxdrain',()=>'Your opponent loses 1 Mana when it dies.'],
- ...[['ethereal','#b9c4ff',''],['hungry','#ff9a4d',e=>` So far: +${E.amt(E.whole(e.fed||0))}.`+`${e.feasted?' Given by Feast for Kings.':''}`],['mender','#7df0b0',e=>E.C[e.id].mirror||E.C[e.id].morph?'':` This card heals ${E.stat(e).cost}%.`],['glass','#9fefff',''],['doubled','#ffd9a0',''],['wild','#ff6fd8',''],['hero','#ffd45e',''],['cursed','#a95bff',''],['opener','#f4ff7a','']].map(([k,c,f])=>[k,E.EXTRA[k][0],c,'fx_'+k,e=>E.EXTRA[k][1]+(f?f(e):'')]),
+ ...[['ethereal','#b9c4ff',''],['hungry','#ff9a4d',e=>` So far: +${E.amt(E.whole(e.fed||0))}.`+`${e.feasted?' Given by Feast for Kings.':''}`],['mender','#7df0b0',e=>E.C[e.id].mirror||E.C[e.id].morph?'':` This card heals ${E.stat(e).cost}%.`],['glass','#9fefff',''],['doubled','#ffd9a0',''],['wild','#ff6fd8',''],['hero','#ffd45e',''],['cursed','#a95bff',''],['opener','#f4ff7a',''],['veil','#aeb9ff','']].map(([k,c,f])=>[k,E.EXTRA[k][0],c,'fx_'+k,e=>E.EXTRA[k][1]+(f?f(e):'')]),
  ...[['undying','#d5f5c8'],['copycat','#e39bff'],['headhunter','#ff5f5f'],['regrowing','#5fd98a'],['strings','#ff9fc0'],['shadowed','#b3adeb']].map(([k,c])=>[k,E.MARKS[k][0],c,'fx_'+k,e=>E.MARKS[k][1](e[k]),1]),
  ['stuck','Consistency','#ff8cc4','consistency',e=>`+${E.amt(e.streak*E.BIND*e.stuck)} so far.`],
  ['wings','Flying','#bfe6ff','fx_wings',()=>'It can fly. Only things that can hit the air can reach it.'],
@@ -4435,7 +4542,7 @@ const crewMarks=([,ev,held,up])=>emblems([ev&&'evo',...(held?FAST:[])],{foil:1,u
 const toMiddle=(e,soft=true)=>{const a=e.getBoundingClientRect(),b=scr.getBoundingClientRect();scr.scrollBy({top:a.top+a.height/2-b.top-b.height/2,behavior:soft&&!calm?'smooth':'auto'})};
 const nameFor=k=>(E.CMD[k]||E.C[k]).name;
 const crew=(L,tag='div')=>`<div class="deck d4 lead">${L.map(c=>`<${tag} class="card crewc ${crewKls(c[0])}${c[1]?' evo':''}" data-crew="${c[0]}">${crewMarks(c)}${cvs(cmdPic(c[0]),58,54)}<span>${nameFor(c[0])}</span><em>${E.CMD[c[0]]?'Commander':'Boss Card'}</em></${tag}>`).join('')}</div>`;
-const crewText=k=>E.CMD[k]?`<b>${E.CMD[k].name}</b> <span class="soft">${RAR[E.CMD[k].rarity]} Commander</span><br>${cmdText(k)}${E.evolved(run,k)?` <b class="up">${E.CMDEVO[k].n}:</b> ${E.CMDEVO[k].d}`:''}${E.heldFast(run)?' <b class="gold">Locked and Indestructible.</b>':''}`:`<b>${E.C[k].name}</b> <span class="soft">Boss Card</span><br>${E.C[k].d} Walks out from behind your King Tower once every minute.`;
+const crewText=k=>E.CMD[k]?`<b>${E.CMD[k].name}</b> <span class="soft">${RAR[E.CMD[k].rarity]} Commander</span><br>${cmdText(k)}${E.evolved(run,k)?` <b class="up">${E.CMDEVO[k].n}:</b> ${E.CMDEVO[k].d}`:''}${E.heldFast(run)?' <b class="gold">Locked and Indestructible.</b>':''}`:`<b>${E.C[k].name}</b> <span class="soft">Boss Card</span><br>${E.C[k].d} Walks out from behind your Main Castle once every minute.`;
 // your whole side in one picture. Tap anything in it to read about it
 const party=()=>`<div class="party">${crew(crewOf(run),'button')}${deck(E.outfit(run),'button')}<div class="partyinfo" hidden></div></div>`;
 $('scr').addEventListener('click',e=>{const c=e.target.closest('.party .card');if(!c)return;const P=c.closest('.party'),i=P.querySelector('.partyinfo'),same=c.classList.contains('sel');snd('tap');P.querySelectorAll('.card').forEach(x=>x.classList.toggle('sel',x==c&&!same));i.hidden=same;if(same)return;i.innerHTML=c.dataset.crew?crewText(c.dataset.crew):about(E.outfit(run).find(x=>(x.gobOf||x.id)==c.dataset.k));icons(i)});
@@ -4787,7 +4894,7 @@ const USED={r:['runes','Rune',()=>E.RUNES,'runic'],g:['grims','Grimoire',()=>E.G
 const isEnch=k=>/^[np]:/.test(k),SPELLED={evo:"This card breaks free and becomes something new, with a special ability of its own. You can read each card's in the Cards section, under Unbound Cards.",get stuck(){return`The card gains +${E.amt(E.BIND)} for each round in a row it is used, and becomes Locked and Indestructible.`}};
 const ledger=k=>{if(k.startsWith('b:')){const id=k.slice(2);return{id,name:E.BOSS[id].n,rar:'bosscard',tab:'bosses',kind:'Boss',sub:'Boss',text:()=>dossier(id),how:`${GATE(id)?'This boss waits in round 3 or 6':`This boss waits in round 9. From Prestige 1 it can also turn up in round 3 or 6`}. Beat it to open its file.`}}
  if(isEnch(k)){const id=k.slice(2),f=FX.find(f=>f[0]==id),kind=k[0]=='n'?'Enchantment':'Permanent Enchantment';return{id:f[3],name:f[1],rar:'ench',hue:f[2],tab:k[0]=='n'?'ench':'perm',kind,sub:kind,text:()=>SPELLED[id]||E.EXTRA[id]?.[1]||f[4]({}),how:'You have not had this enchantment yet. Get a card with it during a run to find out what it does.'}}
- if(k=='k:king')return{id:'kingcmd',name:'The King Commander',rar:'cmd',tab:'crew',kind:'Castle Commander',sub:'Yours from the start',text:()=>`He stands on your King Tower. He sleeps until it takes damage or one of your side towers falls, and then he starts shooting. Assign a Boss Card to him, and that boss walks out for you once every minute.<dl>${[['Hitpoints',4824],['Damage',109],['Hit Speed','1 s'],['Range','7 tiles']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`,how:''};
+ if(k=='k:king')return{id:'kingcmd',name:'The King Commander',rar:'cmd',tab:'crew',kind:'Castle Commander',sub:'Yours from the start',text:()=>`He stands on your Main Castle. He sleeps until it takes damage or one of your side towers falls, and then he starts shooting. Assign a Boss Card to him, and that boss walks out for you once every minute.<dl>${[['Hitpoints',4824],['Damage',109],['Hit Speed','1 s'],['Range','7 tiles']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`,how:''};
  if(isEvo(k)){const id=k.slice(2),v=E.EVOS[id];return{id,name:E.C[id].name,rar:'evod',tab:E.C[id].rarity,kind:'Unbound Card',sub:'Unbound Card',text:()=>`<b class="evon">${v.n}</b><br>${v.d}`,how:'???'}}
  if(isCev(k)){const id=k.slice(2),v=E.CMDEVO[id];return{id,name:E.CMD[id].name,rar:'evod',tab:'crew',kind:'Unbound Commander',sub:'Unbound Commander',text:()=>`<b class="evon">${v.n}</b><br>${v.d}`,how:'You have not had this Commander Unbound yet. Unbind them during a run to find out what it does.'}}
  if(isUsed(k)){const id=k.slice(2),[tab,kind,T,rar]=USED[k[0]],[name,d]=T()[id];return{id,name,rar:k[0]=='g'&&E.MYSTIC.has(id)?'mystic':rar,tab,kind,sub:k[0]=='g'&&E.MYSTIC.has(id)?'Mystic Grimoire':kind,text:()=>d,how:`You have not used this ${kind.toLowerCase()} yet. Use it during a run to find out what it does.`}}
@@ -4932,22 +5039,22 @@ let sect='cards',tab='all',sortBy='',only='all',type='all',evos=false,evoc=false
  fill()}
 // ---------- How to Play: three pictures and three short paragraphs. Everything else is in the Library ----------
 const castle=(x,y,c,big)=>`<g transform="translate(${x} ${y}) scale(${big?1.25:.9})"><path d="M-15 14V-8h6v5h5v-5h8v5h5v-5h6v22z" fill="${c}" stroke="#17101f" stroke-width="2.5" stroke-linejoin="round"/><path d="M-4 14V6q4-5 8 0v8z" fill="#17101f"/>${big?'<path d="M-7-13l3 4 4-6 4 6 3-4v8H-7z" fill="#ffc93c" stroke="#17101f" stroke-width="1.6" stroke-linejoin="round"/>':''}</g>`;
-const HOWPIC=()=>`<svg viewBox="0 0 320 176" role="img" aria-label="Your towers are at the bottom, theirs at the top, with a stream between"><rect x="8" y="4" width="304" height="168" rx="14" fill="#8f9bcf"/><path d="M8 88V18A14 14 0 0 1 22 4H298A14 14 0 0 1 312 18V88z" fill="#c3a0b8"/><rect x="8" y="80" width="304" height="16" fill="#35b4d3"/><rect x="58" y="76" width="34" height="24" rx="3" fill="#a9a3b8"/><rect x="228" y="76" width="34" height="24" rx="3" fill="#a9a3b8"/>${castle(160,28,'#e5446a',1)}${castle(75,48,'#e5446a')}${castle(245,48,'#e5446a')}${castle(160,148,'#3d86f0',1)}${castle(75,128,'#3d86f0')}${castle(245,128,'#3d86f0')}<path d="M106 116C120 96 128 76 142 52" fill="none" stroke="#17101f" stroke-width="8" stroke-linecap="round"/><path d="M106 116C120 96 128 76 142 52" fill="none" stroke="#ffd45e" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/><path d="M133 58l10-9 2 13" fill="none" stroke="#ffd45e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g font-family="Alegreya Sans,sans-serif" font-weight="900" font-size="14" fill="#17101f"><text x="196" y="32">King Tower</text><text x="196" y="154">Yours</text></g></svg>`;
+const HOWPIC=()=>`<svg viewBox="0 0 320 176" role="img" aria-label="Your towers are at the bottom, theirs at the top, with a stream between"><rect x="8" y="4" width="304" height="168" rx="14" fill="#8f9bcf"/><path d="M8 88V18A14 14 0 0 1 22 4H298A14 14 0 0 1 312 18V88z" fill="#c3a0b8"/><rect x="8" y="80" width="304" height="16" fill="#35b4d3"/><rect x="58" y="76" width="34" height="24" rx="3" fill="#a9a3b8"/><rect x="228" y="76" width="34" height="24" rx="3" fill="#a9a3b8"/>${castle(160,28,'#e5446a',1)}${castle(75,48,'#e5446a')}${castle(245,48,'#e5446a')}${castle(160,148,'#3d86f0',1)}${castle(75,128,'#3d86f0')}${castle(245,128,'#3d86f0')}<path d="M106 116C120 96 128 76 142 52" fill="none" stroke="#17101f" stroke-width="8" stroke-linecap="round"/><path d="M106 116C120 96 128 76 142 52" fill="none" stroke="#ffd45e" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/><path d="M133 58l10-9 2 13" fill="none" stroke="#ffd45e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g font-family="Alegreya Sans,sans-serif" font-weight="900" font-size="14" fill="#17101f"><text x="196" y="32">Main Castle</text><text x="196" y="154">Yours</text></g></svg>`;
 function how(){show(`<h2>Tutorial</h2><p class="soft">Play a practice round that explains everything as you go, or read the short version here.</p>
- <section class="panel howto"><h3><i>1</i>Break the King Tower</h3>${HOWPIC()}<p>Destroy their King Tower before they destroy yours. The two smaller towers guard it. Your troops walk and fight on their own.</p></section>
+ <section class="panel howto"><h3><i>1</i>Break the Main Castle</h3>${HOWPIC()}<p>Destroy their Main Castle before they destroy yours. The two smaller towers guard it. Your troops walk and fight on their own.</p></section>
  <section class="panel howto"><h3><i>2</i>Play Cards With Mana</h3><div class="howrow"><div class="card ${kls('knight')}">${face(E.entry('knight'))}</div><svg viewBox="0 0 40 30" width="40" aria-hidden="true"><path d="M3 10h18V3l16 12-16 12v-7H3z" fill="#ffd45e"/></svg><div class="howmana"><b>Mana</b><span>${[...Array(10)].map((_,i)=>`<i${i<6?' class="on"':''}></i>`).join('')}</span></div></div><p>Drag a card onto your side. The blue number is its Mana cost, and Mana refills by itself.</p></section>
  <section class="panel howto"><h3><i>3</i>Grow Your Deck</h3><div class="howloop">${[['knight','Fight'],['regular','Open a Chest'],['merchant','Visit the Shop'],['bonewarden','Beat Bosses']].map(([k,t])=>`<div>${cvs(k,60,57)}<b>${t}</b></div>`).join('<s></s>')}</div><p>Every win brings a chest and a shop. Rounds 3, 6 and 9 are bosses. If you lose a fight, the run ends.</p></section>
  <p class="soft" style="text-align:center">The Library has the details.</p><div class="dock"><button class="alt">Main Menu</button><button class="go">Play Tutorial</button></div>`,{'.go':tutorial,'.alt':()=>title()},'howp')}
 // ---------- The tutorial: one easy fight, frozen while you read, then a chest, a shop and your deck. Nothing in it is saved, and your run waits where you left it ----------
 let tut=null;
 const LESSON=[
- {t:'Welcome!',d:'The blue towers are yours. Break the red <b>King Tower</b> at the top to win.',next:1},
+ {t:'Welcome!',d:'The blue towers are yours. Break the red <b>Main Castle</b> at the top to win.',next:1},
  {t:'Play the Husk',d:'Drag it onto the blue side. It is tough, so it goes first.',want:'knight'},
  {t:'That Cost Mana',d:'The Husk cost 3. This bar is your <b>Mana</b>. It fills up by itself.',next:1,at:'juice',wait:1.2},
  {t:'Enemies Are Coming!',d:'Drop the <b>Students</b> behind your Husk. They shoot from far away.',want:'archers',foe:[['barbarians',262,322]]},
  {t:'Now a Spell',d:'Spells can land anywhere. Drop <b>Comet</b> on the red group.',want:'fireball',foe:[['minions',95,350],['barbarians',95,330]],wait:7},
  {t:'Time to Attack',d:'The <b>Oak</b> walks straight to the towers. Drop it near a bridge.',want:'giant',wait:3.5,weak:1},
- {t:'Finish It!',d:'A tower fell! Cards you play come back later, so keep going. Play <b>any cards you like</b> and break the King Tower.',next:1,when:()=>B.ents.filter(e=>e.kind=='tower'&&e.s==1).length<3,free:1}];
+ {t:'Finish It!',d:'A tower fell! Cards you play come back later, so keep going. Play <b>any cards you like</b> and break the Main Castle.',next:1,when:()=>B.ents.filter(e=>e.kind=='tower'&&e.s==1).length<3,free:1}];
 function tutorial(){if(tut)return;tut={i:-1,hold:0,t:0,kept:run};run=E.newRun('squire','apprentice');E.pickDeck(run,0);run.queue=[];const D=['knight','archers','giant','fireball','musketeer','minions','valkyrie','minipekka'].map(E.entry);run.deck=D.map(e=>e.id);run.own=D;
  B=E.battle({me:{deck:D,ai:false,wall:3},foe:{deck:D.map(e=>({...e})),ai:false,hpx:.4}});B.sides[0].hand=D.slice(0,4);B.sides[0].q=D.slice(4);prepare(B);MUSIC.stop(.3);away();parts=[];sig='';ticked='';was=[];live=true;paused=false;sel=-1;ghost=null;endT=0;hurry=true;$('foe').innerHTML='Tutorial<small>Take your time</small>';bars(true);$('app').classList.add('tut');hud();
  if(music&&ac)MUSIC.loop(ac,'road',.5);const x=document.createElement('button');x.id='tutx';x.setAttribute('aria-label','Exit tutorial');x.innerHTML='<span aria-hidden="true">✕</span>Exit';x.onclick=()=>{snd('tap');tutEnd()};const c=document.createElement('div');c.id='coach';c.setAttribute('role','status');c.hidden=true;$('app').append(x,c);teach(0)}
@@ -4981,7 +5088,7 @@ function learn(){if(!(tut?.s>=0))return;while(LEARN[tut.s].done?.()){tut.s++;if(
  const b=c.querySelector('.go');if(b)b.onclick=()=>{snd('tap');tut.s++;if(tut.s==3)tut.had=run.coins;learn()};
  if(!on){snd('flip');ani(c,[{transform:'translate(-50%,-14px)',opacity:0},{transform:'translate(-50%,0)',opacity:1}],{duration:200,easing:'ease-out'});const h=scr.querySelector('.here');if(h&&!h.closest('.dock'))toMiddle(h)}}
 function tutShop(){live=false;MUSIC.stop(.6);cancel();for(const e of document.querySelectorAll('.here'))e.classList.remove('here');$('app').classList.add('learn');bars(false);Object.assign(tut,{s:0,hold:0,want:null,L:null});
- const b=E.start(run);b.over={win:true,how:'You broke their King Tower'};b.t=0;run.at=0;E.winRound(run,b);Object.assign(run.chest,{pack:'basic',extra:undefined,bonus:null,mystic:undefined,more:[],coins:40});
+ const b=E.start(run);b.over={win:true,how:'You broke their Main Castle'};b.t=0;run.at=0;E.winRound(run,b);Object.assign(run.chest,{pack:'basic',extra:undefined,bonus:null,mystic:undefined,more:[],coins:40});
  run.hp={l:.7,r:1,k:1};run.relic={p:'relic',sold:0,x:'small'};run.shop=null;E.stock(run);go()}
 function tutDone(){tutEnd(()=>{ui.taught=ui.tutd=1;save();bars(false);snd('win');show(`<div style="margin-top:auto"><h2>You Know the Basics!</h2><p style="font-size:19px">Fight, open the chest, improve your deck, and see how far you get. Nothing from the tutorial was kept, so your real run starts fresh.</p></div><div class="lordart">${cvs('regular',170,161)}</div><p class="soft">The Library explains every card and item. You can replay the tutorial from the main menu.</p><div class="dock" style="margin-top:auto"><button class="alt">Main Menu</button><button class="go">${run?'Continue Your Run':'Start a Run'}</button></div>`,{'.go':()=>run?go():classes(),'.alt':()=>title()},'magic')})}
 function tutWon(){const w=B.over.win;if(w)return tutShop();tutEnd(()=>{bars(false);snd('win');show(`<div style="margin-top:auto"><h2>${w?'You Did It!':'Good Try'}</h2><p style="font-size:19px">That is all you need to begin. After a win you open a chest, visit the shop and make your deck stronger.</p></div><div class="lordart">${cvs('regular',170,161)}</div><div class="dock" style="margin-top:auto"><button class="alt">Main Menu</button><button class="go">${run?'Continue Your Run':'Start a Run'}</button></div>`,{'.go':()=>run?go():classes(),'.alt':()=>title()},'magic')})}
@@ -4993,7 +5100,7 @@ const cmdRows=(k,q0)=>{const u=castleOf(q0),q=q0??E.boostOf(run,k),o=E.CMD[k],c=
  return x};
 const cmdFacts=(k,q)=>{const x=cmdRows(k,q);return `<dl>${x.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`};
 const purse=()=>`<span class="purse">${cvs('coin',28,27)}<b>${run.coins}</b></span>`;
-const forts=()=>`${run.prestige?`<p class="soft">Prestige ${run.prestige}: your towers have ${Math.round(E.KEEPUP.hp*run.prestige*100)}% more health and hit ${Math.round(E.KEEPUP.hp*E.KEEPUP.hit*run.prestige*100)}% harder.</p>`:''}<div class="forts">${[['l','Left'],['k','King Tower'],['r','Right']].map(([k,n])=>{const h=run.hp[k];return `<div><span>${n} ${h>0?Math.round(h*100)+'%':'fallen'}</span><i><u style="width:${h*100}%"></u></i></div>`}).join('')}</div>`;
+const forts=()=>`${run.prestige?`<p class="soft">Prestige ${run.prestige}: your towers have ${Math.round(E.KEEPUP.hp*run.prestige*100)}% more health and hit ${Math.round(E.KEEPUP.hp*E.KEEPUP.hit*run.prestige*100)}% harder.</p>`:''}<div class="forts">${[['l','Left'],['k','Main Castle'],['r','Right']].map(([k,n])=>{const h=run.hp[k];return `<div><span>${n} ${h>0?Math.round(h*100)+'%':'fallen'}</span><i><u style="width:${h*100}%"></u></i></div>`}).join('')}</div>`;
 const relics=()=>{const L=[];
  for(const a of run.arts)L.push(`<div class="wears">${cvs(a.as||a.k,38,36)}${E.glued(a)?emblems(FAST):''}<p>${gemText(a)}${E.glued(a)?' <b class="gold">Locked and Indestructible.</b>':''}</p></div>`);for(const [k,,t] of owned())L.push(`<div>${cvs(k,38,36)}<p>${t}</p></div>`);return L.length?`<div class="arms one">${L.join('')}</div>`:''};
 const RAR={common:'Common',rare:'Rare',epic:'Epic',legendary:'Legendary',champion:'Champion',mystic:'Mystic'};
@@ -5355,8 +5462,8 @@ function unpack(){bars(false);const q=run.queue[0],pick=x=>{E.choose(run,x);go()
  if(q.t=='lord'){const c=E.C[q.k],cur=run.lords?.length&&run.lord;fresh=false;show(`<div style="margin-top:auto"><h2>Boss Card</h2><p class="soft">${E.BOSS[q.k].n} left this behind.</p></div><div class="lordart">${cvs(q.k,190,180)}</div><div id="info">${intro(c.name,'Boss Card',`Assign it to your Castle Commander and it walks out for you once every minute. No Mana cost, and it can never go in a deck.`+perks(crownOf(q.k)).replace('each time you play it','each time it walks out').replace('with it in your deck','while it is assigned'),lordRows(q.k))}</div><div class="dock${cur?'':' one'}">${cur?`<button class="alt" id="keepl">Keep ${E.C[cur].name}</button>`:''}<button class="go">${cur?`Assign ${c.name}`:'Continue'}</button></div>`,{'.go':()=>pick(1),'#keepl':()=>pick(0)},'magic pristine');const a=scr.querySelector('.lordart');snd('grand');wait(120,()=>{burst(...mid(a),{n:44,v:340,r:8,m:1,c:['#ffd45e','#fff','#ff9a3d']});ringOut(...mid(a),'#ffd45e',190)});ani(a,[{transform:'scale(.2) rotate(-14deg)',opacity:0},{transform:'scale(1.14) rotate(3deg)',opacity:1,offset:.6},{transform:'none'}],{duration:620,easing:'ease-out'});return}
  // the first Boss Card opens a new post, with a short lesson
  if(q.t=='crown'){snd('grand');return show(`<h2>Unbind a Commander</h2><p>Choose one. It stays Unbound for the whole run.</p>${q.from.map(k=>line(k,RAR[E.CMD[k].rarity],E.CMD[k].name,`<b>${E.CMDEVO[k].n}:</b> ${E.CMDEVO[k].d}`,`data-k="${k}"`)).join('')}`,{'.pick':x=>pick(x.dataset.k)})}
- if(q.t=='throne'){let on=null;show(`<div><p class="new">New</p><h2>Castle Commander</h2><p>Your King Tower has a commander of its own now. He leads one boss into every battle.</p></div>${throne()}<div class="lord1">${lordCards(null)}</div><p class="point">Tap the Boss Card to assign it to him.</p>
-  <ol class="steps"><li>Every minute of a battle, the assigned boss walks out from behind your King Tower, for free.</li><li>It comes out on the left first, then on the right, and so on.</li><li>Win more Boss Cards and you can swap them on the Collection screen, any time you are in the shop.</li></ol><div class="dock one"><button class="go" disabled>Assign a Boss Card</button></div>`,
+ if(q.t=='throne'){let on=null;show(`<div><p class="new">New</p><h2>Castle Commander</h2><p>Your Main Castle has a commander of its own now. He leads one boss into every battle.</p></div>${throne()}<div class="lord1">${lordCards(null)}</div><p class="point">Tap the Boss Card to assign it to him.</p>
+  <ol class="steps"><li>Every minute of a battle, the assigned boss walks out from behind your Main Castle, for free.</li><li>It comes out on the left first, then on the right, and so on.</li><li>Win more Boss Cards and you can swap them on the Collection screen, any time you are in the shop.</li></ol><div class="dock one"><button class="go" disabled>Assign a Boss Card</button></div>`,
   {'[data-l]':x=>{const first=!on;on=x.dataset.l;scr.querySelectorAll('[data-l]').forEach(c=>{c.classList.toggle('on',c==x);c.querySelector('.st').textContent=c==x?'Assigned':'Tap to Assign'});const h=scr.querySelector('.throne');h.outerHTML=throne(on);const n=scr.querySelector('.throne');icons(n);const z=n.querySelector('.slot'),b=scr.querySelector('.go');b.disabled=false;b.textContent=`Lead On, ${E.C[on].name}`;scr.querySelector('.point').textContent=`${E.C[on].name} will fight for you from now on.`;x.classList.remove('hint');if(first)snd('grand');burst(...mid(z),{n:30,v:280,r:7,c:['#ffd45e','#fff','#ff9a3d']});ringOut(...mid(z),'#ffd45e',130);ani(z,[{transform:'scale(.4) rotate(-10deg)'},{transform:'scale(1.15)',offset:.6},{transform:'none'}],{duration:420,easing:'ease-out'})},'.go':()=>on&&pick(on)},'crowning');fresh=false;return}
  // an artifact from a chest: take it, swap it for one of yours, or sell it
  if(q.t=='find'){const [r,n,d]=E.GEMS[q.k],myst=r=='mystic',full=!myst&&E.packed(run),shut=full&&E.grounded(run),p=E.preview(run,q.k),v=E.resale(q.k);let on=null;show(`<div style="margin-top:auto"><h2>New Artifact</h2></div><div class="lordart" style="--t:${GLO[r]}">${cvs(q.k,180,171)}</div><div id="info"><b>${n}</b> <span class="soft">${RAR[r]} Artifact</span><br>${d}${myst?'<span class="now">Taking it from a chest works just like buying it.</span>':p?`<span class="now">${p}</span>`:''}</div>${full?`<p>${shut?'Your slots are full, and you cannot sell or swap artifacts while Flight School is in your shop. You can only sell the new one.':`Your ${E.slotsOf(run)} slots are full. Tap one of yours to swap it out, or sell the new one.`}</p><div class="pickrack">${rack('data-x',0,shut)}</div><div id="info" class="mineinfo" hidden></div>`:''}<div class="dock"><button class="alt" id="cash">Sell for ${v}</button><button class="go" ${full?'disabled':''}>${full?'Choose One to Swap':'Take It'}</button></div>`,
@@ -5441,14 +5548,15 @@ function chips(R){const G=[[null,[]]];for(const [l,v] of R){if(l=='Mana Cost'&&+
 const intro=(name,sub,d,R)=>`<b>${name}</b> <span class="soft">${sub}</span><br>${d}${chips(R)}`;
 // every rarity a card has, in words
 const rarText=e=>{const L=LOW.filter(q=>E.rars(e).has(q)).map(q=>RAR[q]);return L.length>1?L.slice(0,-1).join(', ')+' and '+L.at(-1):L[0]};
-const newCard=e=>{const c=E.C[e.id];return intro(c.name,`${rarText(e)} ${E.schoolOf(c)}`,c.d+perks(e),rows(e))};
+const newCard=e=>{const c=E.C[e.id];return intro(c.name,`${rarText(e)} ${E.schoolOf(c)}${kin(e.id)}`,c.d+perks(e),rows(e))};
 // the explanation bubble
 const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.append(tip);let tipOn=null;
 const untip=()=>{tipOn=null;tip.hidden=true},showTip=x=>{tipOn=x;tip.innerHTML=x.dataset.tip?x.dataset.it?`<i>${x.dataset.tip}</i>`:`<b>${x.dataset.tip}</b>`:`<b>${x.dataset.l}</b> <span>${x.dataset.v}</span><br>${x.dataset.t}`;tip.hidden=false;const r=x.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-9>6?r.top-h-9:r.bottom+9)+'px'};
 addEventListener('pointerover',e=>{if(e.pointerType!='mouse')return;const x=e.target.closest?.('.chip,[data-tip]');if(x)showTip(x);else if(tipOn)untip()});
 addEventListener('click',e=>{const x=e.target.closest?.('.chip,[data-tip]');if(!x)return untip();if(tipOn==x&&e.pointerType!='mouse')untip();else showTip(x)});
 addEventListener('focusin',e=>{const x=e.target.closest?.('.chip,[data-tip]');if(x&&x.matches(':focus-visible'))showTip(x);else if(tipOn&&!x)untip()});scr.addEventListener('scroll',untip,{passive:true});
-const about=(e,foe)=>{e=foe?e:E.shown(e);queueMicrotask(()=>document.querySelectorAll('.perks').forEach(icons));const c=E.C[e.id];return `<b>${c.name}</b> <span class="soft">${rarText(e)} ${E.schoolOf(c)}${!foe&&run?.deck.includes(e.gobOf||e.id)?', in your deck':''}</span>${e.gobOf?`<br><b class="gold">Really your ${E.C[e.gobOf].name}.</b> It turns back after you have fought Ken the Great.<span>`:''}</span><br>${c.d}${perks(e)}${facts(e)}`};
+const kin=id=>{const f=E.famOf(id);return f&&f!='Spells'?`, ${f}`:''}; // the family, behind the kind of card
+const about=(e,foe)=>{e=foe?e:E.shown(e);queueMicrotask(()=>document.querySelectorAll('.perks').forEach(icons));const c=E.C[e.id];return `<b>${c.name}</b> <span class="soft">${rarText(e)} ${E.schoolOf(c)}${kin(e.id)}${!foe&&run?.deck.includes(e.gobOf||e.id)?', in your deck':''}</span>${e.gobOf?`<br><b class="gold">Really your ${E.C[e.gobOf].name}.</b> It turns back after you have fought Ken the Great.<span>`:''}</span><br>${c.d}${perks(e)}${facts(e)}`};
 
 // ---------- The shop: a stall with goods on shelves. Tap a thing and the panel at the bottom tells you about it. The green button buys. ----------
 const TIER={basic:0,special:1,enhanced:2,rune:0,runeS:1,runeE:2,grimoire:0,grimoireS:1,grimoireE:2},KIND={card:'Card Pack',rune:'Runes',grimoire:'Grimoires',hire:'Commander',lord:'Boss Card'};
@@ -5479,7 +5587,7 @@ function shop(){eyed=null;bars(false);const pre=E.isBoss(run.at),post=E.isBoss(r
  <div class="ttl"><h3>Artifacts for Sale</h3></div><div class="gems">${of('gem').map(gem).join('')}</div>
  </div><div class="pcr"><div class="shelf">${of('single').map(ware).join('')}</div>
  <div class="shelf">${of('pack','relic').map(ware).join('')}</div>
- <div class="bench">${cvs('bench',60,57)}<div>${forts().replace('King Tower','King')}<div class="fix">${hurt?`<button class="buy${fix(mc)}" id="mend">Repair 25% ${cvs('coin',21,20)}${mc}</button>`:''}${down.map(h=>`<button class="buy${fix(E.BENCH.raise)}" data-up="${h}">Raise ${h=='l'?'Left':'Right'} ${cvs('coin',21,20)}${E.BENCH.raise}</button>`).join('')}${hurt||down.length?'':'<span>Repair Bench: all your towers are in perfect shape.</span>'}</div></div></div>
+ <div class="bench">${cvs('bench',60,57)}<div>${forts().replace('Main Castle','Main')}<div class="fix">${hurt?`<button class="buy${fix(mc)}" id="mend">Repair 25% ${cvs('coin',21,20)}${mc}</button>`:''}${down.map(h=>`<button class="buy${fix(E.BENCH.raise)}" data-up="${h}">Raise ${h=='l'?'Left':'Right'} ${cvs('coin',21,20)}${E.BENCH.raise}</button>`).join('')}${hurt||down.length?'':'<span>Repair Bench: all your towers are in perfect shape.</span>'}</div></div></div>
  ${E.pow(run,'bossreveal')?`<div class="shoptrack">${track(run.at)}</div>`:''}
  <div class="belt"${kit.length?'':' hidden'}>${kit.map(([k],i)=>`<button data-k="${i}" aria-label="${E.ARTS[k][0]}">${cvs(k,36,34)}</button>`).join('')}</div>
  </div><div class="till"><div id="sheet" role="status" hidden></div><div class="dock three"><button class="alt${rc&&run.coins<rc?' no':''}" id="roll" aria-label="Reroll the shelves for ${rc||'no'} coins">${cvs('dice',38,36)}<b>Reroll</b><small>${rc?cvs('coin',17,16)+rc:'Free!'}</small></button><button class="alt" id="col" aria-label="Deck and collection">${cvs('basic',38,36)}<b>My Deck</b><small>and Collection</small></button><button class="go${pre?' dread':''}" id="nx">Next Round</button></div></div>`,
@@ -5710,7 +5818,7 @@ function statsPage(){if(stab=='pvp')ACC.standing().then(()=>{const e=$('pvps');i
   <div class="stiles">${[['Time in Battle',dur(n.time)],inRun?['Now At',place(run.prestige,run.at)]:['Time in the Game',dur(n.open)],['Damage Dealt',N_(n.dealt)],['Enemies Beaten',N_(n.kills)],inRun?['Coins Earned',N_(n.earned)]:['Current Streak',T_.streak?`${Math.abs(T_.streak)} ${T_.streak>0?T_.streak==1?'Win':'Wins':T_.streak==-1?'Loss':'Losses'}`:'None'],inRun?['Cards Played',N_(n.played)]:['Best Streak',`${T_.rec.streak?.v||0} ${T_.rec.streak?.v==1?'Win':'Wins'}`]].map(([a,v])=>`<p><b>${v}</b><span>${a}</span></p>`).join('')}</div>
   ${inRun?'':panel('Last Battles',log.length?`<div class="form" role="img" aria-label="${log.filter(q=>q[0]).length} wins in the last ${log.length} battles">${log.map(([r,t,bo])=>`<i class="${r==1?'w':r==2?'t':'l'}${bo?' bo':''}" style="height:${Math.round(18+Math.min(1,t/240)*42)}px" title="${r==1?'Won':r==2?'Time ran out':'Lost'} after ${mmss(t)}"></i>`).join('')}</div><p class="soft key_"><i class="w"></i>Won <i class="t"></i>Time ran out <i class="l"></i>Lost <i class="bo"></i>Boss. Taller means longer.</p>`:'<p class="soft">Your next 40 battles will show up here.</p>')+panel('Last 14 Days',`<div class="days_">${days.map(([d,q,wi])=>`<div title="${q} battles, ${wi} won"><b>${q||''}</b><i style="height:${q/most*70}px"><u style="height:${q?wi/q*100:0}%"></u></i><span>${d.getDate()}</span></div>`).join('')}</div><p class="soft key_"><i class="w"></i>Battles won <i class="o"></i>All battles</p>`)}
   ${hi.length?panel('Highlights',`<div class="hi_">${hi.map(([id,a,t,d,k])=>`<div>${id&&SP[id]?cvs(id,58,55):k?crest(k,52,49):'<u>?</u>'}<p><span>${a}</span><b>${t}</b><small>${d}</small></p></div>`).join('')}</div>`):panel('Highlights','<p class="soft">Finish a battle to fill this in.</p>')}
-  ${b?panel('Put Another Way',`<ul class="slots"><li><span>You have dealt enough damage to topple <b>${N_(n.dealt/E.KEEP)}</b> full King Towers.</span></li><li><span>You play a card every <b>${N_(n.time/Math.max(1,n.played))}</b> seconds.</span></li><li><span>Every Mana you spend does <b>${N_(n.dealt/Math.max(1,n.mana))}</b> damage.</span></li>${!inRun&&hr>=0?`<li><span>You fight the most between <b>${hr%12||12} ${hr<12?'am':'pm'}</b> and <b>${(hr+1)%12||12} ${(hr+1)%24<12?'am':'pm'}</b>.</span></li>`:''}</ul>`):''}`},
+  ${b?panel('Put Another Way',`<ul class="slots"><li><span>You have dealt enough damage to topple <b>${N_(n.dealt/E.KEEP)}</b> full Main Castles.</span></li><li><span>You play a card every <b>${N_(n.time/Math.max(1,n.played))}</b> seconds.</span></li><li><span>Every Mana you spend does <b>${N_(n.dealt/Math.max(1,n.mana))}</b> damage.</span></li>${!inRun&&hr>=0?`<li><span>You fight the most between <b>${hr%12||12} ${hr<12?'am':'pm'}</b> and <b>${(hr+1)%12||12} ${(hr+1)%24<12?'am':'pm'}</b>.</span></li>`:''}</ul>`):''}`},
  fight(){const src=[['Your cards',Math.max(0,n.dealt-n['d~t']-n['d~a']-n['d~b']),'#6f9bd8'],['Your towers',n['d~t'],'#ffa53a'],['Boss Cards',n['d~b'],'#ff4d5e'],['Artifacts',n['d~a'],'#c86bff']],kinds=[['Troops',n.k_unit,'#6f9bd8'],['Spells',n.k_spell,'#c86bff'],['Buildings',n.k_bld,'#ffa53a']],K=kinds.reduce((a,q)=>a+q[1],0);
   return panel('Results',list_([['Battles',N_(b)],['Won',`${N_(n.wins)} (${pct_(n.wins,b)})`],['Lost',N_(n.losses)],['Ran out of time',N_(n.lates),'Counted as won, because you move on'],['Flawless wins',N_(n.perfect),'No tower lost'],['Wins under par',N_(n.quickwins),'1:30, or 3:00 against a boss'],['Boss fights',`${N_(n.bosswins)} of ${N_(n.bossfights)} won`],['Average battle',dur(per('time'))]]))
   +panel('Damage',list_([['Dealt',N_(n.dealt)],['To towers',`${N_(n.tower)} (${pct_(n.tower,n.dealt)})`],['Dealt per battle',N_(per('dealt'))],['Dealt per minute',N_(n.time?n.dealt/n.time*60:0)],['Dealt per Mana',N_(n.mana?n.dealt/n.mana:0)],['Taken',N_(n.taken)],['Taken by your towers',N_(n.thurt)],['Dealt for each 1 taken',N_(n.taken?n.dealt/n.taken:0)]])+`<h4>Where it came from</h4>${src.map(([t,v,c])=>sbar(t,v,n.dealt,c)).join('')}`)
@@ -5736,7 +5844,7 @@ function statsPage(){if(stab=='pvp')ACC.standing().then(()=>{const e=$('pvps');i
   return panel('All Runs',list_([['Started',N_(T_.n.runs||0)],['Finished',N_(T_.n.ended||0)],['Furthest',best?place(Math.floor(best/E.ROUNDS),best%E.ROUNDS):'Round 1'],['Prestige Points earned',N_(T_.n.points||0)],['Battles per run',N_(T_.n.ended?T_.runs.reduce((a,q)=>a+q.b,0)/T_.runs.length:0),'Your last 30 runs']]))+panel('By Class',tab(E.CLASSES,'cls'))+panel('By Difficulty',tab(E.MODES,'mode')+'<p class="soft">P is the prestige and R is the round.</p>')
   +panel('Your Last Runs',T_.runs.length?T_.runs.map(q=>`<div class="runl">${crest(q.c,46,44)}<p><b>${place(q.p,q.a)}</b><small>${E.CLASSES[q.c]?.name}, ${E.MODES[q.m]?.name}. ${q.w} of ${q.b} won in ${dur(q.t)}.${q.by?` Stopped by ${q.by}.`:''}</small></p><em>${when(q.d)}${q.x?`<br>+${q.x} PP`:''}</em></div>`).join(''):'<p class="soft">Finished runs show up here.</p>')},
  best(){const R=T_.rec,row=(k,t,f)=>[t,R[k]?f(R[k].v):'-',R[k]?`${R[k].l?R[k].l+'. ':''}${when(R[k].d)}`:''],t=v=>mmss(Math.round(v)),far=v=>place(Math.floor((v-1)/E.ROUNDS),(v-1)%E.ROUNDS);
-  return panel('Battle Records',list_([row('fast','Fastest win',t),row('bfast','Fastest boss win',t),row('long','Longest battle',t),row('streak','Longest win streak',v=>v+(v==1?' win':' wins')),row('close','Closest call',v=>N_(v)+'% left','')&&[...row('close','Closest call',v=>N_(v)+'%').slice(0,2),R.close?`King Tower health left in a win. ${R.close.l}. ${when(R.close.d)}`:'King Tower health left in a win'],row('mdmg','Most damage',N_),row('mtower','Most tower damage',N_),row('mvp','Most damage by one card',N_),row('mcmd','Most damage by Commander towers',N_),row('mkills','Most enemies beaten',N_),row('mcards','Most cards played',N_)]))
+  return panel('Battle Records',list_([row('fast','Fastest win',t),row('bfast','Fastest boss win',t),row('long','Longest battle',t),row('streak','Longest win streak',v=>v+(v==1?' win':' wins')),row('close','Closest call',v=>N_(v)+'% left','')&&[...row('close','Closest call',v=>N_(v)+'%').slice(0,2),R.close?`Main Castle health left in a win. ${R.close.l}. ${when(R.close.d)}`:'Main Castle health left in a win'],row('mdmg','Most damage',N_),row('mtower','Most tower damage',N_),row('mvp','Most damage by one card',N_),row('mcmd','Most damage by Commander towers',N_),row('mkills','Most enemies beaten',N_),row('mcards','Most cards played',N_)]))
   +panel('Deck Records',list_([row('strong','Strongest card',v=>sign(v)),row('cheap','Cheapest deck to win',v=>v.toFixed(1)+' Mana'),row('dear','Most expensive deck to win',v=>v.toFixed(1)+' Mana'),row('purse','Most coins held',N_)]))
   +panel('Run Records',list_([row('rfar','Furthest finished run',far),row('rtime','Longest run',dur),row('rkills','Most enemies beaten',N_),row('rcoins','Most coins earned',N_),row('rpoints','Most Prestige Points',N_)]))}};
  return `<div class="tabs stabs">${STABS.map(([k,t])=>`<button data-st="${k}" aria-pressed="${k==stab}">${t}</button>`).join('')}</div>${scoped&&canRun?`<div class="either" role="group" aria-label="Which stats"><button data-sc="0" aria-pressed="${!inRun}">All Time</button><button data-sc="1" aria-pressed="${inRun}">This Run</button></div>`:''}${P[stab]()}${stab=='pvp'?'':`<p class="soft" style="text-align:center">Counting since ${when(inRun?run.T.d:T_.since)}.</p>${inRun?'':'<button class="alt" id="wipe">Reset Stats</button>'}`}`}
@@ -5866,10 +5974,10 @@ function edges(){const z=4,w=Math.ceil(cv.clientWidth/z),h=Math.ceil(cv.clientHe
 function shutter(k,q,where){const f=where=='field'&&!pcw.matches,r=$('app').clientHeight-(f?$('tray').offsetHeight:0),z=4;shutC.hidden=false;shutC.style.height=r+'px';PX.show(shutC,PX.on(PX.pic(Math.ceil($('app').clientWidth/z),Math.ceil(r/z)),()=>PX.SHUTTERS[k](q,clock_)))}
 const uncover=()=>{shutC.hidden=true};
 // ---------- where the box hangs during a battle ----------
-// Phone: a slim strip along the top. The arena sits a little lower in a boss fight, so the strip never covers his King Tower.
+// Phone: a slim strip along the top. The arena sits a little lower in a boss fight, so the strip never covers his Main Castle.
 // PC: his portrait hangs on the dungeon wall beside the arena, alive, and he talks underneath it.
 const inset=()=>pcw.matches?0:$('top').offsetTop,zoom_=()=>cv.clientWidth>=700?3:2,slim=k=>{const t=PX.STYLE[k].tight;return(t[0]+18+t[1])*zoom_()};
-// how far down the arena starts: his King Tower's walls begin where the strip ends
+// how far down the arena starts: his Main Castle's walls begin where the strip ends
 function top_(h){const k=S0;if(!k||pcw.matches||muted())return 0;return Math.max(0,Math.round((inset()+5+slim(k)-.0531*(h-4))/.9469))}
 let S0='',spot_=null;
 function place_(k,mode='top'){const w=cv.clientWidth,h=cv.clientHeight,z=zoom_(),m=PX.M_*z,r=mode=='top'&&spot_,strip=mode=='top'&&!r;box.k=k;box.small=strip?1:0;box.rows=strip?2:3;
@@ -5934,7 +6042,7 @@ function hear(f){if(!S||!live)return;const max=()=>B.rule.rows>=B.num.rows;
  else if(f.t=='rule'&&f.w){const w=f.w,c=f.k;if(w=='fakeplay')pop(46,34,2,f.x,f.y,1.300,PX.TRICKS.jaws),noise('jaw',.9);if(w=='steal'){const h=Math.max(34,Math.min(180,Math.ceil((V.k*f.y+V.y)/3)));pop(28,h,3,f.x,f.y+6-h*1.500/V.k,1.500,PX.TRICKS.strings);noise('snap',.5);speak('steal',{pri:2,c,chance:.8})}else if(w=='good'||w=='bad')speak(w,{pri:1,chance:.8});else if(w=='bury'||w=='exhume')w=='bury'&&S.k=='bonewarden'&&hex(c),echo('bonewarden',w,{pri:w=='bury'?1:2,c,chance:w=='bury'?.65:.85});else if(w=='copy'||w=='fakeplay')echo('mimic',w,{pri:w=='copy'?1:2,c,chance:w=='copy'?.6:1});else if(w=='spared')echo('executioner',w,{pri:1,c,chance:.6})}}
 // in the Court of Shades, what is left of the first two bosses speaks for their old tricks
 const echo=(k,key,o)=>S.k==k?speak(key,o):S.k=='shades'&&speak('e_'+k,{...o,pri:1,chance:.3});
-// what you do with your cards: which lane, which card, how many spells, and what hides behind your King Tower
+// what you do with your cards: which lane, which card, how many spells, and what hides behind your Main Castle
 function saw(g){if(!S)return;const L=S.log;L.push({l:g.x<E.W/2,sp:g.c.k=='spell',b:g.y>E.H-96});if(L.length>12)L.shift()}
 function habit(me){if(B.t<34||clock_<S.look||S.seen.length>1||box.busy||clock_<S.free)return;const T=S.log.filter(q=>!q.sp).slice(-7),l=T.filter(q=>q.l).length,most=Object.keys(me.used).sort((a,b)=>me.used[b]-me.used[a])[0],
   L=[T.length>6&&(l<2||l>5)&&['lane',{side:l>5?'left':'right'}],most&&me.used[most]>3&&['most',{}],S.log.length>9&&S.log.filter(q=>q.sp).length>4&&['spells',{}],T.length>6&&T.filter(q=>q.b).length>3&&['back',{}]].filter(q=>q&&!S.seen.includes(q[0]));
@@ -6233,7 +6341,7 @@ function frame_(){advance();if(M.side!=null){const z=by(M.ids[1-M.side]);if(z?.b
 // your card, played on what you see
 function play_(v,_,i,x,y){const S=v.sides[0],e=S.hand[i],n=now_();if(M.side==null||n<0||!e)return false;if(n-M.n>45){say('Catching Up');return false}const c=E.cardOf(S,e);if(S.nectar<c.cost||S.wait[i]>0||!E.canPlace(v,0,c,x,y))return false;
  const o={f:ME,s:M.side,t:Math.floor(n)+LAG,i,x:M.flip?E.W-x:x,y:M.flip?E.H-y:y,q:(cmds.get(M.key)||[]).filter(c=>c.f==ME).length};file(M.key,o);tell(room,{t:'c',k:M.key,c:o});snd('drop');return true}
-const word=o=>o.by=='left'?'Your opponent left':o.draw?'Neither side came out ahead':({king:o.win?'You destroyed their King Tower':'Your King Tower fell',towers:o.win?'You had more towers standing':'They had more towers standing',health:o.win?'Your castle was healthier when time ran out':'Their castle was healthier when time ran out'})[o.by]||'';
+const word=o=>o.by=='left'?'Your opponent left':o.draw?'Neither side came out ahead':({king:o.win?'You destroyed their Main Castle':'Your Main Castle fell',towers:o.win?'You had more towers standing':'They had more towers standing',health:o.win?'Your castle was healthier when time ran out':'Their castle was healthier when time ran out'})[o.by]||'';
 function finish_(){const m=M;if(rc&&m.side!=null)rc.fight={key:m.key,b:m.b,side:m.side};live=false;cancel();$('app').classList.remove('watch');if(m.side!=null){const o=m.end||m.b.over,w=m.end?ME:o.draw?'draw':m.ids[o.win?0:1];done=m.key;last_={k:m.key,text:word(B.over),win:B.over.win,draw:B.over.draw};if(!B.over.win&&!B.over.draw)snd('lose');claimed={t:'res',k:m.key,w,hp:Object.fromEntries(m.b.ents.filter(e=>e.kind=='tower'&&e.s==(w==m.ids[1]?1:0)).map(e=>[e.at,Math.round(e.hp)]))};if(host())claim(ME,m.key,w,claimed.hp);else tell(room,claimed)}M=null;stage='';state()}
 let last_=null;
 const clock_=()=>{const t=Math.max(0,Math.ceil(B.limit-B.t-1e-6)),n=E.rush(B.t)-1,next=n<2?Math.ceil(E.SURGE[n]-B.t):0,x=n?n==1?B.sides[0].pump?2.5:2:4:0,sub=n==0?`2X Mana in ${mmss(next)}`:`${x}X Mana`,c=[t<=30?'hot':'',n?'x2':'',next<=10&&n==0?'soon':''].join(' ').trim(),k=t+sub+c;$('pace').style.transform='scaleX(0)';if(k==ticked)return;ticked=k;const e=$('clock');e.firstChild.textContent=mmss(t);e.lastChild.textContent=sub;e.className=c};

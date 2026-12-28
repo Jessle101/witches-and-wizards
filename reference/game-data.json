@@ -4339,7 +4339,7 @@
    "escort": 1,
    "mark": [
     "Leprechaun Gift",
-    "Each time he defeats a Leprechaun from your 2 Mana Leprechauns card, a Leprechaun of his own walks out behind his King Tower, left and then right in turn. Leprechauns from other cards, and Slingers, do not count."
+    "Each time he defeats a Leprechaun from your 2 Mana Leprechauns card, a Leprechaun of his own walks out behind his Main Castle, left and then right in turn. Leprechauns from other cards, and Slingers, do not count."
    ],
    "hand": "Leprechaun Draft",
    "field": "Raging Arena",
@@ -5121,6 +5121,10 @@
    "Opener",
    "Choose 1 of 4 cards to become Opener. It is always in your starting hand, and its first play of each battle costs 1 less Mana."
   ],
+  "veil": [
+   "Invisible",
+   "Choose 1 of 4 cards to become Invisible. Enemies cannot target it until it attacks. Area damage can still hit it."
+  ],
   "spectrum": [
    "Spectrum",
    "For each rarity you own, a random card of that rarity gains a random enchantment."
@@ -5466,7 +5470,7 @@
   "alarm": [
    "common",
    "Alarm Bell",
-   "Your King Tower starts every battle awake."
+   "Your Main Castle starts every battle awake."
   ],
   "tripwire": [
    "common",
@@ -5491,6 +5495,76 @@
    "Weathervane",
    "Each battle marks one lane. Beat 12 Mana worth of enemies there, and your troops in that lane are 20% faster until the end.",
    1
+  ],
+  "jackpot": [
+   "rare",
+   "Jackpot",
+   "Every 7th Leprechaun hit does triple damage. The 7th jackpot of a battle pays 7 coins."
+  ],
+  "compost": [
+   "rare",
+   "Compost",
+   "When 2 Shrooms die near each other within 3 seconds, a Sporeling grows."
+  ],
+  "trollblood": [
+   "rare",
+   "Troll Blood",
+   "The more hurt a Troll is, the faster it is, up to 50%. Each kill heals it by 10%."
+  ],
+  "stonedrop": [
+   "rare",
+   "Stone Drop",
+   "Gargoyles land like boulders. They deal their damage to ground enemies and stun them for half a second."
+  ],
+  "shieldwall": [
+   "rare",
+   "Shield Wall",
+   "Armour troops take 15% less damage for each other one near them, up to 60%."
+  ],
+  "oldgrowth": [
+   "rare",
+   "Old Growth",
+   "Trees gain 2% health and damage every second, up to 60%."
+  ],
+  "throttle": [
+   "rare",
+   "Full Throttle",
+   "Riders speed up as they travel. After 10 tiles they are 50% faster and their next hit does double damage."
+  ],
+  "mixology": [
+   "rare",
+   "Mixology",
+   "When 2 different Flasks burst together, they mix into something new. There are 6 mixes."
+  ],
+  "weather": [
+   "rare",
+   "Wild Weather",
+   "Every 4th hit from a Sky Beast sets off its element: wind, lightning, stone, fire or rain."
+  ],
+  "trample": [
+   "rare",
+   "Trample",
+   "Great Beasts crush ground troops they touch, for 5% of their own full health every second."
+  ],
+  "fullsteam": [
+   "rare",
+   "Full Steam",
+   "Each Steamworks machine in play makes all of them 8% faster, up to 40%."
+  ],
+  "fineprint": [
+   "rare",
+   "Fine Print",
+   "Demons cost 1 less Mana, but each one takes 3% of your weakest tower's health. Each kill gives 0.5% back."
+  ],
+  "witching": [
+   "rare",
+   "Witching Hour",
+   "After you play a spell, your Coven troops are 50% faster for 5 seconds."
+  ],
+  "encore": [
+   "rare",
+   "Encore",
+   "Every 3rd spell you play is cast twice."
   ],
   "paper": [
    "rare",
@@ -5744,7 +5818,7 @@
   "severed": [
    "boss",
    "Severed Head",
-   "A Hydra Head grows in front of your King Tower. Cut it down, and 2 grow back 18 seconds later.",
+   "A Hydra Head grows in front of your Main Castle. Cut it down, and 2 grow back 18 seconds later.",
    1
   ],
   "bell": [
@@ -5780,7 +5854,7 @@
   "whistle": [
    "boss",
    "Drill Whistle",
-   "Every time you defeat a Leprechaun troop, a Leprechaun runs out from behind your King Tower, on the left and then on the right.",
+   "Every time you defeat a Leprechaun troop, a Leprechaun runs out from behind your Main Castle, on the left and then on the right.",
    1
   ],
   "portrait": [
@@ -6076,7 +6150,7 @@
   ],
   "alarm": [
    "Alarm Bell",
-   "Your King Tower starts every battle awake."
+   "Your Main Castle starts every battle awake."
   ],
   "tripwire": [
    "Tripwire",
@@ -6093,6 +6167,62 @@
   "vane": [
    "Weathervane",
    "Each battle marks one lane. Beat 12 Mana worth of enemies there, and your troops in that lane are 20% faster until the end."
+  ],
+  "jackpot": [
+   "Jackpot",
+   "Every 7th Leprechaun hit does triple damage. The 7th jackpot of a battle pays 7 coins."
+  ],
+  "compost": [
+   "Compost",
+   "When 2 Shrooms die near each other within 3 seconds, a Sporeling grows."
+  ],
+  "trollblood": [
+   "Troll Blood",
+   "The more hurt a Troll is, the faster it is, up to 50%. Each kill heals it by 10%."
+  ],
+  "stonedrop": [
+   "Stone Drop",
+   "Gargoyles land like boulders. They deal their damage to ground enemies and stun them for half a second."
+  ],
+  "shieldwall": [
+   "Shield Wall",
+   "Armour troops take 15% less damage for each other one near them, up to 60%."
+  ],
+  "oldgrowth": [
+   "Old Growth",
+   "Trees gain 2% health and damage every second, up to 60%."
+  ],
+  "throttle": [
+   "Full Throttle",
+   "Riders speed up as they travel. After 10 tiles they are 50% faster and their next hit does double damage."
+  ],
+  "mixology": [
+   "Mixology",
+   "When 2 different Flasks burst together, they mix into something new. There are 6 mixes."
+  ],
+  "weather": [
+   "Wild Weather",
+   "Every 4th hit from a Sky Beast sets off its element: wind, lightning, stone, fire or rain."
+  ],
+  "trample": [
+   "Trample",
+   "Great Beasts crush ground troops they touch, for 5% of their own full health every second."
+  ],
+  "fullsteam": [
+   "Full Steam",
+   "Each Steamworks machine in play makes all of them 8% faster, up to 40%."
+  ],
+  "fineprint": [
+   "Fine Print",
+   "Demons cost 1 less Mana, but each one takes 3% of your weakest tower's health. Each kill gives 0.5% back."
+  ],
+  "witching": [
+   "Witching Hour",
+   "After you play a spell, your Coven troops are 50% faster for 5 seconds."
+  ],
+  "encore": [
+   "Encore",
+   "Every 3rd spell you play is cast twice."
   ],
   "paper": [
    "Paper Armor",
@@ -6240,7 +6370,7 @@
   ],
   "severed": [
    "Severed Head",
-   "A Hydra Head grows in front of your King Tower. Cut it down, and 2 grow back 18 seconds later."
+   "A Hydra Head grows in front of your Main Castle. Cut it down, and 2 grow back 18 seconds later."
   ],
   "bell": [
    "Drowned Bell",
@@ -6264,7 +6394,7 @@
   ],
   "whistle": [
    "Drill Whistle",
-   "Every time you defeat a Leprechaun troop, a Leprechaun runs out from behind your King Tower, on the left and then on the right."
+   "Every time you defeat a Leprechaun troop, a Leprechaun runs out from behind your Main Castle, on the left and then on the right."
   ],
   "portrait": [
    "Family Portrait",
@@ -6286,6 +6416,7 @@
   "hero",
   "cursed",
   "opener",
+  "veil",
   "wings"
  ],
  "ENAMES": {
@@ -6303,7 +6434,8 @@
   "wild": "Wild",
   "hero": "Heroic",
   "cursed": "Cursed",
-  "opener": "Opener"
+  "opener": "Opener",
+  "veil": "Invisible"
  },
  "EXTRA": {
   "ethereal": [
@@ -6341,6 +6473,10 @@
   "opener": [
    "Opener",
    "It is always in your starting hand, and its first play of each battle costs 1 less Mana."
+  ],
+  "veil": [
+   "Invisible",
+   "Enemies cannot target it until it attacks. Area damage can still hit it."
   ]
  },
  "MARKS": {
@@ -7444,6 +7580,7 @@
    "hero",
    "cursed",
    "opener",
+   "veil",
    "wings"
   ]
  },
