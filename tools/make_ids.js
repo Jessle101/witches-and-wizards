@@ -1,0 +1,23 @@
+// Writes reference/IDS.md and reference/game-data.json straight from the engine in index.html. Run it again after adding anything: node tools/make_ids.js
+const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..');
+const E=new Function(fs.readFileSync(path.join(R,'index.html'),'utf8').split('<script id="engine">')[1].split('</script>')[0]+';return E')();
+const o=[],t=(h,c,rows)=>o.push('\n## '+h+'\n','| '+c.join(' | ')+' |','|'+c.map(()=>'---').join('|')+'|',...rows.map(r=>'| '+r.map(x=>String(x??'').replace(/\|/g,'/').replace(/\n/g,' ')).join(' | ')+' |'));
+o.push('# ID tables','','Made by `node tools/make_ids.js` from the engine itself. The left column is what code and saves use; never rename those.');
+const card=k=>[ '`'+k+'`',E.C[k].name,E.C[k].rarity,E.C[k].cost??'',E.C[k].k,E.EVOS[k]?.n||'' ];
+t(`Cards players can own (${E.POOL.length})`,['ID','Name','Rarity','Mana','Kind (unit = troop, bld = building)','Evolution'],E.POOL.map(card));
+t('Not cards: bosses, summons and parts',['ID','Name','Rarity','Mana','Kind','Evolution'],Object.keys(E.C).filter(k=>!E.POOL.includes(k)).map(card));
+t('Commanders',['ID','Name','Rarity','Evolution'],Object.entries(E.CMD).map(([k,c])=>['`'+k+'`',c.name,c.rarity,E.CMDEVO[k].n+': '+E.CMDEVO[k].d]));
+t('Bosses',['ID','Name','Tier (gate = rounds 3 and 6, final = round 9)','Boss Mark','Signature artifacts'],Object.entries(E.BOSS).map(([k,b])=>['`'+k+'`',b.n,b.tier,E.MARKOF[k]||'none (Goblin Gift is built into the fight)',Object.keys(E.SIG).filter(a=>E.SIG[a]==k).map(a=>'`'+a+'` '+E.GEMS[a][1]).join(', ')]));
+t('Normal opponents',['ID','Name','Title','Appears'],Object.entries(E.NPCS).map(([k,n])=>['`'+k+'`',n.n,n.t,n.when]));
+t('Classes',['ID','Name','Up','Down'],Object.entries(E.CLASSES).map(([k,c])=>['`'+k+'`',c.name,c.up,c.down]));
+t('Difficulty modes',['ID','Name','Effects'],Object.entries(E.MODES).map(([k,c])=>['`'+k+'`',c.name,c.d.join(' ')]));
+t('Enchantments (flags on a card)',['Flag','Name'],E.ENCHANT.map(k=>['`'+k+'`',E.ENAMES[k]]));
+t(`Artifacts (${Object.keys(E.GEMS).length}, GEMS in code)`,['ID','Name','Rarity','Text','Looking Glass can triple it'],Object.entries(E.GEMS).map(([k,g])=>['`'+k+'`',g[1],g[0],g[2],g[3]?'yes':'']));
+t('Relics',['ID','Name','Text'],E.RELICS.map(k=>['`'+k+'`',...E.ARTS[k].slice(0,2)]));
+t('Runes',['ID','Name','Text'],Object.entries(E.RUNES).map(([k,g])=>['`'+k+'`',...g]));
+t('Grimoires',['ID','Name','Text'],Object.entries(E.GRIMS).map(([k,g])=>['`'+k+'`',...g]));
+t('Packs and shop goods (ITEM)',['ID','Name','Coins','Text'],Object.entries(E.ITEM).map(([k,g])=>['`'+k+'`',g.name,g.cost??'',g.d]));
+t('Chests',['ID','Name','Coins'],Object.entries(E.CHEST).map(([k,g])=>['`'+k+'`',g.name,g.coins.join(' to ')]));
+fs.mkdirSync(path.join(R,'reference'),{recursive:true});fs.writeFileSync(path.join(R,'reference/IDS.md'),o.join('\n')+'\n');
+fs.writeFileSync(path.join(R,'reference/game-data.json'),JSON.stringify(Object.fromEntries('C POOL CMD CMDEVO BOSS NPCS CLASSES MODES RUNES GRIMS GEMS RELICS ARTS ENCHANT ENAMES EXTRA MARKS MARKOF SIG SIGS EVOS ITEM CHEST SHOP PRIZE HIRE HEAT DEAL PRICE ONE SCRAP LORD CHARMED MIGHT PACE INTEREST BENCH KEN ROUNDS ROUND REROLL REVIVE ONLY'.split(' ').map(k=>[k,E[k]])),null,1));
+console.log('reference/IDS.md and reference/game-data.json written');

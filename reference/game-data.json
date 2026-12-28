@@ -1,0 +1,7462 @@
+{
+ "C": {
+  "icespirit": {
+   "name": "Ice Spirit",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 1,
+   "k": "unit",
+   "n": 1,
+   "hp": 215,
+   "dmg": 110,
+   "cd": 1,
+   "first": 0.2,
+   "range": 50,
+   "see": 110,
+   "sp": 40,
+   "r": 8,
+   "m": 1,
+   "air": 1,
+   "splash": 30,
+   "freeze": 1.1,
+   "suicide": 1,
+   "shot": "icespirit",
+   "ps": 133,
+   "sz": 0.72,
+   "d": "Leaps at its target, bursting and freezing everything nearby for 1.1 seconds."
+  },
+  "tombstone": {
+   "name": "Tombstone",
+   "school": "building",
+   "rarity": "common",
+   "cost": 3,
+   "k": "bld",
+   "n": 1,
+   "hp": 529,
+   "dmg": 0,
+   "cd": 3.5,
+   "range": 0,
+   "sp": 0,
+   "r": 20,
+   "life": 30,
+   "spawns": "skeleton",
+   "sn": 2,
+   "dies": 4,
+   "sz": 1.05,
+   "d": "Raises 2 skeletons every 3.5 seconds, and 4 more when it breaks."
+  },
+  "archers": {
+   "name": "Archers",
+   "lag": 0.1,
+   "gapx": 10,
+   "school": "troop",
+   "rarity": "common",
+   "cost": 3,
+   "k": "unit",
+   "n": 2,
+   "hp": 304,
+   "dmg": 112,
+   "cd": 0.9,
+   "first": 0.5,
+   "range": 100,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 3,
+   "air": 1,
+   "shot": "arrow",
+   "ps": 200,
+   "sz": 0.8,
+   "d": "A pair who shoot ground and air from a distance."
+  },
+  "goblins": {
+   "name": "Goblins",
+   "lag": 0.2,
+   "gapx": 10,
+   "school": "troop",
+   "rarity": "common",
+   "cost": 2,
+   "k": "unit",
+   "n": 4,
+   "hp": 202,
+   "dmg": 125,
+   "cd": 1.1,
+   "first": 0.6,
+   "range": 10,
+   "see": 110,
+   "sp": 40,
+   "r": 10,
+   "m": 2,
+   "sz": 0.72,
+   "d": "Four very fast attackers with a nasty bite for 2 Mana."
+  },
+  "knight": {
+   "name": "Knight",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 1766,
+   "dmg": 202,
+   "cd": 1.2,
+   "first": 0.5,
+   "range": 24,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 6,
+   "sz": 0.95,
+   "d": "A tough fighter who does everything well for 3 Mana."
+  },
+  "minions": {
+   "name": "Minions",
+   "lag": 0.1,
+   "gapx": 12,
+   "school": "troop",
+   "rarity": "common",
+   "cost": 3,
+   "k": "unit",
+   "n": 3,
+   "hp": 230,
+   "dmg": 107,
+   "cd": 1.2,
+   "first": 0.5,
+   "range": 50,
+   "see": 110,
+   "sp": 30,
+   "r": 10,
+   "m": 2,
+   "fly": 1,
+   "air": 1,
+   "shot": "spit",
+   "ps": 333,
+   "sz": 0.74,
+   "d": "Three fast flyers. Many ground troops cannot touch them."
+  },
+  "skeledragons": {
+   "name": "Skeleton Dragons",
+   "lag": 0.1,
+   "gapx": 15,
+   "school": "troop",
+   "rarity": "common",
+   "cost": 4,
+   "k": "unit",
+   "n": 2,
+   "hp": 560,
+   "dmg": 151,
+   "cd": 2,
+   "first": 0.4,
+   "range": 70,
+   "see": 110,
+   "sp": 30,
+   "r": 14,
+   "m": 4,
+   "fly": 1,
+   "air": 1,
+   "splash": 30,
+   "shot": "bonefire",
+   "ps": 167,
+   "sz": 0.9,
+   "d": "Two bony flyers whose fire hits everything around the target."
+  },
+  "speargoblins": {
+   "name": "Spear Goblins",
+   "lag": 0.1,
+   "gapx": 12,
+   "school": "troop",
+   "rarity": "common",
+   "cost": 2,
+   "k": "unit",
+   "n": 3,
+   "hp": 133,
+   "dmg": 81,
+   "cd": 1.6,
+   "first": 0.5,
+   "range": 100,
+   "see": 110,
+   "sp": 40,
+   "r": 10,
+   "m": 1,
+   "air": 1,
+   "shot": "spear",
+   "ps": 167,
+   "sz": 0.72,
+   "d": "Three quick throwers who reach air and ground, but fall over in a breeze."
+  },
+  "giant": {
+   "name": "Giant",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 3968,
+   "dmg": 253,
+   "cd": 1.5,
+   "first": 0.5,
+   "range": 24,
+   "see": 150,
+   "sp": 15,
+   "r": 15,
+   "m": 18,
+   "only": 1,
+   "sz": 1.4,
+   "d": "A slow wall of health that walks past troops to hit buildings."
+  },
+  "wizard": {
+   "name": "Wizard",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 755,
+   "dmg": 304,
+   "cd": 1.4,
+   "first": 0.5,
+   "range": 110,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 5,
+   "air": 1,
+   "splash": 30,
+   "shot": "fire",
+   "ps": 200,
+   "sz": 0.95,
+   "d": "Hurls fireballs that burn whole groups on the ground or in the air."
+  },
+  "hogrider": {
+   "name": "Hog Rider",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 1697,
+   "dmg": 317,
+   "cd": 1.6,
+   "first": 0.6,
+   "range": 16,
+   "see": 190,
+   "sp": 40,
+   "r": 12,
+   "m": 4,
+   "only": 1,
+   "hop": 1,
+   "sz": 1.05,
+   "d": "Gallops straight at buildings and leaps clean over the river."
+  },
+  "musketeer": {
+   "name": "Musketeer",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 721,
+   "dmg": 217,
+   "cd": 1,
+   "first": 0.7,
+   "range": 120,
+   "see": 120,
+   "sp": 20,
+   "r": 10,
+   "m": 5,
+   "air": 1,
+   "shot": "bullet",
+   "ps": 333,
+   "sz": 0.92,
+   "d": "A long-range shooter with steady, heavy hits on one target."
+  },
+  "bombtower": {
+   "name": "Bomb Tower",
+   "school": "building",
+   "rarity": "rare",
+   "cost": 4,
+   "k": "bld",
+   "n": 1,
+   "hp": 1356,
+   "dmg": 222,
+   "cd": 1.8,
+   "first": 0.5,
+   "range": 120,
+   "sp": 0,
+   "r": 16,
+   "life": 30,
+   "splash": 30,
+   "shot": "bomb",
+   "ps": 167,
+   "bang": 222,
+   "sz": 1.1,
+   "d": "Lobs bombs at ground groups, and leaves one behind when it falls."
+  },
+  "skeletonarmy": {
+   "name": "Skeleton Army",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 3,
+   "k": "unit",
+   "n": 15,
+   "hp": 81,
+   "dmg": 81,
+   "cd": 1.1,
+   "first": 0.5,
+   "range": 10,
+   "see": 110,
+   "sp": 30,
+   "r": 9,
+   "m": 1,
+   "sz": 0.62,
+   "d": "Fifteen skeletons that shred a lone tank, and vanish to any splash."
+  },
+  "babydragon": {
+   "name": "Baby Dragon",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 1152,
+   "dmg": 168,
+   "cd": 1.5,
+   "first": 0.3,
+   "range": 70,
+   "see": 110,
+   "sp": 30,
+   "r": 12,
+   "m": 5,
+   "fly": 1,
+   "air": 1,
+   "splash": 30,
+   "shot": "fire",
+   "ps": 167,
+   "sz": 1.02,
+   "d": "A sturdy flyer that breathes fire over groups below and above."
+  },
+  "witch": {
+   "name": "Witch",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 839,
+   "dmg": 135,
+   "cd": 1.1,
+   "first": 0.7,
+   "range": 110,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 8,
+   "air": 1,
+   "splash": 30,
+   "shot": "hex",
+   "ps": 200,
+   "raise": 4,
+   "every": 7,
+   "sz": 0.95,
+   "d": "Splashes her enemies and raises 4 skeletons every 7 seconds."
+  },
+  "arrows": {
+   "name": "Arrows",
+   "school": "spell",
+   "rarity": "common",
+   "cost": 3,
+   "k": "spell",
+   "rad": 70,
+   "dmg": 122,
+   "twr": 25,
+   "waves": 3,
+   "ps": 367,
+   "d": "Three waves of arrows over a wide area. Wipes out swarms on the ground and in the air."
+  },
+  "fireball": {
+   "name": "Fireball",
+   "school": "spell",
+   "rarity": "rare",
+   "cost": 4,
+   "k": "spell",
+   "rad": 50,
+   "dmg": 688,
+   "twr": 159,
+   "knock": 20,
+   "ps": 200,
+   "d": "A heavy blast that hurts everything it catches and knocks lighter troops back."
+  },
+  "ramrider": {
+   "name": "Ram Rider",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 1861,
+   "dmg": 271,
+   "cd": 1.7,
+   "first": 0.6,
+   "range": 16,
+   "see": 150,
+   "sp": 20,
+   "r": 12,
+   "m": 4,
+   "only": 1,
+   "hop": 1,
+   "charge": 2,
+   "gun": {
+    "dmg": 104,
+    "cd": 1,
+    "first": 0.3,
+    "range": 110,
+    "slow": 2,
+    "slowk": 0.3
+   },
+   "sz": 1.1,
+   "d": "The ram charges buildings for double damage while its rider snares nearby troops, cutting their walking speed by 70%."
+  },
+  "princess": {
+   "name": "Princess",
+   "deploy": 1.2,
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 261,
+   "dmg": 168,
+   "cd": 3,
+   "first": 0.3,
+   "range": 180,
+   "see": 190,
+   "sp": 20,
+   "r": 10,
+   "m": 3,
+   "air": 1,
+   "splash": 40,
+   "shot": "volley",
+   "ps": 200,
+   "sz": 0.86,
+   "d": "Fires burning volleys from further than any tower can reach, but falls to almost anything."
+  },
+  "poison": {
+   "name": "Poison",
+   "school": "spell",
+   "rarity": "epic",
+   "cost": 4,
+   "k": "spell",
+   "rad": 70,
+   "dmg": 92,
+   "twr": 20,
+   "waves": 8,
+   "gap": 1,
+   "zone": 1,
+   "slow": 1.1,
+   "slowk": 0.85,
+   "d": "A lingering cloud that damages everything inside for 8 seconds and slows their walk by 15%."
+  },
+  "bomber": {
+   "name": "Bomber",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 2,
+   "k": "unit",
+   "n": 1,
+   "hp": 304,
+   "dmg": 212,
+   "cd": 1.8,
+   "first": 0.2,
+   "range": 90,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 4,
+   "splash": 30,
+   "shot": "bomb",
+   "ps": 133,
+   "sz": 0.8,
+   "d": "Tosses bombs that clear ground swarms, but cannot touch flyers."
+  },
+  "tesla": {
+   "name": "Tesla",
+   "two": 1,
+   "school": "building",
+   "rarity": "common",
+   "cost": 4,
+   "k": "bld",
+   "n": 1,
+   "hp": 1182,
+   "dmg": 220,
+   "cd": 1.1,
+   "first": 0.4,
+   "range": 110,
+   "sp": 0,
+   "r": 11,
+   "life": 25,
+   "air": 1,
+   "burrow": 0.8,
+   "shot": "zap",
+   "ps": 1500,
+   "sz": 1,
+   "d": "Hides underground, safe from almost everything, and pops up to zap whatever comes near."
+  },
+  "cannon": {
+   "name": "Cannon",
+   "school": "building",
+   "rarity": "common",
+   "cost": 3,
+   "k": "bld",
+   "n": 1,
+   "hp": 824,
+   "dmg": 202,
+   "cd": 1,
+   "first": 0.9,
+   "range": 110,
+   "sp": 0,
+   "r": 12,
+   "life": 30,
+   "shot": "ball",
+   "ps": 333,
+   "sz": 1,
+   "d": "A cheap defender with steady shots at ground troops."
+  },
+  "firespirit": {
+   "name": "Fire Spirit",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 1,
+   "k": "unit",
+   "n": 1,
+   "hp": 215,
+   "dmg": 215,
+   "cd": 1,
+   "first": 0.2,
+   "range": 50,
+   "see": 110,
+   "sp": 40,
+   "r": 8,
+   "m": 1,
+   "air": 1,
+   "splash": 46,
+   "suicide": 1,
+   "shot": "firespirit",
+   "ps": 133,
+   "sz": 0.74,
+   "d": "Leaps at its target and bursts into a wide ball of fire."
+  },
+  "berserker": {
+   "name": "Berserker",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 2,
+   "k": "unit",
+   "n": 1,
+   "hp": 896,
+   "dmg": 102,
+   "cd": 0.6,
+   "first": 0.2,
+   "range": 16,
+   "see": 110,
+   "sp": 30,
+   "r": 9,
+   "m": 2,
+   "sz": 0.86,
+   "d": "A quick fighter whose two axes never stop swinging."
+  },
+  "icegolem": {
+   "name": "Ice Golem",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 2,
+   "k": "unit",
+   "n": 1,
+   "hp": 1228,
+   "dmg": 84,
+   "cd": 2.5,
+   "first": 1,
+   "range": 15,
+   "see": 140,
+   "sp": 15,
+   "r": 14,
+   "m": 6,
+   "only": 1,
+   "nova": {
+    "dmg": 84,
+    "r": 40,
+    "slow": 2,
+    "slowk": 0.65,
+    "chill": 1
+   },
+   "sz": 1.02,
+   "d": "Trudges towards buildings, then shatters and slows everything nearby by 35% for 2 seconds, attacks included."
+  },
+  "earthquake": {
+   "name": "Earthquake",
+   "school": "spell",
+   "rarity": "rare",
+   "cost": 3,
+   "k": "spell",
+   "rad": 70,
+   "dmg": 81,
+   "twr": 48,
+   "bld": 286,
+   "waves": 3,
+   "gap": 1,
+   "zone": 1,
+   "quake": 1,
+   "floor": 1,
+   "slow": 1.1,
+   "slowk": 0.5,
+   "d": "Shakes the ground for 3 seconds. It wrecks buildings, even a hidden Tesla, and halves the speed of ground troops."
+  },
+  "furnace": {
+   "name": "Furnace",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 727,
+   "dmg": 179,
+   "cd": 1.7,
+   "first": 0.5,
+   "range": 110,
+   "see": 120,
+   "sp": 20,
+   "r": 12,
+   "m": 6,
+   "air": 1,
+   "shot": "fire",
+   "ps": 200,
+   "raise": 1,
+   "every": 6,
+   "brood": "firespirit",
+   "sz": 0.98,
+   "d": "Walks and shoots from a distance, and sends out a Fire Spirit every 6 seconds."
+  },
+  "darkmirror": {
+   "name": "Dark Mirror",
+   "school": "spell",
+   "rarity": "legendary",
+   "cost": 1,
+   "k": "spell",
+   "mirror": 1,
+   "dark": 1,
+   "rad": 0,
+   "dmg": 0,
+   "d": "An exact copy of the last card your opponent played, for the same Mana: its stats, buffs, debuffs and enchantments. It updates 1 second after they play. If that was a boss, it plays the boss for 10 Mana. It never starts in your opening hand, unless you have nothing else to draw."
+  },
+  "mirror": {
+   "name": "Mirror",
+   "school": "spell",
+   "rarity": "epic",
+   "cost": 1,
+   "k": "spell",
+   "mirror": 1,
+   "rad": 0,
+   "dmg": 0,
+   "d": "Copies the last card you played, 10% stronger, for 1 more Mana. It never starts in your opening hand, unless you have nothing else to draw."
+  },
+  "giantskeleton": {
+   "name": "Giant Skeleton",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 6,
+   "k": "unit",
+   "n": 1,
+   "hp": 3361,
+   "dmg": 276,
+   "cd": 1.3,
+   "first": 0.3,
+   "range": 16,
+   "see": 110,
+   "sp": 20,
+   "r": 15,
+   "m": 18,
+   "bang": 688,
+   "bangr": 60,
+   "bangk": 20,
+   "bangair": 1,
+   "sz": 1.35,
+   "d": "Hits hard, but the bomb it drops when it dies hits far harder."
+  },
+  "pekka": {
+   "name": "P.E.K.K.A",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 7,
+   "k": "unit",
+   "n": 1,
+   "hp": 3891,
+   "dmg": 867,
+   "cd": 1.8,
+   "first": 0.5,
+   "range": 24,
+   "see": 110,
+   "sp": 15,
+   "r": 15,
+   "m": 18,
+   "sz": 1.36,
+   "d": "A slow, heavily armored fighter whose blade fells almost anything in a swing or two."
+  },
+  "xbow": {
+   "name": "X-Bow",
+   "school": "building",
+   "rarity": "epic",
+   "cost": 6,
+   "k": "bld",
+   "n": 1,
+   "hp": 1600,
+   "dmg": 61,
+   "cd": 0.4,
+   "first": 0.4,
+   "range": 230,
+   "sp": 0,
+   "r": 12,
+   "life": 30,
+   "deploy": 3.5,
+   "shot": "quarrel",
+   "ps": 533,
+   "sz": 1.12,
+   "d": "Takes 3.5 seconds to set up, then rains bolts across the arena. Near the river it can reach a tower."
+  },
+  "megaknight": {
+   "name": "Mega Knight",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 7,
+   "k": "unit",
+   "n": 1,
+   "hp": 3993,
+   "dmg": 268,
+   "cd": 1.7,
+   "first": 0.5,
+   "range": 24,
+   "see": 110,
+   "sp": 20,
+   "r": 15,
+   "m": 18,
+   "splash": 26,
+   "drop": {
+    "dmg": 430,
+    "r": 44,
+    "knock": 20
+   },
+   "leap": {
+    "dmg": 537,
+    "r": 44,
+    "knock": 20,
+    "min": 70,
+    "max": 100,
+    "wind": 0.9
+   },
+   "sz": 1.36,
+   "d": "Crashes down where he lands, and leaps at anything 3.5 to 5 tiles away for double damage."
+  },
+  "sparky": {
+   "name": "Sparky",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 6,
+   "k": "unit",
+   "n": 1,
+   "hp": 1451,
+   "dmg": 1331,
+   "cd": 4,
+   "first": 1,
+   "range": 100,
+   "see": 100,
+   "sp": 15,
+   "r": 18,
+   "m": 18,
+   "splash": 36,
+   "load": 1,
+   "recoil": 15,
+   "shot": "surge",
+   "ps": 467,
+   "sz": 1.18,
+   "d": "Charges for 4 seconds, then fires a blast that flattens almost everything. A freeze resets the charge."
+  },
+  "cursedhog": {
+   "name": "Cursed Hog",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 1,
+   "token": 1,
+   "k": "unit",
+   "n": 1,
+   "hp": 629,
+   "dmg": 53,
+   "cd": 1.2,
+   "first": 0.25,
+   "range": 15,
+   "see": 190,
+   "sp": 40,
+   "r": 12,
+   "m": 2,
+   "only": 1,
+   "hop": 1,
+   "deploy": 0.6,
+   "sz": 0.8,
+   "d": ""
+  },
+  "skeleton": {
+   "name": "Skeleton",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 1,
+   "token": 1,
+   "k": "unit",
+   "n": 4,
+   "hp": 81,
+   "dmg": 81,
+   "cd": 1.1,
+   "first": 0.5,
+   "range": 10,
+   "see": 110,
+   "sp": 30,
+   "r": 9,
+   "m": 1,
+   "sz": 0.62,
+   "d": ""
+  },
+  "deathbomb": {
+   "name": "Bomb",
+   "school": "spell",
+   "rarity": "common",
+   "cost": 0,
+   "token": 1,
+   "floor": 1,
+   "k": "spell",
+   "rad": 30,
+   "dmg": 222,
+   "d": ""
+  },
+  "bonewarden": {
+   "name": "Bone Warden",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 9,
+   "k": "unit",
+   "n": 1,
+   "hp": 3000,
+   "dmg": 300,
+   "cd": 1.8,
+   "first": 0.5,
+   "range": 20,
+   "see": 110,
+   "sp": 20,
+   "r": 15,
+   "m": 20,
+   "splash": 30,
+   "boss": 1,
+   "d": "Keeper of the graves."
+  },
+  "mimic": {
+   "name": "Mimic",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 9,
+   "k": "unit",
+   "n": 1,
+   "hp": 3000,
+   "dmg": 310,
+   "cd": 1.5,
+   "first": 0.5,
+   "range": 20,
+   "see": 110,
+   "sp": 20,
+   "r": 16,
+   "m": 20,
+   "boss": 1,
+   "d": "Not a treasure chest."
+  },
+  "executioner": {
+   "name": "Executioner",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 9,
+   "k": "unit",
+   "n": 1,
+   "hp": 2900,
+   "dmg": 380,
+   "cd": 2.2,
+   "first": 0.6,
+   "range": 22,
+   "see": 110,
+   "sp": 18,
+   "r": 15,
+   "m": 20,
+   "splash": 28,
+   "boss": 1,
+   "d": "He already knows your favorite card."
+  },
+  "hydra": {
+   "name": "Hydra",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 9,
+   "k": "unit",
+   "n": 1,
+   "hp": 4200,
+   "dmg": 370,
+   "cd": 1.7,
+   "first": 0.5,
+   "range": 20,
+   "see": 110,
+   "sp": 16,
+   "r": 19,
+   "m": 25,
+   "splash": 32,
+   "boss": 1,
+   "d": "Three heads, one temper."
+  },
+  "puppetking": {
+   "name": "Puppet King",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 9,
+   "k": "unit",
+   "n": 1,
+   "hp": 3700,
+   "dmg": 250,
+   "cd": 1.5,
+   "first": 0.5,
+   "range": 90,
+   "see": 110,
+   "sp": 16,
+   "r": 16,
+   "m": 22,
+   "air": 1,
+   "splash": 26,
+   "shot": "hex",
+   "ps": 200,
+   "boss": 1,
+   "d": "Everyone dances for him in the end."
+  },
+  "kengreat": {
+   "name": "Ken the Great",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 9,
+   "k": "unit",
+   "n": 1,
+   "hp": 3800,
+   "dmg": 330,
+   "cd": 1.5,
+   "first": 0.5,
+   "range": 20,
+   "see": 110,
+   "sp": 20,
+   "r": 17,
+   "m": 22,
+   "splash": 30,
+   "boss": 1,
+   "d": "The men come first."
+  },
+  "shades": {
+   "name": "Court of Shades",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 9,
+   "k": "unit",
+   "n": 1,
+   "hp": 3800,
+   "dmg": 330,
+   "cd": 1.6,
+   "first": 0.5,
+   "range": 20,
+   "see": 110,
+   "sp": 18,
+   "r": 18,
+   "m": 22,
+   "splash": 30,
+   "boss": 1,
+   "d": "The bosses you beat, back for a rematch."
+  },
+  "grave": {
+   "name": "Grave",
+   "school": "building",
+   "rarity": "common",
+   "cost": 1,
+   "token": 1,
+   "k": "bld",
+   "n": 1,
+   "hp": 340,
+   "dmg": 0,
+   "cd": 7,
+   "range": 0,
+   "sp": 0,
+   "r": 11,
+   "two": 1,
+   "life": 30,
+   "spawns": "skeleton",
+   "sn": 1,
+   "deploy": 0.6,
+   "sz": 0.78,
+   "holds": null,
+   "d": ""
+  },
+  "trapchest": {
+   "name": "Cursed Chest",
+   "school": "building",
+   "rarity": "common",
+   "cost": 0.5,
+   "token": 1,
+   "k": "bld",
+   "n": 1,
+   "hp": 420,
+   "dmg": 0,
+   "cd": 9,
+   "range": 0,
+   "sp": 0,
+   "r": 12,
+   "two": 1,
+   "life": 26,
+   "deploy": 0.6,
+   "sz": 0.85,
+   "good": 0,
+   "d": ""
+  },
+  "snapper": {
+   "name": "Snapper",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 1,
+   "token": 1,
+   "k": "unit",
+   "n": 1,
+   "hp": 330,
+   "dmg": 150,
+   "cd": 1.1,
+   "first": 0.4,
+   "range": 14,
+   "see": 120,
+   "sp": 32,
+   "r": 10,
+   "m": 3,
+   "gapx": 12,
+   "deploy": 0.5,
+   "sz": 0.62,
+   "d": ""
+  },
+  "hydrahead": {
+   "name": "Hydra Head",
+   "school": "building",
+   "rarity": "epic",
+   "cost": 2,
+   "token": 1,
+   "k": "bld",
+   "n": 1,
+   "hp": 880,
+   "dmg": 118,
+   "cd": 1.5,
+   "first": 0.6,
+   "range": 115,
+   "sp": 0,
+   "r": 13,
+   "two": 1,
+   "air": 1,
+   "shot": "spit",
+   "ps": 260,
+   "deploy": 0.9,
+   "sz": 1,
+   "d": ""
+  },
+  "electrospirit": {
+   "name": "Electro Spirit",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 1,
+   "k": "unit",
+   "n": 1,
+   "hp": 215,
+   "dmg": 99,
+   "cd": 1,
+   "first": 0.2,
+   "range": 50,
+   "see": 110,
+   "sp": 40,
+   "r": 8,
+   "m": 1,
+   "sz": 0.72,
+   "d": "Leaps at its target and sends lightning through up to 9 enemies, stunning each for half a second.",
+   "air": 1,
+   "suicide": 1,
+   "chain": {
+    "n": 9,
+    "r": 80
+   },
+   "stun": 0.5,
+   "shot": "spark2",
+   "ps": 333
+  },
+  "skeletons": {
+   "name": "Skeletons",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 1,
+   "k": "unit",
+   "n": 3,
+   "hp": 81,
+   "dmg": 81,
+   "cd": 1.1,
+   "first": 0.5,
+   "range": 10,
+   "see": 110,
+   "sp": 30,
+   "r": 9,
+   "m": 1,
+   "sz": 0.62,
+   "d": "Three skeletons for 1 Mana. Perfect for a quick distraction.",
+   "gapx": 11
+  },
+  "bats": {
+   "name": "Bats",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 2,
+   "k": "unit",
+   "n": 5,
+   "hp": 81,
+   "dmg": 81,
+   "cd": 1.2,
+   "first": 0.6,
+   "range": 24,
+   "see": 110,
+   "sp": 40,
+   "r": 9,
+   "m": 1,
+   "sz": 0.62,
+   "d": "Five tiny, very fast flyers.",
+   "lag": 0.1,
+   "fly": 1,
+   "air": 1
+  },
+  "giantsnowball": {
+   "name": "Giant Snowball",
+   "school": "spell",
+   "rarity": "common",
+   "cost": 2,
+   "k": "spell",
+   "rad": 50,
+   "dmg": 179,
+   "twr": 54,
+   "d": "A light hit that knocks troops back and slows them by 35%, attacks included.",
+   "knock": 36,
+   "slow": 3,
+   "slowk": 0.65,
+   "chill": 1,
+   "ps": 267
+  },
+  "zap": {
+   "name": "Zap",
+   "school": "spell",
+   "rarity": "common",
+   "cost": 2,
+   "k": "spell",
+   "rad": 50,
+   "dmg": 192,
+   "twr": 58,
+   "d": "Instant damage and a half second stun that resets attacks.",
+   "stun": 0.5,
+   "lead": 0.12
+  },
+  "firecracker": {
+   "name": "Firecracker",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 304,
+   "dmg": 64,
+   "cd": 3,
+   "first": 0.65,
+   "range": 120,
+   "see": 110,
+   "sp": 30,
+   "r": 10,
+   "m": 6,
+   "sz": 0.86,
+   "d": "Her rocket bursts into 5 sparks that fly on through everything behind the target. The kick throws her back.",
+   "air": 1,
+   "shot": "rocket",
+   "ps": 167,
+   "shards": {
+    "n": 5,
+    "len": 100,
+    "w": 7
+   },
+   "recoil": 20
+  },
+  "goblingang": {
+   "name": "Goblin Gang",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 3,
+   "k": "unit",
+   "n": 6,
+   "hp": 202,
+   "dmg": 125,
+   "cd": 1.1,
+   "first": 0.6,
+   "range": 10,
+   "see": 110,
+   "sp": 40,
+   "r": 10,
+   "m": 2,
+   "sz": 0.92,
+   "d": "Three Goblins up front and three Spear Goblins behind.",
+   "squad": [
+    [
+     "goblins",
+     3,
+     0,
+     -12
+    ],
+    [
+     "speargoblins",
+     3,
+     0,
+     14
+    ]
+   ]
+  },
+  "royaldelivery": {
+   "name": "Royal Delivery",
+   "school": "spell",
+   "rarity": "common",
+   "cost": 3,
+   "k": "spell",
+   "rad": 60,
+   "dmg": 437,
+   "twr": 0,
+   "d": "A crate falls on your side of the arena after 3 seconds, crushing whatever is below and leaving a Royal Recruit.",
+   "own": 1,
+   "lead": 3,
+   "brings": [
+    [
+     "recruit",
+     1
+    ]
+   ]
+  },
+  "skeletonbarrel": {
+   "name": "Skeleton Barrel",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 532,
+   "dmg": 0,
+   "cd": 1,
+   "first": 0.1,
+   "range": 6,
+   "see": 150,
+   "sp": 30,
+   "r": 11,
+   "m": 7,
+   "sz": 0.98,
+   "d": "Floats to a building and bursts into 7 skeletons.",
+   "fly": 1,
+   "only": 1,
+   "pop": 1,
+   "suicide": 1,
+   "nova": {
+    "dmg": 145,
+    "r": 40
+   },
+   "dies": 7
+  },
+  "mortar": {
+   "name": "Mortar",
+   "school": "building",
+   "rarity": "common",
+   "cost": 4,
+   "k": "bld",
+   "n": 1,
+   "hp": 1369,
+   "dmg": 266,
+   "cd": 4.7,
+   "first": 1,
+   "range": 230,
+   "sp": 0,
+   "r": 12,
+   "life": 30,
+   "sz": 1.05,
+   "d": "Lobs shells across the arena at ground targets, but cannot hit anything closer than 3.5 tiles.",
+   "deploy": 3.5,
+   "blind": 70,
+   "splash": 40,
+   "shot": "shell",
+   "ps": 100,
+   "lob": 1
+  },
+  "barbarians": {
+   "name": "Barbarians",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 5,
+   "k": "unit",
+   "n": 5,
+   "hp": 716,
+   "dmg": 192,
+   "cd": 1.4,
+   "first": 0.4,
+   "range": 14,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 4,
+   "sz": 0.78,
+   "d": "Five tough fighters who overwhelm single targets.",
+   "lag": 0.1,
+   "gapx": 13
+  },
+  "minionhorde": {
+   "name": "Minion Horde",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 5,
+   "k": "unit",
+   "n": 6,
+   "hp": 230,
+   "dmg": 107,
+   "cd": 1.2,
+   "first": 0.5,
+   "range": 50,
+   "see": 110,
+   "sp": 30,
+   "r": 10,
+   "m": 2,
+   "sz": 0.74,
+   "d": "Six Minions at once. Deadly unless something splashes them.",
+   "lag": 0.1,
+   "fly": 1,
+   "air": 1,
+   "shot": "spit",
+   "ps": 333
+  },
+  "rascals": {
+   "name": "Rascals",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 5,
+   "k": "unit",
+   "n": 3,
+   "hp": 1832,
+   "dmg": 217,
+   "cd": 1.5,
+   "first": 0.4,
+   "range": 16,
+   "see": 110,
+   "sp": 20,
+   "r": 15,
+   "m": 10,
+   "sz": 0.92,
+   "d": "A big lad to soak up hits and two girls with slingshots behind him.",
+   "squad": [
+    [
+     "rascalboy",
+     1,
+     0,
+     -16
+    ],
+    [
+     "rascalgirl",
+     2,
+     0,
+     16
+    ]
+   ]
+  },
+  "elitebarbarians": {
+   "name": "Elite Barbarians",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 6,
+   "k": "unit",
+   "n": 2,
+   "hp": 1341,
+   "dmg": 384,
+   "cd": 1.4,
+   "first": 0.5,
+   "range": 24,
+   "see": 110,
+   "sp": 30,
+   "r": 10,
+   "m": 4,
+   "sz": 0.96,
+   "d": "Two fast, furious Barbarians.",
+   "lag": 0.1,
+   "gapx": 13
+  },
+  "royalgiant": {
+   "name": "Royal Giant",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 6,
+   "k": "unit",
+   "n": 1,
+   "hp": 3164,
+   "dmg": 307,
+   "cd": 1.8,
+   "first": 0.9,
+   "range": 100,
+   "see": 150,
+   "sp": 15,
+   "r": 15,
+   "m": 18,
+   "sz": 1.38,
+   "d": "A giant with a cannon who shells buildings from a distance.",
+   "only": 1,
+   "shot": "ball",
+   "ps": 333
+  },
+  "royalrecruits": {
+   "name": "Royal Recruits",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 7,
+   "k": "unit",
+   "n": 6,
+   "hp": 547,
+   "dmg": 133,
+   "cd": 1.3,
+   "first": 0.5,
+   "range": 32,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 5,
+   "sz": 0.84,
+   "d": "Six shielded soldiers who land in a line across the whole arena.",
+   "shield": 240,
+   "line": 48
+  },
+  "healspirit": {
+   "name": "Heal Spirit",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 1,
+   "k": "unit",
+   "n": 1,
+   "hp": 215,
+   "dmg": 110,
+   "cd": 1,
+   "first": 0.2,
+   "range": 50,
+   "see": 110,
+   "sp": 40,
+   "r": 8,
+   "m": 1,
+   "sz": 0.72,
+   "d": "Leaps at an enemy and heals your nearby troops for 400.",
+   "air": 1,
+   "splash": 30,
+   "suicide": 1,
+   "mend": {
+    "n": 400,
+    "r": 50
+   },
+   "shot": "healspirit",
+   "ps": 133
+  },
+  "suspiciousbush": {
+   "name": "Suspicious Bush",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 2,
+   "k": "unit",
+   "n": 1,
+   "hp": 81,
+   "dmg": 0,
+   "cd": 1,
+   "first": 0.1,
+   "range": 10,
+   "see": 150,
+   "sp": 20,
+   "r": 10,
+   "m": 2,
+   "sz": 0.9,
+   "d": "An invisible bush that creeps towards a building. Two Bush Goblins jump out when it gets there or gets hit.",
+   "only": 1,
+   "cloak": {
+    "after": 0
+   },
+   "pop": 1,
+   "suicide": 1,
+   "leave": [
+    [
+     "bushgoblin",
+     2
+    ]
+   ]
+  },
+  "dartgoblin": {
+   "name": "Dart Goblin",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 261,
+   "dmg": 143,
+   "cd": 0.8,
+   "first": 0.35,
+   "range": 130,
+   "see": 140,
+   "sp": 40,
+   "r": 10,
+   "m": 3,
+   "sz": 0.8,
+   "d": "Very fast on his feet, with rapid darts and long range.",
+   "air": 1,
+   "shot": "dart",
+   "ps": 267
+  },
+  "elixirgolem": {
+   "name": "Elixir Golem",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 1569,
+   "dmg": 253,
+   "cd": 1.1,
+   "first": 0.8,
+   "range": 15,
+   "see": 150,
+   "sp": 15,
+   "r": 14,
+   "m": 15,
+   "sz": 1.25,
+   "d": "A cheap tank that splits twice. Every piece your opponent destroys gives them Mana.",
+   "only": 1,
+   "leave": [
+    [
+     "elixirgolemite",
+     2
+    ]
+   ],
+   "gift": 1
+  },
+  "megaminion": {
+   "name": "Mega Minion",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 837,
+   "dmg": 312,
+   "cd": 1.5,
+   "first": 0.4,
+   "range": 32,
+   "see": 110,
+   "sp": 20,
+   "r": 12,
+   "m": 6,
+   "sz": 0.98,
+   "d": "A flying, armored hard hitter.",
+   "fly": 1,
+   "air": 1,
+   "shot": "spit",
+   "ps": 333
+  },
+  "battlehealer": {
+   "name": "Battle Healer",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 1920,
+   "dmg": 268,
+   "cd": 2,
+   "first": 0.4,
+   "range": 32,
+   "see": 110,
+   "sp": 20,
+   "r": 12,
+   "m": 6,
+   "sz": 1.02,
+   "d": "Every swing of her sword heals the troops around her.",
+   "mend": {
+    "n": 100,
+    "r": 80
+   },
+   "healdrop": {
+    "n": 200,
+    "r": 50
+   }
+  },
+  "battleram": {
+   "name": "Battle Ram",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 967,
+   "dmg": 286,
+   "cd": 1,
+   "first": 0.05,
+   "range": 10,
+   "see": 150,
+   "sp": 20,
+   "r": 14,
+   "m": 6,
+   "sz": 1.05,
+   "d": "Two Barbarians carry a ram to a building, then jump out and keep fighting.",
+   "only": 1,
+   "charge": 2,
+   "suicide": 1,
+   "leave": [
+    [
+     "barbarian",
+     2
+    ]
+   ]
+  },
+  "flyingmachine": {
+   "name": "Flying Machine",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 614,
+   "dmg": 179,
+   "cd": 1.1,
+   "first": 0.5,
+   "range": 120,
+   "see": 120,
+   "sp": 30,
+   "r": 11,
+   "m": 3,
+   "sz": 1,
+   "d": "Shoots from high up and far away, but is fragile.",
+   "fly": 1,
+   "air": 1,
+   "shot": "bullet",
+   "ps": 267
+  },
+  "goblincage": {
+   "name": "Goblin Cage",
+   "school": "building",
+   "rarity": "rare",
+   "cost": 4,
+   "k": "bld",
+   "n": 1,
+   "hp": 780,
+   "dmg": 0,
+   "cd": 1,
+   "first": 0,
+   "range": 0,
+   "sp": 0,
+   "r": 18,
+   "life": 20,
+   "sz": 1.05,
+   "d": "Pulls enemies in, then lets a Goblin Brawler loose when it breaks.",
+   "leave": [
+    [
+     "goblinbrawler",
+     1
+    ]
+   ]
+  },
+  "goblindemolisher": {
+   "name": "Goblin Demolisher",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 1300,
+   "dmg": 186,
+   "cd": 1.1,
+   "first": 0.5,
+   "range": 100,
+   "see": 110,
+   "sp": 20,
+   "r": 12,
+   "m": 6,
+   "sz": 0.95,
+   "d": "Throws dynamite. At half health he lights the lot and runs at the nearest building.",
+   "splash": 30,
+   "shot": "tnt",
+   "ps": 133,
+   "at50": {
+    "sp": 40,
+    "only": 1,
+    "air": 0,
+    "see": 110,
+    "range": 10,
+    "suicide": 1,
+    "life": 20,
+    "first": 0.2,
+    "shot": "",
+    "splash": 0,
+    "dmg": 0,
+    "pop": 1
+   },
+   "nova": {
+    "dmg": 404,
+    "r": 50
+   }
+  },
+  "goblinhut": {
+   "name": "Goblin Hut",
+   "school": "building",
+   "rarity": "rare",
+   "cost": 4,
+   "k": "bld",
+   "n": 1,
+   "hp": 1180,
+   "dmg": 0,
+   "cd": 2.1,
+   "first": 0,
+   "range": 0,
+   "sp": 0,
+   "r": 20,
+   "life": 30,
+   "sz": 1.05,
+   "d": "Sends out Spear Goblins, one every 2.1 seconds, while an enemy is within 6 tiles.",
+   "spawns": "speargoblins",
+   "sn": 1,
+   "wakeup": 120,
+   "leave": [
+    [
+     "speargoblins",
+     1
+    ]
+   ]
+  },
+  "minipekka": {
+   "name": "Mini P.E.K.K.A",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 1390,
+   "dmg": 755,
+   "cd": 1.6,
+   "first": 0.5,
+   "range": 16,
+   "see": 110,
+   "sp": 30,
+   "r": 10,
+   "m": 4,
+   "sz": 0.95,
+   "d": "Fast, with an enormous hit. Dangerous to anything it reaches."
+  },
+  "miniongiant": {
+   "name": "Minion Giant",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 1817,
+   "dmg": 153,
+   "cd": 1.7,
+   "first": 0.8,
+   "range": 80,
+   "see": 130,
+   "sp": 20,
+   "r": 15,
+   "m": 15,
+   "sz": 1.22,
+   "d": "A flying tank that spits at buildings from afar and ignores troops.",
+   "fly": 1,
+   "only": 1,
+   "shot": "spit",
+   "ps": 200
+  },
+  "valkyrie": {
+   "name": "Valkyrie",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 1907,
+   "dmg": 266,
+   "cd": 1.5,
+   "first": 0.1,
+   "range": 24,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 5,
+   "sz": 0.98,
+   "d": "Spins her axe and hits everything around her.",
+   "splash": 40,
+   "selfc": 1
+  },
+  "zappies": {
+   "name": "Zappies",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 4,
+   "k": "unit",
+   "n": 3,
+   "hp": 529,
+   "dmg": 117,
+   "cd": 2.3,
+   "first": 0.8,
+   "range": 90,
+   "see": 110,
+   "sp": 20,
+   "r": 11,
+   "m": 4,
+   "sz": 0.84,
+   "d": "Three little machines whose shots stun for half a second.",
+   "lag": 0.1,
+   "gapx": 14,
+   "air": 1,
+   "stun": 0.5,
+   "shot": "zap",
+   "ps": 1500
+  },
+  "infernotower": {
+   "name": "Inferno Tower",
+   "school": "building",
+   "rarity": "rare",
+   "cost": 5,
+   "k": "bld",
+   "n": 1,
+   "hp": 1748,
+   "dmg": 43,
+   "cd": 0.4,
+   "first": 0.4,
+   "range": 120,
+   "sp": 0,
+   "r": 14,
+   "life": 30,
+   "sz": 1.05,
+   "d": "Its beam gets hotter the longer it stays on one target. Melts tanks, hates swarms.",
+   "air": 1,
+   "ramp": [
+    1,
+    3.6744186046511627,
+    19.697674418604652
+   ]
+  },
+  "royalhogs": {
+   "name": "Royal Hogs",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 5,
+   "k": "unit",
+   "n": 4,
+   "hp": 837,
+   "dmg": 74,
+   "cd": 1.2,
+   "first": 0.4,
+   "range": 15,
+   "see": 190,
+   "sp": 40,
+   "r": 12,
+   "m": 2,
+   "sz": 0.8,
+   "d": "Four hogs who leap the river and go straight for buildings.",
+   "only": 1,
+   "hop": 1,
+   "gapx": 17
+  },
+  "barbarianhut": {
+   "name": "Barbarian Hut",
+   "school": "building",
+   "rarity": "rare",
+   "cost": 6,
+   "k": "bld",
+   "n": 1,
+   "hp": 1164,
+   "dmg": 0,
+   "cd": 15,
+   "first": 0,
+   "range": 0,
+   "sp": 0,
+   "r": 20,
+   "life": 30,
+   "sz": 1.05,
+   "d": "Sends out 3 Barbarians every 15 seconds.",
+   "spawns": "barbarian",
+   "sn": 3,
+   "leave": [
+    [
+     "barbarian",
+     1
+    ]
+   ]
+  },
+  "goldmine": {
+   "name": "Gold Mine",
+   "school": "building",
+   "rarity": "rare",
+   "cost": 5,
+   "k": "bld",
+   "n": 1,
+   "hp": 1070,
+   "dmg": 0,
+   "cd": 1,
+   "first": 0,
+   "range": 0,
+   "sp": 0,
+   "r": 18,
+   "life": 186,
+   "sz": 1.05,
+   "d": "Earns you 1 coin every 30 seconds, and 1 more when it is gone. If it still stands when you win the round, it pays that last coin then.",
+   "mine": 30,
+   "mt": 30
+  },
+  "elixircollector": {
+   "name": "Mana Pump",
+   "school": "building",
+   "rarity": "rare",
+   "cost": 5,
+   "k": "bld",
+   "n": 1,
+   "hp": 1070,
+   "dmg": 0,
+   "cd": 1,
+   "first": 0,
+   "range": 0,
+   "sp": 0,
+   "r": 18,
+   "life": 93,
+   "sz": 1.05,
+   "d": "Gives you 1 Mana every 12 seconds, and 1 more when it is gone.",
+   "pump": 12
+  },
+  "rocket": {
+   "name": "Rocket",
+   "school": "spell",
+   "rarity": "rare",
+   "cost": 6,
+   "k": "spell",
+   "rad": 40,
+   "dmg": 1484,
+   "twr": 371,
+   "d": "Slow and expensive, but it flattens almost anything in a small area.",
+   "ps": 117,
+   "knock": 36
+  },
+  "threemusketeers": {
+   "name": "Three Musketeers",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 9,
+   "k": "unit",
+   "n": 3,
+   "hp": 906,
+   "dmg": 217,
+   "cd": 1.3,
+   "first": 0.6,
+   "range": 120,
+   "see": 120,
+   "sp": 20,
+   "r": 10,
+   "m": 5,
+   "sz": 0.92,
+   "d": "Three Musketeers at once.",
+   "lag": 0.1,
+   "gapx": 16,
+   "air": 1,
+   "shot": "bullet",
+   "ps": 333
+  },
+  "barbarianbarrel": {
+   "name": "Barbarian Barrel",
+   "school": "spell",
+   "rarity": "epic",
+   "cost": 2,
+   "k": "spell",
+   "rad": 26,
+   "dmg": 230,
+   "twr": 70,
+   "d": "Rolls 4.5 tiles over ground troops, then a Barbarian climbs out.",
+   "own": 1,
+   "roll": {
+    "len": 90,
+    "v": 67,
+    "end": [
+     [
+      "barbarian",
+      1
+     ]
+    ]
+   }
+  },
+  "goblincurse": {
+   "name": "Goblin Curse",
+   "school": "spell",
+   "rarity": "epic",
+   "cost": 2,
+   "k": "spell",
+   "rad": 60,
+   "dmg": 35,
+   "twr": 10,
+   "d": "Hurts enemies for 6 seconds. Any troop that falls while cursed turns into a Goblin on your side.",
+   "zone": 1,
+   "waves": 6,
+   "gap": 1,
+   "gcurse": 1
+  },
+  "rage": {
+   "name": "Rage",
+   "school": "spell",
+   "rarity": "epic",
+   "cost": 2,
+   "k": "spell",
+   "rad": 60,
+   "dmg": 179,
+   "twr": 54,
+   "d": "A burst of damage, then your troops inside move and attack 30% faster.",
+   "ally": 1,
+   "rageup": 1,
+   "zone": 1,
+   "waves": 16,
+   "gap": 0.3,
+   "lead": 0.3
+  },
+  "wallbreakers": {
+   "name": "Wall Breakers",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 2,
+   "k": "unit",
+   "n": 2,
+   "hp": 330,
+   "dmg": 302,
+   "cd": 1,
+   "first": 0.2,
+   "range": 10,
+   "see": 150,
+   "sp": 40,
+   "r": 8,
+   "m": 4,
+   "sz": 0.78,
+   "d": "Two skeletons with a bomb, sprinting for the nearest building.",
+   "lag": 0.1,
+   "gapx": 11,
+   "only": 1,
+   "splash": 30,
+   "suicide": 1
+  },
+  "clone": {
+   "name": "Clone",
+   "school": "spell",
+   "rarity": "epic",
+   "cost": 3,
+   "k": "spell",
+   "rad": 60,
+   "dmg": 0,
+   "twr": 0,
+   "d": "Copies all your troops in the area. The copies have 1 health.",
+   "ally": 1,
+   "clones": 1,
+   "lead": 0.6
+  },
+  "goblinbarrel": {
+   "name": "Goblin Barrel",
+   "school": "spell",
+   "rarity": "epic",
+   "cost": 3,
+   "k": "spell",
+   "rad": 30,
+   "dmg": 0,
+   "twr": 0,
+   "d": "Throws three Goblins anywhere in the arena.",
+   "siege": 1,
+   "brings": [
+    [
+     "goblins",
+     3
+    ]
+   ],
+   "ps": 133
+  },
+  "guards": {
+   "name": "Guards",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 3,
+   "k": "unit",
+   "n": 3,
+   "hp": 81,
+   "dmg": 117,
+   "cd": 1,
+   "first": 0.5,
+   "range": 32,
+   "see": 110,
+   "sp": 30,
+   "r": 9,
+   "m": 1,
+   "sz": 0.78,
+   "d": "Three skeletons whose shields each soak up one big hit.",
+   "gapx": 14,
+   "shield": 256
+  },
+  "tornado": {
+   "name": "Tornado",
+   "school": "spell",
+   "rarity": "epic",
+   "cost": 3,
+   "k": "spell",
+   "rad": 110,
+   "dmg": 84,
+   "twr": 27,
+   "d": "Drags enemy troops into its center.",
+   "zone": 1,
+   "waves": 21,
+   "gap": 0.05,
+   "tug": 7,
+   "ticks": [
+    9,
+    20
+   ],
+   "lead": 0.3
+  },
+  "vines": {
+   "name": "Vines",
+   "school": "spell",
+   "rarity": "epic",
+   "cost": 3,
+   "k": "spell",
+   "rad": 40,
+   "dmg": 153,
+   "twr": 38,
+   "d": "Grabs the 3 healthiest enemies in the area for 2.5 seconds and pulls flyers down to the ground.",
+   "pick": 3,
+   "twice": 1,
+   "hold": 2.5,
+   "lead": 0.6
+  },
+  "darkprince": {
+   "name": "Dark Prince",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 1200,
+   "dmg": 266,
+   "cd": 1.4,
+   "first": 0.4,
+   "range": 24,
+   "see": 110,
+   "sp": 20,
+   "r": 12,
+   "m": 6,
+   "sz": 1.05,
+   "d": "Shielded, hits a whole area, charges for double damage and leaps the river.",
+   "shield": 240,
+   "splash": 22,
+   "charge": 2,
+   "hop": 1
+  },
+  "freeze": {
+   "name": "Freeze",
+   "school": "spell",
+   "rarity": "epic",
+   "cost": 4,
+   "k": "spell",
+   "rad": 60,
+   "dmg": 148,
+   "twr": 35,
+   "d": "Freezes troops, buildings and towers solid for 4 seconds.",
+   "freeze": 4,
+   "lead": 0.12
+  },
+  "goblindrill": {
+   "name": "Goblin Drill",
+   "school": "building",
+   "rarity": "epic",
+   "cost": 4,
+   "k": "bld",
+   "n": 1,
+   "hp": 1313,
+   "dmg": 0,
+   "cd": 3,
+   "first": 0,
+   "range": 0,
+   "sp": 0,
+   "r": 14,
+   "life": 10,
+   "sz": 1.05,
+   "d": "Tunnels to anywhere in the arena, then lets out a Goblin every 3 seconds.",
+   "tunnel": 1,
+   "siege": 1,
+   "drop": {
+    "dmg": 84,
+    "r": 40,
+    "knock": 20
+   },
+   "spawns": "goblins",
+   "sn": 1,
+   "leave": [
+    [
+     "goblins",
+     2
+    ]
+   ]
+  },
+  "hunter": {
+   "name": "Hunter",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 885,
+   "dmg": 84,
+   "cd": 2.2,
+   "first": 0.7,
+   "range": 80,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 5,
+   "sz": 0.95,
+   "d": "Fires 10 pellets in a spread. Up close, all of them land.",
+   "air": 1,
+   "pellets": 10,
+   "shot": "pellet",
+   "ps": 183
+  },
+  "runegiant": {
+   "name": "Rune Giant",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 2816,
+   "dmg": 153,
+   "cd": 1.5,
+   "first": 0.5,
+   "range": 24,
+   "see": 150,
+   "sp": 20,
+   "r": 15,
+   "m": 18,
+   "sz": 1.34,
+   "d": "Walks to buildings and enchants 2 nearby troops. Every third hit they land does 220 extra.",
+   "only": 1,
+   "rune": {
+    "n": 2,
+    "r": 140,
+    "dmg": 220
+   }
+  },
+  "balloon": {
+   "name": "Balloon",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 1676,
+   "dmg": 640,
+   "cd": 2,
+   "first": 0.2,
+   "range": 2,
+   "see": 150,
+   "sp": 20,
+   "r": 14,
+   "m": 6,
+   "sz": 1.25,
+   "d": "Drops huge bombs on buildings, and one more when it is shot down.",
+   "fly": 1,
+   "only": 1,
+   "bang": 240,
+   "bangr": 60,
+   "bangair": 1
+  },
+  "bowler": {
+   "name": "Bowler",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 2081,
+   "dmg": 289,
+   "cd": 2.5,
+   "first": 0.5,
+   "range": 80,
+   "see": 110,
+   "sp": 15,
+   "r": 15,
+   "m": 18,
+   "sz": 1.28,
+   "d": "Rolls a boulder that knocks back everything in its path on the ground.",
+   "lance": {
+    "len": 150,
+    "w": 18,
+    "v": 57,
+    "knock": 20,
+    "ground": 1
+   },
+   "shot": "boulder"
+  },
+  "cannoncart": {
+   "name": "Cannon Cart",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 1809,
+   "dmg": 202,
+   "cd": 0.9,
+   "first": 0.5,
+   "range": 110,
+   "see": 110,
+   "sp": 30,
+   "r": 13,
+   "m": 6,
+   "sz": 1.1,
+   "d": "A cannon on wheels. At half health the wheels break and it fights on as a building.",
+   "shot": "ball",
+   "ps": 333,
+   "at50": {
+    "kind": "bld",
+    "sp": 0,
+    "life": 30
+   }
+  },
+  "electrodragon": {
+   "name": "Electro Dragon",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 1049,
+   "dmg": 192,
+   "cd": 2.1,
+   "first": 0.5,
+   "range": 70,
+   "see": 110,
+   "sp": 20,
+   "r": 13,
+   "m": 7,
+   "sz": 1.1,
+   "d": "Its lightning jumps to 3 targets and stuns each of them.",
+   "fly": 1,
+   "air": 1,
+   "chain": {
+    "n": 3,
+    "r": 80
+   },
+   "stun": 0.5,
+   "shot": "zap",
+   "ps": 1500
+  },
+  "axeman": {
+   "name": "Executioner",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 1280,
+   "dmg": 168,
+   "cd": 2.4,
+   "first": 0.5,
+   "range": 90,
+   "see": 110,
+   "sp": 20,
+   "r": 11,
+   "m": 4,
+   "sz": 1.05,
+   "d": "His axe flies out and back, hitting everything on the way twice.",
+   "air": 1,
+   "lance": {
+    "len": 130,
+    "w": 18,
+    "v": 183,
+    "back": 1
+   },
+   "shot": "axe"
+  },
+  "prince": {
+   "name": "Prince",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 1920,
+   "dmg": 391,
+   "cd": 1.4,
+   "first": 0.5,
+   "range": 32,
+   "see": 110,
+   "sp": 20,
+   "r": 12,
+   "m": 6,
+   "sz": 1.08,
+   "d": "Charges on horseback for double damage, and leaps the river.",
+   "charge": 2,
+   "hop": 1
+  },
+  "void": {
+   "name": "Void",
+   "school": "spell",
+   "rarity": "epic",
+   "cost": 5,
+   "k": "spell",
+   "rad": 50,
+   "dmg": 696,
+   "twr": 97,
+   "d": "Strikes 3 times. The fewer enemies are inside, the harder each strike hits.",
+   "zone": 1,
+   "waves": 3,
+   "gap": 1,
+   "lead": 0.8,
+   "voids": [
+    [
+     696,
+     97
+    ],
+    [
+     335,
+     51
+    ],
+    [
+     168,
+     35
+    ]
+   ]
+  },
+  "goblingiant": {
+   "name": "Goblin Giant",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 6,
+   "k": "unit",
+   "n": 1,
+   "hp": 3110,
+   "dmg": 176,
+   "cd": 1.5,
+   "first": 0.8,
+   "range": 24,
+   "see": 150,
+   "sp": 20,
+   "r": 15,
+   "m": 18,
+   "sz": 1.36,
+   "d": "Heads for buildings with two Spear Goblins on his back, who jump off when he falls.",
+   "only": 1,
+   "gun": {
+    "dmg": 81,
+    "cd": 1.6,
+    "first": 0.5,
+    "range": 110,
+    "n": 2,
+    "shot": "spear",
+    "v": 167
+   },
+   "leave": [
+    [
+     "speargoblins",
+     2
+    ]
+   ]
+  },
+  "lightning": {
+   "name": "Lightning",
+   "school": "spell",
+   "rarity": "epic",
+   "cost": 6,
+   "k": "spell",
+   "rad": 70,
+   "dmg": 1057,
+   "twr": 286,
+   "d": "Strikes the 3 enemies with the most health in the area and stuns them.",
+   "pick": 3,
+   "stun": 0.5,
+   "lead": 0.8
+  },
+  "electrogiant": {
+   "name": "Electro Giant",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 7,
+   "k": "unit",
+   "n": 1,
+   "hp": 3952,
+   "dmg": 184,
+   "cd": 1.8,
+   "first": 1,
+   "range": 24,
+   "see": 150,
+   "sp": 15,
+   "r": 15,
+   "m": 18,
+   "sz": 1.4,
+   "d": "Anything that hits him up close gets shocked and stunned.",
+   "only": 1,
+   "reflect": {
+    "dmg": 192,
+    "twr": 97,
+    "r": 50
+   }
+  },
+  "golem": {
+   "name": "Golem",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 8,
+   "k": "unit",
+   "n": 1,
+   "hp": 5120,
+   "dmg": 312,
+   "cd": 2.5,
+   "first": 1,
+   "range": 15,
+   "see": 150,
+   "sp": 15,
+   "r": 15,
+   "m": 20,
+   "sz": 1.44,
+   "d": "The toughest troop of all. It explodes and splits into two Golemites.",
+   "only": 1,
+   "nova": {
+    "dmg": 225,
+    "r": 40,
+    "knock": 36
+   },
+   "leave": [
+    [
+     "golemite",
+     2
+    ]
+   ]
+  },
+  "thelog": {
+   "name": "The Log",
+   "school": "spell",
+   "rarity": "legendary",
+   "cost": 2,
+   "k": "spell",
+   "rad": 39,
+   "dmg": 268,
+   "twr": 44,
+   "d": "Rolls 10 tiles, hitting ground troops and pushing them back.",
+   "own": 1,
+   "roll": {
+    "len": 202,
+    "v": 67,
+    "knock": 14
+   }
+  },
+  "bandit": {
+   "name": "Bandit",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 906,
+   "dmg": 194,
+   "cd": 1,
+   "first": 0.4,
+   "range": 15,
+   "see": 120,
+   "sp": 30,
+   "r": 10,
+   "m": 3,
+   "sz": 0.94,
+   "d": "Dashes at enemies 3.5 to 6 tiles away for double damage. Nothing can hurt her in mid-dash.",
+   "dash": {
+    "min": 70,
+    "max": 120,
+    "dmg": 389,
+    "wind": 0.8,
+    "v": 167
+   }
+  },
+  "fisherman": {
+   "name": "Fisherman",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 870,
+   "dmg": 194,
+   "cd": 1.1,
+   "first": 0.3,
+   "range": 24,
+   "see": 150,
+   "sp": 20,
+   "r": 10,
+   "m": 10,
+   "sz": 0.98,
+   "d": "Hooks a distant troop, reels it in and stuns it for 0.8 seconds, then leaves it slowed. He pulls himself to buildings instead.",
+   "hook": {
+    "min": 70,
+    "max": 140,
+    "wind": 1.3
+   },
+   "slow": 1.5,
+   "slowk": 0.65
+  },
+  "icewizard": {
+   "name": "Ice Wizard",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 688,
+   "dmg": 89,
+   "cd": 1.7,
+   "first": 0.5,
+   "range": 110,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 5,
+   "sz": 0.95,
+   "d": "Every hit slows enemies by 35%, attacks included. He lands with a freezing burst.",
+   "air": 1,
+   "splash": 30,
+   "slow": 2.5,
+   "slowk": 0.65,
+   "chill": 1,
+   "shot": "ice",
+   "ps": 233,
+   "drop": {
+    "dmg": 84,
+    "r": 60,
+    "knock": 0,
+    "air": 1,
+    "slow": 1,
+    "slowk": 0.65,
+    "chill": 1
+   }
+  },
+  "miner": {
+   "name": "Miner",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 1210,
+   "dmg": 194,
+   "cd": 1.3,
+   "first": 0.5,
+   "range": 24,
+   "see": 110,
+   "sp": 30,
+   "r": 10,
+   "m": 6,
+   "sz": 0.95,
+   "d": "Digs to anywhere in the arena. Does much less to towers.",
+   "tunnel": 1,
+   "siege": 1,
+   "tw": 0.25
+  },
+  "royalghost": {
+   "name": "Royal Ghost",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 1152,
+   "dmg": 263,
+   "cd": 1.8,
+   "first": 0.6,
+   "range": 24,
+   "see": 110,
+   "sp": 30,
+   "r": 10,
+   "m": 3,
+   "sz": 0.98,
+   "d": "Invisible until he attacks, with a swing that hits an area. He floats over the river.",
+   "splash": 20,
+   "cloak": {
+    "after": 1.8
+   },
+   "hop": 2
+  },
+  "electrowizard": {
+   "name": "Electro Wizard",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 714,
+   "dmg": 115,
+   "cd": 1.8,
+   "first": 0.6,
+   "range": 100,
+   "see": 110,
+   "sp": 30,
+   "r": 10,
+   "m": 5,
+   "sz": 0.95,
+   "d": "Shocks two targets at once and stuns them. His arrival zaps everything nearby.",
+   "air": 1,
+   "multi": 2,
+   "stun": 0.5,
+   "shot": "zap",
+   "ps": 1500,
+   "drop": {
+    "dmg": 192,
+    "r": 50,
+    "knock": 0,
+    "air": 1,
+    "stun": 0.5
+   }
+  },
+  "infernodragon": {
+   "name": "Inferno Dragon",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 1295,
+   "dmg": 35,
+   "cd": 0.4,
+   "first": 0.4,
+   "range": 70,
+   "see": 110,
+   "sp": 20,
+   "r": 12,
+   "m": 5,
+   "sz": 1.04,
+   "d": "A flying beam that grows hotter the longer it holds one target.",
+   "fly": 1,
+   "air": 1,
+   "ramp": [
+    1,
+    3.4,
+    12.057142857142857
+   ]
+  },
+  "lumberjack": {
+   "name": "Lumberjack",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 1282,
+   "dmg": 256,
+   "cd": 0.8,
+   "first": 0.4,
+   "range": 14,
+   "see": 110,
+   "sp": 40,
+   "r": 10,
+   "m": 4,
+   "sz": 0.96,
+   "d": "Very fast with a quick axe. He drops a bottle of Rage when he falls.",
+   "ragedrop": 1
+  },
+  "magicarcher": {
+   "name": "Magic Archer",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 529,
+   "dmg": 135,
+   "cd": 1.1,
+   "first": 0.7,
+   "range": 140,
+   "see": 150,
+   "sp": 20,
+   "r": 10,
+   "m": 3,
+   "sz": 0.94,
+   "d": "His arrow flies 11 tiles and goes through everything on the way.",
+   "air": 1,
+   "lance": {
+    "len": 220,
+    "w": 5,
+    "v": 333
+   },
+   "shot": "beam"
+  },
+  "motherwitch": {
+   "name": "Mother Witch",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 529,
+   "dmg": 133,
+   "cd": 1,
+   "first": 0.3,
+   "range": 110,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 6,
+   "sz": 0.95,
+   "d": "Curses her targets for 5 seconds. Any that fall become Cursed Hogs on your side.",
+   "air": 1,
+   "hogcurse": 5,
+   "shot": "curse",
+   "ps": 200
+  },
+  "nightwitch": {
+   "name": "Night Witch",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 906,
+   "dmg": 314,
+   "cd": 1.3,
+   "first": 0.75,
+   "range": 32,
+   "see": 110,
+   "sp": 20,
+   "r": 11,
+   "m": 4,
+   "sz": 1,
+   "d": "Fights up close and sends out 2 Bats every 5 seconds.",
+   "brood": "bats",
+   "raise": 2,
+   "every": 5,
+   "leave": [
+    [
+     "bats",
+     1
+    ]
+   ]
+  },
+  "phoenix": {
+   "name": "Phoenix",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 1052,
+   "dmg": 217,
+   "cd": 1,
+   "first": 0.6,
+   "range": 32,
+   "see": 110,
+   "sp": 20,
+   "r": 11,
+   "m": 2,
+   "sz": 1.05,
+   "d": "Explodes when it falls and leaves an egg. If the egg survives 3.8 seconds, it is reborn once.",
+   "fly": 1,
+   "air": 1,
+   "nova": {
+    "dmg": 163,
+    "r": 50,
+    "knock": 36
+   },
+   "leave": [
+    [
+     "phoenixegg",
+     1
+    ]
+   ]
+  },
+  "goblinmachine": {
+   "name": "Goblin Machine",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 2265,
+   "dmg": 232,
+   "cd": 1.2,
+   "first": 0.5,
+   "range": 24,
+   "see": 110,
+   "sp": 20,
+   "r": 15,
+   "m": 18,
+   "sz": 1.26,
+   "d": "Punches up close and launches a rocket every 5 seconds at enemies 2.5 to 5 tiles away.",
+   "gun": {
+    "dmg": 304,
+    "twr": 152,
+    "cd": 5,
+    "first": 2,
+    "range": 100,
+    "min": 50,
+    "splash": 30,
+    "shot": "rocket",
+    "v": 117
+   }
+  },
+  "graveyard": {
+   "name": "Graveyard",
+   "school": "spell",
+   "rarity": "legendary",
+   "cost": 5,
+   "k": "spell",
+   "rad": 80,
+   "dmg": 0,
+   "twr": 0,
+   "d": "Skeletons climb out of the ground all around the area, one every half second.",
+   "siege": 1,
+   "zone": 1,
+   "waves": 13,
+   "gap": 0.5,
+   "grave": 1,
+   "lead": 2
+  },
+  "ronin": {
+   "name": "Ronin",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 1779,
+   "dmg": 371,
+   "cd": 1.3,
+   "first": 0.4,
+   "range": 24,
+   "see": 110,
+   "sp": 30,
+   "r": 12,
+   "m": 6,
+   "sz": 1.04,
+   "d": "Two blades and a parry: every 3.5 seconds he blocks a melee hit and returns double its damage.",
+   "parry": 3.5
+  },
+  "spiritempress": {
+   "name": "Spirit Empress",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 1121,
+   "dmg": 320,
+   "cd": 1.2,
+   "first": 0.4,
+   "range": 24,
+   "see": 110,
+   "sp": 30,
+   "r": 10,
+   "m": 5,
+   "sz": 1,
+   "d": "Costs 3 Mana and fights on the ground. If you have 6 or more, she costs 6 and arrives on her flying dragon.",
+   "grand": "spiritempressfly"
+  },
+  "lavahound": {
+   "name": "Lava Hound",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 7,
+   "k": "unit",
+   "n": 1,
+   "hp": 3581,
+   "dmg": 71,
+   "cd": 1.5,
+   "first": 1,
+   "range": 70,
+   "see": 150,
+   "sp": 15,
+   "r": 15,
+   "m": 5,
+   "sz": 1.4,
+   "d": "A huge flying tank that bursts into 6 Lava Pups.",
+   "fly": 1,
+   "air": 1,
+   "only": 1,
+   "shot": "fire",
+   "ps": 133,
+   "leave": [
+    [
+     "lavapup",
+     6
+    ]
+   ]
+  },
+  "littleprince": {
+   "name": "Little Prince",
+   "school": "troop",
+   "rarity": "champion",
+   "cost": 4,
+   "k": "unit",
+   "n": 1,
+   "hp": 698,
+   "dmg": 110,
+   "cd": 1.2,
+   "first": 0.4,
+   "range": 110,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 4,
+   "sz": 0.86,
+   "d": "Shoots faster and faster while he stands still. <b>On Deploy:</b> 3 seconds after he lands, his Guardienne charges in, then again every 30 seconds.",
+   "air": 1,
+   "spool": [
+    1.2,
+    0.8,
+    0.4
+   ],
+   "shot": "arrow",
+   "ps": 267,
+   "auto": {
+    "k": "guardian",
+    "every": 30
+   }
+  },
+  "goldenknight": {
+   "name": "Golden Knight",
+   "school": "troop",
+   "rarity": "champion",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 1799,
+   "dmg": 184,
+   "cd": 0.9,
+   "first": 0.2,
+   "range": 24,
+   "see": 110,
+   "sp": 20,
+   "r": 12,
+   "m": 10,
+   "sz": 1.06,
+   "d": "<b>On Deploy:</b> 3 seconds after he lands, he dashes from enemy to enemy, hitting up to 10 for 335 each, then again every 15 seconds.",
+   "auto": {
+    "k": "dashing",
+    "every": 15
+   }
+  },
+  "mightyminer": {
+   "name": "Mighty Miner",
+   "school": "troop",
+   "rarity": "champion",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 2250,
+   "dmg": 40,
+   "cd": 0.4,
+   "first": 0.4,
+   "range": 32,
+   "see": 110,
+   "sp": 20,
+   "r": 12,
+   "m": 6,
+   "sz": 1.04,
+   "d": "His drill heats up on one target. <b>Retaliate:</b> as soon as he takes any damage, he leaves a bomb behind and pops up in the other lane, then again every 20 seconds.",
+   "ramp": [
+    1,
+    5,
+    10.225
+   ],
+   "auto": {
+    "k": "escape",
+    "every": 20,
+    "hit": 1
+   }
+  },
+  "skeletonking": {
+   "name": "Skeleton King",
+   "school": "troop",
+   "rarity": "champion",
+   "cost": 5,
+   "k": "unit",
+   "n": 1,
+   "hp": 2298,
+   "dmg": 222,
+   "cd": 1.6,
+   "first": 0.3,
+   "range": 24,
+   "see": 110,
+   "sp": 20,
+   "r": 15,
+   "m": 10,
+   "sz": 1.24,
+   "d": "Swings at whole groups and collects the souls of the fallen. <b>Retaliate:</b> as soon as he takes any damage, he raises 6 to 16 skeletons, then again every 25 seconds.",
+   "splash": 26,
+   "graves": 1,
+   "auto": {
+    "k": "summon",
+    "every": 25,
+    "hit": 1
+   }
+  },
+  "archerqueen": {
+   "name": "Archer Queen",
+   "school": "troop",
+   "rarity": "champion",
+   "cost": 6,
+   "k": "unit",
+   "n": 1,
+   "hp": 1000,
+   "dmg": 232,
+   "cd": 1.2,
+   "first": 0.3,
+   "range": 100,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 6,
+   "sz": 1.02,
+   "d": "<b>On Deploy:</b> 3 seconds after she lands, she turns invisible for 3.5 seconds and fires almost 3 times as fast, then again every 20 seconds.",
+   "air": 1,
+   "shot": "quarrel",
+   "ps": 267,
+   "auto": {
+    "k": "cloak",
+    "every": 20
+   }
+  },
+  "goblinstein": {
+   "name": "Goblinstein",
+   "school": "troop",
+   "rarity": "champion",
+   "cost": 6,
+   "k": "unit",
+   "n": 2,
+   "hp": 721,
+   "dmg": 135,
+   "cd": 1.8,
+   "first": 0.5,
+   "range": 110,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 4,
+   "sz": 0.92,
+   "d": "A doctor who stuns and his monster who hunts buildings. <b>On Deploy:</b> 3 seconds after they land, lightning joins the two and burns all between them, then again every 25 seconds.",
+   "squad": [
+    [
+     "gsdoctor",
+     1,
+     0,
+     18
+    ],
+    [
+     "gsmonster",
+     1,
+     0,
+     -16
+    ]
+   ],
+   "show": {
+    "every": 25
+   }
+  },
+  "monk": {
+   "name": "Monk",
+   "school": "troop",
+   "rarity": "champion",
+   "cost": 6,
+   "k": "unit",
+   "n": 1,
+   "hp": 2214,
+   "dmg": 140,
+   "cd": 0.8,
+   "first": 0.2,
+   "range": 24,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 6,
+   "sz": 0.98,
+   "d": "Every third hit is a 422 damage punch. <b>On Deploy:</b> 3 seconds after he lands, he takes 65% less damage for 4 seconds and sends shots back, then again every 20 seconds.",
+   "combo": {
+    "dmg": 422,
+    "knock": 36
+   },
+   "auto": {
+    "k": "shell",
+    "every": 20
+   }
+  },
+  "bossbandit": {
+   "name": "Boss Bandit",
+   "school": "troop",
+   "rarity": "champion",
+   "cost": 7,
+   "k": "unit",
+   "n": 1,
+   "hp": 2624,
+   "dmg": 245,
+   "cd": 1.1,
+   "first": 0.4,
+   "range": 16,
+   "see": 120,
+   "sp": 30,
+   "r": 12,
+   "m": 4,
+   "sz": 1.12,
+   "d": "Dashes for double damage. <b>Retaliate:</b> as soon as she takes any damage, she blinks 6 tiles back, unseen and ready to dash again, then again every 15 seconds.",
+   "dash": {
+    "min": 70,
+    "max": 120,
+    "dmg": 491,
+    "wind": 0.8,
+    "v": 167
+   },
+   "auto": {
+    "k": "blink",
+    "every": 15,
+    "hit": 1
+   }
+  },
+  "shapeshifter": {
+   "name": "Shapeshifter",
+   "school": "troop",
+   "rarity": "champion",
+   "cost": 0,
+   "k": "unit",
+   "n": 1,
+   "hp": 1000,
+   "dmg": 100,
+   "cd": 1,
+   "first": 0.4,
+   "range": 24,
+   "see": 110,
+   "sp": 20,
+   "r": 12,
+   "m": 6,
+   "sz": 0.92,
+   "d": "<b>Ability:</b> every time you play it, it changes into another random card for the next time you play it, and costs what that card costs. That can be a champion or even a Boss Card, which costs 10 Mana. Stat changes and enchantments carry over. It counts as a troop, a spell and a building, all at once.",
+   "morph": 1
+  },
+  "barbarianking": {
+   "name": "Barbarian King",
+   "school": "troop",
+   "rarity": "champion",
+   "cost": 8,
+   "k": "unit",
+   "n": 1,
+   "hp": 3520,
+   "dmg": 419,
+   "cd": 1.4,
+   "first": 0.4,
+   "range": 32,
+   "see": 110,
+   "sp": 20,
+   "r": 15,
+   "m": 18,
+   "sz": 1.36,
+   "d": "Enraged for good once your opponent plays 4 cards. <b>Retaliate:</b> as soon as he takes any damage, he drags nearby troops in and smashes them for 563, then again every 25 seconds.",
+   "fury": 4,
+   "auto": {
+    "k": "grab",
+    "every": 25,
+    "hit": 1
+   }
+  },
+  "recruit": {
+   "name": "Royal Recruit",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 1,
+   "k": "unit",
+   "n": 1,
+   "hp": 547,
+   "dmg": 133,
+   "cd": 1.3,
+   "first": 0.5,
+   "range": 32,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 5,
+   "sz": 0.84,
+   "d": "",
+   "shield": 240,
+   "token": 1
+  },
+  "rascalboy": {
+   "name": "Rascal Boy",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 2.5,
+   "k": "unit",
+   "n": 1,
+   "hp": 1832,
+   "dmg": 217,
+   "cd": 1.5,
+   "first": 0.4,
+   "range": 16,
+   "see": 110,
+   "sp": 20,
+   "r": 15,
+   "m": 10,
+   "sz": 1.2,
+   "d": "",
+   "token": 1
+  },
+  "rascalgirl": {
+   "name": "Rascal Girl",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 1.25,
+   "k": "unit",
+   "n": 1,
+   "hp": 261,
+   "dmg": 125,
+   "cd": 1.1,
+   "first": 0.5,
+   "range": 100,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 3,
+   "sz": 0.8,
+   "d": "",
+   "air": 1,
+   "lag": 0.1,
+   "gapx": 14,
+   "shot": "pebble",
+   "ps": 267,
+   "token": 1
+  },
+  "bushgoblin": {
+   "name": "Bush Goblin",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 1,
+   "k": "unit",
+   "n": 1,
+   "hp": 304,
+   "dmg": 256,
+   "cd": 1.4,
+   "first": 0.4,
+   "range": 16,
+   "see": 110,
+   "sp": 30,
+   "r": 10,
+   "m": 2,
+   "sz": 0.82,
+   "d": "",
+   "gapx": 11,
+   "deploy": 0.5,
+   "token": 1
+  },
+  "elixirgolemite": {
+   "name": "Elixir Golemite",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 1,
+   "k": "unit",
+   "n": 1,
+   "hp": 762,
+   "dmg": 128,
+   "cd": 1.1,
+   "first": 0.8,
+   "range": 15,
+   "see": 150,
+   "sp": 20,
+   "r": 11,
+   "m": 8,
+   "sz": 0.98,
+   "d": "",
+   "only": 1,
+   "leave": [
+    [
+     "elixirblob",
+     2
+    ]
+   ],
+   "gift": 0.5,
+   "deploy": 0.2,
+   "gapx": 13,
+   "token": 1
+  },
+  "elixirblob": {
+   "name": "Elixir Blob",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 0.4,
+   "k": "unit",
+   "n": 1,
+   "hp": 360,
+   "dmg": 64,
+   "cd": 1.1,
+   "first": 0.5,
+   "range": 12,
+   "see": 150,
+   "sp": 30,
+   "r": 9,
+   "m": 3,
+   "sz": 0.7,
+   "d": "",
+   "only": 1,
+   "gift": 0.5,
+   "deploy": 0.2,
+   "gapx": 11,
+   "token": 1
+  },
+  "barbarian": {
+   "name": "Barbarian",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 1,
+   "k": "unit",
+   "n": 1,
+   "hp": 716,
+   "dmg": 192,
+   "cd": 1.4,
+   "first": 0.4,
+   "range": 14,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 4,
+   "sz": 0.78,
+   "d": "",
+   "gapx": 12,
+   "deploy": 0.5,
+   "token": 1
+  },
+  "goblinbrawler": {
+   "name": "Goblin Brawler",
+   "school": "troop",
+   "rarity": "rare",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 1080,
+   "dmg": 337,
+   "cd": 1.1,
+   "first": 0.3,
+   "range": 16,
+   "see": 110,
+   "sp": 30,
+   "r": 12,
+   "m": 6,
+   "sz": 1.05,
+   "d": "",
+   "deploy": 0.3,
+   "token": 1
+  },
+  "golemite": {
+   "name": "Golemite",
+   "school": "troop",
+   "rarity": "epic",
+   "cost": 2,
+   "k": "unit",
+   "n": 1,
+   "hp": 1039,
+   "dmg": 84,
+   "cd": 2.5,
+   "first": 1,
+   "range": 10,
+   "see": 150,
+   "sp": 15,
+   "r": 13,
+   "m": 12,
+   "sz": 1,
+   "d": "",
+   "only": 1,
+   "nova": {
+    "dmg": 99,
+    "r": 30
+   },
+   "deploy": 0.2,
+   "gapx": 16,
+   "token": 1
+  },
+  "lavapup": {
+   "name": "Lava Pup",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 0.5,
+   "k": "unit",
+   "n": 1,
+   "hp": 217,
+   "dmg": 81,
+   "cd": 1.7,
+   "first": 0.5,
+   "range": 32,
+   "see": 110,
+   "sp": 20,
+   "r": 9,
+   "m": 2,
+   "sz": 0.72,
+   "d": "",
+   "fly": 1,
+   "air": 1,
+   "shot": "fire",
+   "ps": 167,
+   "deploy": 0.2,
+   "token": 1
+  },
+  "phoenixegg": {
+   "name": "Phoenix Egg",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 1.5,
+   "k": "unit",
+   "n": 1,
+   "hp": 317,
+   "dmg": 0,
+   "cd": 1,
+   "first": 0,
+   "range": 0,
+   "see": 110,
+   "sp": 0.001,
+   "r": 12,
+   "m": 3,
+   "sz": 1,
+   "d": "",
+   "hatch": 3.8,
+   "deploy": 0.01,
+   "token": 1
+  },
+  "phoenixreborn": {
+   "name": "Phoenix",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 1052,
+   "dmg": 217,
+   "cd": 1,
+   "first": 0.6,
+   "range": 32,
+   "see": 110,
+   "sp": 20,
+   "r": 11,
+   "m": 2,
+   "sz": 1.05,
+   "d": "",
+   "fly": 1,
+   "air": 1,
+   "deploy": 0.4,
+   "nova": {
+    "dmg": 163,
+    "r": 50,
+    "knock": 36
+   },
+   "token": 1
+  },
+  "spiritempressfly": {
+   "name": "Spirit Empress",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 6,
+   "k": "unit",
+   "n": 1,
+   "hp": 1121,
+   "dmg": 320,
+   "cd": 1.4,
+   "first": 0.5,
+   "range": 100,
+   "see": 110,
+   "sp": 20,
+   "r": 12,
+   "m": 5,
+   "sz": 1.2,
+   "d": "",
+   "fly": 1,
+   "air": 1,
+   "shot": "ice",
+   "ps": 200,
+   "token": 1
+  },
+  "guardienne": {
+   "name": "Guardienne",
+   "school": "troop",
+   "rarity": "champion",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 1600,
+   "dmg": 232,
+   "cd": 1.2,
+   "first": 0.4,
+   "range": 24,
+   "see": 110,
+   "sp": 20,
+   "r": 12,
+   "m": 6,
+   "sz": 1.05,
+   "d": "",
+   "deploy": 0.3,
+   "token": 1
+  },
+  "gsdoctor": {
+   "name": "Goblinstein",
+   "school": "troop",
+   "rarity": "champion",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 721,
+   "dmg": 135,
+   "cd": 1.8,
+   "first": 0.5,
+   "range": 110,
+   "see": 110,
+   "sp": 20,
+   "r": 10,
+   "m": 4,
+   "sz": 0.92,
+   "d": "",
+   "air": 1,
+   "stun": 0.5,
+   "shot": "spark2",
+   "ps": 167,
+   "deploy": 1.4,
+   "auto": {
+    "k": "link",
+    "every": 25
+   },
+   "token": 1
+  },
+  "gsmonster": {
+   "name": "Goblinstein's Monster",
+   "school": "troop",
+   "rarity": "champion",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 2240,
+   "dmg": 128,
+   "cd": 1.5,
+   "first": 0.8,
+   "range": 24,
+   "see": 150,
+   "sp": 20,
+   "r": 15,
+   "m": 18,
+   "sz": 1.3,
+   "d": "",
+   "only": 1,
+   "token": 1
+  },
+  "shapeshifter2": {
+   "name": "Shapeshifter",
+   "school": "troop",
+   "rarity": "champion",
+   "cost": 0,
+   "k": "unit",
+   "n": 1,
+   "hp": 1000,
+   "dmg": 100,
+   "cd": 1,
+   "first": 0.4,
+   "range": 24,
+   "see": 110,
+   "sp": 20,
+   "r": 12,
+   "m": 6,
+   "sz": 0.92,
+   "d": "<b>Ability:</b> every time you play it, it changes into another random card for the next time you play it, and costs what that card costs. That can be a champion or even a Boss Card, which costs 10 Mana. Stat changes and enchantments carry over. It counts as a troop, a spell and a building, all at once.",
+   "morph": 1,
+   "twin": "shapeshifter"
+  },
+  "shapeshifter3": {
+   "name": "Shapeshifter",
+   "school": "troop",
+   "rarity": "champion",
+   "cost": 0,
+   "k": "unit",
+   "n": 1,
+   "hp": 1000,
+   "dmg": 100,
+   "cd": 1,
+   "first": 0.4,
+   "range": 24,
+   "see": 110,
+   "sp": 20,
+   "r": 12,
+   "m": 6,
+   "sz": 0.92,
+   "d": "<b>Ability:</b> every time you play it, it changes into another random card for the next time you play it, and costs what that card costs. That can be a champion or even a Boss Card, which costs 10 Mana. Stat changes and enchantments carry over. It counts as a troop, a spell and a building, all at once.",
+   "morph": 1,
+   "twin": "shapeshifter"
+  },
+  "shapeshifter4": {
+   "name": "Shapeshifter",
+   "school": "troop",
+   "rarity": "champion",
+   "cost": 0,
+   "k": "unit",
+   "n": 1,
+   "hp": 1000,
+   "dmg": 100,
+   "cd": 1,
+   "first": 0.4,
+   "range": 24,
+   "see": 110,
+   "sp": 20,
+   "r": 12,
+   "m": 6,
+   "sz": 0.92,
+   "d": "<b>Ability:</b> every time you play it, it changes into another random card for the next time you play it, and costs what that card costs. That can be a champion or even a Boss Card, which costs 10 Mana. Stat changes and enchantments carry over. It counts as a troop, a spell and a building, all at once.",
+   "morph": 1,
+   "twin": "shapeshifter"
+  },
+  "darkmirror2": {
+   "name": "Dark Mirror",
+   "school": "spell",
+   "rarity": "legendary",
+   "cost": 1,
+   "k": "spell",
+   "mirror": 1,
+   "dark": 1,
+   "rad": 0,
+   "dmg": 0,
+   "d": "An exact copy of the last card your opponent played, for the same Mana: its stats, buffs, debuffs and enchantments. It updates 1 second after they play. If that was a boss, it plays the boss for 10 Mana. It never starts in your opening hand, unless you have nothing else to draw.",
+   "twin": "darkmirror"
+  },
+  "darkmirror3": {
+   "name": "Dark Mirror",
+   "school": "spell",
+   "rarity": "legendary",
+   "cost": 1,
+   "k": "spell",
+   "mirror": 1,
+   "dark": 1,
+   "rad": 0,
+   "dmg": 0,
+   "d": "An exact copy of the last card your opponent played, for the same Mana: its stats, buffs, debuffs and enchantments. It updates 1 second after they play. If that was a boss, it plays the boss for 10 Mana. It never starts in your opening hand, unless you have nothing else to draw.",
+   "twin": "darkmirror"
+  },
+  "darkmirror4": {
+   "name": "Dark Mirror",
+   "school": "spell",
+   "rarity": "legendary",
+   "cost": 1,
+   "k": "spell",
+   "mirror": 1,
+   "dark": 1,
+   "rad": 0,
+   "dmg": 0,
+   "d": "An exact copy of the last card your opponent played, for the same Mana: its stats, buffs, debuffs and enchantments. It updates 1 second after they play. If that was a boss, it plays the boss for 10 Mana. It never starts in your opening hand, unless you have nothing else to draw.",
+   "twin": "darkmirror"
+  },
+  "darkmirror5": {
+   "name": "Dark Mirror",
+   "school": "spell",
+   "rarity": "legendary",
+   "cost": 1,
+   "k": "spell",
+   "mirror": 1,
+   "dark": 1,
+   "rad": 0,
+   "dmg": 0,
+   "d": "An exact copy of the last card your opponent played, for the same Mana: its stats, buffs, debuffs and enchantments. It updates 1 second after they play. If that was a boss, it plays the boss for 10 Mana. It never starts in your opening hand, unless you have nothing else to draw.",
+   "twin": "darkmirror"
+  },
+  "darkmirror6": {
+   "name": "Dark Mirror",
+   "school": "spell",
+   "rarity": "legendary",
+   "cost": 1,
+   "k": "spell",
+   "mirror": 1,
+   "dark": 1,
+   "rad": 0,
+   "dmg": 0,
+   "d": "An exact copy of the last card your opponent played, for the same Mana: its stats, buffs, debuffs and enchantments. It updates 1 second after they play. If that was a boss, it plays the boss for 10 Mana. It never starts in your opening hand, unless you have nothing else to draw.",
+   "twin": "darkmirror"
+  },
+  "darkmirror7": {
+   "name": "Dark Mirror",
+   "school": "spell",
+   "rarity": "legendary",
+   "cost": 1,
+   "k": "spell",
+   "mirror": 1,
+   "dark": 1,
+   "rad": 0,
+   "dmg": 0,
+   "d": "An exact copy of the last card your opponent played, for the same Mana: its stats, buffs, debuffs and enchantments. It updates 1 second after they play. If that was a boss, it plays the boss for 10 Mana. It never starts in your opening hand, unless you have nothing else to draw.",
+   "twin": "darkmirror"
+  },
+  "darkmirror8": {
+   "name": "Dark Mirror",
+   "school": "spell",
+   "rarity": "legendary",
+   "cost": 1,
+   "k": "spell",
+   "mirror": 1,
+   "dark": 1,
+   "rad": 0,
+   "dmg": 0,
+   "d": "An exact copy of the last card your opponent played, for the same Mana: its stats, buffs, debuffs and enchantments. It updates 1 second after they play. If that was a boss, it plays the boss for 10 Mana. It never starts in your opening hand, unless you have nothing else to draw.",
+   "twin": "darkmirror"
+  }
+ },
+ "POOL": [
+  "icespirit",
+  "tombstone",
+  "archers",
+  "goblins",
+  "knight",
+  "minions",
+  "skeledragons",
+  "speargoblins",
+  "giant",
+  "wizard",
+  "hogrider",
+  "musketeer",
+  "bombtower",
+  "skeletonarmy",
+  "babydragon",
+  "witch",
+  "arrows",
+  "fireball",
+  "ramrider",
+  "princess",
+  "poison",
+  "bomber",
+  "tesla",
+  "cannon",
+  "firespirit",
+  "berserker",
+  "icegolem",
+  "earthquake",
+  "furnace",
+  "darkmirror",
+  "mirror",
+  "giantskeleton",
+  "pekka",
+  "xbow",
+  "megaknight",
+  "sparky",
+  "electrospirit",
+  "skeletons",
+  "bats",
+  "giantsnowball",
+  "zap",
+  "firecracker",
+  "goblingang",
+  "royaldelivery",
+  "skeletonbarrel",
+  "mortar",
+  "barbarians",
+  "minionhorde",
+  "rascals",
+  "elitebarbarians",
+  "royalgiant",
+  "royalrecruits",
+  "healspirit",
+  "suspiciousbush",
+  "dartgoblin",
+  "elixirgolem",
+  "megaminion",
+  "battlehealer",
+  "battleram",
+  "flyingmachine",
+  "goblincage",
+  "goblindemolisher",
+  "goblinhut",
+  "minipekka",
+  "miniongiant",
+  "valkyrie",
+  "zappies",
+  "infernotower",
+  "royalhogs",
+  "barbarianhut",
+  "goldmine",
+  "elixircollector",
+  "rocket",
+  "threemusketeers",
+  "barbarianbarrel",
+  "goblincurse",
+  "rage",
+  "wallbreakers",
+  "clone",
+  "goblinbarrel",
+  "guards",
+  "tornado",
+  "vines",
+  "darkprince",
+  "freeze",
+  "goblindrill",
+  "hunter",
+  "runegiant",
+  "balloon",
+  "bowler",
+  "cannoncart",
+  "electrodragon",
+  "axeman",
+  "prince",
+  "void",
+  "goblingiant",
+  "lightning",
+  "electrogiant",
+  "golem",
+  "thelog",
+  "bandit",
+  "fisherman",
+  "icewizard",
+  "miner",
+  "royalghost",
+  "electrowizard",
+  "infernodragon",
+  "lumberjack",
+  "magicarcher",
+  "motherwitch",
+  "nightwitch",
+  "phoenix",
+  "goblinmachine",
+  "graveyard",
+  "ronin",
+  "spiritempress",
+  "lavahound",
+  "littleprince",
+  "goldenknight",
+  "mightyminer",
+  "skeletonking",
+  "archerqueen",
+  "goblinstein",
+  "monk",
+  "bossbandit",
+  "shapeshifter",
+  "barbarianking"
+ ],
+ "CMD": {
+  "towerprincess": {
+   "name": "Tower Princess Commander",
+   "rarity": "common",
+   "d": "The standard tower. One arrow at a time, at anything in the air or on the ground.",
+   "k": "tower",
+   "n": 1,
+   "sp": 0,
+   "r": 18,
+   "air": 1,
+   "hp": 3052,
+   "dmg": 109,
+   "cd": 0.8,
+   "first": 0.8,
+   "range": 150,
+   "shot": "arrow",
+   "ps": 267
+  },
+  "wizardcmd": {
+   "name": "Wizard Commander",
+   "rarity": "rare",
+   "d": "Hurls the Wizard's fireballs. Every hit burns a whole group, but he fires 50% slower than Cannoneer Commander.",
+   "k": "tower",
+   "n": 1,
+   "sp": 0,
+   "r": 18,
+   "air": 1,
+   "hp": 2747,
+   "dmg": 304,
+   "cd": 3.3,
+   "first": 0.8,
+   "range": 150,
+   "splash": 30,
+   "shot": "fire",
+   "ps": 200
+  },
+  "witchcmd": {
+   "name": "Witch Commander",
+   "rarity": "epic",
+   "d": "Splashes groups on a sturdier tower. Every 10 seconds a skeleton rises behind each of her towers.",
+   "k": "tower",
+   "n": 1,
+   "sp": 0,
+   "r": 18,
+   "air": 1,
+   "hp": 3205,
+   "dmg": 87,
+   "cd": 0.96,
+   "first": 0.8,
+   "range": 150,
+   "splash": 30,
+   "shot": "hex",
+   "ps": 200,
+   "guard": 10
+  },
+  "royalchef": {
+   "name": "Royal Chef Commander",
+   "rarity": "epic",
+   "d": "Cooks a pancake for your healthiest troop, making it 10% stronger. He cooks far slower while attacking or after losing a tower, and stops if both fall.",
+   "k": "tower",
+   "n": 1,
+   "sp": 0,
+   "r": 18,
+   "air": 1,
+   "hp": 2703,
+   "dmg": 109,
+   "cd": 1,
+   "first": 0.8,
+   "range": 150,
+   "shot": "tomato",
+   "ps": 267,
+   "chef": {
+    "idle": 20,
+    "busy": 76,
+    "start": 13,
+    "least": 0.33,
+    "by": 0.1
+   }
+  },
+  "cannoneer": {
+   "name": "Cannoneer Commander",
+   "rarity": "epic",
+   "d": "One heavy cannonball at a time, and each hit stuns for 0.25 seconds. Superb against big troops, poor against swarms.",
+   "k": "tower",
+   "n": 1,
+   "sp": 0,
+   "r": 18,
+   "air": 1,
+   "hp": 2616,
+   "dmg": 320,
+   "cd": 2.2,
+   "first": 0.8,
+   "range": 150,
+   "stun": 0.25,
+   "shot": "ball",
+   "ps": 333
+  },
+  "motherwitch": {
+   "name": "Mother Witch Tower Commander",
+   "rarity": "legendary",
+   "d": "Every enemy troop her towers defeat comes back as a Cursed Hog that charges their buildings for you.",
+   "k": "tower",
+   "n": 1,
+   "sp": 0,
+   "r": 18,
+   "air": 1,
+   "hp": 2899,
+   "dmg": 109,
+   "cd": 0.8,
+   "first": 0.8,
+   "range": 150,
+   "shot": "curse",
+   "ps": 200,
+   "hogs": 1
+  },
+  "daggerduchess": {
+   "name": "Dagger Duchess Commander",
+   "rarity": "legendary",
+   "d": "Throws 8 daggers in a rush, then has to recharge them one at a time.",
+   "k": "tower",
+   "n": 1,
+   "sp": 0,
+   "r": 18,
+   "air": 1,
+   "hp": 2768,
+   "dmg": 107,
+   "cd": 0.5,
+   "first": 0.5,
+   "range": 150,
+   "shot": "dagger",
+   "ps": 333,
+   "daggers": 8,
+   "charge": 0.9
+  },
+  "ken": {
+   "name": "Ken Commander",
+   "rarity": "champion",
+   "d": "Hits as hard as Tower Princess Commander, but attacks 35% slower. The first time his tower is hit, he drops a Rage that lasts all round. He attacks 30% faster in it, and your troops and buildings inside attack and move 30% faster too. Casts Goblin Curse on the closest enemy in range every 25 seconds, or every 15 with 1 more tile of range while in Rage. Half a second later, a Rage lands on the same spot.",
+   "k": "tower",
+   "n": 1,
+   "sp": 0,
+   "r": 18,
+   "air": 1,
+   "hp": 3052,
+   "dmg": 109,
+   "cd": 1.23,
+   "first": 0.8,
+   "range": 150,
+   "shot": "flask",
+   "ps": 267,
+   "ken": {
+    "calm": 25,
+    "mad": 15,
+    "reach": 20,
+    "r": 60
+   }
+  }
+ },
+ "CMDEVO": {
+  "towerprincess": {
+   "n": "Twin Arrows",
+   "d": "Every shot also hits a second enemy in range."
+  },
+  "wizardcmd": {
+   "n": "Lingering Flames",
+   "d": "His fireballs leave burning ground for 3 seconds."
+  },
+  "witchcmd": {
+   "n": "Grave Company",
+   "d": "3 skeletons rise behind each of her towers instead of 1."
+  },
+  "royalchef": {
+   "n": "Pancakes for All",
+   "d": "Every time he cooks, all of your troops in play get a pancake, not just one."
+  },
+  "cannoneer": {
+   "n": "Long Barrel",
+   "d": "His range is 3 tiles longer, so he can shoot across the bridge."
+  },
+  "motherwitch": {
+   "n": "Cursed Herd",
+   "d": "Every enemy troop her towers defeat comes back as 2 Cursed Hogs instead of 1."
+  },
+  "daggerduchess": {
+   "n": "Quick Hands",
+   "d": "She recharges her daggers twice as fast, and they deal 30% more damage."
+  },
+  "ken": {
+   "every": 30,
+   "n": "Evolved Flasks",
+   "d": "His Goblin Curse and Rage are evolved, and every 30 seconds a Berserker appears behind each of his towers."
+  }
+ },
+ "BOSS": {
+  "bonewarden": {
+   "n": "The Bone Warden",
+   "tier": "gate",
+   "ease": 1,
+   "crew": "Grave Robbers",
+   "hand": "Buried Alive",
+   "field": "Creeping Rot",
+   "goons": [
+    [
+     [
+      "guards",
+      1
+     ],
+     [
+      "bomber",
+      1
+     ]
+    ],
+    [
+     [
+      "skeletonbarrel",
+      1
+     ],
+     [
+      "skeletons",
+      2
+     ]
+    ],
+    [
+     [
+      "giantskeleton",
+      1
+     ]
+    ]
+   ],
+   "tip": "Break graves fast. They hold your cards."
+  },
+  "mimic": {
+   "n": "The Mimic",
+   "tier": "gate",
+   "ease": 0.76,
+   "crew": "Snappers",
+   "hand": "Fake Card",
+   "field": "Cursed Treasure",
+   "goons": [
+    [
+     [
+      "snapper",
+      3
+     ]
+    ],
+    [
+     [
+      "goblingang",
+      1
+     ],
+     [
+      "snapper",
+      2
+     ]
+    ],
+    [
+     [
+      "goblingiant",
+      1
+     ]
+    ]
+   ],
+   "tip": "Look at your hand before you play. If a card just bit the air, leave it."
+  },
+  "executioner": {
+   "n": "The Executioner",
+   "tier": "gate",
+   "ease": 1.08,
+   "crew": "Condemned Berserkers",
+   "hand": "Death Sentence",
+   "field": "The Guillotine",
+   "goons": [
+    [
+     [
+      "berserker",
+      3
+     ]
+    ],
+    [
+     [
+      "barbarians",
+      1
+     ]
+    ],
+    [
+     [
+      "minipekka",
+      1
+     ],
+     [
+      "berserker",
+      2
+     ]
+    ]
+   ],
+   "tip": "Save Mana for the sentenced card, and play it in time."
+  },
+  "hydra": {
+   "n": "The Hydra",
+   "tier": "final",
+   "ease": 0.88,
+   "crew": "Hydra Heads",
+   "hand": "Many Heads",
+   "field": "The Flood",
+   "goons": [
+    [
+     [
+      "hydrahead",
+      0
+     ]
+    ],
+    [
+     [
+      "minions",
+      1
+     ],
+     [
+      "babydragon",
+      1
+     ]
+    ],
+    [
+     [
+      "electrodragon",
+      1
+     ]
+    ]
+   ],
+   "tip": "Kill the heads to get your Mana back. Cross the river while it is calm, or fly."
+  },
+  "puppetking": {
+   "n": "The Puppet King",
+   "tier": "final",
+   "ease": 0.54,
+   "crew": "Toy Soldiers",
+   "hand": "Crossed Strings",
+   "field": "The Drawbridge",
+   "goons": [
+    [
+     [
+      "recruit",
+      3
+     ]
+    ],
+    [
+     [
+      "rascals",
+      1
+     ],
+     [
+      "skeletons",
+      2
+     ]
+    ],
+    [
+     [
+      "prince",
+      1
+     ]
+    ]
+   ],
+   "tip": "Send something cheap in front before he pulls, and aim for the other side when your strings cross."
+  },
+  "shades": {
+   "n": "The Court of Shades",
+   "tier": "final",
+   "ease": 0.77,
+   "crew": "Echoes of the Fallen",
+   "hand": "Old Grudges",
+   "field": "Lights Out",
+   "goons": [
+    [
+     [
+      "first",
+      1
+     ]
+    ],
+    [
+     [
+      "second",
+      1
+     ]
+    ],
+    [
+     [
+      "royalghost",
+      2
+     ]
+    ]
+   ],
+   "tip": "Watch for both tricks at once. Keep a troop in each lane so you can see what is coming."
+  },
+  "kengreat": {
+   "n": "Ken the Great",
+   "tier": "final",
+   "ease": 1,
+   "even": 1,
+   "crew": "Family Visit",
+   "cmd": "ken",
+   "escort": 1,
+   "mark": [
+    "Goblin Gift",
+    "Each time he defeats a Goblin from your 2 Mana Goblins card, a Goblin of his own walks out behind his King Tower, left and then right in turn. Goblins from other cards, and Spear Goblins, do not count."
+   ],
+   "hand": "Goblin Draft",
+   "field": "Raging Arena",
+   "goons": [
+    [
+     [
+      "runegiant",
+      1
+     ],
+     [
+      "berserker",
+      3
+     ]
+    ]
+   ],
+   "tip": "Splash the Berserkers behind each Rune Giant first. On her own she is slow."
+  }
+ },
+ "NPCS": {
+  "pip": {
+   "n": "Pip Nettlefoot",
+   "t": "Goblin Ringleader",
+   "when": "early",
+   "deck": [
+    "goblins",
+    "speargoblins",
+    "goblingang",
+    "berserker",
+    "zap",
+    "dartgoblin",
+    "goblinhut",
+    "goblinbarrel"
+   ],
+   "alt": [
+    "goblinhut",
+    "suspiciousbush"
+   ],
+   "up": [
+    "berserker",
+    "goblinmachine"
+   ],
+   "plan": "Cheap goblins, all at once, all the time.",
+   "tip": "Arrows or any splash clears the gang for less Mana than it cost him. Keep one ready for the Goblin Barrel.",
+   "hi": "Forty cousins, one plan. The plan is run at you.",
+   "bye": "Scatter! Same time tomorrow!",
+   "gloat": "We are keeping your shoes."
+  },
+  "marrow": {
+   "n": "Old Marrow",
+   "t": "Gravedigger",
+   "when": "early",
+   "deck": [
+    "tombstone",
+    "skeletons",
+    "skeletonbarrel",
+    "skeledragons",
+    "bomber",
+    "bombtower",
+    "valkyrie",
+    "giantskeleton"
+   ],
+   "alt": [
+    "bombtower",
+    "megaminion"
+   ],
+   "up": [
+    "skeletons",
+    "graveyard"
+   ],
+   "plan": "Skeletons that will not stay buried, and a very large bomb.",
+   "tip": "Step away when his Giant Skeleton falls. The bomb hits harder than he does.",
+   "hi": "I dug yours this morning. Nice view, plenty of shade.",
+   "bye": "Ah well. The hole will keep.",
+   "gloat": "Mind your head on the way down."
+  },
+  "neve": {
+   "n": "Sister Neve",
+   "t": "Frostbinder",
+   "when": "early",
+   "deck": [
+    "icespirit",
+    "giantsnowball",
+    "archers",
+    "skeledragons",
+    "knight",
+    "icegolem",
+    "musketeer",
+    "freeze"
+   ],
+   "alt": [
+    "musketeer",
+    "flyingmachine"
+   ],
+   "up": [
+    "archers",
+    "icewizard"
+   ],
+   "plan": "Slow you down, freeze you still, then shoot from a distance.",
+   "tip": "Spread your troops out, so one freeze never catches them all.",
+   "hi": "Hush now. The cold does most of the work.",
+   "bye": "A thaw. How rude.",
+   "gloat": "Stay a while. You have no choice."
+  },
+  "tobb": {
+   "n": "Tobb",
+   "t": "Giant's Best Friend",
+   "when": "early",
+   "deck": [
+    "archers",
+    "minions",
+    "knight",
+    "bomber",
+    "arrows",
+    "giant",
+    "musketeer",
+    "babydragon"
+   ],
+   "alt": [
+    "babydragon",
+    "runegiant"
+   ],
+   "up": [
+    "bomber",
+    "electrowizard"
+   ],
+   "plan": "A Giant in front, everyone else hiding behind him.",
+   "tip": "Ignore the Giant at first. Beat the friends behind him, then pull him with a building.",
+   "hi": "This is Gerald. Gerald, say hello. Gerald says hello.",
+   "bye": "Gerald is not crying. You are crying.",
+   "gloat": "Good boy, Gerald!"
+  },
+  "skree": {
+   "n": "Captain Skree",
+   "t": "Skymaster",
+   "when": "mid",
+   "deck": [
+    "bats",
+    "minions",
+    "minionhorde",
+    "skeledragons",
+    "zap",
+    "megaminion",
+    "flyingmachine",
+    "balloon"
+   ],
+   "alt": [
+    "megaminion",
+    "miniongiant"
+   ],
+   "up": [
+    "skeledragons",
+    "lavahound"
+   ],
+   "plan": "Not one of her troops touches the ground, so your Knights and Giants cannot reach them.",
+   "tip": "Bring at least 3 cards that can hit the air, and save them for her flyers.",
+   "hi": "Look up. No, further up.",
+   "bye": "Clipped! By a ground walker!",
+   "gloat": "The view of your ruins is lovely from here."
+  },
+  "ember": {
+   "n": "Ember Quill",
+   "t": "Pyromancer",
+   "when": "mid",
+   "deck": [
+    "firespirit",
+    "firecracker",
+    "bomber",
+    "skeledragons",
+    "knight",
+    "wizard",
+    "furnace",
+    "babydragon"
+   ],
+   "alt": [
+    "furnace",
+    "fireball"
+   ],
+   "up": [
+    "skeledragons",
+    "phoenix"
+   ],
+   "plan": "Everything she owns burns whole groups at once.",
+   "tip": "Swarms melt here. Lead with single, sturdy troops.",
+   "hi": "I only came to read. Then I found the matches.",
+   "bye": "Fine. I was running out of eyebrows.",
+   "gloat": "Oh, that was your good cloak?"
+  },
+  "dagna": {
+   "n": "Dagna Rockfist",
+   "t": "Wrecker",
+   "when": "mid",
+   "deck": [
+    "goblins",
+    "icespirit",
+    "barbarians",
+    "cannon",
+    "giantsnowball",
+    "hogrider",
+    "earthquake",
+    "wallbreakers"
+   ],
+   "alt": [
+    "goblins",
+    "skeletons"
+   ],
+   "up": [
+    "icespirit",
+    "miner"
+   ],
+   "plan": "Hog Rider and Wall Breakers at your towers, and an Earthquake for any building in the way.",
+   "tip": "Do not lean on one building. Meet the Hog Rider with troops.",
+   "hi": "Lovely castle. Load-bearing walls, are they?",
+   "bye": "Solid work. I respect it. I hate it.",
+   "gloat": "Timber! Well. Masonry!"
+  },
+  "bile": {
+   "n": "Doctor Bile",
+   "t": "Plague Doctor",
+   "when": "mid",
+   "deck": [
+    "tombstone",
+    "minions",
+    "knight",
+    "bomber",
+    "skeletons",
+    "giant",
+    "valkyrie",
+    "poison"
+   ],
+   "alt": [
+    "valkyrie",
+    "megaminion"
+   ],
+   "up": [
+    "skeletons",
+    "motherwitch"
+   ],
+   "plan": "A Giant to hold you in place while the Poison does its work.",
+   "tip": "Do not bunch up around the Giant. That is exactly where the Poison lands.",
+   "hi": "Say aah. Longer. Longer.",
+   "bye": "A full recovery? Disgusting.",
+   "gloat": "The treatment was a success. The patient, less so."
+  },
+  "odd": {
+   "n": "Ironwright Odd",
+   "t": "Siege Engineer",
+   "when": "late",
+   "deck": [
+    "tesla",
+    "mortar",
+    "knight",
+    "archers",
+    "icespirit",
+    "icegolem",
+    "infernotower",
+    "xbow"
+   ],
+   "alt": [
+    "infernotower",
+    "fireball"
+   ],
+   "up": [
+    "archers",
+    "sparky"
+   ],
+   "plan": "An X-Bow and a Mortar aimed at your towers, and machines to guard them.",
+   "tip": "Rush the X-Bow while it sets up, or send a Giant to soak the bolts.",
+   "hi": "Stand there. No, left. Perfect. Do not move.",
+   "bye": "Back to the drawing board. Literally, you broke the desk.",
+   "gloat": "Within tolerance."
+  },
+  "aldous": {
+   "n": "Sir Aldous",
+   "t": "The Iron Vow",
+   "when": "late",
+   "deck": [
+    "knight",
+    "archers",
+    "minions",
+    "elitebarbarians",
+    "arrows",
+    "minipekka",
+    "battlehealer",
+    "pekka"
+   ],
+   "alt": [
+    "battlehealer",
+    "valkyrie"
+   ],
+   "up": [
+    "minions",
+    "megaknight"
+   ],
+   "plan": "An order of heavy armor, led by a P.E.K.K.A that wins every duel.",
+   "tip": "Never duel the P.E.K.K.A. Distract it with cheap troops and attack the other lane.",
+   "hi": "I swore an oath to lose to no one. Nothing personal.",
+   "bye": "Then I am free of it. Thank you.",
+   "gloat": "The vow holds."
+  },
+  "twins": {
+   "n": "Echo and Ilse",
+   "t": "The Mirror Twins",
+   "when": "late",
+   "deck": [
+    "archers",
+    "skeledragons",
+    "elitebarbarians",
+    "knight",
+    "zap",
+    "wizard",
+    "hogrider",
+    "mirror"
+   ],
+   "alt": [
+    "mirror",
+    "clone"
+   ],
+   "up": [
+    "zap",
+    "princess"
+   ],
+   "plan": "They fight in pairs, and use magic to double whatever is left.",
+   "tip": "Expect their best troops again straight away. Keep an answer in hand.",
+   "hi": "We have been expecting you. We have been expecting you.",
+   "bye": "That was your fault. No, that was your fault.",
+   "gloat": "Again? Again!"
+  },
+  "hollow": {
+   "n": "Madam Hollow",
+   "t": "Coven Mother",
+   "when": "late",
+   "deck": [
+    "tombstone",
+    "bats",
+    "skeletons",
+    "bomber",
+    "arrows",
+    "furnace",
+    "goblinhut",
+    "witch"
+   ],
+   "alt": [
+    "goblinhut",
+    "barbarianhut"
+   ],
+   "up": [
+    "skeletons",
+    "nightwitch"
+   ],
+   "plan": "Everything she plays makes more of something else.",
+   "tip": "Kill the makers, not the children. Go for the Witch and her buildings first.",
+   "hi": "Come in, dear. Mind the little ones.",
+   "bye": "Out past their bedtime anyway.",
+   "gloat": "More for the pot, my darlings."
+  }
+ },
+ "CLASSES": {
+  "squire": {
+   "name": "Squire",
+   "up": "Choose from 3 starting decks instead of 2.",
+   "down": "Nothing. A steady place to begin.",
+   "price": 0,
+   "drafts": 3
+  },
+  "merchant": {
+   "name": "Merchant",
+   "up": "Start with 40 coins.",
+   "down": "Regular Chests hold 5 fewer coins.",
+   "price": 0,
+   "coins": 40,
+   "chest": -5
+  },
+  "paladin": {
+   "name": "Paladin",
+   "up": "Your towers have 40% more health, and standing towers heal 15% after every normal win.",
+   "down": "Your Mana fills 5% slower.",
+   "price": 0,
+   "wall": 1.4,
+   "mend": 0.15,
+   "eff": -5
+  },
+  "warlock": {
+   "name": "Warlock",
+   "up": "Your Mana fills 10% faster.",
+   "down": "Beating a boss heals standing towers by 50% instead of fully, and fallen towers stay down.",
+   "price": 0,
+   "eff": 10,
+   "heal": 0.5
+  },
+  "runesmith": {
+   "name": "Runesmith",
+   "up": "Start with an Enhanced Rune Pack: choose 2 of 7 runes.",
+   "down": "The shop never sells grimoires. You can only find them in chests.",
+   "price": 0,
+   "start": [
+    "runeE"
+   ],
+   "shop": [
+    "card",
+    "rune"
+   ]
+  },
+  "archivist": {
+   "name": "Archivist",
+   "up": "Start with 2 random artifacts.",
+   "down": "The shop never sells cards. You can only find them in chests.",
+   "price": 0,
+   "start": [
+    "artifact1",
+    "artifact1"
+   ],
+   "shop": [
+    "rune",
+    "grimoire"
+   ]
+  },
+  "packrat": {
+   "name": "Packrat",
+   "up": "Start with an Enhanced Card Pack: choose 2 of 7 cards. Your collection holds 24 cards instead of 8.",
+   "down": "Your towers have 10% less health.",
+   "price": 0,
+   "start": [
+    "enhanced"
+   ],
+   "cap": 24,
+   "wall": 0.9
+  },
+  "necromancer": {
+   "name": "Necromancer",
+   "up": "Start with an army of the dead: Witch, Skeleton Army, Giant Skeleton and more.",
+   "down": "The deck is always the same, and your towers have 15% less health.",
+   "deck": [
+    "skeletonarmy",
+    "witch",
+    "giantskeleton",
+    "tombstone",
+    "skeledragons",
+    "bomber",
+    "skeletonbarrel",
+    "arrows"
+   ],
+   "price": 0,
+   "wall": 0.85
+  },
+  "gambler": {
+   "name": "Gambler",
+   "up": "8 random cards of any rarity, and all of them are lucky: 20% chance of 1 Mana each time you play one.",
+   "down": "You get one deck, with no choice and no promise of a spell or a win condition.",
+   "price": 0,
+   "drafts": 1,
+   "wild": 1,
+   "lucky": 1
+  },
+  "rogue": {
+   "name": "Rogue",
+   "up": "Your deck is 7 cards, so your best ones come back sooner.",
+   "down": "One less answer in battle, and your collection holds 2 cards instead of 8.",
+   "price": 0,
+   "size": 7,
+   "cap": 2
+  },
+  "underdog": {
+   "name": "Underdog",
+   "up": "Nothing at all. This one is meant to be hard.",
+   "down": "You start with Underdog, an artifact you can never sell or lose. All of your cards have half their stats, for good.",
+   "price": 0,
+   "gems": [
+    "underdog"
+   ]
+  },
+  "barry": {
+   "name": "You're a Wizard Barry!",
+   "up": "Choose Wizard, Ice Wizard or Electro Wizard, and start with a spell, a troop and a spirit of the same kind. The wizard is Locked and Indestructible, and an evolved Wizard Commander holds your towers. While you have 2 or more wizards in play, your spells cost 1 less Mana.",
+   "down": "You start with only 4 cards, and every card in packs, chests and the shop is a spell.",
+   "price": 0,
+   "picks": [
+    [
+     "wizard",
+     [
+      "fireball",
+      "void"
+     ],
+     "furnace",
+     "firespirit"
+    ],
+    [
+     "icewizard",
+     [
+      "freeze",
+      "giantsnowball"
+     ],
+     "icegolem",
+     "icespirit"
+    ],
+    [
+     "electrowizard",
+     [
+      "zap",
+      "lightning"
+     ],
+     "zappies",
+     "electrospirit"
+    ]
+   ],
+   "cmd": "wizardcmd",
+   "spells": 1
+  },
+  "darkmirrors": {
+   "name": "Dark Mirror",
+   "up": "Start with 2 Dark Mirrors, a Mirror and the Dark Pendant artifact, all Locked and Indestructible. On Novice, those 3 cards are evolved. You choose from 2 decks.",
+   "down": "The other 5 cards are completely random, with no promise of a spell or a win condition. Mirrors do nothing until there is a card to copy.",
+   "price": 0,
+   "bound": 1,
+   "trio": [
+    "darkmirror",
+    "darkmirror2",
+    "mirror"
+   ],
+   "fixed": [
+    "pendant"
+   ]
+  },
+  "shapeshift": {
+   "name": "Shapeshifting",
+   "up": "Start with 4 Shapeshifters, all Locked and Indestructible. On Novice, they are all evolved.",
+   "down": "They are the only cards you start with. The other 4 places in your deck fill up as you find cards.",
+   "price": 0,
+   "bound": 1,
+   "deck": [
+    "shapeshifter",
+    "shapeshifter2",
+    "shapeshifter3",
+    "shapeshifter4"
+   ]
+  },
+  "kensgrasp": {
+   "name": "Ken's Grasp",
+   "up": "Ken Commander holds your towers, and some of your 9 start evolved, Ken included: 4 on Novice, 3 on Apprentice, 2 on Master, 1 on Extreme.",
+   "down": "All 9 are Locked and Indestructible, so nothing can swap, ban, discard or exile them. New cards and Commanders can join your collection, but never take their place.",
+   "price": 0,
+   "grasp": 1,
+   "deck": [
+    "runegiant",
+    "berserker",
+    "goblincurse",
+    "rage",
+    "skeletons",
+    "healspirit",
+    "firespirit",
+    "wallbreakers"
+   ]
+  }
+ },
+ "MODES": {
+  "novice": {
+   "name": "Novice",
+   "points": 0,
+   "flat": 1,
+   "lv": -1,
+   "might": 0.6,
+   "climb": 0.04,
+   "wall": 0.15,
+   "calm": 1,
+   "flow": 0.88,
+   "boss": 0.75,
+   "mend": 0.15,
+   "d": [
+    "Enemy Mana fills 12% slower.",
+    "Bosses are 1 level lower, and their castles have 25% less health.",
+    "Your standing towers heal 15% after every normal win.",
+    "Bosses and opponents grow more slowly with each prestige."
+   ]
+  },
+  "apprentice": {
+   "name": "Apprentice",
+   "points": 1,
+   "might": 0.9,
+   "climb": 0.025,
+   "wall": 0.2,
+   "d": [
+    "The standard game."
+   ]
+  },
+  "master": {
+   "name": "Master",
+   "points": 4,
+   "ahead": 1,
+   "lv": 1,
+   "might": 1.05,
+   "climb": 0.015,
+   "wall": 0.22,
+   "mystic": 3,
+   "calm": 0.84,
+   "d": [
+    "Opponents carry the runes, grimoires and artifacts of one prestige higher, from round 1.",
+    "Bosses are 1 level higher, and grow faster with each prestige.",
+    "Mystic items are 3 times as likely in a boss chest, and more so with each prestige."
+   ]
+  },
+  "extreme": {
+   "name": "Extreme",
+   "points": 8,
+   "ahead": 1,
+   "calm": 0.68,
+   "flow": 1.04,
+   "hp": 1.15,
+   "heal": 0.5,
+   "lv": 2,
+   "might": 1.15,
+   "climb": 0.015,
+   "wall": 0.25,
+   "mystic": 6,
+   "d": [
+    "Everything from Master, but bosses are 2 levels higher instead of 1, and grow the fastest.",
+    "Mystic items are 6 times as likely in a boss chest instead of 3.",
+    "Enemy Mana fills 4% faster.",
+    "Normal opponents have 15% more castle health.",
+    "Beating a boss heals half as much, and fallen towers stay down."
+   ]
+  }
+ },
+ "RUNES": {
+  "buff": [
+   "Buff",
+   "Choose 1 of 4 cards. Its stats rise by 10%."
+  ],
+  "better": [
+   "Better Buff",
+   "Choose 1 of 4 cards. Its stats rise by 20%, but 2 other random cards in your deck or collection lose 5%."
+  ],
+  "consistency": [
+   "Consistency",
+   "Choose 1 of 4 cards in your deck. It becomes Locked and Indestructible, and gains 5% for each round in a row it is used."
+  ],
+  "enhance": [
+   "Enhance",
+   "A random card in your deck or collection gains 15% to its stats."
+  ],
+  "commonground": [
+   "Common Ground",
+   "Every common card you own gains 8%."
+  ],
+  "royal": [
+   "Royal Treatment",
+   "Choose 1 of 4 legendary or champion cards. Its stats rise by 25%."
+  ],
+  "promotion": [
+   "Promotion",
+   "Choose 1 of 4 cards. It becomes a random card you do not own that is one rarity higher, up to legendary. Stat changes and enchantments carry over."
+  ],
+  "buff2": [
+   "Buff 2x",
+   "2 random cards in your deck or collection gain 10% to their stats."
+  ],
+  "overpowered": [
+   "Overpowered",
+   "A random card in your deck or collection gains 50%. Every other card you own loses 5%."
+  ],
+  "unlocked": [
+   "Unlocked",
+   "Choose 1 of 4 banned cards and unban it."
+  ],
+  "unlocked3": [
+   "Unlocked 3x",
+   "Unbans up to 3 random cards. For each one, a random card in your deck or collection loses 5%."
+  ],
+  "bonanza": [
+   "Unban Bonanza",
+   "5% chance to unban every one of your banned cards."
+  ],
+  "enchant": [
+   "Enchant",
+   "Choose 1 of 4 cards, then choose any enchantment to give it."
+  ],
+  "unenchant": [
+   "UnEnchant",
+   "Choose 1 of 4 enchanted cards and remove one of its enchantments."
+  ],
+  "insure": [
+   "Insure",
+   "A random card gets Insurance: 1 extra coin when you sell or discard it, or 10 coins if it is exiled. It also becomes Afraid, which removes every other permanent enchantment and keeps new ones away."
+  ],
+  "lastchance": [
+   "Last Chance",
+   "Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and turn lucky: 20% chance of 1 Mana each time you play one. Your collection limit becomes 0."
+  ]
+ },
+ "GRIMS": {
+  "evolve": [
+   "Evolve",
+   "Choose 1 of 4 cards. It evolves for good and gains an ability of its own."
+  ],
+  "frank": [
+   "Frankenstein",
+   "2 random cards evolve for good, but another random card is banned."
+  ],
+  "free": [
+   "Buy 1 Get 1 Free",
+   "Choose 1 of 4 cards. In each battle its first play costs 1 more Mana, but its second play is free."
+  ],
+  "drain": [
+   "Mana Drain",
+   "Choose 1 of 4 cards. When it dies, your opponent loses 1 Mana."
+  ],
+  "rich": [
+   "Rich",
+   "Choose 1 of 4 cards to become rich. After every round, a rich card in your deck has a 1 in 32 chance to pay 20 coins, or 2 if time ran out."
+  ],
+  "millionaire": [
+   "Millionaire",
+   "All of your cards become rich. After every round, each rich card in your deck has a 1 in 32 chance to pay 20 coins, or 2 if time ran out."
+  ],
+  "hammer": [
+   "Ban Hammer",
+   "Bans every card in the deck you used last round, then opens 2 Enhanced Card Packs."
+  ],
+  "lucky": [
+   "Lucky",
+   "Choose 1 of 4 cards to become lucky: 20% chance of 1 Mana each time you play it."
+  ],
+  "lucky2": [
+   "Lucky 2x",
+   "2 random cards in your deck become lucky: 20% chance of 1 Mana each time you play one. Then choose 1 of 4 cards to ban."
+  ],
+  "blessed": [
+   "Blessed",
+   "A random card you do not own joins you with 5 random enchantments, past the usual limit. They can be any except Cursed, Wild and Heroic."
+  ],
+  "ethereal": [
+   "Ethereal",
+   "Choose 1 of 4 cards to become Ethereal. It takes no space in your deck or collection, so you can hold one more card."
+  ],
+  "hungry": [
+   "Hungry",
+   "Choose 1 of 4 cards to become Hungry. It gains 2% for every other card you discard, sell or exile."
+  ],
+  "mender": [
+   "Mender",
+   "Choose 1 of 4 cards to become Mender. Each time you play it, your weakest tower heals 1% of its full health for every Mana it costs."
+  ],
+  "glass": [
+   "Glass",
+   "Choose 1 of 4 cards to become Glass. It deals 40% more damage but has 25% less health."
+  ],
+  "doubled": [
+   "Doubled",
+   "Choose 1 of 4 cards to become Doubled. Each time you play it, there is a 10% chance that a second one follows for free."
+  ],
+  "wild": [
+   "Wild",
+   "Choose 1 of 4 cards to become Wild. It is a common, rare, epic and legendary card, all at once."
+  ],
+  "hero": [
+   "Heroic",
+   "Choose 1 of 4 cards to become Heroic. It is a champion card as well as its own rarity, so it counts toward the champion cards your deck can hold."
+  ],
+  "cursed": [
+   "Cursed",
+   "Choose 1 of 4 cards to become Cursed. It is 50% stronger, but each time you play it your weakest tower loses 2% of its full health. It can never destroy the tower."
+  ],
+  "opener": [
+   "Opener",
+   "Choose 1 of 4 cards to become Opener. It is always in your starting hand, and its first play of each battle costs 1 less Mana."
+  ],
+  "spectrum": [
+   "Spectrum",
+   "For each rarity you own, a random card of that rarity gains a random enchantment."
+  ],
+  "purge": [
+   "Peasant Purge",
+   "Bans every common card you own. All of your other cards gain 20%."
+  ],
+  "whitegirl": [
+   "Basic White Girl",
+   "Removes all enchantments from a card including permanent enchantments. Then sets coins to 0. Now you're basic and broke, a true basic white girl."
+  ],
+  "vigilance": [
+   "Vigilance",
+   "Choose 1 or 2 of 4 cards. Each one becomes Afraid and gains 30%. Afraid is a permanent enchantment that removes all other permanent enchantments and keeps new ones away."
+  ],
+  "ban": [
+   "Ban",
+   "Choose 1 of 4 cards to ban."
+  ],
+  "ban2": [
+   "Ban 2x",
+   "Choose 1 of 4 cards to ban, twice."
+  ],
+  "confidence": [
+   "Confidence",
+   "Exile every card that is not in your deck. If that exiles 10 cards or more, choose one of your Commanders to be evolved for good."
+  ],
+  "flyhigh": [
+   "Fly High",
+   "A random troop card with 2 or more rarities gains the Flying enchantment."
+  ],
+  "oneonly": [
+   "The One and Only",
+   "After the next round, a random single card in the shop has every enchantment there is. Until then, you can't hold single cards. If you buy it, this grimoire is exiled for the rest of the run."
+  ],
+  "galore": [
+   "Artifact Galore",
+   "Exile all of your cards and set your coins to -100. Then receive 4 blessed cards at random, with 5 enchantments each. You now have 10 artifact slots instead of 5, and 2 boss artifact slots instead of 1. This grimoire is then exiled for the rest of the run."
+  ],
+  "banwave": [
+   "Banwave",
+   "1% chance to ban all of your cards, or 50% if 3 or more are banned already. If it happens, 8 Card Packs become your new deck."
+  ]
+ },
+ "GEMS": {
+  "whetstone": [
+   "common",
+   "Whetstone",
+   "Your melee troops deal 12% more damage.",
+   1
+  ],
+  "quiver": [
+   "common",
+   "Long Quiver",
+   "Your ranged troops reach half a tile further.",
+   1
+  ],
+  "tailwind": [
+   "common",
+   "Tailwind",
+   "Your flyers move 15% faster.",
+   1
+  ],
+  "trowel": [
+   "common",
+   "Mason's Trowel",
+   "Your buildings last 40% longer.",
+   1
+  ],
+  "widehat": [
+   "common",
+   "Wide Brim Hat",
+   "Your spells cover 15% more area.",
+   1
+  ],
+  "breath": [
+   "common",
+   "Deep Breath",
+   "Start every battle with 2 more Mana.",
+   1
+  ],
+  "underdog": [
+   "legendary",
+   "Underdog",
+   "The stats of all your cards, in your deck and your collection, are set to 50%. Nothing can change that, and this artifact cannot be sold, swapped or lost."
+  ],
+  "cmdtower": [
+   "epic",
+   "Command Tower",
+   "Your Commander is evolved while this artifact is in play."
+  ],
+  "oak": [
+   "rare",
+   "Oak Shield",
+   "Your troops that cost 5 Mana or more ignore the first hit they take.",
+   1
+  ],
+  "ruleof3": [
+   "rare",
+   "Rule of Three",
+   "Cards that cost 3 Mana gain 15%.",
+   1
+  ],
+  "featherweight": [
+   "rare",
+   "Featherweight",
+   "While your deck averages 3 Mana or less, your Mana fills 15% faster.",
+   1
+  ],
+  "heavycrown": [
+   "epic",
+   "Heavy Crown",
+   "Cards that cost 6 Mana or more cost 1 less.",
+   1
+  ],
+  "peasant": [
+   "rare",
+   "Peasant Uprising",
+   "Common cards gain 4% for each common card in your deck.",
+   1
+  ],
+  "fullcourt": [
+   "rare",
+   "Full Court",
+   "With a common, a rare, an epic and a legendary card in your deck, all your cards gain 12%.",
+   1
+  ],
+  "pendant": [
+   "epic",
+   "Dark Pendant",
+   "Boss Cards cost 5 Mana instead of 10."
+  ],
+  "middleclass": [
+   "rare",
+   "Middle Class",
+   "With 4 or more rare cards in your deck, your Mana fills 12% faster.",
+   1
+  ],
+  "purplereign": [
+   "epic",
+   "Purple Reign",
+   "Epic cards gain 6% for each epic card in your deck.",
+   1
+  ],
+  "livinglegend": [
+   "epic",
+   "Living Legend",
+   "If your deck has only one legendary card, it gains 40%.",
+   1
+  ],
+  "kingsguard": [
+   "epic",
+   "King's Guard",
+   "With a champion card in your deck, all your other cards gain 10%.",
+   1
+  ],
+  "humble": [
+   "rare",
+   "Humble Beginnings",
+   "With no legendary or champion cards in your deck, all your cards gain 15%.",
+   1
+  ],
+  "split": [
+   "rare",
+   "Split Personality",
+   "Cards with more than one rarity gain 20%.",
+   1
+  ],
+  "stamps": [
+   "common",
+   "Stamp Collection",
+   "After every win, 2 coins for each different rarity in your deck.",
+   1
+  ],
+  "silence": [
+   "rare",
+   "Vow of Silence",
+   "With no spells in your deck, your troops gain 20%.",
+   1
+  ],
+  "spellslinger": [
+   "rare",
+   "Spellslinger",
+   "Spells gain 8% for each spell in your deck.",
+   1
+  ],
+  "flock": [
+   "rare",
+   "The Flock",
+   "Flyers gain 5% for each flyer in your deck.",
+   1
+  ],
+  "lonewolf": [
+   "epic",
+   "Lone Wolf",
+   "If your deck has only one win condition, it gains 35%.",
+   1
+  ],
+  "shelf": [
+   "rare",
+   "Empty Shelf",
+   "All your cards gain 3% for each empty space in your collection, up to 10 spaces.",
+   1
+  ],
+  "hoarder": [
+   "epic",
+   "Hoarder",
+   "All your cards gain 1% for each card you own.",
+   1
+  ],
+  "bare": [
+   "rare",
+   "Bare Bones",
+   "Cards with no runes and no enchantments gain 25%.",
+   1
+  ],
+  "overdressed": [
+   "rare",
+   "Overdressed",
+   "Cards gain 6% for each enchantment on them.",
+   1
+  ],
+  "trophy": [
+   "rare",
+   "Trophy Rack",
+   "Your cards deal 1% more damage for every tower you have destroyed this run.",
+   1
+  ],
+  "bookworm": [
+   "rare",
+   "Bookworm",
+   "Your spells gain 3% each time you use a grimoire.",
+   1
+  ],
+  "streak": [
+   "rare",
+   "Clean Streak",
+   "All your cards gain 3% for each round in a row won without losing a tower.",
+   1
+  ],
+  "blackbook": [
+   "epic",
+   "Black Book",
+   "All your cards gain 4% for each of your banned cards.",
+   1
+  ],
+  "slayer": [
+   "rare",
+   "Giant Slayer",
+   "In boss rounds, all your cards gain 6% for each boss you have beaten this run.",
+   1
+  ],
+  "demon": [
+   "epic",
+   "Speed Demon",
+   "Beat a round before par and your Mana fills 2% faster for good. A slower win takes 2% back.",
+   1
+  ],
+  "melting": [
+   "epic",
+   "Melting Crown",
+   "All your cards gain 30%, but it melts by 3% every round until it is gone.",
+   1
+  ],
+  "egg": [
+   "epic",
+   "Dragon Egg",
+   "Does nothing for 6 rounds. Then it hatches into a Baby Dragon with 5 enchantments."
+  ],
+  "bones": [
+   "rare",
+   "Bone Collector",
+   "All your cards gain 1% for every 100 enemies you have beaten this run.",
+   1
+  ],
+  "vault": [
+   "rare",
+   "Are You Interested?",
+   "Interest pays 2 coins for every 5 you have, up to 20 a round.",
+   1
+  ],
+  "tipjar": [
+   "common",
+   "Tip Jar",
+   "After every win, 3 coins for each side tower still standing.",
+   1
+  ],
+  "windowshop": [
+   "common",
+   "Window Shopper",
+   "The first reroll in every shop is free.",
+   1
+  ],
+  "coupon": [
+   "common",
+   "Coupon Book",
+   "The first thing you buy in every shop is half price.",
+   1
+  ],
+  "gravetax": [
+   "common",
+   "Grave Tax",
+   "1 coin for every 25 enemies you beat, paid after each win.",
+   1
+  ],
+  "monkpurse": [
+   "common",
+   "Monk's Purse",
+   "Buy nothing in a shop and gain 15 coins after your next win.",
+   1
+  ],
+  "echo": [
+   "epic",
+   "Echo Chamber",
+   "Every 8th card you play is played twice. Champions do not count.",
+   1
+  ],
+  "secondwind": [
+   "rare",
+   "Second Wind",
+   "Your first troop to die in each battle comes back with half its health. Groups do not count.",
+   1
+  ],
+  "laststand": [
+   "rare",
+   "Last Stand",
+   "Losing a side tower gives you 4 Mana, and your other towers attack 30% faster.",
+   1
+  ],
+  "finale": [
+   "rare",
+   "Grand Finale",
+   "After 2:00, your troops gain 20%.",
+   1
+  ],
+  "insurance": [
+   "common",
+   "Insurance",
+   "When a troop that costs 5 Mana or more dies, 10% chance to get 2 Mana back.",
+   1
+  ],
+  "alarm": [
+   "common",
+   "Alarm Bell",
+   "Your King Tower starts every battle awake."
+  ],
+  "tripwire": [
+   "common",
+   "Tripwire",
+   "Every 30 seconds, the next enemy on a bridge is stunned for 2 seconds.",
+   1
+  ],
+  "scrap": [
+   "common",
+   "Scrap Yard",
+   "Your buildings give back 1 Mana when their time runs out.",
+   1
+  ],
+  "chain": [
+   "rare",
+   "Chain Reaction",
+   "Beat 5 enemies within half a second to gain 1 Mana.",
+   1
+  ],
+  "vane": [
+   "rare",
+   "Weathervane",
+   "Each battle marks one lane. Beat 12 Mana worth of enemies there, and your troops in that lane are 20% faster until the end.",
+   1
+  ],
+  "paper": [
+   "rare",
+   "Paper Armor",
+   "Your troops deal 30% more damage but have 20% less health.",
+   1
+  ],
+  "bloodmoney": [
+   "epic",
+   "Blood Money",
+   "20 coins after every win, but your towers lose 5% of their health.",
+   1
+  ],
+  "blindfold": [
+   "epic",
+   "Blindfold",
+   "Every chest holds a bonus item, but you cannot see enemy decks before a fight."
+  ],
+  "wings": [
+   "legendary",
+   "Wings",
+   "All your troops of one rarity can fly. It picks a different rarity after every round, out of the ones you own a troop of. That can even be your Boss Card."
+  ],
+  "flightschool": [
+   "mystic",
+   "Flight School",
+   "<b>When Bought:</b> Exile all your other artifacts. Then random cards join your collection until it is full or there are no more cards in the game. <b>Passive Ability:</b> Every troop card in your deck and collection has the Flying enchantment."
+  ],
+  "cthrone": [
+   "legendary",
+   "Cursed Throne",
+   "All your cards gain 50%, but your towers have half as much health."
+  ],
+  "headstart": [
+   "rare",
+   "Headstart",
+   "Start every round with 3 extra Mana, but new cards from packs arrive banned.",
+   1
+  ],
+  "greedy": [
+   "rare",
+   "Greedy",
+   "Chests hold double coins, but running out of time ends your run. Bosses get a time limit too: 4:00.",
+   1
+  ],
+  "smart": [
+   "rare",
+   "Money Smart",
+   "Doubles all coins that do not come from chests or sales, but your collection holds 8 fewer cards.",
+   1
+  ],
+  "pump": [
+   "rare",
+   "Mana Collection",
+   "Once 2X Mana starts, yours fills at 2.5X instead. But you start every battle with 4 less Mana."
+  ],
+  "seesaw": [
+   "common",
+   "Seesaw",
+   "At the start of each battle, one card in your deck gains 25% and another loses 15%.",
+   1
+  ],
+  "tug": [
+   "rare",
+   "Tug of War",
+   "In each battle, one card in your deck costs 1 less Mana and another costs 1 more.",
+   1
+  ],
+  "twinfates": [
+   "rare",
+   "Twin Fates",
+   "In each battle, two cards in your deck swap Mana costs."
+  ],
+  "feast": [
+   "rare",
+   "Feast or Famine",
+   "The card that costs the most in your deck gains 30%. The one that costs the least loses 15%.",
+   1
+  ],
+  "soulswap": [
+   "epic",
+   "Soul Swap",
+   "After every win, one of your cards gains an enchantment and another loses one, or 10% if it has none."
+  ],
+  "devil": [
+   "epic",
+   "Devil's Deck",
+   "After every win, one of your cards gains 25% for good and another is banned.",
+   1
+  ],
+  "altar": [
+   "epic",
+   "Blood Altar",
+   "After every boss, one of your cards is exiled and all the others gain 10% for good.",
+   1
+  ],
+  "shackle": [
+   "rare",
+   "Broken Shackle",
+   "Boss restrictions start 45 seconds late.",
+   1
+  ],
+  "goonoff": [
+   "common",
+   "Goon Repellent",
+   "Skips the first group of goons before every boss.",
+   1
+  ],
+  "bossreveal": [
+   "rare",
+   "Boss Reveal",
+   "Round 3 and 6 bosses are now always visible."
+  ],
+  "headhunt": [
+   "epic",
+   "Head Hunter",
+   "Every boss you beat leaves its Boss Card behind."
+  ],
+  "smoke": [
+   "common",
+   "Smoke Bomb",
+   "Sell it, and the next boss has no arena effect."
+  ],
+  "counter": [
+   "common",
+   "Counterplay",
+   "In boss rounds, after 4:00 your Mana fills 2% faster for each card you own.",
+   1
+  ],
+  "binder": [
+   "epic",
+   "Spellbinder",
+   "After every round, you are shown an enchantment. Give it to 1 of 4 of your cards, or skip it.",
+   1
+  ],
+  "favor": [
+   "epic",
+   "Divine Favor",
+   "After every boss, 50% chance to bless 1 of 2 random cards: it gains every enchantment it can use except Cursed, Wild and Heroic.",
+   1
+  ],
+  "appeal": [
+   "common",
+   "Appeal",
+   "Gain 6 coins whenever one of your cards is unbanned.",
+   1
+  ],
+  "sugar": [
+   "common",
+   "Sugar Daddy",
+   "Each time you remove the last enchantment from a card, you gain 10 coins.",
+   1
+  ],
+  "lookglass": [
+   "legendary",
+   "Looking Glass",
+   "Triples the effect of one of your other artifacts, good and bad. Tap an artifact to choose it."
+  ],
+  "dice": [
+   "legendary",
+   "Loaded Dice",
+   "Doubles every chance you have: Lucky, Doubled, Rich, Insurance, chest prizes, enchanted cards, Boss Cards and more."
+  ],
+  "mask": [
+   "legendary",
+   "Jester's Mask",
+   "Every card counts as every rarity for your artifacts, and your deck can hold any number of champions."
+  ],
+  "stone": [
+   "legendary",
+   "Philosopher's Stone",
+   "Runes you use are twice as strong.",
+   1
+  ],
+  "chance": [
+   "legendary",
+   "Second Chance",
+   "Lose a battle and you get to fight it again. Then this shatters."
+  ],
+  "twinthrones": [
+   "legendary",
+   "Twin Thrones",
+   "Your Castle Commander leads two Boss Cards at once."
+  ],
+  "kingsfeast": [
+   "legendary",
+   "Feast for Kings",
+   "While a Boss Card is assigned to your Castle Commander, every card in your deck is Hungry. Hungry cards gain 2% for every other card you discard, sell or exile."
+  ],
+  "orbc": [
+   "common",
+   "Simple Chaos Orb",
+   "Becomes a random common artifact, and changes after every round."
+  ],
+  "orbr": [
+   "rare",
+   "Rare Chaos Orb",
+   "Becomes a random rare artifact, and changes after every round."
+  ],
+  "orbe": [
+   "epic",
+   "Epic Chaos Orb",
+   "Becomes a random epic artifact, and changes after every round."
+  ],
+  "orbl": [
+   "legendary",
+   "Legendary Chaos Orb",
+   "Becomes a random legendary artifact, and changes after every round."
+  ],
+  "spade": [
+   "boss",
+   "Sexton's Spade",
+   "Every 11 seconds, buries the enemy troop on foot that is closest to your towers. It climbs out 5 seconds later with 25% less health.",
+   1
+  ],
+  "nails": [
+   "boss",
+   "Coffin Nails",
+   "When every troop from one of your cards falls, 3 Skeletons climb out of the ground there. Once every 6 seconds at most.",
+   1
+  ],
+  "tongue": [
+   "boss",
+   "Borrowed Tongue",
+   "Copies every 6th card your opponent plays. The copy fights for you.",
+   1
+  ],
+  "maw": [
+   "boss",
+   "Toothed Purse",
+   "Every 28 seconds it opens. Out come 2 Mana, or 3 Snappers that fight for you.",
+   1
+  ],
+  "warrant": [
+   "boss",
+   "Death Warrant",
+   "The 2 strongest cards in your opponent's deck are locked for the whole battle.",
+   1
+  ],
+  "guillotine": [
+   "boss",
+   "The Little Guillotine",
+   "Every 22 seconds a blade falls where most of their troops are. It takes 40% of their health, and finishes off anything under 30%. Bosses lose 12%.",
+   1
+  ],
+  "severed": [
+   "boss",
+   "Severed Head",
+   "A Hydra Head grows in front of your King Tower. Cut it down, and 2 grow back 18 seconds later.",
+   1
+  ],
+  "bell": [
+   "boss",
+   "Drowned Bell",
+   "Every 22 seconds the river floods for 6 seconds. Enemy troops on foot in the water are slowed and drown.",
+   1
+  ],
+  "crossbar": [
+   "boss",
+   "The Crossbar",
+   "Every 55 seconds, the enemy troop closest to your towers changes sides for good. Bosses cannot be turned.",
+   1
+  ],
+  "knots": [
+   "boss",
+   "Knotted Strings",
+   "Every card your opponent plays has a 50% chance to land in the wrong lane.",
+   1
+  ],
+  "candle": [
+   "boss",
+   "Snuffed Candle",
+   "Enemies cannot see your troops for the first 1.5 seconds after they land.",
+   1
+  ],
+  "rollcall": [
+   "boss",
+   "Roll Call",
+   "Every 45 seconds, the 2 strongest troops you lost since the last call come back as shades, with 30% of their health.",
+   1
+  ],
+  "whistle": [
+   "boss",
+   "Drill Whistle",
+   "Every time you defeat a goblin troop, a Goblin runs out from behind your King Tower, on the left and then on the right.",
+   1
+  ],
+  "portrait": [
+   "boss",
+   "Family Portrait",
+   "Every 60 seconds, a Rune Giant joins you at a bridge with 2 Berserkers behind her, at the left bridge and then at the right.",
+   1
+  ]
+ },
+ "RELICS": [
+  "efficiency",
+  "heroic",
+  "noble",
+  "regal",
+  "sorcery",
+  "combo",
+  "small",
+  "medium",
+  "large"
+ ],
+ "ARTS": {
+  "efficiency": [
+   "Efficiency",
+   "Your Mana fills 5% faster. Stacks."
+  ],
+  "headstart": [
+   "Headstart",
+   "Start every round with 3 extra Mana, but new cards from packs arrive banned."
+  ],
+  "greedy": [
+   "Greedy",
+   "Chests hold double coins, but running out of time ends your run. Bosses get a time limit too: 4:00."
+  ],
+  "smart": [
+   "Money Smart",
+   "Doubles all coins that do not come from chests or sales, but your collection holds 8 fewer cards."
+  ],
+  "appeal": [
+   "Appeal",
+   "Gain 6 coins whenever one of your cards is unbanned."
+  ],
+  "heroic": [
+   "Double Crown",
+   "Your battle deck can hold 2 champions instead of 1."
+  ],
+  "pump": [
+   "Mana Collection",
+   "Once 2X Mana starts, yours fills at 2.5X instead. But you start every battle with 4 less Mana."
+  ],
+  "counter": [
+   "Counterplay",
+   "In boss rounds, after 4:00 your Mana fills 2% faster for each card you own."
+  ],
+  "sorcery": [
+   "Sorcery",
+   "Each card can hold 3 enchantments instead of 2, but Buy 1 Get 1 Free now takes up one of those spaces."
+  ],
+  "combo": [
+   "Combo Starter",
+   "Removes the limit on enchantments. One card can hold every one of them."
+  ],
+  "binder": [
+   "Spellbinder",
+   "After every round, you are shown an enchantment. Give it to 1 of 4 of your cards, or skip it."
+  ],
+  "favor": [
+   "Divine Favor",
+   "After every boss, 50% chance to bless 1 of 2 random cards: it gains every enchantment it can use except Cursed, Wild and Heroic."
+  ],
+  "noble": [
+   "Noble Blood",
+   "Card Packs, Special Card Packs and Enhanced Card Packs no longer hold common cards."
+  ],
+  "regal": [
+   "Royal Connections",
+   "Legendary and champion cards are twice as likely in card packs."
+  ],
+  "sugar": [
+   "Sugar Daddy",
+   "Each time you remove the last enchantment from a card, you gain 10 coins."
+  ],
+  "small": [
+   "Small Binder",
+   "Your collection holds 8 more cards."
+  ],
+  "medium": [
+   "Medium Binder",
+   "Your collection holds 16 more cards."
+  ],
+  "large": [
+   "Large Binder",
+   "Your collection has no limit."
+  ],
+  "whetstone": [
+   "Whetstone",
+   "Your melee troops deal 12% more damage."
+  ],
+  "quiver": [
+   "Long Quiver",
+   "Your ranged troops reach half a tile further."
+  ],
+  "tailwind": [
+   "Tailwind",
+   "Your flyers move 15% faster."
+  ],
+  "trowel": [
+   "Mason's Trowel",
+   "Your buildings last 40% longer."
+  ],
+  "widehat": [
+   "Wide Brim Hat",
+   "Your spells cover 15% more area."
+  ],
+  "breath": [
+   "Deep Breath",
+   "Start every battle with 2 more Mana."
+  ],
+  "underdog": [
+   "Underdog",
+   "The stats of all your cards, in your deck and your collection, are set to 50%. Nothing can change that, and this artifact cannot be sold, swapped or lost."
+  ],
+  "cmdtower": [
+   "Command Tower",
+   "Your Commander is evolved while this artifact is in play."
+  ],
+  "oak": [
+   "Oak Shield",
+   "Your troops that cost 5 Mana or more ignore the first hit they take."
+  ],
+  "ruleof3": [
+   "Rule of Three",
+   "Cards that cost 3 Mana gain 15%."
+  ],
+  "featherweight": [
+   "Featherweight",
+   "While your deck averages 3 Mana or less, your Mana fills 15% faster."
+  ],
+  "heavycrown": [
+   "Heavy Crown",
+   "Cards that cost 6 Mana or more cost 1 less."
+  ],
+  "peasant": [
+   "Peasant Uprising",
+   "Common cards gain 4% for each common card in your deck."
+  ],
+  "fullcourt": [
+   "Full Court",
+   "With a common, a rare, an epic and a legendary card in your deck, all your cards gain 12%."
+  ],
+  "pendant": [
+   "Dark Pendant",
+   "Boss Cards cost 5 Mana instead of 10."
+  ],
+  "middleclass": [
+   "Middle Class",
+   "With 4 or more rare cards in your deck, your Mana fills 12% faster."
+  ],
+  "purplereign": [
+   "Purple Reign",
+   "Epic cards gain 6% for each epic card in your deck."
+  ],
+  "livinglegend": [
+   "Living Legend",
+   "If your deck has only one legendary card, it gains 40%."
+  ],
+  "kingsguard": [
+   "King's Guard",
+   "With a champion card in your deck, all your other cards gain 10%."
+  ],
+  "humble": [
+   "Humble Beginnings",
+   "With no legendary or champion cards in your deck, all your cards gain 15%."
+  ],
+  "split": [
+   "Split Personality",
+   "Cards with more than one rarity gain 20%."
+  ],
+  "stamps": [
+   "Stamp Collection",
+   "After every win, 2 coins for each different rarity in your deck."
+  ],
+  "silence": [
+   "Vow of Silence",
+   "With no spells in your deck, your troops gain 20%."
+  ],
+  "spellslinger": [
+   "Spellslinger",
+   "Spells gain 8% for each spell in your deck."
+  ],
+  "flock": [
+   "The Flock",
+   "Flyers gain 5% for each flyer in your deck."
+  ],
+  "lonewolf": [
+   "Lone Wolf",
+   "If your deck has only one win condition, it gains 35%."
+  ],
+  "shelf": [
+   "Empty Shelf",
+   "All your cards gain 3% for each empty space in your collection, up to 10 spaces."
+  ],
+  "hoarder": [
+   "Hoarder",
+   "All your cards gain 1% for each card you own."
+  ],
+  "bare": [
+   "Bare Bones",
+   "Cards with no runes and no enchantments gain 25%."
+  ],
+  "overdressed": [
+   "Overdressed",
+   "Cards gain 6% for each enchantment on them."
+  ],
+  "trophy": [
+   "Trophy Rack",
+   "Your cards deal 1% more damage for every tower you have destroyed this run."
+  ],
+  "bookworm": [
+   "Bookworm",
+   "Your spells gain 3% each time you use a grimoire."
+  ],
+  "streak": [
+   "Clean Streak",
+   "All your cards gain 3% for each round in a row won without losing a tower."
+  ],
+  "blackbook": [
+   "Black Book",
+   "All your cards gain 4% for each of your banned cards."
+  ],
+  "slayer": [
+   "Giant Slayer",
+   "In boss rounds, all your cards gain 6% for each boss you have beaten this run."
+  ],
+  "demon": [
+   "Speed Demon",
+   "Beat a round before par and your Mana fills 2% faster for good. A slower win takes 2% back."
+  ],
+  "melting": [
+   "Melting Crown",
+   "All your cards gain 30%, but it melts by 3% every round until it is gone."
+  ],
+  "egg": [
+   "Dragon Egg",
+   "Does nothing for 6 rounds. Then it hatches into a Baby Dragon with 5 enchantments."
+  ],
+  "bones": [
+   "Bone Collector",
+   "All your cards gain 1% for every 100 enemies you have beaten this run."
+  ],
+  "vault": [
+   "Are You Interested?",
+   "Interest pays 2 coins for every 5 you have, up to 20 a round."
+  ],
+  "tipjar": [
+   "Tip Jar",
+   "After every win, 3 coins for each side tower still standing."
+  ],
+  "windowshop": [
+   "Window Shopper",
+   "The first reroll in every shop is free."
+  ],
+  "coupon": [
+   "Coupon Book",
+   "The first thing you buy in every shop is half price."
+  ],
+  "gravetax": [
+   "Grave Tax",
+   "1 coin for every 25 enemies you beat, paid after each win."
+  ],
+  "monkpurse": [
+   "Monk's Purse",
+   "Buy nothing in a shop and gain 15 coins after your next win."
+  ],
+  "echo": [
+   "Echo Chamber",
+   "Every 8th card you play is played twice. Champions do not count."
+  ],
+  "secondwind": [
+   "Second Wind",
+   "Your first troop to die in each battle comes back with half its health. Groups do not count."
+  ],
+  "laststand": [
+   "Last Stand",
+   "Losing a side tower gives you 4 Mana, and your other towers attack 30% faster."
+  ],
+  "finale": [
+   "Grand Finale",
+   "After 2:00, your troops gain 20%."
+  ],
+  "insurance": [
+   "Insurance",
+   "When a troop that costs 5 Mana or more dies, 10% chance to get 2 Mana back."
+  ],
+  "alarm": [
+   "Alarm Bell",
+   "Your King Tower starts every battle awake."
+  ],
+  "tripwire": [
+   "Tripwire",
+   "Every 30 seconds, the next enemy on a bridge is stunned for 2 seconds."
+  ],
+  "scrap": [
+   "Scrap Yard",
+   "Your buildings give back 1 Mana when their time runs out."
+  ],
+  "chain": [
+   "Chain Reaction",
+   "Beat 5 enemies within half a second to gain 1 Mana."
+  ],
+  "vane": [
+   "Weathervane",
+   "Each battle marks one lane. Beat 12 Mana worth of enemies there, and your troops in that lane are 20% faster until the end."
+  ],
+  "paper": [
+   "Paper Armor",
+   "Your troops deal 30% more damage but have 20% less health."
+  ],
+  "bloodmoney": [
+   "Blood Money",
+   "20 coins after every win, but your towers lose 5% of their health."
+  ],
+  "blindfold": [
+   "Blindfold",
+   "Every chest holds a bonus item, but you cannot see enemy decks before a fight."
+  ],
+  "wings": [
+   "Wings",
+   "All your troops of one rarity can fly. It picks a different rarity after every round, out of the ones you own a troop of. That can even be your Boss Card."
+  ],
+  "flightschool": [
+   "Flight School",
+   "<b>When Bought:</b> Exile all your other artifacts. Then random cards join your collection until it is full or there are no more cards in the game. <b>Passive Ability:</b> Every troop card in your deck and collection has the Flying enchantment."
+  ],
+  "cthrone": [
+   "Cursed Throne",
+   "All your cards gain 50%, but your towers have half as much health."
+  ],
+  "seesaw": [
+   "Seesaw",
+   "At the start of each battle, one card in your deck gains 25% and another loses 15%."
+  ],
+  "tug": [
+   "Tug of War",
+   "In each battle, one card in your deck costs 1 less Mana and another costs 1 more."
+  ],
+  "twinfates": [
+   "Twin Fates",
+   "In each battle, two cards in your deck swap Mana costs."
+  ],
+  "feast": [
+   "Feast or Famine",
+   "The card that costs the most in your deck gains 30%. The one that costs the least loses 15%."
+  ],
+  "soulswap": [
+   "Soul Swap",
+   "After every win, one of your cards gains an enchantment and another loses one, or 10% if it has none."
+  ],
+  "devil": [
+   "Devil's Deck",
+   "After every win, one of your cards gains 25% for good and another is banned."
+  ],
+  "altar": [
+   "Blood Altar",
+   "After every boss, one of your cards is exiled and all the others gain 10% for good."
+  ],
+  "shackle": [
+   "Broken Shackle",
+   "Boss restrictions start 45 seconds late."
+  ],
+  "goonoff": [
+   "Goon Repellent",
+   "Skips the first group of goons before every boss."
+  ],
+  "bossreveal": [
+   "Boss Reveal",
+   "Round 3 and 6 bosses are now always visible."
+  ],
+  "headhunt": [
+   "Head Hunter",
+   "Every boss you beat leaves its Boss Card behind."
+  ],
+  "smoke": [
+   "Smoke Bomb",
+   "Sell it, and the next boss has no arena effect."
+  ],
+  "lookglass": [
+   "Looking Glass",
+   "Triples the effect of one of your other artifacts, good and bad. Tap an artifact to choose it."
+  ],
+  "dice": [
+   "Loaded Dice",
+   "Doubles every chance you have: Lucky, Doubled, Rich, Insurance, chest prizes, enchanted cards, Boss Cards and more."
+  ],
+  "mask": [
+   "Jester's Mask",
+   "Every card counts as every rarity for your artifacts, and your deck can hold any number of champions."
+  ],
+  "stone": [
+   "Philosopher's Stone",
+   "Runes you use are twice as strong."
+  ],
+  "chance": [
+   "Second Chance",
+   "Lose a battle and you get to fight it again. Then this shatters."
+  ],
+  "twinthrones": [
+   "Twin Thrones",
+   "Your Castle Commander leads two Boss Cards at once."
+  ],
+  "kingsfeast": [
+   "Feast for Kings",
+   "While a Boss Card is assigned to your Castle Commander, every card in your deck is Hungry. Hungry cards gain 2% for every other card you discard, sell or exile."
+  ],
+  "orbc": [
+   "Simple Chaos Orb",
+   "Becomes a random common artifact, and changes after every round."
+  ],
+  "orbr": [
+   "Rare Chaos Orb",
+   "Becomes a random rare artifact, and changes after every round."
+  ],
+  "orbe": [
+   "Epic Chaos Orb",
+   "Becomes a random epic artifact, and changes after every round."
+  ],
+  "orbl": [
+   "Legendary Chaos Orb",
+   "Becomes a random legendary artifact, and changes after every round."
+  ],
+  "spade": [
+   "Sexton's Spade",
+   "Every 11 seconds, buries the enemy troop on foot that is closest to your towers. It climbs out 5 seconds later with 25% less health."
+  ],
+  "nails": [
+   "Coffin Nails",
+   "When every troop from one of your cards falls, 3 Skeletons climb out of the ground there. Once every 6 seconds at most."
+  ],
+  "tongue": [
+   "Borrowed Tongue",
+   "Copies every 6th card your opponent plays. The copy fights for you."
+  ],
+  "maw": [
+   "Toothed Purse",
+   "Every 28 seconds it opens. Out come 2 Mana, or 3 Snappers that fight for you."
+  ],
+  "warrant": [
+   "Death Warrant",
+   "The 2 strongest cards in your opponent's deck are locked for the whole battle."
+  ],
+  "guillotine": [
+   "The Little Guillotine",
+   "Every 22 seconds a blade falls where most of their troops are. It takes 40% of their health, and finishes off anything under 30%. Bosses lose 12%."
+  ],
+  "severed": [
+   "Severed Head",
+   "A Hydra Head grows in front of your King Tower. Cut it down, and 2 grow back 18 seconds later."
+  ],
+  "bell": [
+   "Drowned Bell",
+   "Every 22 seconds the river floods for 6 seconds. Enemy troops on foot in the water are slowed and drown."
+  ],
+  "crossbar": [
+   "The Crossbar",
+   "Every 55 seconds, the enemy troop closest to your towers changes sides for good. Bosses cannot be turned."
+  ],
+  "knots": [
+   "Knotted Strings",
+   "Every card your opponent plays has a 50% chance to land in the wrong lane."
+  ],
+  "candle": [
+   "Snuffed Candle",
+   "Enemies cannot see your troops for the first 1.5 seconds after they land."
+  ],
+  "rollcall": [
+   "Roll Call",
+   "Every 45 seconds, the 2 strongest troops you lost since the last call come back as shades, with 30% of their health."
+  ],
+  "whistle": [
+   "Drill Whistle",
+   "Every time you defeat a goblin troop, a Goblin runs out from behind your King Tower, on the left and then on the right."
+  ],
+  "portrait": [
+   "Family Portrait",
+   "Every 60 seconds, a Rune Giant joins you at a bridge with 2 Berserkers behind her, at the left bridge and then at the right."
+  ]
+ },
+ "ENCHANT": [
+  "evo",
+  "lucky",
+  "rich",
+  "free",
+  "drain",
+  "ethereal",
+  "hungry",
+  "mender",
+  "glass",
+  "doubled",
+  "wild",
+  "hero",
+  "cursed",
+  "opener",
+  "wings"
+ ],
+ "ENAMES": {
+  "evo": "Evolved",
+  "lucky": "Lucky",
+  "rich": "Rich",
+  "free": "Buy 1 Get 1 Free",
+  "drain": "Mana Drain",
+  "wings": "Flying",
+  "ethereal": "Ethereal",
+  "hungry": "Hungry",
+  "mender": "Mender",
+  "glass": "Glass",
+  "doubled": "Doubled",
+  "wild": "Wild",
+  "hero": "Heroic",
+  "cursed": "Cursed",
+  "opener": "Opener"
+ },
+ "EXTRA": {
+  "ethereal": [
+   "Ethereal",
+   "It takes no space in your deck or collection, so you can hold one more card."
+  ],
+  "hungry": [
+   "Hungry",
+   "It gains 2% for every other card you discard, sell or exile."
+  ],
+  "mender": [
+   "Mender",
+   "Each time you play it, your weakest tower heals 1% of its full health for every Mana it costs."
+  ],
+  "glass": [
+   "Glass",
+   "It deals 40% more damage but has 25% less health."
+  ],
+  "doubled": [
+   "Doubled",
+   "Each time you play it, there is a 10% chance that a second one follows for free."
+  ],
+  "wild": [
+   "Wild",
+   "It is a common, rare, epic and legendary card, all at once."
+  ],
+  "hero": [
+   "Heroic",
+   "It is a champion card as well as its own rarity, so it counts toward the champion cards your deck can hold."
+  ],
+  "cursed": [
+   "Cursed",
+   "It is 50% stronger, but each time you play it your weakest tower loses 2% of its full health. It can never destroy the tower."
+  ],
+  "opener": [
+   "Opener",
+   "It is always in your starting hand, and its first play of each battle costs 1 less Mana."
+  ]
+ },
+ "MARKS": {
+  "undying": [
+   "Undying",
+   null
+  ],
+  "copycat": [
+   "Copycat",
+   null
+  ],
+  "headhunter": [
+   "Headhunter",
+   null
+  ],
+  "regrowing": [
+   "Regrowing",
+   null
+  ],
+  "strings": [
+   "Strings",
+   null
+  ],
+  "shadowed": [
+   "Shadowed",
+   null
+  ]
+ },
+ "MARKOF": {
+  "bonewarden": "undying",
+  "mimic": "copycat",
+  "executioner": "headhunter",
+  "hydra": "regrowing",
+  "puppetking": "strings",
+  "shades": "shadowed"
+ },
+ "SIG": {
+  "spade": "bonewarden",
+  "nails": "bonewarden",
+  "tongue": "mimic",
+  "maw": "mimic",
+  "warrant": "executioner",
+  "guillotine": "executioner",
+  "severed": "hydra",
+  "bell": "hydra",
+  "crossbar": "puppetking",
+  "knots": "puppetking",
+  "candle": "shades",
+  "rollcall": "shades",
+  "whistle": "kengreat",
+  "portrait": "kengreat"
+ },
+ "SIGS": {
+  "spade": [
+   11,
+   7
+  ],
+  "maw": [
+   28,
+   14
+  ],
+  "guillotine": [
+   22,
+   14
+  ],
+  "head": [
+   18,
+   1
+  ],
+  "bell": [
+   22,
+   14
+  ],
+  "crossbar": [
+   55,
+   30
+  ],
+  "rollcall": [
+   45,
+   40
+  ],
+  "portrait": [
+   60,
+   30
+  ],
+  "kids": 2,
+  "tongue": 6,
+  "nails": 6,
+  "knots": 50,
+  "hold": 5,
+  "dig": 0.25,
+  "cut": 0.4,
+  "heads": 2,
+  "shade": 0.3,
+  "names": 2,
+  "unseen": 1.5,
+  "drown": 0.03,
+  "struck": 2
+ },
+ "EVOS": {
+  "icespirit": {
+   "n": "Snowball Effect",
+   "d": "Everything it freezes is slowed by 30% for 3 seconds afterwards."
+  },
+  "tombstone": {
+   "n": "Restless Ground",
+   "d": "After it breaks, one more skeleton climbs out every 2 seconds for 10 seconds."
+  },
+  "archers": {
+   "n": "Split Shot",
+   "d": "Every third arrow splits and hits a second enemy nearby for full damage."
+  },
+  "goblins": {
+   "n": "Pickpocket",
+   "d": "The first hit each Goblin lands on a tower steals half a Mana from your opponent."
+  },
+  "knight": {
+   "n": "Last Stand",
+   "d": "The first time he would fall, he stays on 1 health and cannot be hurt for 2 seconds."
+  },
+  "minions": {
+   "n": "Dive Bomb",
+   "d": "Their first hit does triple damage."
+  },
+  "skeledragons": {
+   "n": "Undead Revival",
+   "d": "Each time one dies, its bones rattle on the ground for a second. 50% of the time they then fly up and become a new dragon 2 seconds later. It can happen any number of times."
+  },
+  "speargoblins": {
+   "n": "Pin Down",
+   "d": "Each spear slows its target by 15%, up to 45%."
+  },
+  "arrows": {
+   "n": "Fourth Wave",
+   "d": "A fourth wave lands 2 seconds later, wherever most enemies are standing."
+  },
+  "bomber": {
+   "n": "Bouncing Bomb",
+   "d": "His bomb bounces twice more, 2 tiles further each time."
+  },
+  "tesla": {
+   "n": "Static Field",
+   "d": "Each time it pops up, it shocks everything in range and stuns it for half a second."
+  },
+  "cannon": {
+   "n": "Grapeshot",
+   "d": "Shots carry on through the target and hit whatever is behind it for half damage."
+  },
+  "firespirit": {
+   "n": "Scorched Earth",
+   "d": "Leaves burning ground for 4 seconds where it lands."
+  },
+  "berserker": {
+   "n": "Blood Rush",
+   "d": "Each hit makes her attack 6% faster, up to 60%. It wears off after 3 seconds without a hit."
+  },
+  "electrospirit": {
+   "n": "Closed Circuit",
+   "d": "If the chain hits 5 or more enemies, it goes round a second time."
+  },
+  "skeletons": {
+   "n": "Never Only Three",
+   "d": "The first to die comes back to life after 1 second."
+  },
+  "bats": {
+   "n": "Vampires",
+   "d": "Each kill heals the whole swarm to full and adds one Bat, up to 7."
+  },
+  "giantsnowball": {
+   "n": "Avalanche",
+   "d": "Enemies it knocks into each other or into a building are frozen for 1 second."
+  },
+  "zap": {
+   "n": "Aftershock",
+   "d": "A second, weaker zap hits the same area 1.5 seconds later and stuns again."
+  },
+  "firecracker": {
+   "n": "Finale",
+   "d": "Her sparks leave a trail that keeps burning for 2 seconds."
+  },
+  "goblingang": {
+   "n": "Reinforcements",
+   "d": "If all six are alive after 5 seconds, two more Goblins join them."
+  },
+  "royaldelivery": {
+   "n": "Double Order",
+   "d": "The crate leaves 2 Royal Recruits instead of 1."
+  },
+  "skeletonbarrel": {
+   "n": "Drop Zone",
+   "d": "It sheds one skeleton for every 3 tiles it flies."
+  },
+  "mortar": {
+   "n": "Goblin Shells",
+   "d": "Every second shell leaves a Goblin where it lands."
+  },
+  "barbarians": {
+   "n": "War Cry",
+   "d": "While 3 or more are alive, all of them move and attack 30% faster."
+  },
+  "minionhorde": {
+   "n": "Swarm Mind",
+   "d": "Splash damage and spells only hurt half of the horde at a time."
+  },
+  "rascals": {
+   "n": "Big Brother",
+   "d": "While the boy is alive, the girls take no damage."
+  },
+  "elitebarbarians": {
+   "n": "Rivals",
+   "d": "When one gets a kill, the other sprints for 3 seconds."
+  },
+  "royalgiant": {
+   "n": "Recoil",
+   "d": "Every shot pushes back enemy troops around him."
+  },
+  "royalrecruits": {
+   "n": "Shield Wall",
+   "d": "When a shield breaks, that Recruit charges forward and hits for double."
+  },
+  "giant": {
+   "n": "Gentle Giant",
+   "d": "Friendly troops walking behind him take 30% less damage."
+  },
+  "wizard": {
+   "n": "Flame Shield",
+   "d": "Lands with a fire shield that explodes when it breaks."
+  },
+  "hogrider": {
+   "n": "Hammer Time",
+   "d": "His first hit on a building or tower stuns it for 1.5 seconds."
+  },
+  "musketeer": {
+   "n": "Sniper Rounds",
+   "d": "Her first 3 shots have double range and do 50% more damage."
+  },
+  "bombtower": {
+   "n": "Minefield",
+   "d": "Hides a mine in front of itself every 8 seconds."
+  },
+  "fireball": {
+   "n": "Meteor Shower",
+   "d": "Three small fireballs land around the edge a second later."
+  },
+  "icegolem": {
+   "n": "Frozen Heart",
+   "d": "When it shatters, it freezes enemies solid for 1 second before slowing them."
+  },
+  "earthquake": {
+   "n": "Fault Line",
+   "d": "Shakes for 2 seconds longer and moves slowly towards the enemy castle."
+  },
+  "furnace": {
+   "n": "Stoked",
+   "d": "Sends out Fire Spirits twice as fast while an enemy is in range."
+  },
+  "healspirit": {
+   "n": "Second Wind",
+   "d": "Healing beyond full health becomes a shield of up to 200."
+  },
+  "suspiciousbush": {
+   "n": "Whole Hedge",
+   "d": "It takes 3 hits to give the Goblins away instead of 1."
+  },
+  "dartgoblin": {
+   "n": "Poison Darts",
+   "d": "Each dart adds poison that builds up the longer he keeps shooting."
+  },
+  "elixirgolem": {
+   "n": "Sweet Deal",
+   "d": "You gain the Mana when its pieces die, not your opponent."
+  },
+  "megaminion": {
+   "n": "Armor Plating",
+   "d": "The first hit he takes from each enemy does nothing."
+  },
+  "battlehealer": {
+   "n": "Sanctuary",
+   "d": "When she falls, she heals every friendly troop nearby for 500."
+  },
+  "battleram": {
+   "n": "Second Charge",
+   "d": "If the ram breaks early, the Barbarians charge the last few tiles for double damage."
+  },
+  "flyingmachine": {
+   "n": "Barrel Roll",
+   "d": "Dodges the first shot fired at it every 5 seconds."
+  },
+  "goblincage": {
+   "n": "Double Locked",
+   "d": "A second Brawler jumps out 3 seconds after the first."
+  },
+  "goblindemolisher": {
+   "n": "Short Fuse",
+   "d": "When he runs, he drops lit dynamite behind him at every tile."
+  },
+  "goblinhut": {
+   "n": "Open House",
+   "d": "Every fourth Goblin out is a Dart Goblin."
+  },
+  "minipekka": {
+   "n": "Pancakes",
+   "d": "Each kill gives him 20% more health and damage, up to 5 times."
+  },
+  "miniongiant": {
+   "n": "Nursery",
+   "d": "Drops a Minion for every quarter of its health it loses."
+  },
+  "valkyrie": {
+   "n": "Whirlwind",
+   "d": "Every third spin pulls enemies in and hits them again."
+  },
+  "zappies": {
+   "n": "Linked Up",
+   "d": "While they stand close together, their shots jump to a second target."
+  },
+  "infernotower": {
+   "n": "Pilot Light",
+   "d": "Keeps half of its heat when it changes target."
+  },
+  "royalhogs": {
+   "n": "Greased Pigs",
+   "d": "Cannot be slowed, stunned or frozen."
+  },
+  "barbarianhut": {
+   "n": "Barracks",
+   "d": "The Barbarians come out carrying shields."
+  },
+  "goldmine": {
+   "n": "Mother Lode",
+   "d": "It earns 2 coins every 30 seconds instead of 1."
+  },
+  "elixircollector": {
+   "n": "Overflow",
+   "d": "If it lasts until it wears out by itself, it pays 3 extra Mana."
+  },
+  "rocket": {
+   "n": "Crater",
+   "d": "Leaves a crater for 6 seconds. Enemies inside take 25% more damage."
+  },
+  "threemusketeers": {
+   "n": "All for One",
+   "d": "All three aim at the same target, and do 25% more when they do."
+  },
+  "skeletonarmy": {
+   "n": "Skeleton General",
+   "d": "A shielded General leads them. While he stands, each fallen skeleton rises again once."
+  },
+  "babydragon": {
+   "n": "Tailwind",
+   "d": "Friendly troops flying near it move 30% faster, and so does it."
+  },
+  "witch": {
+   "n": "Grave Bargain",
+   "d": "She heals 60 each time one of her skeletons dies."
+  },
+  "poison": {
+   "n": "Plague",
+   "d": "Enemies who die inside leave a small Poison cloud behind."
+  },
+  "darkmirror": {
+   "n": "Cheap Imitation",
+   "d": "Cards you play with it cost 1 less Mana than usual. The copy itself stays exact."
+  },
+  "mirror": {
+   "n": "Two-Way Mirror",
+   "d": "The copy is 30% stronger instead of 10%, and it is lucky if the original card is."
+  },
+  "giantskeleton": {
+   "n": "Dead Man's Switch",
+   "d": "A second bomb, half as strong, rolls towards the nearest tower."
+  },
+  "pekka": {
+   "n": "Soul Forge",
+   "d": "Every kill heals it, more for expensive cards."
+  },
+  "xbow": {
+   "n": "Quick Assembly",
+   "d": "Sets up in half the time and stays invisible until it fires."
+  },
+  "barbarianbarrel": {
+   "n": "Spare Barbarian",
+   "d": "A second Barbarian climbs out at the halfway point."
+  },
+  "goblincurse": {
+   "n": "Goblin Kingdom",
+   "d": "Cursed enemies that cost 4 or more turn into Goblin Brawlers."
+  },
+  "rage": {
+   "n": "Bloodlust",
+   "d": "Your troops cannot drop below 1 health in the first 1.5 seconds."
+  },
+  "wallbreakers": {
+   "n": "Relay",
+   "d": "If one dies on the way, the other takes its bomb and hits for double."
+  },
+  "clone": {
+   "n": "Solid Copies",
+   "d": "Copies have 15% of the health instead of 1."
+  },
+  "goblinbarrel": {
+   "n": "Decoy Barrel",
+   "d": "A second barrel with 1 Goblin in it lands beside the other tower."
+  },
+  "guards": {
+   "n": "Hand-Me-Downs",
+   "d": "Each gets a fresh shield once, 2 seconds after losing the first."
+  },
+  "tornado": {
+   "n": "Eye of the Storm",
+   "d": "Pulls for 1 second longer, then flings everyone out for 200 damage."
+  },
+  "vines": {
+   "n": "Thorns",
+   "d": "Grabbed enemies pass 30% of the damage they take to everyone near them."
+  },
+  "darkprince": {
+   "n": "Trample",
+   "d": "Everything he charges through is hit, not just his target."
+  },
+  "freeze": {
+   "n": "Shatter",
+   "d": "Frozen troops that die burst into ice for 150 damage."
+  },
+  "goblindrill": {
+   "n": "Deep Vein",
+   "d": "When it breaks, it digs down and pops up again beside the other tower at half health."
+  },
+  "hunter": {
+   "n": "Net Launcher",
+   "d": "Every fourth shot is also a net that holds its target for 2 seconds."
+  },
+  "runegiant": {
+   "n": "Third Rune",
+   "d": "Enchants 3 troops instead of 2, and the runes stay after the giant falls."
+  },
+  "balloon": {
+   "n": "Bombs Away",
+   "d": "Drops small bombs on troops it flies over."
+  },
+  "bowler": {
+   "n": "Strike",
+   "d": "A boulder that hits 5 or more enemies comes back and hits them again."
+  },
+  "cannoncart": {
+   "n": "Repair Kit",
+   "d": "After its wheels break, it heals 5% a second while nothing hits it."
+  },
+  "electrodragon": {
+   "n": "Storm Front",
+   "d": "Each jump of the lightning does 20% more than the last."
+  },
+  "axeman": {
+   "n": "Hold the Axe",
+   "d": "His axe hovers at the end of its throw for 1 second, hitting whatever is there."
+  },
+  "prince": {
+   "n": "Unstoppable",
+   "d": "Slows, stuns and knockback cannot stop his charge."
+  },
+  "void": {
+   "n": "Black Hole",
+   "d": "Up to 3 enemies each take the full solo strike. Bigger groups take the middle one."
+  },
+  "goblingiant": {
+   "n": "Bigger Backpack",
+   "d": "Carries 2 Dart Goblins as well as the Spear Goblins."
+  },
+  "lightning": {
+   "n": "Storm Cloud",
+   "d": "The cloud stays for 3 seconds and strikes one more enemy that walks in."
+  },
+  "electrogiant": {
+   "n": "Overcharge",
+   "d": "Every 10 shocks, he lets out a blast that hits everything within 4 tiles."
+  },
+  "golem": {
+   "n": "Nesting Doll",
+   "d": "Each Golemite splits into 2 small ones as well."
+  },
+  "ramrider": {
+   "n": "Lasso",
+   "d": "Snared troops are dragged along behind her."
+  },
+  "princess": {
+   "n": "Tar Arrows",
+   "d": "Her arrows leave burning tar that slows enemies for 3 seconds."
+  },
+  "megaknight": {
+   "n": "Uppercut",
+   "d": "Every third hit launches small and medium troops back 4 tiles."
+  },
+  "sparky": {
+   "n": "Quick Charge",
+   "d": "Her first shot is ready as she lands."
+  },
+  "thelog": {
+   "n": "Boomerang Log",
+   "d": "Rolls to the end, then rolls all the way back."
+  },
+  "bandit": {
+   "n": "Chain Dash",
+   "d": "Killing something with a dash gets her another one straight away."
+  },
+  "fisherman": {
+   "n": "Big Catch",
+   "d": "Whatever he hooks is stunned for 1.5 seconds and takes 25% more damage for 4."
+  },
+  "icewizard": {
+   "n": "Deep Freeze",
+   "d": "His fifth hit on the same enemy freezes it for 1.5 seconds."
+  },
+  "miner": {
+   "n": "Gold Rush",
+   "d": "Each hit he lands on a tower earns you 1 coin, up to 8 coins a battle."
+  },
+  "royalghost": {
+   "n": "Haunt",
+   "d": "Turns invisible again after every kill."
+  },
+  "electrowizard": {
+   "n": "Short Circuit",
+   "d": "Every tenth hit drains 1 Mana from your opponent."
+  },
+  "infernodragon": {
+   "n": "White Hot",
+   "d": "At full heat, his beam also burns everything within 2 tiles of its target."
+  },
+  "lumberjack": {
+   "n": "One More Swing",
+   "d": "His ghost fights on for 4 seconds inside the Rage he drops."
+  },
+  "magicarcher": {
+   "n": "Triple Arrow",
+   "d": "Fires 3 arrows in a narrow fan. The outer two do half damage."
+  },
+  "motherwitch": {
+   "n": "Prize Hogs",
+   "d": "Her Cursed Hogs have double health and explode when they die."
+  },
+  "nightwitch": {
+   "n": "Blood Moon",
+   "d": "Every Bat that dies heals her for 10%. She releases 4 more when she falls."
+  },
+  "phoenix": {
+   "n": "Eternal Flame",
+   "d": "The egg hatches in half the time, and the Phoenix can come back twice."
+  },
+  "goblinmachine": {
+   "n": "Rocket Barrage",
+   "d": "Fires 3 smaller rockets that each pick their own target."
+  },
+  "graveyard": {
+   "n": "Family Plot",
+   "d": "The last thing to climb out is a Giant Skeleton with half its health."
+  },
+  "ronin": {
+   "n": "Perfect Parry",
+   "d": "After a parry, his next hit does triple damage and heals him."
+  },
+  "spiritempress": {
+   "n": "Dismount",
+   "d": "When her dragon falls, she lands and fights on. On foot, she starts with a 300 shield."
+  },
+  "spiritempressfly": {
+   "n": "Dismount",
+   "d": "When her dragon falls, she lands and fights on."
+  },
+  "lavahound": {
+   "n": "Molten Core",
+   "d": "Everything underneath it burns while it flies."
+  },
+  "littleprince": {
+   "n": "Royal Guard",
+   "d": "His Guardienne arrives with him, and comes back every 20 seconds instead of 30."
+  },
+  "goldenknight": {
+   "n": "Golden Touch",
+   "d": "Every enemy his dash hits earns you 1 coin, up to 8 coins a battle."
+  },
+  "mightyminer": {
+   "n": "Cave-In",
+   "d": "The bomb he leaves behind also stuns for 1.5 seconds and hits buildings for double."
+  },
+  "skeletonking": {
+   "n": "Army of One",
+   "d": "He starts with 6 souls, and every tenth one raises a Guard."
+  },
+  "archerqueen": {
+   "n": "Royal Volley",
+   "d": "While she is invisible, every arrow goes through its target."
+  },
+  "goblinstein": {
+   "n": "Reanimated",
+   "d": "While the Doctor lives, his monster comes back once at half health."
+  },
+  "monk": {
+   "n": "Inner Peace",
+   "d": "While he meditates, everyone near him takes 30% less damage too."
+  },
+  "bossbandit": {
+   "n": "Getaway",
+   "d": "Leaves a decoy behind when she blinks. It explodes after 2 seconds."
+  },
+  "shapeshifter": {
+   "n": "Perfect Disguise",
+   "d": "It changes into evolved versions of cards."
+  },
+  "barbarianking": {
+   "n": "Family Reunion",
+   "d": "His slam brings 2 Barbarians with it."
+  },
+  "shapeshifter2": {
+   "n": "Perfect Disguise",
+   "d": "It changes into evolved versions of cards."
+  },
+  "shapeshifter3": {
+   "n": "Perfect Disguise",
+   "d": "It changes into evolved versions of cards."
+  },
+  "shapeshifter4": {
+   "n": "Perfect Disguise",
+   "d": "It changes into evolved versions of cards."
+  },
+  "darkmirror2": {
+   "n": "Cheap Imitation",
+   "d": "Cards you play with it cost 1 less Mana than usual. The copy itself stays exact."
+  },
+  "darkmirror3": {
+   "n": "Cheap Imitation",
+   "d": "Cards you play with it cost 1 less Mana than usual. The copy itself stays exact."
+  },
+  "darkmirror4": {
+   "n": "Cheap Imitation",
+   "d": "Cards you play with it cost 1 less Mana than usual. The copy itself stays exact."
+  },
+  "darkmirror5": {
+   "n": "Cheap Imitation",
+   "d": "Cards you play with it cost 1 less Mana than usual. The copy itself stays exact."
+  },
+  "darkmirror6": {
+   "n": "Cheap Imitation",
+   "d": "Cards you play with it cost 1 less Mana than usual. The copy itself stays exact."
+  },
+  "darkmirror7": {
+   "n": "Cheap Imitation",
+   "d": "Cards you play with it cost 1 less Mana than usual. The copy itself stays exact."
+  },
+  "darkmirror8": {
+   "n": "Cheap Imitation",
+   "d": "Cards you play with it cost 1 less Mana than usual. The copy itself stays exact."
+  }
+ },
+ "ITEM": {
+  "basic": {
+   "name": "Card Pack",
+   "cost": 6,
+   "k": "card",
+   "n": 1,
+   "left": 1,
+   "d": "1 random card of any rarity."
+  },
+  "common": {
+   "name": "Common Card",
+   "cost": 5,
+   "k": "card",
+   "n": 1,
+   "left": 1,
+   "d": "1 random common card."
+  },
+  "lord": {
+   "name": "Boss Card",
+   "cost": 0,
+   "k": "lord",
+   "d": "A Boss Card, free. Assign it to your Castle Commander and that boss walks out for you once every minute."
+  },
+  "special": {
+   "name": "Special Card Pack",
+   "cost": 12,
+   "k": "card",
+   "n": 3,
+   "left": 1,
+   "d": "Choose 1 of 3 cards. At least one is rare or better."
+  },
+  "enhanced": {
+   "name": "Enhanced Card Pack",
+   "cost": 20,
+   "k": "card",
+   "n": 7,
+   "left": 2,
+   "d": "Choose 2 of 7 cards. At least one is epic or better."
+  },
+  "rune": {
+   "name": "Rune",
+   "cost": 10,
+   "k": "rune",
+   "n": 1,
+   "left": 1,
+   "d": "1 random rune."
+  },
+  "runeS": {
+   "name": "Special Rune Pack",
+   "cost": 15,
+   "k": "rune",
+   "n": 3,
+   "left": 1,
+   "d": "Choose 1 of 3 runes."
+  },
+  "runeE": {
+   "name": "Enhanced Rune Pack",
+   "cost": 25,
+   "k": "rune",
+   "n": 7,
+   "left": 2,
+   "d": "Choose 2 of 7 runes."
+  },
+  "grimoire": {
+   "name": "Grimoire",
+   "cost": 20,
+   "k": "grimoire",
+   "n": 1,
+   "left": 1,
+   "d": "1 random grimoire."
+  },
+  "grimoireS": {
+   "name": "Special Grimoire Pack",
+   "cost": 30,
+   "k": "grimoire",
+   "n": 3,
+   "left": 1,
+   "d": "Choose 1 of 3 grimoires."
+  },
+  "grimoireE": {
+   "name": "Enhanced Grimoire Pack",
+   "cost": 50,
+   "k": "grimoire",
+   "n": 7,
+   "left": 2,
+   "d": "Choose 2 of 7 grimoires."
+  },
+  "artifact": {
+   "name": "Artifact",
+   "cost": 30,
+   "k": "artifact",
+   "n": 1,
+   "left": 1,
+   "d": "Stays on the shelf until you beat the next boss."
+  },
+  "hire": {
+   "name": "Hire a Commander",
+   "cost": 80,
+   "k": "hire",
+   "d": "A random Commander you do not own: 50% rare, 40% epic, 9.9% legendary, 0.1% champion. They stay for the whole run, 10% stronger than usual."
+  },
+  "artifact1": {
+   "name": "Random Artifact",
+   "k": "artifact",
+   "n": 1,
+   "left": 1,
+   "d": "A single artifact."
+  },
+  "commander": {
+   "name": "Commander",
+   "cost": 0,
+   "k": "cmd",
+   "n": 1,
+   "left": 1,
+   "d": "A random Commander you do not own."
+  },
+  "mystic": {
+   "name": "Mystic Bonus",
+   "cost": 0,
+   "k": "mystic",
+   "n": 1,
+   "left": 1,
+   "d": "A Mystic grimoire or artifact."
+  }
+ },
+ "CHEST": {
+  "satchel": {
+   "name": "Satchel",
+   "coins": [
+    15,
+    20
+   ],
+   "pack": [
+    [
+     "common",
+     100
+    ]
+   ],
+   "bonus": [
+    [
+     null,
+     100
+    ]
+   ]
+  },
+  "regular": {
+   "name": "Regular Chest",
+   "coins": [
+    30,
+    40
+   ],
+   "pack": [
+    [
+     "basic",
+     95
+    ],
+    [
+     "special",
+     5,
+     2
+    ]
+   ],
+   "bonus": [
+    [
+     null,
+     60
+    ],
+    [
+     "rune",
+     25,
+     1
+    ],
+    [
+     "grimoire",
+     15,
+     1
+    ]
+   ]
+  },
+  "pristine": {
+   "name": "Pristine Chest",
+   "coins": [
+    50,
+    65
+   ],
+   "extra": "basic",
+   "pack": [
+    [
+     "special",
+     95
+    ],
+    [
+     "enhanced",
+     5,
+     2
+    ]
+   ],
+   "bonus": [
+    [
+     null,
+     55
+    ],
+    [
+     "runeS",
+     25,
+     1
+    ],
+    [
+     "grimoireS",
+     15,
+     1
+    ],
+    [
+     "artifact1",
+     5,
+     2
+    ]
+   ]
+  },
+  "supernova": {
+   "name": "Supernova Chest",
+   "coins": [
+    105,
+    130
+   ],
+   "pack": [
+    [
+     "enhanced",
+     100
+    ]
+   ],
+   "card": [
+    [
+     "special",
+     80
+    ],
+    [
+     "enhanced",
+     20,
+     1
+    ]
+   ],
+   "rune": [
+    [
+     "runeS",
+     80
+    ],
+    [
+     "runeE",
+     20,
+     1
+    ]
+   ],
+   "grimoire": [
+    [
+     "grimoireS",
+     80
+    ],
+    [
+     "grimoireE",
+     20,
+     1
+    ]
+   ],
+   "gems": [
+    [
+     1,
+     50
+    ],
+    [
+     2,
+     50
+    ]
+   ]
+  }
+ },
+ "SHOP": {
+  "usual": [
+   [
+    0,
+    70
+   ],
+   [
+    1,
+    27.5
+   ],
+   [
+    2,
+    2.5
+   ]
+  ],
+  "postBoss": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    65
+   ],
+   [
+    2,
+    35
+   ]
+  ]
+ },
+ "PRIZE": {
+  "usual": [
+   [
+    "regular",
+    80
+   ],
+   [
+    "pristine",
+    17
+   ],
+   [
+    "supernova",
+    3
+   ]
+  ],
+  "boss": [
+   [
+    "pristine",
+    75
+   ],
+   [
+    "supernova",
+    25
+   ]
+  ]
+ },
+ "HIRE": {
+  "chance": 10,
+  "champion": 0.1,
+  "odds": {
+   "rare": 50,
+   "epic": 40,
+   "legendary": 10
+  }
+ },
+ "HEAT": {
+  "usual": [
+   [
+    "common",
+    42
+   ],
+   [
+    "rare",
+    40
+   ],
+   [
+    "epic",
+    15
+   ],
+   [
+    "legendary",
+    3
+   ]
+  ],
+  "boss": [
+   [
+    "common",
+    20
+   ],
+   [
+    "rare",
+    42
+   ],
+   [
+    "epic",
+    28
+   ],
+   [
+    "legendary",
+    10
+   ]
+  ]
+ },
+ "DEAL": {
+  "common": 50,
+  "rare": 35,
+  "epic": 12,
+  "legendary": 2.9,
+  "champion": 0.1
+ },
+ "PRICE": {
+  "common": 12,
+  "rare": 18,
+  "epic": 26,
+  "legendary": 40,
+  "boss": 30,
+  "mystic": 200
+ },
+ "ONE": {
+  "common": [
+   35,
+   2,
+   6
+  ],
+  "rare": [
+   25,
+   4,
+   8
+  ],
+  "epic": [
+   20,
+   9,
+   17
+  ],
+  "legendary": [
+   15,
+   18,
+   38
+  ],
+  "champion": [
+   5,
+   39,
+   65
+  ]
+ },
+ "SCRAP": {
+  "common": 1,
+  "rare": 2,
+  "epic": 3,
+  "legendary": 4,
+  "champion": 5
+ },
+ "LORD": {
+  "chance": 20,
+  "prestige": 50,
+  "every": 60
+ },
+ "CHARMED": {
+  "one": 5,
+  "two": 1,
+  "of": [
+   "evo",
+   "lucky",
+   "rich",
+   "free",
+   "ethereal",
+   "hungry",
+   "mender",
+   "glass",
+   "doubled",
+   "wild",
+   "hero",
+   "cursed",
+   "opener",
+   "wings"
+  ]
+ },
+ "MIGHT": {
+  "base": 6,
+  "each": 17,
+  "spread": 0.25,
+  "magic": [
+   0.7,
+   0.15
+  ],
+  "small": 0.3333333333333333,
+  "flow": 0.06
+ },
+ "PACE": {
+  "par": 90,
+  "boss": 180,
+  "fast": 1.5,
+  "slow": 0.15,
+  "power": 3
+ },
+ "INTEREST": {
+  "each": 5,
+  "most": 10
+ },
+ "BENCH": {
+  "mend": 10,
+  "more": 5,
+  "heal": 0.25,
+  "raise": 25,
+  "back": 0.5
+ },
+ "KEN": {
+  "each": 1,
+  "most": 25
+ },
+ "ROUNDS": 9,
+ "ROUND": 180,
+ "REROLL": 2,
+ "REVIVE": 50,
+ "ONLY": 0.5
+}

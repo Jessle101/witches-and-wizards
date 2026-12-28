@@ -1,0 +1,534 @@
+# Change log: v94, Version 1.30 (28 December 2026)
+
+Made from v93 (Version 1.26). Old saves and runs keep working. **The doubled Mystic odds on Novice and Apprentice from Version 1.26 are included** and did not change again.
+
+## Three new multiplayer modes, in Competitive and in Casual lobbies
+Everyone plays a run of their own at the same time. Your own solo run waits and comes back untouched. A match never changes it and pays no Prestige Points.
+- **Standard:** 9 rounds, with duels in rounds 3, 6 and 9, and 2 lives. When you lose a life, your towers get exactly the health your opponent's towers had when they won.
+- **Boss Mode:** 9 rounds with bosses, then the Finale against each other. If you lose your castle before the Finale: your coins go to 0, you exile 2 random cards for each time you have fallen so far, and you go on with towers at 10% and castle at 20% health.
+- **Endless:** up to 10 players, 2 lives, and the last one standing wins. Everyone has the same class, starting deck, difficulty and extra perk: a locked, indestructible Command Tower, a champion of choice, or the same random Boss Card.
+- **Casual lobbies** now hold up to 10 players (was 8). New rules: format, time before a duel, difficulty, class and deck, extra perk and extra coins.
+
+## Medals (Competitive)
+- Everyone starts at 0. Wins give medals and losses cost some, more against stronger players and in longer modes. A win always gives at least 5, and nobody goes below 0.
+- Ranks: Novice from 0, Apprentice from 200, Master from 500, Extreme from 900 medals. The average of a match's players sets its difficulty.
+- The server counts them, only when the players' results agree. Bots never play in Competitive. The same two players count at most 5 times a day.
+- Leaving a Competitive match counts as a loss.
+
+## Stats and 5 new achievements (55 in total)
+- New Multiplayer tab in Stats: medals, rank, matches, wins, and results by mode.
+- **Medalist:** win a Competitive match. Flair, picture, Podium Gold name, Medal Shower victory effect.
+- **Flawless:** win a Standard match without losing a life. Flair, picture, Clear Crystal name, Glacier castle.
+- **Finale Fury:** win a Boss Mode match without losing your castle before the Finale. Flair, picture, Inferno name, The Finale card back.
+- **Last One Standing:** win an Endless match. Flair, picture, Battle Bronze name, Warband castle.
+- **Grand Duelist:** reach the Extreme rank, 900 medals. Flair, picture, Crossed Blades name, Crossed Swords card back.
+- All five need a Competitive match. The new cosmetics can't be bought.
+
+## Choices I made
+- "You gain from wins and loses" is read as: wins give medals, losses cost medals.
+- Standard: whoever wins round 9 wins the match, unless they are still behind on lives.
+- In Standard and Endless, losing to a computer opponent also costs a life, and you play that round again.
+- The winner of a duel gets the boss chest. The loser gets a Satchel, and so does everyone after a draw or a round without an opponent.
+- Every class is open in multiplayer. In Standard and Boss Mode you choose your own class and deck.
+- Time before a duel: 12 minutes, 2 more before the first one. Boss Mode: 45 minutes before the Finale. Casual lobbies can change both.
+- Boss Mode: one lost duel in the Finale knocks you out.
+- Competitive Endless starts with 10 players, or with 2 or more after a minute when nobody new has joined for 20 seconds. Otherwise few people would ever get a match.
+
+---
+
+# Change log: v93, Version 1.26 (28 December 2026)
+
+Made from v92 (Version 1.25). Old saves and runs keep working. Only the Mystic odds changed, no other rules or cards.
+
+## Mystic items are twice as likely on Novice and Apprentice
+- **Chests, after any round:** Regular 1 in 1,250 (was 1 in 2,500), Pristine 1 in 63 (was 1 in 125), Supernova 1 in 13 (was 1 in 25). The Squire's second Regular Chest has the doubled chance too.
+- **Enhanced Grimoire Pack:** each grimoire has a 1% chance (was 0.5%) to be The One and Only, and the same for Artifact Galore.
+- **Shop:** each artifact for sale has a 1% chance (was 0.5%) to be Flight School, once you have 3 artifacts.
+- **Master and Extreme did not change,** and are still ahead after bosses: 3 and 6 times the old chance, and more with each prestige.
+- The Library and the descriptions of Master and Extreme show the new chances. Runs in progress get them too.
+
+## Wider screens on PC
+- The game now uses the width of a PC window, from 1000 x 520 pixels and up. Phones, tablets held upright and small windows look exactly as before.
+- **Before a battle:** the opponent is on the left and their deck, with bigger cards, on the right.
+- **Shop:** your artifacts and the artifacts for sale are on the left, the cards, packs and Repair Bench on the right.
+- **Deck and collection:** the Battle Deck stays in view on the left while you scroll your collection on the right.
+- **Packs of 7:** all seven in one row, and bigger.
+- **Library:** up to 15 cards in a row, with all section tabs on one line.
+- **Class selection, Achievements and Tutorial:** three columns. **Settings and Stats:** up to three columns. **Prestige Shop:** the full width.
+- **Multiplayer:** bigger buttons on the first screens. In a lobby, the code and players are on the left and the rules on the right. In the deck builder, your deck and the buttons stay on the left while you scroll the cards.
+- *Choices: very wide windows stop growing at 1,720 pixels so lines stay readable. Log In, Register, chests and single rewards stay narrow in the middle. Battles already had their own PC layout and did not change.*
+
+---
+
+# Change log: v92, Version 1.25 (28 December 2026)
+
+Made from v91 (Version 1.13). Old saves and runs keep working.
+
+## Achievements
+- New Achievements button on the main menu, next to the Library. The four big buttons are now two rows of two on phones, with a new trophy icon.
+- The Achievements screen shows all 50, with your progress, the reward, the date you unlocked each one, and tabs for All, Unlocked and Locked.
+- A banner at the top tells you when you earn one. It waits until a battle is over.
+- *Existing players get credit for what their records already prove, the first time they open Version 1.25, with one banner for all of them. Three can't be proven by old records and have to be earned from now on: New Beginnings (Tutorial), Good Game (multiplayer) and Who's the Final Boss Now?*
+- *Choices: guests can earn achievements too. Watch a Bot never counts. "A final boss" means any boss that the game calls Final Boss, also when one turns up in round 3 or 6. A win against a multiplayer bot counts for Good Game. Resetting your stats does not take achievements away.*
+
+## Rewards
+- 10 achievements give a flair, 10 a profile picture and 10 a new cosmetic. The other 20 give nothing besides the achievement.
+- Flairs and profile pictures are chosen on mystix.games, and the game shows them next to your name and to your opponents.
+- The 10 cosmetics are in the Prestige Shop and cannot be bought with points. They are only for show and change nothing in battle: 4 name colors, 3 victory effects, 2 card backs and 1 castle color. *Which achievement gives what is my choice and the website thread's.*
+
+## The 50 achievements
+Named by the owner: New Beginnings, Bossy, Knighted, Master Strategist, Abovedog, Who's the Final Boss Now?, Enlightened. The other 43 are my own suggestions.
+
+1. **New Beginnings**: Complete the Tutorial.
+2. **First Blood**: Win your first battle.
+3. **Bossy**: Defeat your first boss.
+4. **Retail Therapy**: Buy 10 things in the shop.
+5. **Treasure Hunter**: Open 10 chests.
+6. **A Touch of Magic**: Use your first grimoire.
+7. **Rune Reader**: Use 10 runes.
+8. **Beat the Clock**: Win a battle faster than its par time.
+9. **Not a Scratch**: Win a battle without losing a tower.
+10. **Natural Selection**: Own an Evolution.
+11. **Good Game**: Win a Casual multiplayer match.
+12. **Multiclass**: Win a battle with 5 different classes.
+13. **Curious**: Unlock 100 entries in the Library.
+14. **Finders Keepers**: Get 25 artifacts.
+15. **Prestigious**: Reach Prestige 1.
+16. **Knighted**: Beat a final boss as a Squire. *(profile picture)*
+17. **Monster Slayer**: Beat 1,000 enemies. *(profile picture)*
+18. **Deep Pockets**: Hold 250 coins at once.
+19. **On a Roll**: Win 10 battles in a row. *(Victory Effect "Confetti")*
+20. **Too Close**: Win with your King Tower below 5% health.
+21. **Is That All?**: Beat a boss in less than a minute.
+22. **Lightweight**: Win with an average Mana Cost of 2.2 or less. *(profile picture)*
+23. **Heavyweight**: Win with an average Mana Cost of 5 or more. *(profile picture)*
+24. **Stargazer**: Open a Supernova Chest. *(flair [Stargazer])*
+25. **Centurion**: Win 100 battles. *(Name Color "Legion Steel")*
+26. **Boss Hunter**: Beat 25 bosses. *(profile picture)*
+27. **Hiring Spree**: Unlock 10 Commanders.
+28. **Into the Void**: Exile 50 cards. *(flair [Voidwalker])*
+29. **Demolition Crew**: Destroy 250 towers. *(Victory Effect "Fireworks")*
+30. **Overpowered**: Make a card 100% stronger.
+31. **Set Free**: Beat all 7 bosses. *(Castle Color "Spirit Light")*
+32. **Heavy Hitter**: Deal 1,000,000 damage. *(Victory Effect "Rising Embers")*
+33. **Dragon's Hoard**: Earn 10,000 coins. *(profile picture)*
+34. **The House Loses**: Beat a final boss as a Gambler. *(profile picture)*
+35. **Magnum Opus**: Beat a final boss as an Enchanter. *(profile picture)*
+36. **Master's Degree**: Beat a final boss on Master. *(profile picture)*
+37. **Myth Confirmed**: Find a Mystic bonus in a chest. *(Name Color "Mythic")*
+38. **Unstoppable**: Win 25 battles in a row. *(flair [Unstoppable])*
+39. **The Whole Story**: Beat all 7 bosses 3 times each. *(Name Color "Ghost Ink")*
+40. **Scholar**: Unlock 300 entries in the Library. *(Card Back "Old Tome")*
+41. **Dungeon Regular**: Win 500 battles. *(Name Color "Candlelight")*
+42. **One-Wizard Army**: Beat 25,000 enemies. *(profile picture)*
+43. **Boss of Bosses**: Beat 100 bosses. *(flair [Boss of Bosses])*
+44. **Deep Diver**: Reach Prestige 5. *(Card Back "The Deep")*
+45. **Extreme Measures**: Beat a final boss on Extreme. *(flair [Extreme])*
+46. **Jack of All Trades**: Beat a final boss with every class. *(flair [Jack of All])*
+47. **Master Strategist**: Reach Prestige 10 on Master or Extreme. *(flair [Master Strategist])*
+48. **Abovedog**: Reach Prestige 5 on Extreme as an Underdog. *(flair [Abovedog])*
+49. **Who's the Final Boss Now?**: Beat Ken the Great on Extreme without any of your towers taking damage. *(flair [Final Boss])*
+50. **Enlightened**: Perfect your Library: unlock everything. *(flair [Enlightened])*
+
+## Choosing a deck on a PC
+- On a wide screen, all 6 starting decks now fit on the screen at once, three next to each other in two rows. They grow and shrink with the window.
+- Clicking a card shows its details in a floating panel, away from the card. Clicking anywhere else on the decks closes it.
+- *Choice: this starts at a window at least 1000 wide and 520 high. Smaller windows and phones keep the scrolling list.*
+
+## Leaderboard flairs
+- The top 3 players on the website's achievements leaderboard get an extra flair: [#1 🏆] in gold, [#2 🥈] in silver and [#3 🥉] in bronze. The game shows it before their other flairs, on the main menu and in multiplayer, so up to 3 flairs at once. The server decides who has them, and the game never stores them.
+- With 2 or 3 flairs, the name box in battle is wider and the flairs are a little smaller.
+
+## For the website
+- The save now holds `ui.ach` (achievement id and unlock time in seconds). The list is in `reference/achievements.json`.
+
+---
+
+# Change log: v91, Version 1.13 (28 December 2026)
+
+Made from v90 (Version 1.12). Old saves and runs keep working.
+
+## Decks
+- Every class that picks a starting deck now chooses from all 6 decks. The Gambler chooses from 6 random decks.
+- Unchanged: You're a Wizard Barry!, Shapeshifting, Necromancer and Ken's Grasp (own cards), and Dark Mirror (2 decks). *Choice: Dark Mirror stays at 2.*
+
+## Squire
+- New ability: when a won round gives you a Regular Chest, a second Regular Chest opens after it. Never more than one extra per round. The second chest has its own rolls.
+- New drawback: you discard 1 card of your choice at the very start of the run. It can come back later.
+- *Choice: runs that already started as a Squire also get the second chests, without the discard.*
+
+## New class: Enchanter
+- Each time you enchant a card, another random card gets a random enchantment for free. Free enchantments never set off more.
+- If you enchant nothing between two battles, 4 random cards from your deck or collection are exiled as the next battle begins.
+- *Choices: free enchantments are never Cursed, Wild, Heroic or Mana Drain. Cards that arrive already enchanted don't count. Nothing is exiled before the first battle, and you always keep at least 4 cards.*
+
+## New Rare artifact: The Depths
+- Every 4th card you exile enchants another random card for free.
+
+## Library
+- "Reveal Everything in Library" is at the bottom of every Library page and asks "Are You Sure?" first. It only shows things: nothing is unlocked or saved, and leaving the Library hides it again.
+- The Multiplayer section now explains Casual, bots and the opt-out. Competitive says Coming Soon.
+- Starting Decks lists the 6 real decks.
+
+## Casual multiplayer: bots
+- If Random Opponent finds nobody, a bot joins at a random moment between 31 and 65 seconds.
+- It appears under a registered player's name, picture and flair. The server picks that player: mostly from the 15% who have been away longest, sometimes from the 15% with the least playtime. Never you, someone with your name, someone online or seen in the last 2 hours, or someone who opted out.
+- *Choices: admins and banned players are never used either. If nobody fits, the bot gets an invented name that no account has.*
+- Difficulty: Hard 55%, Excruciating 35%, Impossible 10%. *Choice: only its judgement and speed change. It never gets stronger cards or more Mana.*
+- 75% of its decks are well-known ones (22 decks from RoyaleAPI, Pocket Gamer and GAMES.GG), 25% are random.
+- Bot matches run on your device only and change nothing on the other player's account.
+- The Create Account screen has a notice about this, and says where to opt out (profile settings on mystix.games).
+
+---
+
+# Change log: v90, Version 1.12 (28 December 2026)
+
+Internal build 90. Old saves still work, and the apps must update.
+
+## Library
+- Fixed: opening the Library from the main menu showed everything as unlocked, for every player. The menu button accidentally switched the full reveal on. Anything you have not obtained in a run is now gray, with ??? as its name and text.
+- At every start the game checks the save. A list that the old permanent "Reveal All" button filled (v0.86 and earlier, including lists from the first versions, which v1.11 missed) goes back to what your records show. New finds are now recorded (`ui.got`), so they always stay.
+
+## Profile pictures and flairs
+- Your website profile picture is left of your name and your flairs are right of it, on the main menu and in multiplayer. Admins can show two. If a row is too narrow, the flairs go under the name.
+- Every multiplayer opponent shows theirs too: in the lobby, in the match list and during the battle.
+- They are looked up on the server each time you press Multiplayer, never taken from another player's game. A slow or failed lookup shows initials and never holds up a match.
+
+# Change log: v89, Version 1.11 (28 December 2026)
+
+Internal build 89. Old saves still work, and the apps must update.
+
+- Libraries that were fully unlocked for good by "Reveal All in Library" (v0.86 and earlier) go back to gray and ??? once. What stays: cards, artifacts, runes, grimoires, relics, Commanders and bosses in your play records, and everything from the run in progress. Enchantments and evolutions had no records, so they are found again by playing. The old list is kept in the save (`ui.gray`), so it can be undone.
+- Every other save keeps its Library exactly as it was. New saves start gray, as before.
+- The temporary reveal button is now called "Reveal Everything". It is at the bottom of the Library's All tab and in search, and lasts until you leave the Library.
+
+# Change log: v88, Version 1.1 (28 December 2026)
+
+Internal build 88. Older builds are called v0.86, v0.87 and so on. Old saves still work. Released together with the website, and the apps must update before they can be played again. The v0.87 changes below are part of this release.
+
+## Bosses
+- Every boss round on the line of rounds has a white skull. Hover or tap it: "Boss Level", or "Final Boss" for round 9.
+- Nothing shows which bosses are coming: Bosses This Set, the boss pictures in the shop, the shopkeeper's line with the boss's name, and the hint before a boss round are gone. The Executioner's locked card and Ken the Great's Goblins only show once you are in the boss round.
+- Before a boss, Next Round in the shop is dark red with white text. It asks "Are you ready to fight the Boss?" or "Are you ready to fight the Final Boss?", with "Yes, bring it!" and "No, I need more time to prepare."
+- After "Yes, bring it!" you cannot go back to the shop.
+- New Rare artifact, Boss Reveal: "Round 3 and 6 bosses are now always visible." The skulls of rounds 3 and 6 become faces, with a small blue button for one hint. The line of rounds then also shows in the shop.
+- From Prestige 1, rounds 3 and 6 each have a 15% chance of a boss that usually waits in round 9. Round 9 is always one of those, and no boss comes twice in a set.
+- The Court of Shades brings back the bosses you beat in this set. If they were not round 3 or 6 bosses, or it comes early, it picks from the Bone Warden, the Mimic and the Executioner.
+
+## Chests
+- New Supernova Chest: a real 3D box in gold and galaxy glass, with a star for a lock.
+- Rewards are always centered, also while they appear, with equal gaps.
+- The summary comes after you open everything. It shows the cards you picked and which cards were buffed, weakened, banned or gone.
+
+## Website
+- On mystix.games you can play as your account, without logging in to the game, or as a guest. Each keeps its own progress.
+
+## Accounts, apps and multiplayer
+- Multiplayer needs an account. Guests see "You need to be logged in to play Multiplayer." with Dismiss, SIGN UP and LOGIN.
+- Without internet, or with an outdated version, multiplayer shows its own error with one Dismiss button.
+- Every update logs the phone and desktop apps out. Progress stays on the device and is saved online after the next login.
+
+## Other
+- The title screen says Version 1.1.
+
+---
+
+# Change log: v87 (28 December 2026)
+
+Made from v86. Old saves still work. Released together with the website update. The apps must update before they can be played again.
+
+## Library
+- Reset Library is gone from Settings.
+- Reveal Entire Library moved from Settings to the very bottom of the Library's All tab. You can also find it by searching for its name.
+- It asks once instead of twice.
+- The reveal is only something you see. It never unlocks, counts or saves anything, and it ends when you leave the Library or close the game. The Unlocked count at the top always shows your real number.
+
+## Chests
+- The Regular Chest and the Satchel are smaller, so the Pristine Chest stands out. The Pristine Chest is the same size as before.
+- The Supernova Chest is about 45% bigger and no longer has crystals. Black holes open and close behind it.
+- Fixed: the small chest pictures were missing in v86, for example in the Loot Pool and in the Tutorial's short version. Pictures listed after them could be missing too.
+
+## Starter decks
+- Goblin Barrel Bait has an Inferno Tower instead of a Tesla.
+
+## For the website
+- The game now remembers how often you beat the round 9 boss at each prestige (`ui.finals`). The Prestige flairs need it. Counting starts with this version. Multiplayer, the tutorial and Watch a Bot never count.
+
+---
+
+# Change log: v86 (28 December 2026)
+
+Made from v85. Old saves still work. This is the multiplayer update (v1.1 on GitHub). The apps must update before they can be played again.
+
+## Multiplayer
+- New Multiplayer button on the main menu. It opens Casual and Competitive.
+- Competitive shows Standard on top, with Boss Battle and Endless below. All three are gray and say Coming Soon. They do nothing yet.
+- Casual has three ways to play: Random Opponent, Create a Lobby, and Join a Lobby with a 4 digit code. The person who creates a lobby gets the code, and everyone else types the same one.
+- How a Casual match goes: build a deck from every card, open your packs, get your random artifact, then fight live.
+- You can watch the other battles while you wait for your next one.
+
+### Lobby rules the host can change
+- Players 2 to 8, Lives 1 to 3, Battle Time 2 to 5 minutes.
+- Decks: Build Your Own, Random, or Same for All.
+- Champions per Deck, Evolved Cards, Grimoire Packs, Rune Packs, Random Artifacts, Commander (Any or Tower Princess), Boss Card (None or Random) and Mana Speed (1X to 3X).
+- Three ready-made sets: Classic, Just Decks and Chaos.
+
+## Choices Claude made while the owner was away (all easy to change)
+- Random Opponent is always 1v1 with the Classic rules: 1 life, 3 minutes, 1 Champion per deck, 2 Enhanced Grimoire Packs, 2 Enhanced Rune Packs and 1 random artifact.
+- Chaos: 3 Champions, 2 Evolved Cards, 3 packs of each kind, 3 artifacts, a Boss Card and 2X Mana. Just Decks: no packs and no artifact.
+- With more than 2 players, everyone is paired up for 1v1 battles each round. The loser loses a life, and the last player standing wins. With an odd number, one player sits the round out and goes straight through.
+- When time runs out, the player with more towers wins, then the one with the healthier castle. Otherwise it is a draw. Three draws in a row cost both players a life.
+- Everyone has 5 minutes to get ready. After that the game finishes the deck for them.
+- Leaving loses the match. So does losing the connection for about 25 seconds. If the host leaves, the next player takes over the lobby.
+- No account is needed. Without one you are called Guest and a number.
+- Multiplayer never changes your own run, stats or Library, and gives no rewards.
+- A random Boss Card is the same one for every player.
+- Runes, grimoires, enchantments and artifacts that only make sense in a solo run (coins, shops, rerolls) are left out. 36 artifacts can appear.
+- Everyone needs the same version of the game to meet.
+
+## Card colors
+- The background now shows what a card is, in the colors of the heart emojis: light blue for troops, lime green for spells, yellow for buildings, white for Commanders. Shapeshifter fades from light blue to lime green to yellow.
+- The diamond at the bottom shows the rarity. It is slightly bigger, and new on cards in the collection, on Commanders and on Boss Cards.
+- Boss Cards keep their look and get a red heart diamond.
+- Names on the new backgrounds are dark, so they are easy to read.
+- A card you tap keeps its color and gets a white ring. It used to turn yellow, which now means building.
+- Unchanged: the rarity glow around cards when you open a pack, the rarity buttons in the Library, purple Evolutions, and gray for cards you have not found or cannot buy yet.
+
+## Starter decks
+- New runs now start from six fixed decks, each with its own way to win: Giant Balloon, X-Bow Siege, Miner Poison, Goblin Barrel Bait, Hog Earthquake and Battle Ram. No champions, Mega Knight, Bandit or Electro Giant.
+- You are offered two different ones to choose from (Squire gets three). Each deck shows its name. Rogue's smaller deck leaves out one card.
+- Classes with their own special deck keep it.
+
+## Card order
+- Cards are now sorted by type everywhere: troops, then spells, then buildings. Within a type, the cheapest Mana comes first.
+- New setting: Settings, Screen, Card Order. Choose Type, Rarity or Mana.
+- The Library's Cards tab has a new "Type: Troops First" order and uses it by default. Boosts still start sorted by rarity.
+
+## Chests
+- The Regular, Pristine and Supernova Chests are redrawn as treasure chests seen from the front in slight 3D, with a curved lid that swings open. Their small icons match.
+- Rewards now fly out and stand large in the middle of the chest.
+- Bonuses (a bonus pack, a Commander or a Mystic) lie face down. Tap one to flip it.
+- A summary then lists everything you won. It stays until you press Continue.
+- Bonuses are now opened last.
+
+---
+
+# Change log: v85 (28 December 2026)
+
+Made from v84. Old saves still work. The game on the website works as before, including playing as a guest.
+
+## Phone and desktop apps
+- The apps now open on the Log In page, and nobody can play in them without logging in.
+- To play in an app, an account needs the same three goals as the Download page: 24 hours of play time, 200 Library discoveries and a review of 4 stars or higher.
+- If a goal is missing, the player stays on the Log In page. A message lists what is missing with their own numbers, and links to www.mystix.games to play there.
+- The goals are checked every time an app starts, and again after logging in. If a review drops below 4 stars, the app locks again.
+- Without internet, only a player who was let in at the last check can play. The 3-day limit still applies.
+- On the app's Create Account page, the button at the top says Back and leads to Log In.
+
+## Mystix team
+
+---
+
+# Change log: v84 (28 December 2026)
+
+Made from v83. Old saves still work, and people can keep playing as a guest.
+
+## Accounts
+- New Register and Log In buttons at the top of the main menu. Once logged in, your name and a Log Out button are there instead.
+- Register asks for a username, email, password and confirmed password. A 6-digit code goes to the email and has to be entered once. Until then the game shows the code screen, with Resend Email (once a minute) and Abandon Account Creation.
+- Usernames: 3 to 15 characters. Letters A to Z, numbers, Chinese, Japanese, Korean and one space, which counts as a character and cannot be first or last. Not only numbers, and not a reserved name such as Admin or Support. No two people can have the same one, and capital letters make no difference ("the owner" = "jessie").
+- Passwords: at least 8 characters, with a small letter, a capital letter, a number and a symbol. Not your email, and not a famous one such as Password123!.
+- One account per email address.
+- Log in with email and password. Forgot Password sends a 6-digit code, then asks for a new password.
+- Error messages under each box, and for wrong passwords, wrong or old codes, too many tries and no connection.
+
+## Saves
+- A logged-in player's save is copied to the account a few seconds after every change, and comes back on any device they log in on.
+- A guest's progress moves into the account they create. Logging in to an account that already has progress asks before replacing a guest's progress.
+- Log Out sends the newest progress first, then puts the device back to the very beginning. The account keeps its save. If the save cannot be sent, the game warns you before it logs out.
+- If two devices both have new progress, the game asks which one to keep.
+- The game still works without internet and catches up later.
+
+## Main menu
+- Tutorial and Watch a Bot moved from the top to the bottom row, next to Spectate and Settings.
+
+## Prestige Shop
+- New section, Name Colors: Parchment (free), Ruby 1, Jade 1, Azure 2, Violet 2, Frostbite 4, Gilded 5, Living Flame 8, Prismatic 10, Stardust 15. The last four move, unless Less Motion is on. They show on your name on the main menu.
+
+---
+
+# Change log: v83 (28 December 2026)
+
+Made from v82. Old saves still work.
+
+## Collection
+- Cards are 25% shorter (138 to 104 pixels on a phone, 168 to 126 on a PC). Width, picture and text stay readable. This also applies when you look at your collection from inside a pack. The Commander and Boss Card at the top are shorter too, but a bit less than 25%.
+- New Swap icon: two cards changing places. New Sell icon: a gold $ coin. Both buttons are slightly bigger and move a little when you point at or press them.
+- Your Commanders is folded away by default. Tap it to open it. It shows how many you own, and folds up again when you leave the collection.
+- Fixed: on glowing cards, the rarity was pushed to the left.
+
+---
+
+# Change log: v82 (28 December 2026)
+
+Made from v81. Old saves still work. Not published to GitHub.
+
+## Collection
+- Tapping a card shows two buttons at the top right of its description: two opposite arrows to swap, and a green $ to sell.
+- With a mouse, hovering shows "Swap Card" or "Sell: Goblins for 1 Coin" (the real card and price). On a touch screen the first tap shows that text and the second tap does it.
+- After Swap, the description shrinks to one line, the cards you can swap with glow, and the screen scrolls to them. The X cancels.
+- The old Sell button at the bottom of the description is gone. If Settings asks before selling, it still asks.
+- Swap is hidden for cards that cannot move (Locked, Banned) or when there is nothing to swap with. As before, only cards outside your deck can be sold.
+- Tapping one card and then another still swaps them, without the button.
+
+## Balance
+- Towers of normal opponents gain half as much damage per prestige as boss towers, instead of a third. On Apprentice that is 5% per prestige, with bosses at 10%.
+
+---
+
+# Change log: v81 (28 December 2026)
+
+Made from v80. Old saves still work. Not published to GitHub.
+
+## Towers
+- **Yours:** every prestige adds 20% health and 10% damage to all your towers. Prestige 5 has twice the health, prestige 10 three times.
+- **Bosses:** every prestige adds 15% health on Novice, 20% on Apprentice, 22% on Master and 25% on Extreme. This replaces the single +25% from prestige 2.
+- **Normal opponents:** still 30%, 40% and 50% of a full castle for the first run, prestige 1 and prestige 2. After that they gain a third of what bosses gain, so on Apprentice they reach 70% at prestige 5 and 103% at prestige 10.
+- Boss towers gain damage at half the rate they gain health. Towers of normal opponents gain a third of that.
+
+## Boosts of bosses and opponents
+- Before, final bosses were 2 to 3 times as strong as a well-built deck from prestige 1. Now they follow what a computer player's deck has at the same prestige. Averages on Apprentice, final boss: about 35% extra strength at prestige 1 (was 117%), 130% at prestige 5 (was 285%) and 260% at prestige 10 (was 516%). The computer player had 39%, 135% and 277%.
+- Enchantments per boss card: about 1 at prestige 1 and 3 to 4 at prestige 10 (was up to 8.6).
+- Novice starts at about two thirds of Apprentice and catches up slowly. Master and Extreme are higher.
+- Bosses get 1 more rune each prestige, but a grimoire only every second and an artifact only every third prestige. This also stops their Mana from running up to 50% faster.
+- Normal opponents now get the same kind of boosts, at a third of a boss's.
+- Boss Marks: each prestige adds 1 mark instead of 2.
+
+## Better cards for opponents
+- Evolutions from prestige 1 (up to 5 cards), 1 to 3 legendaries from prestige 2, and a champion from prestige 3. On Master and Extreme they are one prestige ahead.
+- Bosses with random decks roll more epics and legendaries from prestige 4 and again from prestige 6.
+
+## Mystic items
+- After a boss, a Mystic item is 3 times as likely on Master and 6 times on Extreme, plus a quarter more with each prestige, up to 50%. Example: a Pristine Chest on Extreme goes from 0.8% to 4.8%, and to 9.6% at prestige 4. Novice, Apprentice and normal wins are unchanged.
+
+## Main menu
+- Tutorial and Watch a Bot are small buttons at the top of the screen: left and right corner on a phone, top right on a PC.
+- Library, Stats and Prestige Shop share one row. Spectate and Settings stay below. The dark box around the Prestige Shop icon is gone.
+
+## Texts
+- Library, How Bosses Work: new Might and Castle Health tables. Loot Pool and the difficulty descriptions mention the new rules.
+- During a run, tower health and damage of Commanders include your prestige bonus. The tower screen says how big it is.
+
+---
+
+# Change log: v80 (28 December 2026)
+
+Made from v79. Old saves still work. Not published to GitHub.
+
+## Classes
+- **You're a Wizard Barry!** starts with 4 cards. Wizard: Fireball or Void, Furnace, Fire Spirit. Ice Wizard: Freeze or Giant Snowball, Ice Golem, Ice Spirit. Electro Wizard: Zap or Lightning, Zappies, Electro Spirit. The spell is picked at random before you choose.
+- **Dark Mirror** starts with 2 Dark Mirrors, 1 Mirror and 5 completely random cards. You choose from 2 decks. The Dark Pendant stays.
+- Both descriptions are rewritten. Dark Mirror moved before Shapeshifting and Ken's Grasp, so the order now ends: Underdog, You're a Wizard Barry!, Dark Mirror, Shapeshifting, Ken's Grasp.
+
+## Artifacts
+- **Drill Whistle:** a Goblin runs out every time you defeat a goblin troop, instead of every 3 enemies. Each body counts: Goblins, Spear Goblins, Dart Goblin, Goblin Demolisher, Goblin Giant, Goblin Machine, Bush Goblins, Goblin Brawler, Goblinstein and his Monster.
+
+## Decks
+- Every deck is centered in rows of 4: choosing a deck, your deck, the opponent's deck, the pause screen, the collection and the end of a run.
+- The Commander and your assigned Boss Card are part of the deck, at the top. Opponents show theirs too. Tap one to read about it.
+- An evolved Commander has the same Evolved icon as a card. Locked and Indestructible artifacts and Commanders have the same icons as cards.
+- Cards that start Locked, Indestructible or evolved already show it while you choose a deck.
+
+## Shop
+- Reroll is a bright orange button with dice and its price. The Collection button is now a blue "My Deck and Collection" button.
+
+## Main menu
+- New layout with separate phone and PC versions: Tutorial, Library, Stats and Prestige Shop, with Spectate, Watch a Bot and Settings below.
+- Stats moved out of Settings. During a run you can still open it from the pause screen.
+- How to Play is now part of Tutorial.
+- New main menu music. It keeps playing in the Library, Stats, Settings and class choice. Browsers only allow sound after your first tap.
+- **Spectate** hides the menu so you can watch the battle behind it. Tap anywhere to come back.
+- **Watch a Bot** plays a full run by itself at 1x, 2x or 4x speed. Nothing it does is saved, and your own run, Library, stats, records and points stay exactly as they were.
+
+## Tutorial
+- After the practice fight you open a chest, pick a card, buy something, reroll, swap a card into your deck, and learn about Commanders, bosses and tower damage. Nothing from it is kept.
+- Brand-new players are asked once if they want it when they start their first run. If they say no, they are told it is on the main menu.
+
+## Fixed
+- Tapping to skip a boss entrance while Boss Talk was set to Never could freeze the game.
+
+## Choices made where the request did not say
+- Only the wizard is Locked and Indestructible in Wizard Barry, not the other 3 cards. In Dark Mirror, only the 3 mirrors are.
+- The 5 random Dark Mirror cards are all equally likely, with at most 1 champion.
+- Goblin buildings and the Suspicious Bush itself do not count for Drill Whistle, but the goblins that come out of them do.
+- The bot plays on Apprentice, with a random class you own.
+
+# Change log: v79 (28 December 2026)
+
+Made from v78. Old saves still work. Not published to GitHub.
+
+## Chests
+- **Mystic bonus (new).** A chest can hold a Mystic grimoire or artifact: 1 in 2,500 Regular, 1 in 125 Pristine, 1 in 25 Supernova. It replaces every other bonus in that chest. New kinds of Mystic items can be added later.
+- **Free Commander.** 1 in 125 Regular, 1 in 25 Pristine, 1 in 6 Supernova. Before, only Supernova Chests had one, at 1 in 20.
+
+## Gold Mine
+- It collects its coins by itself: 1 every 30 seconds, or 2 when evolved. No more tapping.
+- It pays 1 more coin when it is destroyed or wears out.
+
+## Classes, simplest to most complicated
+Squire, Merchant, Paladin, Warlock, Runesmith, Archivist, Packrat, Necromancer, Gambler, Rogue, Underdog, You're a Wizard Barry!, Shapeshifting, Ken's Grasp, Dark Mirror.
+
+## Library
+- Loot Pool: both chances are listed under Regular, Pristine and Supernova Chest. The Commander, Grimoire Packs and Shop Odds texts are updated too.
+- The Gold Mine card and its evolution have new texts.
+
+## Stats
+- New **Commanders** tab, for all time and for this run: Commanders used, best win rate, hardest hitter, hired or bought, found in chests, tower damage, enemies beaten, towers lost, evolved battles, time, and a line for each Commander.
+- New record: most damage by Commander towers. New count under Loot: Mystic bonuses found.
+
+## Choices made where the request did not say
+- A Supernova Chest keeps its usual packs and artifacts with a Mystic bonus. Only the free Commander is replaced.
+- Satchels (a round that ran out of time) hold neither bonus.
+- Flight School from a chest works just like buying it, so it exiles your other artifacts. You can sell it for 100 coins instead. It does not need 3 artifacts or a free slot.
+- Loaded Dice doubles both chances. Winning fast does not change them.
+- A Gold Mine still standing when you win still pays its last coin.
+- The new Commander numbers start from this version. Battles and wins from before still count.
+
+# Change log: v78 (28 December 2026)
+
+Made from v77. Old saves still work. Multiplayer items are not started. Not published to GitHub.
+
+## New classes
+- **You're a Wizard Barry!** Choose Wizard, Ice Wizard or Electro Wizard: it is your only card, Locked and Indestructible. An evolved Wizard Commander holds your towers. Packs, chests and the shop only give spells. Spells cost 1 less Mana while 2 or more of your wizards are in play.
+- **Shapeshifting.** Start with 4 Shapeshifters and no other cards. They are Locked and Indestructible, and evolved on Novice only. Each one changes separately.
+- **Dark Mirror.** Start with 8 Dark Mirrors and Dark Pendant, all Locked and Indestructible. The cards are evolved on Novice only.
+
+## Enchantments
+- **Insurance** (new, permanent): 1 extra coin when the card is sold or discarded, 10 coins if it is exiled.
+- **Afraid** (new, permanent): removes the card's other permanent enchantments and keeps new ones away.
+- **Flying** is no longer permanent. It was called Wings in the Library.
+
+## Runes and grimoires
+- **Insure** (new rune): a random card gets Insurance and becomes Afraid.
+- **Vigilance** (new grimoire): choose 1 or 2 of 4 cards. They become Afraid and gain 30%.
+- **Basic White Girl** (changed): removes every enchantment from one card, permanent ones too, then sets your coins to 0. It uses your full text.
+- **Artifact Galore** (new, Mystic): exiles all your cards, sets coins to -100, gives 4 blessed cards (5 enchantments each), and gives 10 artifact slots and 2 boss slots. It then leaves the run for good.
+- Library: The One and Only and Artifact Galore are now last or first when sorted by rarity.
+
+## Cards and artifacts
+- **Shapeshifter** can become any champion or boss. It counts as a troop, spell and building, and shows under all three in the Library.
+- **Dark Pendant** now reads "Boss Cards cost 5 Mana instead of 10" and works for Shapeshifter and Dark Mirror.
+- **Flight School** (new, Mystic, 200 coins): When Bought, it exiles your other artifacts and fills your collection with random cards. Passive Ability: all your troops fly. It needs 3 artifacts to appear, can be bought with full slots, and stops you selling artifacts while it is in the shop.
+
+## Choices made where the list did not say
+- The Insure rune gives Afraid and Insurance together, so Insurance is the one exception to Afraid.
+- Artifact Galore has the same 0.5% chance as The One and Only. Flight School has 0.5% for each artifact on the shelf.
+- Indestructible cards survive Artifact Galore. Locked and Indestructible starting artifacts survive Flight School.
+- With negative coins you can still take free things, and you earn no interest.
+- Flight School lifts troops only, not spells or buildings. It sells for 100.
+- Bosses from Shapeshifter cost 10 Mana, or 5 with Dark Pendant.
+- In the Barry class, Shapeshifter counts as a spell, so it can turn up.
+- Ken's Grasp cards keep Locked and Indestructible against Basic White Girl and Afraid.
+- Flying now uses an enchantment space and can turn up at random like the others.
+- In the Dark Mirror class all 8 deck places are Locked, so new cards go to the collection. You cannot play until your opponent does.
+- A deck with only Shapeshifters or mirrors shows "?" as its average Mana.

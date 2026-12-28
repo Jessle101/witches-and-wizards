@@ -1,0 +1,7 @@
+test.html
+site/
+__pycache__/
+*.jks
+*.pass
+*.keystore
+.env

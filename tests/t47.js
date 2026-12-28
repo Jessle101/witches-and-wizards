@@ -1,0 +1,7 @@
+const fs=require('fs'),A=require('assert');const E=new Function(fs.readFileSync('index.html','utf8').split('<script id="engine">')[1].split('</script>')[0]+';return E')();
+for(const ev of [0,1]){const D=E.CLASSES.kensgrasp.deck,b=E.battle({me:{deck:D.map(E.entry),cmd:'ken',cmdEvo:ev},foe:{deck:D.map(E.entry)}});b.sides.forEach(S=>{S.ai=false;S.smart=false});b.sides[1].nectar=10;b.sides[1].hand[0]=E.entry('knight');E.play(b,1,0,180,200);
+ const ids=new Set,L=[],Z=new Map,bz=[];const kens=b.ents.filter(e=>e.ken).map(e=>[e.x,e.y]);let front=false;
+ for(let i=0;i<60*63;i++){for(const u of b.ents)if(u.s==1&&u.kind=='unit'){u.hp=u.max=1e7;u.dmg=0;u.x=70;u.y=400}E.step(b,1/60);b.fx.length=0;for(const p of b.pend)if(!ids.has(p)){ids.add(p);if(/^(goblincurse|rage)$/.test(p.c.id)&&!p.w)L.push([p.c.id,+(b.t+p.t).toFixed(2),Math.round(p.x),Math.round(p.y),p.c.evo||0])}for(const u of b.ents)if(u.s==0&&u.type=='berserker'){if(!Z.has(u.id)){Z.set(u.id,1);bz.push([+b.t.toFixed(1),Math.round(u.x),Math.round(u.y),'evo '+(u.evo||0)])}if(u.y<300)front=true}}
+ console.log('evolved',ev,'towers',JSON.stringify(kens));console.log(' casts',JSON.stringify(L.slice(0,6)));console.log(' berserkers',JSON.stringify(bz),'reach the front',front,'permanent rages',b.rages.length);
+ const c=L.filter(x=>x[0]=='goblincurse'),g=L.filter(x=>x[0]=='rage');A.ok(c.length&&g.length);A.ok(c.every(x=>x[4]==ev)&&g.every(x=>x[4]==ev));A.ok(Math.abs(g[0][1]-c[0][1]-.5)<.03);A.equal(g[0][2],c[0][2]);A.equal(g[0][3],c[0][3]);A.equal(bz.length,ev?4:0)}
+console.log('ok');

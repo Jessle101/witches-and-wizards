@@ -1,0 +1,442 @@
+[
+ {
+  "id": "newbeginnings",
+  "name": "New Beginnings",
+  "how": "Complete the Tutorial.",
+  "icon": "knight",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "firstblood",
+  "name": "First Blood",
+  "how": "Win your first battle.",
+  "icon": "goblins",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "bossy",
+  "name": "Bossy",
+  "how": "Defeat your first boss.",
+  "icon": "bonewarden",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "retailtherapy",
+  "name": "Retail Therapy",
+  "how": "Buy 10 things in the shop.",
+  "icon": "coin",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "treasurehunter",
+  "name": "Treasure Hunter",
+  "how": "Open 10 chests.",
+  "icon": "regular",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "touchofmagic",
+  "name": "A Touch of Magic",
+  "how": "Use your first grimoire.",
+  "icon": "grimoire",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "runereader",
+  "name": "Rune Reader",
+  "how": "Use 10 runes.",
+  "icon": "rune",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "beattheclock",
+  "name": "Beat the Clock",
+  "how": "Win a battle faster than its par time.",
+  "icon": "alarm",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "notascratch",
+  "name": "Not a Scratch",
+  "how": "Win a battle without losing a tower.",
+  "icon": "guards",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "evolution",
+  "name": "Natural Selection",
+  "how": "Own an Evolution.",
+  "icon": "fxevo",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "goodgame",
+  "name": "Good Game",
+  "how": "Win a Casual multiplayer match.",
+  "icon": "royalrecruits",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "multiclass",
+  "name": "Multiclass",
+  "how": "Win a battle with 5 different classes.",
+  "icon": "minipekka",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "curious",
+  "name": "Curious",
+  "how": "Unlock 100 entries in the Library.",
+  "icon": "lookglass",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "collector",
+  "name": "Finders Keepers",
+  "how": "Get 25 artifacts.",
+  "icon": "artifact",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "prestigious",
+  "name": "Prestigious",
+  "how": "Reach Prestige 1.",
+  "icon": "pp",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "knighted",
+  "name": "Knighted",
+  "how": "Beat a final boss as a Squire.",
+  "icon": "squire",
+  "level": "moderate",
+  "reward": "picture"
+ },
+ {
+  "id": "monsterslayer",
+  "name": "Monster Slayer",
+  "how": "Beat 1,000 enemies.",
+  "icon": "skeletons",
+  "level": "moderate",
+  "reward": "picture"
+ },
+ {
+  "id": "deeppockets",
+  "name": "Deep Pockets",
+  "how": "Hold 250 coins at once.",
+  "icon": "rich",
+  "level": "moderate",
+  "reward": ""
+ },
+ {
+  "id": "onaroll",
+  "name": "On a Roll",
+  "how": "Win 10 battles in a row.",
+  "icon": "dice",
+  "level": "moderate",
+  "reward": "cosmetic"
+ },
+ {
+  "id": "tooclose",
+  "name": "Too Close",
+  "how": "Win with your King Tower below 5% health.",
+  "icon": "laststand",
+  "level": "moderate",
+  "reward": ""
+ },
+ {
+  "id": "isthatall",
+  "name": "Is That All?",
+  "how": "Beat a boss in less than a minute.",
+  "icon": "executioner",
+  "level": "moderate",
+  "reward": ""
+ },
+ {
+  "id": "lightweight",
+  "name": "Lightweight",
+  "how": "Win with an average Mana Cost of 2.2 or less.",
+  "icon": "icespirit",
+  "level": "moderate",
+  "reward": "picture"
+ },
+ {
+  "id": "heavyweight",
+  "name": "Heavyweight",
+  "how": "Win with an average Mana Cost of 5 or more.",
+  "icon": "golem",
+  "level": "moderate",
+  "reward": "picture"
+ },
+ {
+  "id": "stargazer",
+  "name": "Stargazer",
+  "how": "Open a Supernova Chest.",
+  "icon": "supernova",
+  "level": "moderate",
+  "reward": "flair"
+ },
+ {
+  "id": "centurion",
+  "name": "Centurion",
+  "how": "Win 100 battles.",
+  "icon": "valkyrie",
+  "level": "moderate",
+  "reward": "cosmetic"
+ },
+ {
+  "id": "bosshunter",
+  "name": "Boss Hunter",
+  "how": "Beat 25 bosses.",
+  "icon": "mimic",
+  "level": "moderate",
+  "reward": "picture"
+ },
+ {
+  "id": "headhunter",
+  "name": "Hiring Spree",
+  "how": "Unlock 10 Commanders.",
+  "icon": "hire",
+  "level": "moderate",
+  "reward": ""
+ },
+ {
+  "id": "intothevoid",
+  "name": "Into the Void",
+  "how": "Exile 50 cards.",
+  "icon": "depths",
+  "level": "moderate",
+  "reward": "flair"
+ },
+ {
+  "id": "demolition",
+  "name": "Demolition Crew",
+  "how": "Destroy 250 towers.",
+  "icon": "wallbreakers",
+  "level": "moderate",
+  "reward": "cosmetic"
+ },
+ {
+  "id": "doubletrouble",
+  "name": "Overpowered",
+  "how": "Make a card 100% stronger.",
+  "icon": "overpowered",
+  "level": "moderate",
+  "reward": ""
+ },
+ {
+  "id": "setfree",
+  "name": "Set Free",
+  "how": "Beat all 7 bosses.",
+  "icon": "hydra",
+  "level": "moderate",
+  "reward": "cosmetic"
+ },
+ {
+  "id": "heavyhitter",
+  "name": "Heavy Hitter",
+  "how": "Deal 1,000,000 damage.",
+  "icon": "pekka",
+  "level": "moderate",
+  "reward": "cosmetic"
+ },
+ {
+  "id": "dragonshoard",
+  "name": "Dragon's Hoard",
+  "how": "Earn 10,000 coins.",
+  "icon": "babydragon",
+  "level": "moderate",
+  "reward": "picture"
+ },
+ {
+  "id": "houseloses",
+  "name": "The House Loses",
+  "how": "Beat a final boss as a Gambler.",
+  "icon": "gambler",
+  "level": "moderate",
+  "reward": "picture"
+ },
+ {
+  "id": "magnumopus",
+  "name": "Magnum Opus",
+  "how": "Beat a final boss as an Enchanter.",
+  "icon": "enchanter",
+  "level": "moderate",
+  "reward": "picture"
+ },
+ {
+  "id": "mastersdegree",
+  "name": "Master's Degree",
+  "how": "Beat a final boss on Master.",
+  "icon": "wizard",
+  "level": "moderate",
+  "reward": "picture"
+ },
+ {
+  "id": "mythconfirmed",
+  "name": "Myth Confirmed",
+  "how": "Find a Mystic bonus in a chest.",
+  "icon": "flightschool",
+  "level": "hard",
+  "reward": "cosmetic"
+ },
+ {
+  "id": "unstoppable",
+  "name": "Unstoppable",
+  "how": "Win 25 battles in a row.",
+  "icon": "megaknight",
+  "level": "hard",
+  "reward": "flair"
+ },
+ {
+  "id": "wholestory",
+  "name": "The Whole Story",
+  "how": "Beat all 7 bosses 3 times each.",
+  "icon": "shades",
+  "level": "hard",
+  "reward": "cosmetic"
+ },
+ {
+  "id": "scholar",
+  "name": "Scholar",
+  "how": "Unlock 300 entries in the Library.",
+  "icon": "bookworm",
+  "level": "hard",
+  "reward": "cosmetic"
+ },
+ {
+  "id": "dungeonregular",
+  "name": "Dungeon Regular",
+  "how": "Win 500 battles.",
+  "icon": "prince",
+  "level": "hard",
+  "reward": "cosmetic"
+ },
+ {
+  "id": "onewizardarmy",
+  "name": "One-Wizard Army",
+  "how": "Beat 25,000 enemies.",
+  "icon": "wizardcmd",
+  "level": "hard",
+  "reward": "picture"
+ },
+ {
+  "id": "bossofbosses",
+  "name": "Boss of Bosses",
+  "how": "Beat 100 bosses.",
+  "icon": "puppetking",
+  "level": "hard",
+  "reward": "flair"
+ },
+ {
+  "id": "deepdiver",
+  "name": "Deep Diver",
+  "how": "Reach Prestige 5.",
+  "icon": "miner",
+  "level": "hard",
+  "reward": "cosmetic"
+ },
+ {
+  "id": "extrememeasures",
+  "name": "Extreme Measures",
+  "how": "Beat a final boss on Extreme.",
+  "icon": "lavahound",
+  "level": "hard",
+  "reward": "flair"
+ },
+ {
+  "id": "jackofalltrades",
+  "name": "Jack of All Trades",
+  "how": "Beat a final boss with every class.",
+  "icon": "shapeshift",
+  "level": "hard",
+  "reward": "flair"
+ },
+ {
+  "id": "masterstrategist",
+  "name": "Master Strategist",
+  "how": "Reach Prestige 10 on Master or Extreme.",
+  "icon": "cthrone",
+  "level": "hard",
+  "reward": "flair"
+ },
+ {
+  "id": "abovedog",
+  "name": "Abovedog",
+  "how": "Reach Prestige 5 on Extreme as an Underdog.",
+  "icon": "underdog",
+  "level": "hard",
+  "reward": "flair"
+ },
+ {
+  "id": "whosthefinalboss",
+  "name": "Who's the Final Boss Now?",
+  "how": "Beat Ken the Great on Extreme without any of your towers taking damage.",
+  "icon": "kengreat",
+  "level": "hard",
+  "reward": "flair"
+ },
+ {
+  "id": "enlightened",
+  "name": "Enlightened",
+  "how": "Perfect your Library: unlock everything.",
+  "icon": "livinglegend",
+  "level": "hard",
+  "reward": "flair"
+ },
+ {
+  "id": "medalist",
+  "name": "Medalist",
+  "how": "Win a match in Competitive multiplayer.",
+  "icon": "cthrone",
+  "level": "easy",
+  "reward": "bundle"
+ },
+ {
+  "id": "flawless",
+  "name": "Flawless",
+  "how": "Win a Standard match in Competitive multiplayer without losing a life.",
+  "icon": "kingsguard",
+  "level": "moderate",
+  "reward": "bundle"
+ },
+ {
+  "id": "finalefury",
+  "name": "Finale Fury",
+  "how": "Win a Boss Mode match in Competitive multiplayer without losing your castle before the Finale.",
+  "icon": "headhunt",
+  "level": "hard",
+  "reward": "bundle"
+ },
+ {
+  "id": "laststanding",
+  "name": "Last One Standing",
+  "how": "Win an Endless match in Competitive multiplayer.",
+  "icon": "lookglass",
+  "level": "hard",
+  "reward": "bundle"
+ },
+ {
+  "id": "grandduelist",
+  "name": "Grand Duelist",
+  "how": "Reach the Extreme rank in Competitive multiplayer: 900 Medals.",
+  "icon": "twinthrones",
+  "level": "hard",
+  "reward": "bundle"
+ }
+]

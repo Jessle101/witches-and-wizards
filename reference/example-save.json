@@ -1,0 +1,520 @@
+{
+ "seen": [
+  "k:king",
+  "c:towerprincess",
+  "hogrider",
+  "earthquake",
+  "archers",
+  "knight",
+  "cannon",
+  "thelog",
+  "skeletons",
+  "icespirit"
+ ],
+ "run": {
+  "v": 11,
+  "arts": [],
+  "luck": 1,
+  "slain": 0,
+  "free": 0,
+  "rolls": 0,
+  "deals": 0,
+  "mends": 0,
+  "cls": "squire",
+  "mode": "apprentice",
+  "draft": null,
+  "prestige": 0,
+  "cap": 8,
+  "roomy": 1,
+  "big": 0,
+  "headstart": 0,
+  "smart": 0,
+  "appeal": 0,
+  "last": [],
+  "at": 0,
+  "foes": [
+   {
+    "npc": "pip",
+    "n": "Pip Nettlefoot",
+    "i": "pip",
+    "c": "towerprincess",
+    "d": [
+     "goblins",
+     "speargoblins",
+     "goblingang",
+     "berserker",
+     "zap",
+     "dartgoblin",
+     "suspiciousbush",
+     "goblinbarrel"
+    ],
+    "h": "Arrows or any splash clears the gang for less Mana than it cost him. Keep one ready for the Goblin Barrel."
+   },
+   {
+    "npc": "neve",
+    "n": "Sister Neve",
+    "i": "neve",
+    "c": "witchcmd",
+    "d": [
+     "icespirit",
+     "giantsnowball",
+     "archers",
+     "skeledragons",
+     "knight",
+     "icegolem",
+     "flyingmachine",
+     "freeze"
+    ],
+    "h": "Spread your troops out, so one freeze never catches them all."
+   },
+   {
+    "n": "The Mimic",
+    "i": "mimic",
+    "c": "towerprincess",
+    "d": [
+     "archers",
+     "rascals",
+     "berserker",
+     "musketeer",
+     "minipekka",
+     "icegolem",
+     "freeze",
+     "pekka"
+    ],
+    "boss": "mimic",
+    "h": "Look at your hand before you play. If a card just bit the air, leave it. Something in here heads straight for your towers. A building in the middle will pull it away. Their P.E.K.K.A wins almost any duel. Distract it with cheap troops."
+   },
+   {
+    "npc": "skree",
+    "n": "Captain Skree",
+    "i": "skree",
+    "c": "towerprincess",
+    "d": [
+     "bats",
+     "minions",
+     "minionhorde",
+     "skeledragons",
+     "zap",
+     "miniongiant",
+     "flyingmachine",
+     "balloon"
+    ],
+    "h": "Bring at least 3 cards that can hit the air, and save them for her flyers."
+   },
+   {
+    "npc": "bile",
+    "n": "Doctor Bile",
+    "i": "bile",
+    "c": "towerprincess",
+    "d": [
+     "tombstone",
+     "minions",
+     "knight",
+     "bomber",
+     "skeletons",
+     "giant",
+     "megaminion",
+     "poison"
+    ],
+    "h": "Do not bunch up around the Giant. That is exactly where the Poison lands."
+   },
+   {
+    "n": "The Executioner",
+    "i": "executioner",
+    "c": "towerprincess",
+    "d": [
+     "firecracker",
+     "electrospirit",
+     "berserker",
+     "megaminion",
+     "zappies",
+     "bombtower",
+     "runegiant",
+     "hunter"
+    ],
+    "boss": "executioner",
+    "h": "Save Mana for the sentenced card, and play it in time. Something in here heads straight for your towers. A building in the middle will pull it away."
+   },
+   {
+    "npc": "hollow",
+    "n": "Madam Hollow",
+    "i": "hollow",
+    "c": "towerprincess",
+    "d": [
+     "tombstone",
+     "bats",
+     "skeletons",
+     "bomber",
+     "arrows",
+     "furnace",
+     "goblinhut",
+     "witch"
+    ],
+    "h": "Kill the makers, not the children. Go for the Witch and her buildings first."
+   },
+   {
+    "npc": "aldous",
+    "n": "Sir Aldous",
+    "i": "aldous",
+    "c": "towerprincess",
+    "d": [
+     "knight",
+     "archers",
+     "minions",
+     "elitebarbarians",
+     "arrows",
+     "minipekka",
+     "valkyrie",
+     "pekka"
+    ],
+    "h": "Never duel the P.E.K.K.A. Distract it with cheap troops and attack the other lane."
+   },
+   {
+    "n": "The Hydra",
+    "i": "hydra",
+    "c": "wizardcmd",
+    "d": [
+     "berserker",
+     "royalgiant",
+     "rascals",
+     "earthquake",
+     "giant",
+     "wizard",
+     "goblindrill",
+     "poison"
+    ],
+    "boss": "hydra",
+    "h": "Kill the heads to get your Mana back. Cross the river while it is calm, or fly. Something in here heads straight for your towers. A building in the middle will pull it away."
+   }
+  ],
+  "own": [
+   {
+    "id": "hogrider",
+    "buff": 0,
+    "streak": 0,
+    "stuck": 0,
+    "evo": 0,
+    "free": 0,
+    "drain": 0,
+    "ban": 0,
+    "lucky": 0,
+    "rich": 0
+   },
+   {
+    "id": "earthquake",
+    "buff": 0,
+    "streak": 0,
+    "stuck": 0,
+    "evo": 0,
+    "free": 0,
+    "drain": 0,
+    "ban": 0,
+    "lucky": 0,
+    "rich": 0
+   },
+   {
+    "id": "archers",
+    "buff": 0,
+    "streak": 0,
+    "stuck": 0,
+    "evo": 0,
+    "free": 0,
+    "drain": 0,
+    "ban": 0,
+    "lucky": 0,
+    "rich": 0
+   },
+   {
+    "id": "knight",
+    "buff": 0,
+    "streak": 0,
+    "stuck": 0,
+    "evo": 0,
+    "free": 0,
+    "drain": 0,
+    "ban": 0,
+    "lucky": 0,
+    "rich": 0
+   },
+   {
+    "id": "cannon",
+    "buff": 0,
+    "streak": 0,
+    "stuck": 0,
+    "evo": 0,
+    "free": 0,
+    "drain": 0,
+    "ban": 0,
+    "lucky": 0,
+    "rich": 0
+   },
+   {
+    "id": "thelog",
+    "buff": 0,
+    "streak": 0,
+    "stuck": 0,
+    "evo": 0,
+    "free": 0,
+    "drain": 0,
+    "ban": 0,
+    "lucky": 0,
+    "rich": 0
+   },
+   {
+    "id": "icespirit",
+    "buff": 0,
+    "streak": 0,
+    "stuck": 0,
+    "evo": 0,
+    "free": 0,
+    "drain": 0,
+    "ban": 0,
+    "lucky": 0,
+    "rich": 0
+   }
+  ],
+  "deck": [
+   "hogrider",
+   "earthquake",
+   "archers",
+   "knight",
+   "cannon",
+   "thelog",
+   "icespirit"
+  ],
+  "cmds": [
+   "towerprincess"
+  ],
+  "hired": [],
+  "cmd": "towerprincess",
+  "evoCmds": [],
+  "coins": 0,
+  "hp": {
+   "l": 1,
+   "r": 1,
+   "k": 1
+  },
+  "eff": 0,
+  "greedy": 0,
+  "heroic": 0,
+  "pump": 0,
+  "counter": 0,
+  "sorcery": 0,
+  "sugar": 0,
+  "queue": [],
+  "chest": null,
+  "shop": null,
+  "stage": "map",
+  "stats": {
+   "kills": 0,
+   "cards": 0,
+   "towers": 0,
+   "time": 0
+  },
+  "noted": [
+   "hogrider",
+   "earthquake",
+   "archers",
+   "knight",
+   "cannon",
+   "thelog",
+   "skeletons",
+   "icespirit",
+   "c:towerprincess"
+  ],
+  "T": {
+   "n": {
+    "runs": 1
+   },
+   "cards": {},
+   "cmd": {},
+   "items": {},
+   "c": 0,
+   "g": 0,
+   "d": 1798460494364
+  },
+  "fd": {
+   "at": 0,
+   "p": 0,
+   "d": [
+    {
+     "id": "goblins",
+     "buff": 0,
+     "streak": 0,
+     "stuck": 0,
+     "evo": 0,
+     "free": 0,
+     "drain": 0,
+     "ban": 0,
+     "lucky": 0,
+     "rich": 0
+    },
+    {
+     "id": "speargoblins",
+     "buff": 0,
+     "streak": 0,
+     "stuck": 0,
+     "evo": 0,
+     "free": 0,
+     "drain": 0,
+     "ban": 0,
+     "lucky": 0,
+     "rich": 0
+    },
+    {
+     "id": "goblingang",
+     "buff": 0,
+     "streak": 0,
+     "stuck": 0,
+     "evo": 0,
+     "free": 0,
+     "drain": 0,
+     "ban": 0,
+     "lucky": 0,
+     "rich": 0
+    },
+    {
+     "id": "berserker",
+     "buff": 0,
+     "streak": 0,
+     "stuck": 0,
+     "evo": 0,
+     "free": 0,
+     "drain": 0,
+     "ban": 0,
+     "lucky": 0,
+     "rich": 0
+    },
+    {
+     "id": "zap",
+     "buff": 0,
+     "streak": 0,
+     "stuck": 0,
+     "evo": 0,
+     "free": 0,
+     "drain": 0,
+     "ban": 0,
+     "lucky": 0,
+     "rich": 0
+    },
+    {
+     "id": "dartgoblin",
+     "buff": 0,
+     "streak": 0,
+     "stuck": 0,
+     "evo": 0,
+     "free": 0,
+     "drain": 0,
+     "ban": 0,
+     "lucky": 0,
+     "rich": 0
+    },
+    {
+     "id": "suspiciousbush",
+     "buff": 0,
+     "streak": 0,
+     "stuck": 0,
+     "evo": 0,
+     "free": 0,
+     "drain": 0,
+     "ban": 0,
+     "lucky": 0,
+     "rich": 0
+    },
+    {
+     "id": "goblinbarrel",
+     "buff": 0,
+     "streak": 0,
+     "stuck": 0,
+     "evo": 0,
+     "free": 0,
+     "drain": 0,
+     "ban": 0,
+     "lucky": 0,
+     "rich": 0
+    }
+   ],
+   "fx": [],
+   "eff": 0,
+   "head": 0
+  }
+ },
+ "best": 0,
+ "bests": {},
+ "clears": {},
+ "cls": "squire",
+ "mode": "apprentice",
+ "points": 0,
+ "sound": true,
+ "music": true,
+ "ui": {
+  "bk": 1,
+  "ach": {},
+  "taught": 1,
+  "got": [
+   "hogrider",
+   "earthquake",
+   "archers",
+   "knight",
+   "cannon",
+   "thelog",
+   "skeletons",
+   "icespirit",
+   "c:towerprincess"
+  ]
+ },
+ "bought": [],
+ "look": {
+  "arena": "dungeon",
+  "team": "blue",
+  "cheer": "sparks",
+  "back": "wheel",
+  "band": "hall",
+  "name": "plain"
+ },
+ "eco": 1,
+ "stats": {
+  "since": 1798460491179,
+  "streak": 0,
+  "n": {
+   "open": 6.949700000000026,
+   "runs": 1
+  },
+  "cards": {},
+  "cmd": {},
+  "foe": {},
+  "cls": {},
+  "mode": {},
+  "items": {},
+  "rec": {},
+  "days": {},
+  "runs": [],
+  "log": [],
+  "hours": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}
