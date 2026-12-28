@@ -6,6 +6,7 @@ Labels and code notes only. No rules changed.
 - Ken's stats say "Leprosy" instead of "Fool's Gold". Nothing else about Ken changed.
 - Notes in the code use the new card names. IDs keep the old ones, because saves depend on them.
 - HANDOFF.md explains the new art helpers, the spell flights and the renamed Commanders.
+- Merged with the latest v1.30: Casual Endless, Add Bot, the VIP goals and card strength in points are all kept. Echo, Cook, Win Streak and Loud Echo use the new names with the new points.
 
 ---
 
@@ -148,6 +149,22 @@ Everyone plays a run of their own at the same time. Your own solo run waits and 
 - **Endless:** up to 10 players, 2 lives, and the last one standing wins. Everyone has the same class, starting deck, difficulty and extra perk: a locked, indestructible Command Tower, a champion of choice, or the same random Boss Card.
 - **Casual lobbies** now hold up to 10 players (was 8). New rules: format, time before a duel, difficulty, class and deck, extra perk and extra coins.
 
+## Card strength is now +1 and -1 instead of levels and %
+- Every card starts at 0, which is not shown. Each 5% of extra health and damage is now +1, and each 5% less is -1. The badge shows +X in lime green or -X in red.
+- **Overpowered:** the chosen card gets +10 and every other card gets -1.
+- The Percent or Levels choice in Settings is gone. New there, under Screen: **Color Blind Mode**, which turns pluses blue and minuses orange.
+- Strengths that were not a multiple of 5% were rounded up first:
+  - Common Ground, Spellslinger: 8% to 10% (+2). Purple Reign, Giant Slayer, Overdressed: 6% to 10% (+2).
+  - Full Court: 12% to 15% (+3).
+  - Peasant Uprising, Black Book: 4% to 5% (+1). Empty Shelf, Clean Streak, Bookworm: 3% to 5% (+1).
+  - Hungry: 2% to 5% (+1) for each card eaten.
+  - Hoarder: 1% to 5% (+1) for each card. Bone Collector: 1% to 5% (+1) for every 100 troops.
+  - Melting Crown still starts at +6, but now loses 1 each round (was 3%).
+- Boosts during a battle (evolved Mini P.E.K.K.A., Royal Chef, Mirror) are now added to a card's strength instead of multiplied.
+- Cards in old runs keep their strength, rounded to whole points. Saves are not changed.
+- The achievement for a 100% stronger card now reads "Get a card to +20." It needs the same strength as before.
+- Not changed: percentages that are not card strength, such as chances, Mana and attack speed, tower health and "12% more damage" artifacts. Boss levels and opponents stay too.
+
 ## Starting decks are random again
 - Every class that chose from the 6 made decks now chooses from 6 random ones. Each has exactly one win condition and one spell, and the rest are random troops and buildings.
 - The odds for each card are the old ones, from v0.85: Common 50%, Rare 35%, Epic 12%, Legendary 2.9%, Champion 0.1%.
@@ -157,6 +174,19 @@ Everyone plays a run of their own at the same time. Your own solo run waits and 
 - After the Squire in the list, with her own picture. There are now 17 classes, and Jack of All Trades asks for all 17. Players who already earned it keep it.
 - Only she can choose the 6 made decks. All 8 cards start with Consistency: Locked, Indestructible, and stronger after every round you win.
 - *What follows from that:* new cards only ever go to your collection, and never into your deck. Nothing can ban, discard or exile her deck, and the Executioner cannot lock its cards from the start. Commanders and Boss Cards can still change.
+
+## Bots in Casual lobbies
+- **Casual Endless:** a new button in Casual. Everyone who presses it lands in the same open lobby. The first player in starts a 5 minute clock that everyone sees, and anyone can join until it hits 0. Then bots fill the empty places up to 10 and the match starts. A full lobby also waits for 0. Anyone who comes after that starts the next lobby.
+- **Add Bot:** a button under the player list, only for the host of a custom Casual lobby. Up to 8 bots, on top of the player limit, so a lobby can hold 18. They are marked "Bot" in the lobby and can be removed. They play in all four formats and by the rules of the lobby.
+- Bots use registered players' names, pictures and flairs by the same rules as before, and never the same name twice in a lobby. When not enough players are eligible, the rest get invented names.
+- Each bot is Hard (55%), Excruciating (35%) or Impossible (10%), as before.
+- *Choices made:* you play against a bot on your own device, so its moves have no delay. Two bots who meet don't play a battle: a result is drawn, and the better bot wins more often, so that battle can't be watched. Their battles against the computer aren't played either. A bot loses one on the way to a duel 20%, 8% or 2% of the time, by its difficulty, but its chests, coins and cards are real. Bots get ready soon after the last player is.
+- Casual Endless is on Apprentice, with the same class and deck for everyone and a random extra perk.
+
+## For the website's VIP
+- The game now counts wins over a Final Boss as the Underdog on Apprentice, Master or Extreme. Players who already have such a win start at 1.
+- The new VIP flair shows next to names.
+- **The installed apps** now ask for the same goals as VIP: 20 hours of play time, 25 achievements, a win over a Final Boss as the Underdog on Apprentice or higher, and a review with any number of stars. Before: 24 hours, 200 discoveries and 4 stars. Doing them once opens the apps for good, and players who already unlocked them keep access. The server decides this.
 
 ## Medals (Competitive)
 - Everyone starts at 0. Wins give medals and losses cost some, more against stronger players and in longer modes. A win always gives at least 5, and nobody goes below 0.

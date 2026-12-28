@@ -656,7 +656,7 @@
    "mirror": 1,
    "rad": 0,
    "dmg": 0,
-   "d": "Copies your last card, 10% stronger, for 1 more Mana. Never starts in your opening hand, unless you have nothing else to draw."
+   "d": "Copies your last card, at +2, for 1 more Mana. Never starts in your opening hand, unless you have nothing else to draw."
   },
   "giantskeleton": {
    "name": "Rotcap",
@@ -3995,7 +3995,7 @@
   "royalchef": {
    "name": "Cook",
    "rarity": "epic",
-   "d": "Feeds your healthiest troop stew, making it 10% stronger. Slower while attacking or after losing a tower. Stops if both fall.",
+   "d": "Feeds your healthiest troop stew, giving it +2. Slower while attacking or after losing a tower. Stops if both fall.",
    "k": "tower",
    "n": 1,
    "sp": 0,
@@ -4818,7 +4818,7 @@
   "underdog": {
    "name": "Underdog",
    "up": "Nothing at all. This one is meant to be hard.",
-   "down": "You start with Underdog, an artifact you can never sell or lose. All of your cards have half their stats, for good.",
+   "down": "You start with Underdog, an artifact you can never sell or lose. All of your cards are set to -10, for good.",
    "price": 0,
    "gems": [
     "underdog"
@@ -4981,27 +4981,27 @@
  "RUNES": {
   "buff": [
    "Buff",
-   "Choose 1 of 4 cards. Its stats rise by 10%."
+   "Choose 1 of 4 cards. It gains +2."
   ],
   "better": [
    "Better Buff",
-   "Choose 1 of 4 cards. Its stats rise by 20%, but 2 other random cards in your deck or collection lose 5%."
+   "Choose 1 of 4 cards. It gains +4, but 2 other random cards in your deck or collection lose 1."
   ],
   "consistency": [
    "Consistency",
-   "Choose 1 of 4 cards in your deck. It becomes Locked and Indestructible, and gains 5% for each round in a row it is used."
+   "Choose 1 of 4 cards in your deck. It becomes Locked and Indestructible, and gains +1 for each round in a row it is used."
   ],
   "enhance": [
    "Enhance",
-   "A random card in your deck or collection gains 15% to its stats."
+   "A random card in your deck or collection gains +3."
   ],
   "commonground": [
    "Common Ground",
-   "Every common card you own gains 8%."
+   "Every common card you own gains +2."
   ],
   "royal": [
    "Royal Treatment",
-   "Choose 1 of 4 legendary or champion cards. Its stats rise by 25%."
+   "Choose 1 of 4 legendary or champion cards. It gains +5."
   ],
   "promotion": [
    "Promotion",
@@ -5009,11 +5009,11 @@
   ],
   "buff2": [
    "Buff 2x",
-   "2 random cards in your deck or collection gain 10% to their stats."
+   "2 random cards in your deck or collection gain +2 each."
   ],
   "overpowered": [
    "Overpowered",
-   "A random card in your deck or collection gains 50%. Every other card you own loses 5%."
+   "A random card in your deck or collection gains +10. Every other card you own loses 1."
   ],
   "unlocked": [
    "Unlocked",
@@ -5021,7 +5021,7 @@
   ],
   "unlocked3": [
    "Unlocked 3x",
-   "Unbans up to 3 random cards. For each one, a random card in your deck or collection loses 5%."
+   "Unbans up to 3 random cards. For each one, a random card in your deck or collection loses 1."
   ],
   "bonanza": [
    "Unban Bonanza",
@@ -5091,7 +5091,7 @@
   ],
   "hungry": [
    "Hungry",
-   "Choose 1 of 4 cards to become Hungry. It gains 2% for every other card you discard, sell or exile."
+   "Choose 1 of 4 cards to become Hungry. It gains +1 for every other card you discard, sell or exile."
   ],
   "mender": [
    "Mender",
@@ -5115,7 +5115,7 @@
   ],
   "cursed": [
    "Cursed",
-   "Choose 1 of 4 cards to become Cursed. It is 50% stronger, but each time you play it your weakest tower loses 2% of its full health. It can never destroy the tower."
+   "Choose 1 of 4 cards to become Cursed. It gains +10, but each time you play it your weakest tower loses 2% of its full health. It can never destroy the tower."
   ],
   "opener": [
    "Opener",
@@ -5127,7 +5127,7 @@
   ],
   "purge": [
    "Peasant Purge",
-   "Bans every common card you own. All of your other cards gain 20%."
+   "Bans every common card you own. All of your other cards gain +4."
   ],
   "whitegirl": [
    "Basic White Girl",
@@ -5135,7 +5135,7 @@
   ],
   "vigilance": [
    "Vigilance",
-   "Choose 1 or 2 of 4 cards. Each one becomes Afraid and gains 30%. Afraid is a permanent enchantment that removes all other permanent enchantments and keeps new ones away."
+   "Choose 1 or 2 of 4 cards. Each one becomes Afraid and gains +6. Afraid is a permanent enchantment that removes all other permanent enchantments and keeps new ones away."
   ],
   "ban": [
    "Ban",
@@ -5206,7 +5206,7 @@
   "underdog": [
    "legendary",
    "Underdog",
-   "The stats of all your cards, in your deck and your collection, are set to 50%. Nothing can change that, and this artifact cannot be sold, swapped or lost."
+   "All of your cards, in your deck and your collection, are set to -10. Nothing can change that, and this artifact cannot be sold, swapped or lost."
   ],
   "cmdtower": [
    "epic",
@@ -5222,7 +5222,7 @@
   "ruleof3": [
    "rare",
    "Rule of Three",
-   "Cards that cost 3 Mana gain 15%.",
+   "Cards that cost 3 Mana gain +3.",
    1
   ],
   "featherweight": [
@@ -5240,13 +5240,13 @@
   "peasant": [
    "rare",
    "Peasant Uprising",
-   "Common cards gain 4% for each common card in your deck.",
+   "Common cards gain +1 for each common card in your deck.",
    1
   ],
   "fullcourt": [
    "rare",
    "Full Court",
-   "With a common, a rare, an epic and a legendary card in your deck, all your cards gain 12%.",
+   "With a common, a rare, an epic and a legendary card in your deck, all your cards gain +3.",
    1
   ],
   "pendant": [
@@ -5263,31 +5263,31 @@
   "purplereign": [
    "epic",
    "Purple Reign",
-   "Epic cards gain 6% for each epic card in your deck.",
+   "Epic cards gain +2 for each epic card in your deck.",
    1
   ],
   "livinglegend": [
    "epic",
    "Living Legend",
-   "If your deck has only one legendary card, it gains 40%.",
+   "If your deck has only one legendary card, it gains +8.",
    1
   ],
   "kingsguard": [
    "epic",
    "King's Guard",
-   "With a champion card in your deck, all your other cards gain 10%.",
+   "With a champion card in your deck, all your other cards gain +2.",
    1
   ],
   "humble": [
    "rare",
    "Humble Beginnings",
-   "With no legendary or champion cards in your deck, all your cards gain 15%.",
+   "With no legendary or champion cards in your deck, all your cards gain +3.",
    1
   ],
   "split": [
    "rare",
    "Split Personality",
-   "Cards with more than one rarity gain 20%.",
+   "Cards with more than one rarity gain +4.",
    1
   ],
   "stamps": [
@@ -5299,49 +5299,49 @@
   "silence": [
    "rare",
    "Vow of Silence",
-   "With no spells in your deck, your troops gain 20%.",
+   "With no spells in your deck, your troops gain +4.",
    1
   ],
   "spellslinger": [
    "rare",
    "Spellslinger",
-   "Spells gain 8% for each spell in your deck.",
+   "Spells gain +2 for each spell in your deck.",
    1
   ],
   "flock": [
    "rare",
    "The Flock",
-   "Flyers gain 5% for each flyer in your deck.",
+   "Flyers gain +1 for each flyer in your deck.",
    1
   ],
   "lonewolf": [
    "epic",
    "Lone Wolf",
-   "If your deck has only one win condition, it gains 35%.",
+   "If your deck has only one win condition, it gains +7.",
    1
   ],
   "shelf": [
    "rare",
    "Empty Shelf",
-   "All your cards gain 3% for each empty space in your collection, up to 10 spaces.",
+   "All your cards gain +1 for each empty space in your collection, up to 10 spaces.",
    1
   ],
   "hoarder": [
    "epic",
    "Hoarder",
-   "All your cards gain 1% for each card you own.",
+   "All your cards gain +1 for each card you own.",
    1
   ],
   "bare": [
    "rare",
    "Bare Bones",
-   "Cards with no runes and no enchantments gain 25%.",
+   "Cards with no runes and no enchantments gain +5.",
    1
   ],
   "overdressed": [
    "rare",
    "Overdressed",
-   "Cards gain 6% for each enchantment on them.",
+   "Cards gain +2 for each enchantment on them.",
    1
   ],
   "trophy": [
@@ -5353,25 +5353,25 @@
   "bookworm": [
    "rare",
    "Bookworm",
-   "Your spells gain 3% each time you use a grimoire.",
+   "Your spells gain +1 each time you use a grimoire.",
    1
   ],
   "streak": [
    "rare",
    "Clean Streak",
-   "All your cards gain 3% for each round in a row won without losing a tower.",
+   "All your cards gain +1 for each round in a row won without losing a tower.",
    1
   ],
   "blackbook": [
    "epic",
    "Black Book",
-   "All your cards gain 4% for each of your banned cards.",
+   "All your cards gain +1 for each of your banned cards.",
    1
   ],
   "slayer": [
    "rare",
    "Giant Slayer",
-   "In boss rounds, all your cards gain 6% for each boss you have beaten this run.",
+   "In boss rounds, all your cards gain +2 for each boss you have beaten this run.",
    1
   ],
   "demon": [
@@ -5383,7 +5383,7 @@
   "melting": [
    "epic",
    "Melting Crown",
-   "All your cards gain 30%, but it melts by 3% every round until it is gone.",
+   "All your cards gain +6, but it loses 1 every round until it is gone.",
    1
   ],
   "egg": [
@@ -5394,7 +5394,7 @@
   "bones": [
    "rare",
    "Bone Collector",
-   "All your cards gain 1% for every 100 enemies you have beaten this run.",
+   "All your cards gain +1 for every 100 enemies you have beaten this run.",
    1
   ],
   "vault": [
@@ -5454,7 +5454,7 @@
   "finale": [
    "rare",
    "Grand Finale",
-   "After 2:00, your troops gain 20%.",
+   "After 2:00, your troops gain +4.",
    1
   ],
   "insurance": [
@@ -5522,7 +5522,7 @@
   "cthrone": [
    "legendary",
    "Cursed Throne",
-   "All your cards gain 50%, but your towers have half as much health."
+   "All your cards gain +10, but your towers have half as much health."
   ],
   "headstart": [
    "rare",
@@ -5550,7 +5550,7 @@
   "seesaw": [
    "common",
    "Seesaw",
-   "At the start of each battle, one card in your deck gains 25% and another loses 15%.",
+   "At the start of each battle, one card in your deck gains +5 and another loses 3.",
    1
   ],
   "tug": [
@@ -5567,24 +5567,24 @@
   "feast": [
    "rare",
    "Feast or Famine",
-   "The card that costs the most in your deck gains 30%. The one that costs the least loses 15%.",
+   "The card that costs the most in your deck gains +6. The one that costs the least loses 3.",
    1
   ],
   "soulswap": [
    "epic",
    "Soul Swap",
-   "After every win, one of your cards gains an enchantment and another loses one, or 10% if it has none."
+   "After every win, one of your cards gains an enchantment and another loses one, or loses 2 if it has none."
   ],
   "devil": [
    "epic",
    "Devil's Deck",
-   "After every win, one of your cards gains 25% for good and another is banned.",
+   "After every win, one of your cards gains +5 for good and another is banned.",
    1
   ],
   "altar": [
    "epic",
    "Blood Altar",
-   "After every boss, one of your cards is exiled and all the others gain 10% for good.",
+   "After every boss, one of your cards is exiled and all the others gain +2 for good.",
    1
   ],
   "shackle": [
@@ -5683,7 +5683,7 @@
   "kingsfeast": [
    "legendary",
    "Feast for Kings",
-   "While a Boss Card is assigned to your Castle Commander, every card in your deck is Hungry. Hungry cards gain 2% for every other card you discard, sell or exile."
+   "While a Boss Card is assigned to your Castle Commander, every card in your deck is Hungry. Hungry cards gain +1 for every other card you discard, sell or exile."
   ],
   "orbc": [
    "common",
@@ -5900,7 +5900,7 @@
   ],
   "underdog": [
    "Underdog",
-   "The stats of all your cards, in your deck and your collection, are set to 50%. Nothing can change that, and this artifact cannot be sold, swapped or lost."
+   "All of your cards, in your deck and your collection, are set to -10. Nothing can change that, and this artifact cannot be sold, swapped or lost."
   ],
   "cmdtower": [
    "Command Tower",
@@ -5912,7 +5912,7 @@
   ],
   "ruleof3": [
    "Rule of Three",
-   "Cards that cost 3 Mana gain 15%."
+   "Cards that cost 3 Mana gain +3."
   ],
   "featherweight": [
    "Featherweight",
@@ -5924,11 +5924,11 @@
   ],
   "peasant": [
    "Peasant Uprising",
-   "Common cards gain 4% for each common card in your deck."
+   "Common cards gain +1 for each common card in your deck."
   ],
   "fullcourt": [
    "Full Court",
-   "With a common, a rare, an epic and a legendary card in your deck, all your cards gain 12%."
+   "With a common, a rare, an epic and a legendary card in your deck, all your cards gain +3."
   ],
   "pendant": [
    "Dark Pendant",
@@ -5940,23 +5940,23 @@
   ],
   "purplereign": [
    "Purple Reign",
-   "Epic cards gain 6% for each epic card in your deck."
+   "Epic cards gain +2 for each epic card in your deck."
   ],
   "livinglegend": [
    "Living Legend",
-   "If your deck has only one legendary card, it gains 40%."
+   "If your deck has only one legendary card, it gains +8."
   ],
   "kingsguard": [
    "King's Guard",
-   "With a champion card in your deck, all your other cards gain 10%."
+   "With a champion card in your deck, all your other cards gain +2."
   ],
   "humble": [
    "Humble Beginnings",
-   "With no legendary or champion cards in your deck, all your cards gain 15%."
+   "With no legendary or champion cards in your deck, all your cards gain +3."
   ],
   "split": [
    "Split Personality",
-   "Cards with more than one rarity gain 20%."
+   "Cards with more than one rarity gain +4."
   ],
   "stamps": [
    "Stamp Collection",
@@ -5964,35 +5964,35 @@
   ],
   "silence": [
    "Vow of Silence",
-   "With no spells in your deck, your troops gain 20%."
+   "With no spells in your deck, your troops gain +4."
   ],
   "spellslinger": [
    "Spellslinger",
-   "Spells gain 8% for each spell in your deck."
+   "Spells gain +2 for each spell in your deck."
   ],
   "flock": [
    "The Flock",
-   "Flyers gain 5% for each flyer in your deck."
+   "Flyers gain +1 for each flyer in your deck."
   ],
   "lonewolf": [
    "Lone Wolf",
-   "If your deck has only one win condition, it gains 35%."
+   "If your deck has only one win condition, it gains +7."
   ],
   "shelf": [
    "Empty Shelf",
-   "All your cards gain 3% for each empty space in your collection, up to 10 spaces."
+   "All your cards gain +1 for each empty space in your collection, up to 10 spaces."
   ],
   "hoarder": [
    "Hoarder",
-   "All your cards gain 1% for each card you own."
+   "All your cards gain +1 for each card you own."
   ],
   "bare": [
    "Bare Bones",
-   "Cards with no runes and no enchantments gain 25%."
+   "Cards with no runes and no enchantments gain +5."
   ],
   "overdressed": [
    "Overdressed",
-   "Cards gain 6% for each enchantment on them."
+   "Cards gain +2 for each enchantment on them."
   ],
   "trophy": [
    "Trophy Rack",
@@ -6000,19 +6000,19 @@
   ],
   "bookworm": [
    "Bookworm",
-   "Your spells gain 3% each time you use a grimoire."
+   "Your spells gain +1 each time you use a grimoire."
   ],
   "streak": [
    "Clean Streak",
-   "All your cards gain 3% for each round in a row won without losing a tower."
+   "All your cards gain +1 for each round in a row won without losing a tower."
   ],
   "blackbook": [
    "Black Book",
-   "All your cards gain 4% for each of your banned cards."
+   "All your cards gain +1 for each of your banned cards."
   ],
   "slayer": [
    "Giant Slayer",
-   "In boss rounds, all your cards gain 6% for each boss you have beaten this run."
+   "In boss rounds, all your cards gain +2 for each boss you have beaten this run."
   ],
   "demon": [
    "Speed Demon",
@@ -6020,7 +6020,7 @@
   ],
   "melting": [
    "Melting Crown",
-   "All your cards gain 30%, but it melts by 3% every round until it is gone."
+   "All your cards gain +6, but it loses 1 every round until it is gone."
   ],
   "egg": [
    "Griffin Egg",
@@ -6028,7 +6028,7 @@
   ],
   "bones": [
    "Bone Collector",
-   "All your cards gain 1% for every 100 enemies you have beaten this run."
+   "All your cards gain +1 for every 100 enemies you have beaten this run."
   ],
   "vault": [
    "Are You Interested?",
@@ -6068,7 +6068,7 @@
   ],
   "finale": [
    "Grand Finale",
-   "After 2:00, your troops gain 20%."
+   "After 2:00, your troops gain +4."
   ],
   "insurance": [
    "Insurance",
@@ -6116,11 +6116,11 @@
   ],
   "cthrone": [
    "Cursed Throne",
-   "All your cards gain 50%, but your towers have half as much health."
+   "All your cards gain +10, but your towers have half as much health."
   ],
   "seesaw": [
    "Seesaw",
-   "At the start of each battle, one card in your deck gains 25% and another loses 15%."
+   "At the start of each battle, one card in your deck gains +5 and another loses 3."
   ],
   "tug": [
    "Tug of War",
@@ -6132,19 +6132,19 @@
   ],
   "feast": [
    "Feast or Famine",
-   "The card that costs the most in your deck gains 30%. The one that costs the least loses 15%."
+   "The card that costs the most in your deck gains +6. The one that costs the least loses 3."
   ],
   "soulswap": [
    "Soul Swap",
-   "After every win, one of your cards gains an enchantment and another loses one, or 10% if it has none."
+   "After every win, one of your cards gains an enchantment and another loses one, or loses 2 if it has none."
   ],
   "devil": [
    "Devil's Deck",
-   "After every win, one of your cards gains 25% for good and another is banned."
+   "After every win, one of your cards gains +5 for good and another is banned."
   ],
   "altar": [
    "Blood Altar",
-   "After every boss, one of your cards is exiled and all the others gain 10% for good."
+   "After every boss, one of your cards is exiled and all the others gain +2 for good."
   ],
   "shackle": [
    "Broken Shackle",
@@ -6196,7 +6196,7 @@
   ],
   "kingsfeast": [
    "Feast for Kings",
-   "While a Boss Card is assigned to your Castle Commander, every card in your deck is Hungry. Hungry cards gain 2% for every other card you discard, sell or exile."
+   "While a Boss Card is assigned to your Castle Commander, every card in your deck is Hungry. Hungry cards gain +1 for every other card you discard, sell or exile."
   ],
   "orbc": [
    "Simple Chaos Orb",
@@ -6312,7 +6312,7 @@
   ],
   "hungry": [
    "Hungry",
-   "It gains 2% for every other card you discard, sell or exile."
+   "It gains +1 for every other card you discard, sell or exile."
   ],
   "mender": [
    "Mender",
@@ -6336,7 +6336,7 @@
   ],
   "cursed": [
    "Cursed",
-   "It is 50% stronger, but each time you play it your weakest tower loses 2% of its full health. It can never destroy the tower."
+   "It gains +10, but each time you play it your weakest tower loses 2% of its full health. It can never destroy the tower."
   ],
   "opener": [
    "Opener",
@@ -6643,7 +6643,7 @@
   },
   "minipekka": {
    "n": "Win Streak",
-   "d": "Each kill gives 20% more health and damage, up to 5 times."
+   "d": "Each kill gives it +4, up to 5 times."
   },
   "miniongiant": {
    "n": "Crumble",
@@ -6707,7 +6707,7 @@
   },
   "mirror": {
    "n": "Loud Echo",
-   "d": "The copy is 30% stronger instead of 10%, and lucky if the original is."
+   "d": "The copy is at +6 instead of +2, and lucky if the original is."
   },
   "giantskeleton": {
    "n": "Last Roll",
@@ -7093,7 +7093,7 @@
    "name": "Hire a Commander",
    "cost": 80,
    "k": "hire",
-   "d": "A random Commander you do not own: 50% rare, 40% epic, 9.9% legendary, 0.1% champion. They stay for the whole run, 10% stronger than usual."
+   "d": "A random Commander you do not own: 50% rare, 40% epic, 9.9% legendary, 0.1% champion. They stay for the whole run, at +2."
   },
   "artifact1": {
    "name": "Random Artifact",

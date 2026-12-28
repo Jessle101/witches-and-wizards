@@ -158,7 +158,7 @@ Only use the words Exile and Discard for cards leaving the run. Never "gone for 
 | `run.T`, `T_` | Statistics of this run / of all time |
 | Pack IDs | `basic` = Card Pack. `S` = Special, `E` = Enhanced (`runeS`, `grimoireE`). `artifact` = the shop's artifact, `artifact1` = Random Artifact |
 
-All names: `reference/IDS.md`. Text there can hold `{10}`, `{=50}` or `{{a||b}}`: that is how the game switches between percent and levels.
+All names: `reference/IDS.md`. Card strength is stored in percent (`buff`) and shown in points: 1 point is 5% (`pts`, `amt`, `signed`, `pct` in the engine). Every strength must be a multiple of 5. Colors are `--plus` and `--minus`, and the class `cb` on `<html>` is Color Blind Mode (`OPT.cb`). Tests: `tests/t95.js`, `tests/browser/points.py`.
 
 ### 3.3b Card names since the card redesign
 
@@ -366,6 +366,8 @@ Quick Battle, Standard, Boss Mode and Endless (`R.rules.fmt`: battle, std, boss,
 
 **Matches of runs (v94).** `rc` is set while someone plays a run inside a match (`MP.racing`). The run is a normal `run`, built from `R.setup`, and the player's own run waits in `mp.kept`. Duels end through `E.raceOn`, a Boss Mode fall through `E.toppled`. Anything that ends a run, pays points or goes to the main menu must check `MP.racing` first (`title`, `ended`, `ascend`, the pause menu, `pay`).
 
+**Bots (v94).** A player in `R.players` with `bot` 1 to 3 (`SKILL[bot-1]`), only when `R.ranked` is 0. The host makes them: `tend` gets them ready one at a time (`gearUp` for Quick Battle, `travel` for a run of its own, kept in `wits`; a new host starts these over), and `toss_` decides bot against bot. Against a player, that player's device plays the bot (`rival`), files its plays with `by`, and its result counts for both. `heir()` never picks a bot. `addBot` is the button (`MOB` 8), `gather` the open lobby of Casual Endless (`R.open`, rooms `open0`, `open1`, ..., `GATHER`, `CROWD`), `muster` fills it. Names: `ACC.handles(n, used)` asks the server's `mx_bots`, then `invent`. Test: `tests/browser/bots.py <open|battle|std|boss|endless> [leave]`.
+
 **Medals.** Only the server counts them: `mx_rank_join`, `mx_rank_report`, `mx_rank_of` in mystix-site/ranks.sql, called by `ACC.ranked` and `ACC.standing`. `ui.rank` is only the last answer, for the Stats page. Thresholds are in `tier`.
 
 **Tests.** `tests/t94.js`, `tests/browser/race.py <players> <std|boss|endless> [ranked]`, `tests/browser/racepause.py`, `tests/browser/lobby.py`.
@@ -445,10 +447,10 @@ Nothing is half done. Items 1 to 3 are safe to start. The rest need the owner's 
 Version 1.12 (90): pictures and flairs are `ACC.card(name, colour, room)` in index.html, server side `mx_player` and `mx_here` in mystix-site/cards.sql. Test the Library through the menu button (`#cards`), not through `__t.library()`: a click event passed to `library(all_)` once revealed everything.
 
 ### v1.13 (91)
-Six decks: `K.drafts||6`. Squire: `twin`, `toss`, `nextChest`. Enchanter: `weave`, `woven`, `gift`, `levy`, `run.wove`. Artifact `depths` (`DEEP`). Bots: `versus`, `rival`, `gearUp`, `SKILL`, `KNOWN` in `MP`; `E.scout`; `ACC.handle` asks the server's `mx_bot` (made by the website, returns name, pic, flair or null) and falls back to an invented name. A bot room has `solo:1` and is never sent to the server. Notice text: `ACC.BOTS`. Tests: `t91.js`, `browser/v113.py` (add `real` for a named player).
+Six decks: `K.drafts||6`. Squire: `twin`, `toss`, `nextChest`. Enchanter: `weave`, `woven`, `gift`, `levy`, `run.wove`. Artifact `depths` (`DEEP`). Bots: `versus`, `rival`, `gearUp`, `SKILL`, `KNOWN` in `MP`; `E.scout`; `ACC.handles` asks the server's `mx_bots` (made by the website, returns a list of name, pic, flair) and falls back to an invented name. A bot room has `solo:1` and is never sent to the server. Notice text: `ACC.BOTS`. Tests: `t91.js`, `browser/v113.py` (add `real` for a named player).
 
 ### v1.25 (92)
-Achievements: `ACHS` (id, name, how, icon, goal, test), `award()` runs in every `save()`, `earn(id)` for moments, `earnAside(id)` during multiplayer, `achievements()` is the screen, `cheer_` the banner. Saved in `ui.ach` {id: seconds}; the website reads it, so ids never change. `ui.fb` = final bosses beaten per `class:mode`, `ui.tutd` = Tutorial completed. After changing `ACHS`, update `reference/achievements.json` (test: `browser/achieve.py`). Rewards: `GIFTS` (flair, picture) and items in `WARES` whose price is an achievement id (`wears()` decides who may use them). Flair names and styles and the pictures (`PICS`) are copies of the website's: change both. Deck screen on wide windows: `.six_` and `fit6()`.
+Achievements: `ACHS` (id, name, how, icon, goal, test), `award()` runs in every `save()`, `earn(id)` for moments, `earnAside(id)` during multiplayer, `achievements()` is the screen, `cheer_` the banner. Saved in `ui.ach` {id: seconds}; the website reads it, so ids never change. `ui.dogs` = number of Final Boss wins as Underdog, not on Novice; the website's VIP reads it. `ui.fb` = final bosses beaten per `class:mode`, `ui.tutd` = Tutorial completed. After changing `ACHS`, update `reference/achievements.json` (test: `browser/achieve.py`). Rewards: `GIFTS` (flair, picture) and items in `WARES` whose price is an achievement id (`wears()` decides who may use them). Flair names and styles and the pictures (`PICS`) are copies of the website's: change both. Deck screen on wide windows: `.six_` and `fit6()`.
 
 ### v1.26 (93)
 Wide PC screens: one CSS block, "PC: use the whole width", at the end of the last stylesheet (from 1000 x 520 px). `.pcl` and `.pcr` wrap the left and right column in `map`, `shop`, `lobby` and `maker`. On phones they are `display:contents`, so they do not exist there: never select their children with `>` from outside. Any new screen should use the width on a PC too (the owner's rule).

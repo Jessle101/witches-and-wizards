@@ -1,4 +1,5 @@
-"""The lock of the phone and desktop apps. Needs a Postgres and the website's reviews.sql: python3 lock.py "host=/tmp port=5544 user=postgres" ../mystix-site/reviews.sql [folder for pictures]"""
+"""NOTE: its goals (24 h, 200 discoveries, 4 stars) are those before v94. For the ones since v94 use goals.py, until this one is moved to the website's vip.sql.
+The lock of the phone and desktop apps. Needs a Postgres and the website's reviews.sql: python3 lock.py "host=/tmp port=5544 user=postgres" ../mystix-site/reviews.sql [folder for pictures]"""
 import sys,json,re,pathlib
 from playwright.sync_api import sync_playwright
 from look import fonts,R

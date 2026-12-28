@@ -38,9 +38,10 @@ No account is needed on the website. With a free account, your progress is saved
 **[Get the newest version](https://github.com/Jessle101/witches-and-wizards/releases/latest)** for Android, iPhone and iPad, Windows, Mac or Linux. The release page explains how to install each one.
 
 To play in an app, log in with an account that has:
-- 24 hours of play time
-- 200 Library discoveries
-- a review of 4 stars or higher
+- 20 hours of play time
+- 25 achievements
+- a win over a Final Boss as the Underdog, on Apprentice or higher
+- a review, with any number of stars
 
 Until then, play on the website. The apps update the game by themselves and need the internet at least once every 3 days.
 
