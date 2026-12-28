@@ -1,3 +1,16 @@
+# Change log: card redesign, step 10: Spells, Demon Dragons and Leprosy (29 December 2026, branch card-redesign)
+
+Names, text and drawings. No rules, damage or timing changed.
+
+- Harpies are now Demon Dragons, in the Demons family. New art and fire, and embers instead of ice when Unbound ones fall. Their Unbound form is now Reborn (was Thaw).
+- Fool's Gold is now Leprosy, with new art. Ken's text uses the new name.
+- New art for all 16 Spells.
+- Spells now visibly leave the caster's castle and fly to the target (`throwSpell()`, `FLY`). They used to drop from above. They land at the same moment as before, because `flight()` already counted from the castle. Ken's spells leave from his own tower.
+- The Cauldron and Roller still start where they are played. A flash from the castle now marks the throw.
+- New ground effects for Nightshade, Leprosy, Stomp, Broom and Maw.
+
+---
+
 # Change log: card redesign, step 9: Coven and Shapeshifter (29 December 2026, branch card-redesign)
 
 Drawings only. No rules or text changed.

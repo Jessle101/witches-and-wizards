@@ -135,7 +135,7 @@
    "d": "Three fast flyers."
   },
   "skeledragons": {
-   "name": "Harpies",
+   "name": "Demon Dragons",
    "lag": 0.1,
    "gapx": 15,
    "school": "troop",
@@ -1996,7 +1996,7 @@
    }
   },
   "goblincurse": {
-   "name": "Fool's Gold",
+   "name": "Leprosy",
    "school": "spell",
    "rarity": "epic",
    "cost": 2,
@@ -4074,7 +4074,7 @@
   "ken": {
    "name": "Ken",
    "rarity": "champion",
-   "d": "Strong, slow attacks. Drops a Brew when his tower is first hit, and attacks faster in it. Throws Fool's Gold and a Brew at the closest enemy every 25 seconds, or every 15 in the Brew.",
+   "d": "Strong, slow attacks. Drops a Brew when his tower is first hit, and attacks faster in it. Throws Leprosy and a Brew at the closest enemy every 25 seconds, or every 15 in the Brew.",
    "k": "tower",
    "n": 1,
    "sp": 0,
@@ -4127,7 +4127,7 @@
   "ken": {
    "every": 30,
    "n": "Better Brew",
-   "d": "His Fool's Gold and Brew are Unbound. A Whelp joins behind each tower every 30 seconds."
+   "d": "His Leprosy and Brew are Unbound. A Whelp joins behind each tower every 30 seconds."
   }
  },
  "BOSS": {
@@ -6466,7 +6466,7 @@
    "d": "Their first hit does triple damage."
   },
   "skeledragons": {
-   "n": "Thaw",
+   "n": "Reborn",
    "d": "When one dies, it has a 50% chance to come back 2 seconds later. This can repeat."
   },
   "speargoblins": {

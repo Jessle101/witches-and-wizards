@@ -12,7 +12,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `goblins` | Leprechauns | common | 2 | unit | Pickpocket |
 | `knight` | Husk | common | 3 | unit | Last Stand |
 | `minions` | Gargoyles | common | 3 | unit | Dive Bomb |
-| `skeledragons` | Harpies | common | 4 | unit | Thaw |
+| `skeledragons` | Demon Dragons | common | 4 | unit | Reborn |
 | `speargoblins` | Slingers | common | 2 | unit | Heavy Shoes |
 | `giant` | Oak | rare | 5 | unit | Shade |
 | `wizard` | Fire Wizard | rare | 5 | unit | Hot Coat |
@@ -81,7 +81,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `rocket` | Starfall | rare | 6 | spell | Crater |
 | `threemusketeers` | Three Duellists | rare | 9 | unit | Team Up |
 | `barbarianbarrel` | Roller | epic | 2 | spell | Two Trolls |
-| `goblincurse` | Fool's Gold | epic | 2 | spell | Big Debt |
+| `goblincurse` | Leprosy | epic | 2 | spell | Big Debt |
 | `rage` | Brew | epic | 2 | spell | Courage |
 | `wallbreakers` | Stinkhorns | epic | 2 | unit | Big Stink |
 | `clone` | Doubles | epic | 3 | spell | Thick Paper |
@@ -190,7 +190,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `cannoneer` | Gunner | epic | Long Barrel: 3 tiles more range. |
 | `motherwitch` | Hag | legendary | Twin Toads: Each one becomes 2 Toads. |
 | `daggerduchess` | Juggler | legendary | Quick Hands: Gets knives back twice as fast. They do 30% more damage. |
-| `ken` | Ken | champion | Better Brew: His Fool's Gold and Brew are Unbound. A Whelp joins behind each tower every 30 seconds. |
+| `ken` | Ken | champion | Better Brew: His Leprosy and Brew are Unbound. A Whelp joins behind each tower every 30 seconds. |
 
 ## Bosses
 
