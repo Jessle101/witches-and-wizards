@@ -1,3 +1,233 @@
+# Change log: v99, Version 1.50 (29 December 2026, not released)
+
+Made from Version 1.33. Old saves and runs keep working: no ID was renamed or removed.
+
+**107 new cards, 5 new artifacts and a reworked Arcana. The game now has 254 cards.** The average cost is 3.9 Mana. Every new card has its own drawing, detail lines and Unbound form.
+
+## Arcana: left and right are gone
+
+An Arcana card now has one job, whoever plays it and wherever. Nothing depends on the lane any more. **Cut the Deck is now Full Spread** (same ID `cutdeck`, so runs that own it keep it): Your Arcana cards show their other side as well. Each gains a second effect, shown on the card.
+
+| Card | Mana | What it does | Unbound |
+|---|---|---|---|
+| The Fool (Common) | 2 | Enemies ignore him until he attacks. That first hit does triple damage. | **Leap of Faith:** When he dies, he leaps into the other lane and starts over, once. |
+| The Chariot (Rare) | 3 | Races to buildings and knocks enemies out of its way. | **No Brakes:** Runs over every ground troop in its way, however big, for 300 damage each. |
+| The Star (Epic) | 3 | Its shots also heal your weakest troop nearby. | **Falling Star:** When it dies, it crashes into the healthiest enemy troop for 500 damage, or into a tower for 200. |
+| Judgement (Epic) | 4 | Its horn brings back your last fallen troop, again and again. | **Last Trumpet:** When it dies, it brings back your last 2 fallen troops and finishes every enemy near it with less than half its health. |
+| The Lovers (Epic) | 4 | Enemies inside fight for you for 3 seconds. | **Till Death:** The enemy closest to the middle stays yours for good. |
+| Strength (Epic) | 5 | She and friends near her do 30% more damage. | **Lionheart:** The first time a friend near her would die, it holds on with 1 health and cannot be hurt for 2 seconds. |
+| Wheel of Fortune (Epic) | 5 | Rolls to buildings. Each hit is stronger than the last. | **Spin Again:** When it breaks, it spins once more. It comes back whole, explodes for 800 damage or pays you 3 Mana. |
+| Death (Legendary) | 2 | Enemy troops inside with less than 35% health die at once. | **Death's Due:** Each troop it takes pays you 1 Mana, up to 3. |
+| The Hanged Man (Legendary) | 4 | Half the damage he takes also hurts every enemy near him. | **Trading Places:** Whoever beats him hangs in his place for 6 seconds and takes 600 damage, or 200 if it is a tower. |
+| The Tower (Legendary) | 4 | Two Pages jump out with every third of its health it loses. | **Lightning Strikes Twice:** When it breaks, lightning hits every enemy within 5 tiles for 500 damage. The first time, the tower stands up again at half health. |
+| The Sun (Legendary) | 6 | Burns every enemy in its lane. | **High Noon:** After 8 seconds it stands at its highest. From then on it burns both lanes and heals your side too. |
+| The World (Legendary) | 6 | Every 5 seconds it pulls in every enemy near it and hurts them. | **World's End:** When it dies, its lane breaks open: 1000 damage to every enemy there, and 350 to towers. |
+
+## Five new families
+
+### Ghosts
+
+**Haunting** (Epic artifact): An enemy troop that beats one of your Ghosts fights for you for 2 seconds. At most once every 7 seconds.
+
+| Card | Mana | What it does | Unbound |
+|---|---|---|---|
+| Wisps (Common) | 1 | Two floating lights. Enemies go for them first. | **Wrong Way:** Each of them leads the first enemy that comes close off into the other lane. |
+| Cold Hand (Rare) | 2 | Comes up under the nearest enemy and holds it by the ankle. | **High Five:** Every friend it touches does double damage with its next hit. |
+| Sheets (Common) | 3 | Four ghosts in bedsheets. The first hit only takes off the sheet. | **Laundry Day:** When a sheet comes off, it lands on the closest enemy, who cannot see to fight for 2 seconds. |
+| Mourner (Rare) | 3 | Enemies near her cannot heal or gain shields. | **Inheritance:** When she dies, your next troop gets half her health on top of its own. |
+| Banshee (Epic) | 4 | Her scream hits a wide cone and stops charges, beams and abilities. | **Choir:** Every 6 seconds all your troops scream with her. Enemies near any of them are pushed back and take 120 damage. |
+| Poltergeist (Epic) | 4 | Throws enemies at other enemies. | **Moving Day:** Every 5 seconds furniture flies out of the enemy castle and onto the strongest enemy troop for 220 damage, or onto a tower for 80. |
+| Ferryman (Legendary) | 6 | Picks up friends who die near him. They come back as ghosts when he reaches a tower, or when he falls. | **Take You With Me:** Each friend who dies near him takes an enemy of the same cost or less along. |
+| Reaper (Champion) | 5 | Finishes enemies under 20% health. **On Deploy:** marks the strongest enemy. If it dies, he heals fully. Repeats. | **Day Off:** No friend can die near him. They hang on at 1 health. |
+| Haunted House (Epic) | 4 | Quiet until attacked. A Ghost floats out for every fifth of its health it loses. | **Open House:** Every enemy who comes close has to walk through it, and comes out with half the health. |
+| Hush (Common) | 1 | Enemies inside cannot charge, summon or use abilities. | **Library Rules:** For 8 seconds nobody in the arena can charge, summon or use abilities. Not even you. |
+| Fog (Epic) | 3 | Hides your troops inside until they attack. That first hit does double damage. | **Lost:** Enemies who walk in come out in front of their own castle. |
+| Seance (Legendary) | 4 | Everyone who died there in the last 10 seconds comes back as your ghost. Ghosts take the empty chairs. | **Special Guest:** A random boss sits down with them and fights for you for 8 seconds. |
+
+### Hive
+
+**Honeycomb** (Rare artifact): Each Hive card that survives 10 seconds pays back 1 Mana.
+
+| Card | Mana | What it does | Unbound |
+|---|---|---|---|
+| Larva (Common) | 1 | Fat, slow and hungry. Gets in the way. | **Cocoon:** Wraps up the first friend near it that is about to die. It hatches 4 seconds later with half its health. |
+| Wasps (Common) | 2 | Two in each lane. Their stings keep hurting. | **Picnic:** They buzz round the enemy towers, which shoot at them and nothing else. Each can take 4 hits. |
+| Worker Bees (Common) | 3 | Three busy flyers. Each leaves honey where it dies, which heals a friend. | **Building Site:** They repair your weakest tower for 20 seconds instead of fighting. |
+| Bumble (Rare) | 4 | Big and bouncy. Bumps enemies backwards. | **Pollen Cloud:** Enemies it flies over sneeze, and miss every other attack. |
+| Dragonfly (Epic) | 3 | Too quick for ground troops to hit. Attacks flyers first. | **Wingman:** Flies circles round your strongest troop and takes the shots meant for it, at half the damage. |
+| Wax Maker (Epic) | 4 | Gives your troops nearby a wax shield every few seconds. | **Candlelight:** Friends near her burn like candles: twice as fast, but slowly melting. |
+| Hornet (Legendary) | 5 | Flies at a building and stings once for huge damage. Then the sting is gone. | **Sting Operation:** Goes into hiding, and stings the next troop or building your opponent plays as it lands. |
+| Honey Bear (Epic) | 6 | Carries a honey pot. It breaks at half health, and everyone near him gets stuck. | **Sweet Tooth:** Only eats buildings and towers, twice as fast. Each one he finishes makes him 50% bigger and heals him. |
+| Queen Bee (Champion) | 5 | **On Deploy:** calls 3 Worker Bees to guard her. Repeats. | **Royal Jelly:** Feeds your weakest troop near her until it has three times the health and damage. Then the next one. |
+| Beehive (Rare) | 4 | Nothing comes out until it is hit. Then the Wasps do. | **Honey Jar:** Also fills with honey while nobody hits it. When it breaks or its time is up, you get up to 4 Mana. |
+| Honey (Rare) | 2 | Sticky ground. Enemies move and attack a third slower. | **Bait:** Pours it all on the strongest enemy inside. Everyone in the lane attacks it for 4 seconds, both sides. |
+
+### Night Court
+
+**Feeding Time** (Epic artifact): Play a Night Court troop on top of one of your troops to eat it. It gains all of its health and half of its damage. Its health stops at double its own.
+
+| Card | Mana | What it does | Unbound |
+|---|---|---|---|
+| Thralls (Common) | 1 | Two pale servants. When one dies, your nearest troop heals. | **Moving Up:** Any that survive 10 seconds become Vampires. |
+| Leeches (Common) | 2 | Cling to an enemy and drain it. What they drink heals your weakest tower. | **Bloodline:** For 7 seconds they tie your strongest troop to the strongest enemy troop. What would hurt your troop hurts the enemy instead. |
+| Fledglings (Rare) | 4 | Two young vampires on foot. Below half health they turn into bats and fly. | **Uninvited:** Nobody sees them until they knock on the enemy Main Castle. They do 40% more damage there. |
+| Coffin (Epic) | 4 | Slides along the ground to a building. When it breaks, a Vampire climbs out. | **Buried Alive:** Also shuts on the first enemy troop it meets and sinks into the ground with it for 10 seconds. |
+| Butler (Epic) | 3 | Gives his own health to your hurt troops nearby, until he has none left. | **Spotless:** Also tidies away every enemy zone, trap and cloud on the ground, wherever it is. |
+| Vampire Bat (Epic) | 5 | A huge bat that heals for half the damage it does. | **Upside Down:** Every 5 seconds the world around it flips. Enemy flyers fall and have to walk, and ground troops float helplessly for 2 seconds. |
+| Countess (Legendary) | 4 | Each hit steals some of the target's strength. | **Portrait:** Paints the strongest enemy troop every 12 seconds. Your troops can hit the painting to hurt it, wherever it is. |
+| Ancient (Legendary) | 7 | Huge, fast and starving. Loses health all the time, and wins it back with every bite. | **Old Blood:** While he lives, you pay for cards with his health instead of Mana. |
+| Count (Champion) | 5 | Heals with every bite. **On Deploy:** becomes a cloud of bats and lands on the weakest enemy. Repeats. | **Never Dies:** Leaves a tomb by your castle. Whenever he dies he climbs out of it again, until the tomb is broken. |
+| Chalice (Legendary) | 3 | Drinks the first friend of 3 Mana or less that touches it. Your next card costs 2 less Mana. | **Cheers:** Also makes all your troops in the lane share their health out equally. |
+| Blood Moon (Legendary) | 4 | Your troops inside heal for half the damage they do. Enemies inside cannot heal. | **Full Moon:** Your troops inside turn into werewolves until it sets: faster, stronger and tougher. |
+
+### Snowfolk
+
+**Frostbite** (Rare artifact): Snowfolk hits add frost. 3 of them freeze an enemy for 2 seconds. Then it is safe from frost for 2.5 seconds.
+
+| Card | Mana | What it does | Unbound |
+|---|---|---|---|
+| Snowlings (Common) | 2 | Five tiny snowmen who slowly melt. | **Snowball Fight:** Stay by your tower and throw slowing snowballs for as long as they live. They never melt. |
+| Penguins (Common) | 2 | One in each lane. They slide in on their bellies and knock their first target back. | **Huddle:** Gather round your strongest troop in their lane. It cannot be slowed, stunned or frozen. |
+| Snowman (Common) | 3 | His hits slow. When he breaks, two Snowlings are left. | **Snow Castle:** Turns into a snow copy of your Main Castle. Enemy troops in the lane attack that instead of anything else. |
+| Snow Owl (Rare) | 3 | Slows flyers so much that they can barely move. | **Special Delivery:** Your next card is a free random spell. |
+| Skater (Epic) | 4 | Skates circles round enemies and leaves ice they slip on. | **Figure Eight:** Everything inside each loop she finishes freezes for 1.2 seconds. |
+| Sled (Rare) | 4 | Four dogs pull it at a building, faster and faster. If it breaks, the dogs run on. | **Presents:** Every 3 seconds one of your troops gets a present: more health, more damage or more speed. One each. |
+| Krampus (Legendary) | 5 | Stuffs the first enemy troop he hits into his sack. It stays there until he falls. | **Naughty List:** Your opponent cannot play their favorite card for 20 seconds. |
+| Yeti (Epic) | 6 | Rolls a snowball as he walks. It grows until he throws it at the first enemy he meets. | **Blurry Photo:** Only towers and spells can hurt him. Troops never believe he is there. |
+| Snow Queen (Champion) | 5 | Her hits slow. **On Deploy:** raises a wall of ice in front of her. Repeats. | **Cold Heart:** A splinter of her mirror makes the strongest enemy troop fight for you for 6 seconds. |
+| Icicle (Rare) | 4 | A cold beam that slows its target more and more until it freezes solid. | **Chandelier:** Hangs over the lane, where nobody can reach it. Drops on 2 enemies at once, or on one of 4 Mana or more, for 1000 damage. From then on it works as usual. |
+| Blizzard (Rare) | 4 | Enemies inside attack 40% slower. | **Whiteout:** For 6 seconds nobody in the arena can shoot further than 2 tiles. |
+| Avalanche (Epic) | 6 | Snow pours down one whole lane and buries everything for a moment. | **Ski Lift:** Also carries all your troops in the lane up to the river. |
+
+### Pirates
+
+**Jolly Roger** (Rare artifact): The first hit each Pirate card lands on a tower steals 1 Mana from your opponent. At most once every 3 seconds.
+
+| Card | Mana | What it does | Unbound |
+|---|---|---|---|
+| Swabbies (Common) | 2 | Four cheerful sailors with mops. Not very good at fighting. | **Mutiny:** They pile onto the strongest enemy troop. If they hold on for 6 seconds, it joins you for good. |
+| Parrot (Rare) | 2 | Copies the attack of the friend it flies beside, at half strength. | **Polly Wants Two:** Your next troop arrives with a tiny second copy of itself. |
+| Peg Leg (Common) | 3 | Every third hit is a kick that sends the target flying back. | **Dig Here:** Digs up a chest every 8 seconds: health for everyone near him, then 1 Mana, then a bomb, and so on. |
+| Powder Keg (Rare) | 3 | Rolls a barrel at a building. If he falls, the barrel keeps rolling. | **Hot Potato:** Straps the keg to the first enemy troop he reaches, who runs home with it. It goes off after 3 seconds for double damage. |
+| Harpooner (Rare) | 4 | Pins flyers to the spot. | **Gone Fishing:** Sits down by the river and pulls out a random troop of 3 Mana or less every 10 seconds. |
+| Smuggler (Legendary) | 3 | Nobody sees him until he attacks. Your next troop of 4 Mana or less can be played right beside him. | **Black Market:** Swaps the cheapest card in your hand for the most expensive one in your opponent's, for the rest of the battle. |
+| Airship (Legendary) | 7 | A flying ship that drops two Swabbies every few seconds. | **Broadside:** Turns side-on at the river and fires every gun it has at whoever is closest, until it falls. |
+| Captain (Champion) | 4 | **On Deploy:** calls three cannon shots onto the enemies near him. Repeats. | **Join the Crew:** Every enemy troop he beats comes back as part of his crew, with half its health. |
+| Crow's Nest (Common) | 3 | Only shoots flyers, from very far away. | **Zip Line:** Your ground troops who come near climb up and slide down a rope to the river. |
+| Plank (Common) | 2 | Pushes enemies back 2 tiles. | **Springboard:** The plank stays for 10 seconds. Play a troop on it, and every enemy within 4 tiles is flung 6 tiles back for 200 damage. |
+| Treasure Map (Legendary) | 1 | Marks a spot on the enemy side. Stand a troop on it for 4 seconds to get 3 Mana. | **Fake Map:** Enemy troops in the lane run to dig it up, and find a bomb after 3 seconds. |
+
+
+## New cards for the older families
+
+### Flasks
+
+| Card | Mana | What it does | Unbound |
+|---|---|---|---|
+| Magnum (Epic) | 6 | Catches enemy shots near it. When it breaks, it throws that damage back. | **Pop the Cork:** Every hit shakes it. After every 15th, the cork flies across the arena at the nearest tower for 450 damage. |
+| Gas Flask (Rare) | 3 | Floats over enemies and leaks gas on everything below it. | **Laughing Gas:** Enemies below laugh too hard to fight for 2 seconds, once each. |
+| Acid Flask (Rare) | 3 | Walks to a building and bursts on it. The acid keeps burning. | **Rust:** The building it hits also works at half speed for 10 seconds. |
+| Growth Flask (Epic) | 3 | Your nearest troop drinks it and grows 50% bigger and stronger. | **Two Heads:** Your troop also grows a second head and attacks two enemies at once. |
+| Love Flask (Legendary) | 4 | Bursts on an enemy troop, which follows your nearest troop around like a puppy. | **Heartbreak:** Splits up a push. Every enemy troop within 3 tiles walks off to the lane it did not want, heartbroken, for 4 seconds. |
+| Vials (Common) | 2 | Three tiny bottles. One burns, one slows and one stings. | **Chemistry Set:** They pour into each other and make a big Flask: Acid, Gas, Growth or Love. |
+| Flask Launcher (Epic) | 4 | Lobs a random Flask over the river every 7 seconds. | **Vending Machine:** Also makes your next card a free Flask, every 10 seconds. |
+| Acid Rain (Epic) | 4 | Enemies inside take 30% more damage. | **Clean Slate:** Also washes every shield, boost and enchantment off the enemies inside. |
+
+### Trees
+
+| Card | Mana | What it does | Unbound |
+|---|---|---|---|
+| Acorns (Common) | 1 | Two acorns. Any that live 8 seconds grow into Saplings. | **Squirrel:** A squirrel buries one by each enemy side tower. 8 seconds later they come up as Saplings. |
+| Palm (Common) | 3 | Throws coconuts that hit flyers twice as hard. | **Coconut Crabs:** Every coconut cracks open and a small crab climbs out. |
+| Tumbleweed (Rare) | 3 | Rolls into buildings and bounces off, a little faster every time. | **Ricochet:** Flies from one enemy tower to the next, over and over, until it falls apart. |
+| Maple (Epic) | 4 | Drips sticky sap. Enemies near her move half as fast. | **Autumn:** For 15 seconds she drops her leaves over your troops near her. Nobody can see them unless they are fighting. |
+| Mistletoe (Epic) | 3 | Floats over two enemies and makes them stop to kiss. | **Truce:** Floats over the bridge for 20 seconds. Enemies there forget how to fight. |
+| Redwood (Legendary) | 8 | The tallest thing in the arena. When it falls, it crushes everything in front of it. | **Evergreen:** Grows back from its stump at half size each time it falls, three times. |
+| Thornwall (Common) | 3 | A short hedge. Pushes back anything that hits it up close. | **Overgrowth:** Grows wider every 3 seconds until it closes off the whole lane. |
+
+### Great Beasts
+
+| Card | Mana | What it does | Unbound |
+|---|---|---|---|
+| Hedgehog (Common) | 2 | A tiny tank. Anything that hits it up close gets spiked. | **Acupuncture:** Also pricks your troops near it, healing them and clearing every slow and stun. |
+| Armadillo (Rare) | 4 | Rolls at buildings. Curls up when hurt and takes half damage. | **Cannonball:** Your Main Castle fires it at an enemy tower for 300 damage. Then it runs home and goes again. |
+| Crab (Legendary) | 4 | Walks sideways to whichever enemy tower is weaker, crossing lanes on the way. | **Hermit:** Rips a new shell out of every enemy building or tower it reaches: 700 damage, and a shield just as big for the Crab. Once each. |
+| Sloth (Epic) | 4 | Hugs the first enemy it reaches. Neither can do anything until the hug ends. | **Nap Time:** Falls asleep for 30 seconds. Its snoring makes every enemy in the lane attack 40% slower, towers too. |
+| Snail (Legendary) | 7 | Has a stone tower on its shell, which shoots while the Snail crawls to a building. | **Moving House:** Picks up your side tower in its lane and carries it along. Nothing can hurt the tower while it rides, and it goes home when the Snail dies. |
+| Worm (Legendary) | 7 | Travels underground, safe from everything. Comes up to swallow one troop whole. | **Guard Worm:** Circles under your castle and eats the first three enemy troops to come near it, whatever their size. |
+| Tar Pit (Rare) | 3 | Ground troops inside move much slower, and small ones sink. | **Fossil:** Also digs up a Bone Beast, stronger for every troop that has died this battle. |
+
+### Gargoyles
+
+| Card | Mana | What it does | Unbound |
+|---|---|---|---|
+| Pebbles (Common) | 2 | Four little stones, two in each lane. | **Skipping Stones:** They skip four times on the way, hitting whatever they bounce on for 100 damage. |
+| Spout (Common) | 3 | Sprays rain that nudges its target back. | **Rooftop Rain:** Flies home for 25 seconds and rains on your towers. They heal, and nothing can burn or curse them. |
+| Buttress (Rare) | 4 | A tough flyer. Takes half damage from whatever it is facing. | **Sky Shield:** Hovers over your weakest side tower with twice the health. Takes every spell meant for your towers, at half the damage. |
+| Lookout (Epic) | 4 | Shoots flyers first, from very far away. Can see invisible enemies. | **Spy:** Shows you the cards in your opponent's hand while it lives. |
+| Stone King (Legendary) | 6 | Flies up and drops onto the biggest group of enemies nearby, again and again. | **Monument:** Turns to stone for 30 seconds. Every enemy troop and shot in the lane has to go for him first, for a third of the damage. |
+| Steeple (Epic) | 5 | Drops a heavy stone on the strongest enemy close by. Slow, but it crushes tanks. | **Sundial:** Also casts a shadow that sweeps round it. Each touch takes a tenth of an enemy troop's full health. |
+| Downpour (Rare) | 3 | Flyers inside fall to the ground and have to walk. | **Mudslide:** The ground slides away as well, and carries enemies back to their side. |
+
+### Riders
+
+| Card | Mana | What it does | Unbound |
+|---|---|---|---|
+| Unicycle (Common) | 2 | Fast and wobbly. Dodges the first hit. | **Tightrope:** Rides on a rope high above the ground until he starts to fight. Only what can hit flyers reaches him up there. |
+| Pogo (Rare) | 3 | Bounces to buildings and over the river. Cannot be hit in the air. | **Springs:** Leaves springs behind. Your troops that step on one jump 3 tiles forward. |
+| Glider (Epic) | 4 | Flies to a building and crashes into it. Fights on foot after that. | **Leaflets:** Also drops leaflets every 8 seconds. Your opponent's next card costs 1 more Mana. |
+| Tow Truck (Legendary) | 4 | Hooks your slowest troop and tows it along at full speed. | **Clamped:** Also clamps every enemy building he reaches and drags it off the field. |
+| Steamroller (Epic) | 7 | Flattens small troops in its way. Nothing can push it. | **Pancake Day:** Whoever it rolls over is flat for 3 seconds and cannot fight. |
+| Oil Slick (Rare) | 2 | Enemies inside slide backwards and cannot charge. | **Slip and Slide:** Also slides your own troops forward, at triple speed. |
+
+### Sky Beasts
+
+| Card | Mana | What it does | Unbound |
+|---|---|---|---|
+| Sylphs (Common) | 2 | Three tiny wind fairies. Each hit nudges its target back. | **Lift Off:** They hold the strongest enemy ground troop near them up in the air. It cannot fight while one of them lives. |
+| Pegasus (Rare) | 4 | Gallops on the ground, then takes off at the river and flies. | **Rescue:** Carries your most hurt troop home and heals it by half, again and again. |
+| Manticore (Epic) | 5 | Fires a fan of tail spikes. Best against crowds. | **Spike Field:** Its spikes stay in the ground for 4 seconds and hurt whoever walks over them. |
+| Sphinx (Legendary) | 5 | Asks the nearest enemy a riddle. It stands still, thinking. | **Wrong Answer:** Every riddle makes your next card 1 Mana cheaper. |
+| Chimera (Legendary) | 6 | Three heads, three targets. One burns, one bites and one butts. | **Break Up:** When it dies, the three heads go on as three smaller beasts. |
+| Gust (Common) | 1 | Your troops inside move 40% faster. | **Do It Again:** Your troops inside also use their On Deploy or landing ability again. |
+
+### Demons
+
+| Card | Mana | What it does | Unbound |
+|---|---|---|---|
+| Hellhound (Rare) | 3 | Runs at buildings, faster every time it is hurt. | **Fetch:** Runs to the enemy castle and back. If it gets home, you gain 3 Mana. |
+| Cerberus (Legendary) | 6 | Each time it loses a third of its health, a Hellhound jumps out. | **Stay:** Sits on the bridge in its lane. No enemy ground troop can cross while it lives. It also has 60% more health. |
+| Pit (Legendary) | 3 | Your opponent cannot play cards near it. | **No Refunds:** Lets your opponent play there, and swallows the next card of 4 Mana or less. |
+| Leash (Epic) | 2 | Drags one enemy 4 tiles towards your side. | **New Collar:** The enemy runs to your castle and guards it for 6 seconds instead. |
+
+### Trolls
+
+| Card | Mana | What it does | Unbound |
+|---|---|---|---|
+| Boulder Sling (Rare) | 5 | Two Trolls throw boulders over the river. Slow and heavy. | **Rock Garden:** The boulders stay where they land for 12 seconds and block the way. |
+| Big Club (Epic) | 5 | One giant whack on the strongest enemy inside. | **Whack-a-Mole:** Whacks eight times, each time at the strongest enemy there, for 300 damage. |
+| Bear Traps (Rare) | 3 | Buries three traps. Each one grabs the first enemy to step on it. | **Actual Bears:** An angry bear climbs out of each trap that snaps shut. |
+
+### Coven
+
+| Card | Mana | What it does | Unbound |
+|---|---|---|---|
+| Witch (Champion) | 5 | **On Deploy:** curses the strongest enemy. Its pain is shared with every enemy near it. Repeats. | **Cauldron Queen:** Keeps every spell you play while she lives. After three, she pours them all out over the arena again. |
+| Wizard (Champion) | 4 | **On Deploy:** casts your last spell again, for free. Repeats. | **Open Book:** Casts a random spell every 5 seconds instead. |
+
+
+## What else changed
+
+- The shop offers a family's artifact once you own 2 of its cards, as before.
+- The computer knows how to use the new spells, and it lays Bear Traps and Treasure Maps where they make sense.
+- While you drag a card, the arena shows what matters for it: who Feeding Time would eat, where a Smuggler lets you play, who a Seance can bring back.
+- *Choices: numbers were set with test battles, each card against one of the same cost with the same other seven cards. Most land between 40 and 60%. Pirates are a little weaker on purpose until you own Jolly Roger.*
+- *Choices: a free card (Special Delivery, Vending Machine) is the next card you draw. It costs nothing, is gone once played, and there is only one from the Vending Machine at a time.*
+- *Choices: bosses, and troops that cannot be moved, shrug off most tricks. Champions think, love and hug for half as long. Elder Dragons never come back as ghosts, are never eaten, fed or grown.*
+- *Choices: the new family artifacts do not work in multiplayer, like the other family artifacts. The cards do, and both players see the same battle.*
+
+---
+
 # Change log: v98, Version 1.33 (29 December 2026)
 
 - **Enchanter:** "You always keep at least 4" is gone. The exile can take your last cards.

@@ -162,7 +162,23 @@ All names: `reference/IDS.md`. Card strength is stored in percent (`buff`) and s
 
 ### 3.3b Card names since the card redesign
 
-**Arcana** (`tests/t98.js`): an Arcana card has `fate`. `cast()` gives it `rev` once, through `fated()`: 0 on its owner's left, 1 on the right (`rightOf`, because the board is turned round for player two). Bodies keep `rev`. `fateTick` runs every step, `fateHurt` and `fateEnd` on hits and deaths, `fateSpell` for the two spells. Every number is in `FATE`. A troop on the wrong side for a while has `charm` and `home`. `S.fallen` is the last 6 fallen troops of a side, for Judgement. Drawing: `SP.<id>(T,t,e)` reads `e.rev`; `fateUnder`, `fateOver` and `FATED` (the words shown while dragging).
+**Arcana** (`tests/t98.js`): an Arcana card has `fate`, which names its job. There is no left and right any more. With the artifact Full Spread (ID `cutdeck`) bodies carry `both` and show a second effect, listed in `OTHER`. `fateTick` runs every step, `fateHurt` and `fateEnd` on hits and deaths, `fateSpell` for the two spells. Every number is in `FATE`. A troop on the wrong side for a while has `charm` and `home` (`turnCoat`). `S.fallen` is the last 6 fallen troops of a side, for Judgement.
+
+**Ghosts** (`tests/t99.js`): the same pattern with `spook`, `SPOOK`, `spookTick`, `spookSpell`. `b.tomb` is who died where in the last 10 seconds, for Seance.
+
+**Every other new card** (`tests/t100.js` to `t106.js`, shared helpers in `tests/help.js`): the card has `act`, and `ACT[act]` says what it does. `n` holds every number, and the card screens read the same `n`. Hooks, all optional: `land`, `tick` (true = nothing else this step), `want` (whom to go for), `dm` (how hard), `fire`, `hit`, `ward` (how much of a hit gets through), `hurt`, `die`, `kill`, `spell`. They are called from `step`, `hurt`, `strike`, `fire` and `special`. Unbound forms only set a flag that the same entry reads. New body properties must be added to the long string in `BLANK`.
+- Shared tools next to `ACT`: `pep` (a timed change of walking `pace`, attacking `hast`, damage `hard` or damage taken `soft`), `daze` (helpless without the ice), `stow` and `popOut` (off the field), `bring` (new bodies), `chase_` (made to run somewhere), `tempt` (everybody goes for one body), `slip` (a free card as the next draw), `S.tax` and `S.sale` (the next card costs more or less).
+- `RESCUE`: ways not to die. `LANDED`: something was played. `EVERY`: once a tick, for things on the ground (`b.ice`, `b.traps`, `b.pits`, `b.spikes`, `b.springs`, `b.planks`, `b.maps`).
+- `aim:['foe' or 'mine', worth, kind]` on a spell tells the computer whose crowd it wants.
+- Drawing: `SP.<id>`, look states in `LOOK`, and shared tables `SHOTX` (shots), `FXA` (effects by name), `PENDX` (things in the air), `CLOUDX` (things on the ground), `UNDERX` and `OVERX` (drawn once a frame under and over everybody), `ROWX` (extra lines on the card screen), `KIDS` (which other bodies to prepare).
+
+**Ghosts** (`tests/t99.js`): the same pattern with `spook`, `SPOOK`, `spookTick`, `spookSpell`. `b.tomb` is who died where in the last 10 seconds, for Seance.
+
+**Every other new card** (`tests/t100.js` to `t106.js`, shared helpers in `tests/help.js`): the card has `act`, and `ACT[act]` says what it does. `n` holds every number, and the card screens read the same `n`. Hooks, all optional: `land`, `tick` (true = nothing else this step), `want` (whom to go for), `dm` (how hard), `fire`, `hit`, `ward` (how much of a hit gets through), `hurt`, `die`, `kill`, `spell`. They are called from `step`, `hurt`, `strike`, `fire` and `special`. Unbound forms only set a flag that the same entry reads. New body properties must be added to the long string in `BLANK`.
+- Shared tools next to `ACT`: `pep` (a timed change of walking `pace`, attacking `hast`, damage `hard` or damage taken `soft`), `daze` (helpless without the ice), `stow` and `popOut` (off the field), `bring` (new bodies), `chase_` (made to run somewhere), `tempt` (everybody goes for one body), `slip` (a free card as the next draw), `S.tax` and `S.sale` (the next card costs more or less).
+- `RESCUE`: ways not to die. `LANDED`: something was played. `EVERY`: once a tick, for things on the ground (`b.ice`, `b.traps`, `b.pits`, `b.spikes`, `b.springs`, `b.planks`, `b.maps`).
+- `aim:['foe' or 'mine', worth, kind]` on a spell tells the computer whose crowd it wants.
+- Drawing: `SP.<id>`, look states in `LOOK`, and shared tables `SHOTX` (shots), `FXA` (effects by name), `PENDX` (things in the air), `CLOUDX` (things on the ground), `UNDERX` and `OVERX` (drawn once a frame under and over everybody), `ROWX` (extra lines on the card screen), `KIDS` (which other bodies to prepare).
 
 **Elder Dragons** (`tests/t97.js`): a dragon card has `realm` (ash, stone, storm, gold, moon or wind). `realms()` runs once a tick and writes `S.realm`, the powers each side has right now; `S.crown` holds the ones Dragon Crown keeps. Both are replaced, never changed, because copies of a battle share them. `b.wyrm` is 0 while nothing of this is going on. Every number is in `REALM`. A lying Stone Dragon (`u.lying`) is as wide as the arena: `gap()` and `offX()` know that, so any new area effect should measure with `offX(o,x)`. Also: `gaze` (looks up, woken in `hurt`), `swept` (carried by the Hurricane), `ember` (burning), `forged`, `bulk` (cannot be pushed or pulled). Drawing: `realmUnder`, `realmOver`, `POWERS`. Cards with a `realm` leave the hand like champions until they are gone.
 
@@ -464,3 +480,6 @@ Live on `main`. Version 1.26 plus only the `magistra` class and the random start
 
 ### v1.31 (96) and v1.50 (97)
 Live on `main`: Version 1.31, which is 1.30 plus three bug fixes (branch `v1.31-bugfix`, test `tests/t96.js`). Branch `v1.50` is the next major update, not released: it has 1.31 plus everything from branch `v1.31` (Arcana, Elder Dragons, family artifacts).
+
+### v1.50 (99)
+1.33 plus the Arcana rework, five new families and new cards for nine older ones: 107 new cards, 5 new artifacts, 254 cards in all. Not released, and not on GitHub until the owner says so. Tests `t98` to `t106`.

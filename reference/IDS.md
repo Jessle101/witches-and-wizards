@@ -2,7 +2,7 @@
 
 Made by `node tools/make_ids.js` from the engine itself. The left column is what code and saves use; never rename those.
 
-## Cards players can own (147)
+## Cards players can own (254)
 
 | ID | Name | Rarity | Mana | Kind (unit = troop, bld = building) | Unbound form |
 |---|---|---|---|---|---|
@@ -131,6 +131,106 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `winddragon` | Wind Dragon | legendary | 5 | unit | Hurricane |
 | `dragonegg` | Dragon Egg | legendary | 5 | bld | Mother Is Coming |
 | `dragonfire` | Dragonfire | legendary | 6 | spell | Forge |
+| `riuni` | Unicycle | common | 2 | unit | Tightrope |
+| `ripogo` | Pogo | rare | 3 | unit | Springs |
+| `riglide` | Glider | epic | 4 | unit | Leaflets |
+| `ritow` | Tow Truck | legendary | 4 | unit | Clamped |
+| `riroll` | Steamroller | epic | 7 | unit | Pancake Day |
+| `rioil` | Oil Slick | rare | 2 | spell | Slip and Slide |
+| `sksylph` | Sylphs | common | 2 | unit | Lift Off |
+| `skpeg` | Pegasus | rare | 4 | unit | Rescue |
+| `skmant` | Manticore | epic | 5 | unit | Spike Field |
+| `sksphinx` | Sphinx | legendary | 5 | unit | Wrong Answer |
+| `skchim` | Chimera | legendary | 6 | unit | Break Up |
+| `skgust` | Gust | common | 1 | spell | Do It Again |
+| `dehound` | Hellhound | rare | 3 | unit | Fetch |
+| `decerb` | Cerberus | legendary | 6 | unit | Stay |
+| `depit` | Pit | legendary | 3 | spell | No Refunds |
+| `deleash` | Leash | epic | 2 | spell | New Collar |
+| `tosling` | Boulder Sling | rare | 5 | bld | Rock Garden |
+| `toclub` | Big Club | epic | 5 | spell | Whack-a-Mole |
+| `totraps` | Bear Traps | rare | 3 | spell | Actual Bears |
+| `behedge` | Hedgehog | common | 2 | unit | Acupuncture |
+| `bearmor` | Armadillo | rare | 4 | unit | Cannonball |
+| `becrab` | Crab | legendary | 4 | unit | Hermit |
+| `besloth` | Sloth | epic | 4 | unit | Nap Time |
+| `besnail` | Snail | legendary | 7 | unit | Moving House |
+| `beworm` | Worm | legendary | 7 | unit | Guard Worm |
+| `betar` | Tar Pit | rare | 3 | spell | Fossil |
+| `gapebbles` | Pebbles | common | 2 | unit | Skipping Stones |
+| `gaspout` | Spout | common | 3 | unit | Rooftop Rain |
+| `gabuttress` | Buttress | rare | 4 | unit | Sky Shield |
+| `galookout` | Lookout | epic | 4 | unit | Spy |
+| `gaking` | Stone King | legendary | 6 | unit | Monument |
+| `gasteeple` | Steeple | epic | 5 | bld | Sundial |
+| `gadown` | Downpour | rare | 3 | spell | Mudslide |
+| `flmagnum` | Magnum | epic | 6 | unit | Pop the Cork |
+| `flgas` | Gas Flask | rare | 3 | unit | Laughing Gas |
+| `flacid` | Acid Flask | rare | 3 | unit | Rust |
+| `flgrowth` | Growth Flask | epic | 3 | unit | Two Heads |
+| `fllove` | Love Flask | legendary | 4 | unit | Heartbreak |
+| `flvials` | Vials | common | 2 | unit | Chemistry Set |
+| `fllauncher` | Flask Launcher | epic | 4 | bld | Vending Machine |
+| `flrain` | Acid Rain | epic | 4 | spell | Clean Slate |
+| `tracorns` | Acorns | common | 1 | unit | Squirrel |
+| `trpalm` | Palm | common | 3 | unit | Coconut Crabs |
+| `trtumble` | Tumbleweed | rare | 3 | unit | Ricochet |
+| `trmaple` | Maple | epic | 4 | unit | Autumn |
+| `trmistle` | Mistletoe | epic | 3 | unit | Truce |
+| `trredwood` | Redwood | legendary | 8 | unit | Evergreen |
+| `trthorn` | Thornwall | common | 3 | bld | Overgrowth |
+| `piswab` | Swabbies | common | 2 | unit | Mutiny |
+| `piparrot` | Parrot | rare | 2 | unit | Polly Wants Two |
+| `pipeg` | Peg Leg | common | 3 | unit | Dig Here |
+| `pikeg` | Powder Keg | rare | 3 | unit | Hot Potato |
+| `piharpoon` | Harpooner | rare | 4 | unit | Gone Fishing |
+| `pismuggler` | Smuggler | legendary | 3 | unit | Black Market |
+| `piairship` | Airship | legendary | 7 | unit | Broadside |
+| `picrow` | Crow's Nest | common | 3 | bld | Zip Line |
+| `piplank` | Plank | common | 2 | spell | Springboard |
+| `pimap` | Treasure Map | legendary | 1 | spell | Fake Map |
+| `sfsnowlings` | Snowlings | common | 2 | unit | Snowball Fight |
+| `sfpenguins` | Penguins | common | 2 | unit | Huddle |
+| `sfsnowman` | Snowman | common | 3 | unit | Snow Castle |
+| `sfowl` | Snow Owl | rare | 3 | unit | Special Delivery |
+| `sfskater` | Skater | epic | 4 | unit | Figure Eight |
+| `sfsled` | Sled | rare | 4 | unit | Presents |
+| `sfkrampus` | Krampus | legendary | 5 | unit | Naughty List |
+| `sfyeti` | Yeti | epic | 6 | unit | Blurry Photo |
+| `sficicle` | Icicle | rare | 4 | bld | Chandelier |
+| `sfblizzard` | Blizzard | rare | 4 | spell | Whiteout |
+| `sfavalanche` | Avalanche | epic | 6 | spell | Ski Lift |
+| `ncthralls` | Thralls | common | 1 | unit | Moving Up |
+| `ncleeches` | Leeches | common | 2 | unit | Bloodline |
+| `ncfledge` | Fledglings | rare | 4 | unit | Uninvited |
+| `nccoffin` | Coffin | epic | 4 | unit | Buried Alive |
+| `ncbutler` | Butler | epic | 3 | unit | Spotless |
+| `ncbat` | Vampire Bat | epic | 5 | unit | Upside Down |
+| `nccountess` | Countess | legendary | 4 | unit | Portrait |
+| `ncancient` | Ancient | legendary | 7 | unit | Old Blood |
+| `ncchalice` | Chalice | legendary | 3 | bld | Cheers |
+| `ncmoon` | Blood Moon | legendary | 4 | spell | Full Moon |
+| `hvlarva` | Larva | common | 1 | unit | Cocoon |
+| `hvwasps` | Wasps | common | 2 | unit | Picnic |
+| `hvworkers` | Worker Bees | common | 3 | unit | Building Site |
+| `hvbumble` | Bumble | rare | 4 | unit | Pollen Cloud |
+| `hvdragonfly` | Dragonfly | epic | 3 | unit | Wingman |
+| `hvwax` | Wax Maker | epic | 4 | unit | Candlelight |
+| `hvhornet` | Hornet | legendary | 5 | unit | Sting Operation |
+| `hvbear` | Honey Bear | epic | 6 | unit | Sweet Tooth |
+| `hvhive` | Beehive | rare | 4 | bld | Honey Jar |
+| `hvhoney` | Honey | rare | 2 | spell | Bait |
+| `gwisps` | Wisps | common | 1 | unit | Wrong Way |
+| `gcoldhand` | Cold Hand | rare | 2 | unit | High Five |
+| `gsheets` | Sheets | common | 3 | unit | Laundry Day |
+| `gmourner` | Mourner | rare | 3 | unit | Inheritance |
+| `gbanshee` | Banshee | epic | 4 | unit | Choir |
+| `gpolter` | Poltergeist | epic | 4 | unit | Moving Day |
+| `gferry` | Ferryman | legendary | 6 | unit | Take You With Me |
+| `ghouse` | Haunted House | epic | 4 | bld | Open House |
+| `ghush` | Hush | common | 1 | spell | Library Rules |
+| `gfog` | Fog | epic | 3 | spell | Lost |
+| `gseance` | Seance | legendary | 4 | spell | Special Guest |
 | `arfool` | The Fool | common | 2 | unit | Leap of Faith |
 | `arstar` | The Star | epic | 3 | unit | Falling Star |
 | `archariot` | The Chariot | rare | 3 | unit | No Brakes |
@@ -149,6 +249,13 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `skeletonking` | Spore King | champion | 5 | unit | Head Start |
 | `archerqueen` | Enchantress | champion | 6 | unit | Star Pierce |
 | `goblinstein` | Banker & Vault | champion | 6 | unit | Bailout |
+| `sfqueen` | Snow Queen | champion | 5 | unit | Cold Heart |
+| `cowitch` | Witch | champion | 5 | unit | Cauldron Queen |
+| `cowizard` | Wizard | champion | 4 | unit | Open Book |
+| `picaptain` | Captain | champion | 4 | unit | Join the Crew |
+| `nccount` | Count | champion | 5 | unit | Never Dies |
+| `hvqueen` | Queen Bee | champion | 5 | unit | Royal Jelly |
+| `greaper` | Reaper | champion | 5 | unit | Day Off |
 | `monk` | Sinner | champion | 6 | unit | Shared Pain |
 | `bossbandit` | Broker | champion | 7 | unit | Getaway |
 | `shapeshifter` | Shapeshifter | champion | 0 | unit | Perfect Disguise |
@@ -187,6 +294,24 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `spiritempressfly` | Siren | legendary | 6 | unit | Dive |
 | `drake` | Drake | legendary | 4 | unit |  |
 | `volcano` | Volcano | legendary | 7 | bld |  |
+| `skhead` | Broken Head | legendary | 1.5 | unit |  |
+| `torock` | Boulder | rare | 1 | bld |  |
+| `tobear` | Angry Bear | rare | 2 | unit |  |
+| `bebones` | Bone Beast | rare | 4 | unit |  |
+| `trsapling` | Sapling | common | 1 | unit |  |
+| `trcrab` | Coconut Crab | common | 0.3 | unit |  |
+| `trhedge` | Hedge | common | 1 | bld |  |
+| `piswabbie` | Swabbie | common | 0.5 | unit |  |
+| `pibarrel` | Barrel | rare | 1 | unit |  |
+| `sfsnowling` | Snowling | common | 0.4 | unit |  |
+| `sfdog` | Husky | rare | 0.5 | unit |  |
+| `sfwall` | Ice Wall | champion | 1 | bld |  |
+| `ncvampire` | Vampire | epic | 2 | unit |  |
+| `ncportrait` | Portrait | legendary | 2 | bld |  |
+| `nctomb` | Family Tomb | champion | 3 | bld |  |
+| `hvwasp` | Wasp | common | 0.5 | unit |  |
+| `hvworker` | Worker Bee | common | 1 | unit |  |
+| `gghost` | Ghost | epic | 0.8 | unit |  |
 | `arpage` | Page | legendary | 1.2 | unit |  |
 | `arpyre` | Burning Page | legendary | 1.2 | unit |  |
 | `guardienne` | Nanny | champion | 3 | unit |  |
@@ -297,7 +422,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `veil` | Invisible |
 | `wings` | Flying |
 
-## Artifacts (124, GEMS in code)
+## Artifacts (129, GEMS in code)
 
 | ID | Name | Rarity | Text | Looking Glass can triple it |
 |---|---|---|---|---|
@@ -369,7 +494,12 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `fullsteam` | Full Steam | rare | Each Steamworks machine in play makes all of them 8% faster, up to 40%. |  |
 | `fineprint` | Fine Print | rare | Demons cost 1 less Mana, but each one takes 3% of your weakest tower's health. Each kill gives 0.5% back. |  |
 | `witching` | Witching Hour | rare | After you play a spell, your Coven troops are 50% faster for 5 seconds. |  |
-| `cutdeck` | Cut the Deck | epic | Play an Arcana card in the other lane than your last one, and it pays back 1 Mana. |  |
+| `jollyroger` | Jolly Roger | rare | The first hit each Pirate card lands on a tower steals 1 Mana from your opponent. At most once every 3 seconds. |  |
+| `frostbite` | Frostbite | rare | Snowfolk hits add frost. 3 of them freeze an enemy for 2 seconds. Then it is safe from frost for 2.5 seconds. |  |
+| `feeding` | Feeding Time | epic | Play a Night Court troop on top of one of your troops to eat it. It gains all of its health and half of its damage. Its health stops at double its own. |  |
+| `honeycomb` | Honeycomb | rare | Each Hive card that survives 10 seconds pays back 1 Mana. |  |
+| `haunting` | Haunting | epic | An enemy troop that beats one of your Ghosts fights for you for 2 seconds. At most once every 7 seconds. |  |
+| `cutdeck` | Full Spread | epic | Your Arcana cards show their other side as well. Each gains a second effect, shown on the card. |  |
 | `dragoncrown` | Dragon Crown | legendary | When an Elder Dragon dies, its power over the arena stays for the rest of the battle. |  |
 | `encore` | Encore | rare | Every 3rd spell you play is cast twice. |  |
 | `paper` | Paper Armor | rare | Your troops deal 30% more damage but have 20% less health. | yes |
