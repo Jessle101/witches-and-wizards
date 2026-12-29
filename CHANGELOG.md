@@ -1,8 +1,10 @@
-# Change log: v97, Version 1.50 (in progress, not released)
+# Change log: v97, Version 1.32 (29 December 2026)
 
-The next major update. So far it has the live Version 1.31 and the work below that was not released: the family artifacts, Elder Dragons and Arcana.
+Made from Version 1.31. Old saves and runs keep working.
+- **20 new cards:** the Arcana and Elder Dragons families. **16 new artifacts** and the Invisible enchantment. Details are in the sections below.
+- **Strength on cards:** a card with a change shows it at the bottom, +2 in lime green or -1 in red, in place of the enchantment's name or the rarity. It is never in the top right corner any more. Cards without a strip at the bottom, such as your hand in a battle, show it in the bottom right corner. The enchantment's icon and color stay.
 
-# Change log: Arcana and Elder Dragons (29 December 2026, called Version 1.31 on branch v1.31, not released)
+# Change log: Arcana and Elder Dragons (29 December 2026)
 
 Two new families, 20 new cards and 2 new artifacts. The game now has 147 cards. Also in this version: the 14 family artifacts, Invisible and Main Castle, which were finished after 1.30 went live.
 

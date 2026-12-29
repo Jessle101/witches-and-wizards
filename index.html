@@ -348,7 +348,7 @@ canvas.aur{box-shadow:0 0 0 3px #ffd45e,0 0 0 5px #8a4f0c,0 0 16px #ffc23a}.look
 .fx{position:absolute;right:-6px;top:-8px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:2px;pointer-events:none}
 .fx i,.perks i{overflow:hidden}.fx i{display:grid;place-items:center;place-content:center;width:27px;height:27px;border-radius:50%;background:var(--a);border:2.5px solid #0c0712;box-shadow:inset 0 0 0 1.5px #fff9,0 2px 4px #0008}
 .fx i canvas,.perks i canvas{width:34px!important;height:33px!important;margin:0!important;aspect-ratio:auto!important;flex:none!important;filter:none!important;opacity:1!important;background:none!important}
-.fx .pc{background:#150d20;color:var(--plus);border:2.5px solid #0c0712;border-radius:9px;padding:1px 6px;font-size:14px;font-weight:900;line-height:1.25;text-shadow:none;box-shadow:0 2px 4px #0008}.fx .pc.down{color:var(--minus)}
+.fx .pc{background:#150d20;color:var(--plus);border:2.5px solid #0c0712;border-radius:9px;padding:1px 6px;font-size:14px;font-weight:900;line-height:1.25;text-shadow:none;box-shadow:0 2px 4px #0008}.fx .pc.down{color:var(--minus)}.pcb{position:absolute;right:-5px;bottom:-5px;z-index:3;background:#150d20;color:var(--plus);border:2.5px solid #0c0712;border-radius:9px;padding:1px 6px;font-size:14px;font-weight:900;line-height:1.25;text-shadow:none;box-shadow:0 2px 4px #0008}.pcb.down{color:var(--minus)}.st.num_{background:#0c0712!important;color:var(--plus)!important;text-shadow:none!important;font-weight:900;font-size:1.15em}.st.num_.dn_{color:var(--minus)!important}
 .fx.many{gap:0}.fx.many i{width:21px;height:21px;border-width:2px}.fx.many i canvas{width:26px!important;height:25px!important}.fx.many .pc{font-size:13px;padding:0 4px}
 #hand .fx{right:-5px;top:-9px}#hand .fx i{width:32px;height:32px}#hand .fx i canvas{width:41px!important;height:40px!important}#hand .fx .pc{font-size:15px}#hand .fx.many i{width:23px;height:23px}#hand .fx.many i canvas{width:29px!important;height:28px!important}
 #hand .card.wait{overflow:visible}#hand .card.wait .fx{z-index:0}
@@ -4784,12 +4784,15 @@ const FX=[
 // a sixth entry of 1 is a Boss Mark, which can be stacked
 const times=(e,f)=>f[5]&&e[f[0]]>1?` x${e[f[0]]}`:'';
 const fxOf=e=>e.ban?[]:FX.filter(f=>e[f[0]]).sort((a,b)=>(b[5]||0)-(a[5]||0));
-const marks=e=>{const L=fxOf(e),p=E.pct(e),n=L.length+!!p;if(!n)return'';const c=L.map(f=>f[2]);
- return `${L.length?`<i class="foil" style="--a:${c[0]};--f:linear-gradient(135deg,${[...c,c[0]].join(',')})"></i>`:''}<span class="fx${n>3?' many':''}">${p?`<b class="pc${p<0?' down':''}">${sign(p)}</b>`:''}${(n>5?L.slice(0,p?3:4):L).map(f=>`<i${f[5]?' class="bm"':''} style="--a:${f[2]}">${cvs(f[3],41,40)}${times(e,f)?`<s>${e[f[0]]}</s>`:''}</i>`).join('')}${n>5?`<b class="pc">+${L.length-(p?3:4)}</b>`:''}</span>`};
+// a change in strength is never in the top corner: the strip at the bottom has it, or the bottom corner of cards without a strip
+const tag=n=>n?`<b class="pcb${n<0?' down':''}">${sign(n)}</b>`:'';
+const marks=e=>{const L=fxOf(e),n=L.length;if(!n)return'';const c=L.map(f=>f[2]);
+ return `${L.length?`<i class="foil" style="--a:${c[0]};--f:linear-gradient(135deg,${[...c,c[0]].join(',')})"></i>`:''}<span class="fx${n>3?' many':''}">${(n>5?L.slice(0,4):L).map(f=>`<i${f[5]?' class="bm"':''} style="--a:${f[2]}">${cvs(f[3],41,40)}${times(e,f)?`<s>${e[f[0]]}</s>`:''}</i>`).join('')}${n>5?`<b class="pc">+${L.length-4}</b>`:''}</span>`};
 // the strip along the bottom of a collection card
-const label=e=>{const L=fxOf(e);return L.length?`<span class="st hot" style="--f:linear-gradient(90deg,${L.length>1?L.map(f=>f[2]).join(','):L[0][2]+','+L[0][2]})">${L[0][1].replace('Buy 1 ','')+times(e,L[0])}${L.length>1?' +'+(L.length-1):''}</span>`:''};
+// a change in strength takes the place of the enchantment's name or the rarity
+const label=e=>{const L=fxOf(e),n=E.pct(e);return n?`<span class="st hot num_ ${n<0?'dn_':'up_'}">${E.signed(n)}</span>`:L.length?`<span class="st hot" style="--f:linear-gradient(90deg,${L.length>1?L.map(f=>f[2]).join(','):L[0][2]+','+L[0][2]})">${L[0][1].replace('Buy 1 ','')+times(e,L[0])}${L.length>1?' +'+(L.length-1):''}</span>`:''};
 const wingd=(e,h)=>E.winged(run,e)?h.replace('<canvas ','<canvas data-wing="1" '):h;
-const face=(e,cost,as,z=58)=>{const c=E.stat(e),m=c.mirror;cost??=m||c.morph?'?':c.cost;return `<span class="cost${cost<c.cost?' free':''}">${cost==99?'?':cost}</span>${marks(c.dark&&as?as:e)}${m&&as?cvs(as.id,z,z*.93)+cvs(e.id,24,23).replace('class="','class="twin '):wingd(e,cvs(c.grand&&cost>=6?c.grand:e.id,z,z*.93))}<span>${c.name}</span>`};
+const face=(e,cost,as,z=58)=>{const c=E.stat(e),m=c.mirror;cost??=m||c.morph?'?':c.cost;return `<span class="cost${cost<c.cost?' free':''}">${cost==99?'?':cost}</span>${marks(c.dark&&as?as:e)}${m&&as?cvs(as.id,z,z*.93)+cvs(e.id,24,23).replace('class="','class="twin '):wingd(e,cvs(c.grand&&cost>=6?c.grand:e.id,z,z*.93))}<span>${c.name}</span>${tag(E.pct(c.dark&&as?as:e))}`};
 // Echo and Shapeshifter have no cost of their own, so averages leave them out
 const mean=d=>{const x=d.filter(e=>!E.C[e.id].mirror&&!E.C[e.id].morph);return x.reduce((a,e)=>a+E.stat(e).cost,0)/(x.length||1)};
 // what this run has done to a card, in words
@@ -4799,7 +4802,7 @@ const perks=e=>{const L=fxOf(e),x=L.map(f=>`<div style="--a:${f[2]}"><i>${cvs(f[
  return x.length?`<div class="perks">${x.join('')}</div>`:''};
 const deck=(d,tag='div')=>`<div class="deck d4">${[...d].sort((a,b)=>byOrder(a.id,b.id)).map(e=>`<${tag} class="card ${kls(e.id)}${e.evo?' evo':''}" data-k="${e.gobOf||e.id}">${face(e)}</${tag}>`).join('')}</div>`;
 // the same round icons a card wears, for things that are not cards. K: which ones. foil: with the shine around the edge
-const emblems=(K,o={})=>{const L=FX.filter(f=>K.includes(f[0]));return (L.length&&o.foil?`<i class="foil" style="--a:${L[0][2]};--f:linear-gradient(135deg,${[...L,L[0]].map(f=>f[2]).join(',')})"></i>`:'')+(L.length||o.up?`<span class="fx">${o.up?`<b class="pc">${sign(o.up)}</b>`:''}${L.map(f=>`<i style="--a:${f[2]}">${cvs(f[3],41,40)}</i>`).join('')}</span>`:'')};
+const emblems=(K,o={})=>{const L=FX.filter(f=>K.includes(f[0]));return (L.length&&o.foil?`<i class="foil" style="--a:${L[0][2]};--f:linear-gradient(135deg,${[...L,L[0]].map(f=>f[2]).join(',')})"></i>`:'')+tag(o.up)+(L.length?`<span class="fx">${L.map(f=>`<i style="--a:${f[2]}">${cvs(f[3],41,40)}</i>`).join('')}</span>`:'')};
 const FAST=['locked','inv'];
 // the Commander and the Boss Cards that fight along with a deck: [id, Unbound, locked, how much stronger]
 const crewOf=r=>[[r.cmd,E.evolved(r),E.heldFast(r),E.boostOf(r,r.cmd)>1?10:0],...[r.lord,E.pow(r,'twinthrones')?r.lord2:0].filter(Boolean).map(k=>[k])];
@@ -5062,7 +5065,7 @@ async function standing(){if(!A.user)return null;const d=await medals(A.user.nam
 return{medals,ranked,standing,flair:x=>`<span class="flair f-${x}">[${FLAIRS[x]}]</span>`,card,fresh,here,pose,handles,BOTS,bar,site,SITE,need,cut,who,safe,touch,pass,register,login,leave:leave_,start:()=>{if(A.wait&&NET.url)code();else sync()},get name(){return A.user?.name},get frozen(){return frozen}}})();
 function title(gain=0){if(MP.racing)return MP.ask();STAGE.quit();bars(false);demo();if(page=='stats')page='game';if(!ACC.pass())return;if(!ui.ach)save();
  const tile=(id,k,n,d)=>`<button class="alt mt" id="${id}">${cvs(k,50,47)}<span><b>${n}</b><small>${d}</small></span></button>`;
- show(`<nav class="corner">${ACC.bar()}</nav><div class="logo"><div class="duo">${cvs('witch',190,180)}${cvs('wizard',190,180)}</div><h1>Witches and Wizards</h1><p class="beta">Version 1.50</p></div>
+ show(`<nav class="corner">${ACC.bar()}</nav><div class="logo"><div class="duo">${cvs('witch',190,180)}${cvs('wizard',190,180)}</div><h1>Witches and Wizards</h1><p class="beta">Version 1.32</p></div>
  <div class="menu"><div class="play">${run?`<button class="go" id="cont">Continue<small>${run.cls?E.CLASSES[run.cls].name+', ':''}${place(run.prestige,run.at)}</small></button><button class="alt" id="new">New Run</button>`:'<button class="go" id="new">Start a Run</button>'}<button class="alt" id="multi">${cvs('royalrecruits',58,55)}<span><b>Multiplayer</b><small>Play with friends or a random opponent</small></span></button></div>
  <div class="mts">${tile('cards','grimoire','Library','Cards and items')}${tile('achs','trophy_','Achievements',`${Object.keys(ui.ach||{}).length} of ${ACHS.length}`)}${tile('stats','crown_','Stats',best?`Best: ${place(Math.floor(best/E.ROUNDS),best%E.ROUNDS)}`:'Your records')}<button class="alt mt" id="cos"><span class="ppc">${cvs('pp',50,47)}</span><span><b>Prestige Shop</b><small><i id="ppn">${points}</i> ${points==1?'point':'points'}</small></span></button></div>
  <div class="minis"><button id="how">${cvs('knight',28,27)}Tutorial</button><button id="bot">${cvs('minipekka',28,27)}Watch a Bot</button><button id="gaze">${EYE}Spectate</button><button class="gear_" id="set">${GEAR}Settings</button></div></div>`,
@@ -5721,7 +5724,7 @@ function choice(q,o,title,sub,verb,take,intro=true){const one=o.length==1,toss=o
 
 // the commander, and the boss assigned to him
 const crownOf=k=>({...E.entry(k),lucky:1,rich:1}),throne=(k,k2)=>`<div class="throne${k2===undefined?'':' twins'}"><div class="seat">${cvs('kingcmd',104,99)}<b>Castle Commander</b></div><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M3 10h18V3l16 12-16 12v-7H3z"/></svg><div class="slot${k?' full':''}">${k?cvs(k,104,99)+`<b>${E.C[k].name}</b>`:'<i>?</i><b>No Boss Yet</b>'}</div>${k2===undefined?'':`<div class="slot${k2?' full':''}">${k2?cvs(k2,104,99)+`<b>${E.C[k2].name}</b>`:'<i>?</i><b>Second Boss</b>'}</div>`}</div>`,duo=()=>!!E.pow(run,'twinthrones'),led=(k,on)=>k==on||duo()&&!!on&&k==run.lord2;
-const lordCards=on=>`<div class="cmds">${run.lords.map(k=>`<button data-l="${k}" class="lord${led(k,on)?' on':on==null?' hint':''}" aria-pressed="${led(k,on)}">${marks(crownOf(k))}${cvs(k,60,57)}<span class="nm">${E.C[k].name}</span><span class="st">${led(k,on)?'Assigned':'Tap to Assign'}</span></button>`).join('')}</div>`;
+const lordCards=on=>`<div class="cmds">${run.lords.map(k=>`<button data-l="${k}" class="lord${led(k,on)?' on':on==null?' hint':''}" aria-pressed="${led(k,on)}">${marks(crownOf(k))}${tag(E.pct(crownOf(k)))}${cvs(k,60,57)}<span class="nm">${E.C[k].name}</span><span class="st">${led(k,on)?'Assigned':'Tap to Assign'}</span></button>`).join('')}</div>`;
 function resolve(){const t=run.queue[0].t;unpack();if(!run?.duel&&['pack','pick','aim','replace','trim','strip','dub','cleanse','find'].includes(t))peekable()}
 function unpack(){bars(false);const q=run.queue[0],pick=x=>{E.choose(run,x);go()};
  if(q.t=='open'){fresh=true;E.choose(run);return go()}
