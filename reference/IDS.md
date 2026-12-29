@@ -465,7 +465,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 
 | ID | Name | Text |
 |---|---|---|
-| `evolve` | Unbind | Choose 1 of 4 cards. It becomes Unbound for good and gains an ability of its own. |
+| `evolve` | Unbound | Choose 1 of 4 cards. It becomes Unbound for good and gains an ability of its own. |
 | `frank` | Frankenstein | 2 random cards become Unbound for good, but another random card is banned. |
 | `free` | Buy 1 Get 1 Free | Choose 1 of 4 cards. In each battle its first play costs 1 more Mana, but its second play is free. |
 | `drain` | Mana Drain | Choose 1 of 4 cards. When it dies, your opponent loses 1 Mana. |
