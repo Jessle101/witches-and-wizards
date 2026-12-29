@@ -10312,7 +10312,7 @@
   },
   "minions": {
    "n": "Dive Bomb",
-   "d": "When one dies, it crashes down and does 300 damage."
+   "d": "When one dies, it crashes into the nearest enemy for 150 damage."
   },
   "skeledragons": {
    "n": "Reborn",

@@ -493,7 +493,9 @@ Live on `main`. Version 1.26 plus only the `magistra` class and the random start
 ### v1.31 (96) and v1.50 (97)
 (As of 1.31; `main` is at 1.33 now.) Live on `main`: Version 1.31, which is 1.30 plus three bug fixes (branch `v1.31-bugfix`, test `tests/t96.js`). Branch `v1.50` is the next major update, not released: it has 1.31 plus everything from branch `v1.31` (Arcana, Elder Dragons, family artifacts).
 
-### v1.50 (100)
+### v1.50 (101)
+
+Merged again with 1.35 on 30 December 2026. 1.35 took build 100, so 1.50 is now build **101** in the same three places.
 
 Merged with 1.34 (accounts, guests, updates) on 29 December 2026. 1.34 took build 99, so 1.50 is build **100**, in `index.html` (`BUILD`), `apps/version.json` and `app.json`. The merge has `main` as a parent, so the next one is an ordinary merge.
 

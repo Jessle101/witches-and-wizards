@@ -1,3 +1,8 @@
+# Change log: merged with 1.35 (30 December 2026, on top of 1.50, not released)
+
+- Everything from Version 1.35 is in: profiles, name colors, mail and lobbies. 1.35 took build 100, so 1.50 is build **101**.
+- Gargoyles' Dive Bomb now always finds the nearest enemy within 6 tiles.
+
 # Change log: Unbound forms (30 December 2026, on top of 1.50, not released)
 
 **Unbound forms now follow the same rule as the cards: learn one once and you are always right.** None counts hits, builds up or rolls dice any more. Tested in `tests/t109.js`.
@@ -5,7 +10,7 @@
 | Card | Unbound form | What it does now | Before |
 |---|---|---|---|
 | Students | Split Spark | Each shot also hits a second enemy for half damage. | Every third shot also hits a second enemy. |
-| Gargoyles | Dive Bomb | When one dies, it crashes down and does 300 damage. | Their first hit does triple damage. |
+| Gargoyles | Dive Bomb | When one dies, it crashes into the nearest enemy for 150 damage. | Their first hit does triple damage. |
 | Demon Dragons | Reborn | The first time each one dies, it comes back 3 seconds later. | When one dies, it has a 50% chance to come back 2 seconds later. This can repeat. |
 | Slingers | Heavy Shoes | Each hit slows by 45%. | Each hit slows by 15%, up to 45%. |
 | Whelp | Tantrum | Attacks 40% faster. | Each hit makes the next 6% faster, up to 60%. Ends after 3 seconds without a hit. |
