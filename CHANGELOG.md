@@ -1,158 +1,157 @@
-# Change log: Commanders and Main Castle (29 December 2026, on top of the card balance, not released)
+# Change log: card and Commander balance (29 December 2026, on top of 1.50, not released)
 
-**Every Commander except Ken now has its own numbers and its own rule, and so does the Main Castle.** Ken is exactly as he was. Unbound forms and prices are unchanged.
+**Every card that started with Clash Royale's numbers now has its own numbers and its own way of working, and it works the same way every time.** Learn a card once and you are always right: no hit is different from the one before, nothing builds up during a fight, and no card changes how much damage the others do or take. Bigger, situational effects belong to artifacts. Mana, names, art, rarity and IDs are unchanged, and old saves keep working.
 
-| Commander | Rule | Health | Damage | Hit speed |
+This replaces the first version of the card balance (commit 72cd60d), whose rules counted hits and built up.
+
+- **Troop counts:** Sporelings 4, Students 3, Gargoyles 2, Flock 4, Trolls 4, Flintwings 4, Scooters 3, Tin Mice 4, Stinkhorns 3, Rustguards 5, Truants 1 and 3.
+- **Runewood** adds the same damage to every hit of two troops, not to every third.
+- **Fairy Ring** no longer picks random spots: its Sporelings rise in the same order every time.
+- **Ken is exactly as he was**, his own Leprosy and Brew included (`KENKIT`).
+- Changed Unbound forms: Hot Trail, Last Swing, Overload (every 5 bolts), Riposte, Big Stink. Fourth Wave is now Last Wave.
+
+## Commanders and the Main Castle
+
+| | What it does now | Health | Damage | Hit speed |
 |---|---|---|---|---|
-| Sentry | Every fourth arrow hits twice as hard | 3052 -> 2960 | 109 -> 110 | 0.8 -> 1 |
-| Pyro | Sets groups on fire for 2 seconds (22 a second) | 2747 -> 2680 | 304 -> 262 | 3.3 -> 2.95 |
-| Gardener | Mud slows walking by 15%. Sporelings every 11 seconds, not 10 | 3205 -> 3090 | 87 -> 83 | 0.96 -> 0.94 |
-| Cook | Feeds the most hurt troop, not the healthiest. Heals 30%, still +2 | 2703 -> 2760 | 109 -> 104 | 1 -> 0.95 |
-| Gunner | 35% harder against troops at full health. Stun 0.3 s, not 0.25 | 2616 -> 2700 | 320 -> 276 | 2.2 -> 2 |
-| Hag | Enemies she hits do 15% less damage | 2899 -> 2840 | 109 -> 114 | 0.8 -> 0.9 |
-| Juggler | 6 knives, not 8. The last of a full set hits three times as hard | 2768 -> 2700 | 107 -> 103 | 0.5 -> 0.45 |
-| Main Castle | Every fifth shot hits an area | 4824 -> 4760 | 109 -> 124 | 1 -> 1.15 |
+| Sentry | Slow, strong arrows at air and ground. | 3052 -> 2960 | 109 -> 178 | 0.8 -> 1.3 |
+| Pyro | Slow fireballs that hit groups and set them on fire for 2 seconds. | 2747 -> 2680 | 304 -> 262 | 3.3 -> 2.95 |
+| Gardener | Waters groups, and the mud slows them. Grows a Sporeling behind each tower every 11 seconds. | 3205 -> 3090 | 87 -> 83 | 0.96 -> 0.94 |
+| Cook | Feeds your most hurt troop stew. It heals 30% and gets +2. Slower while attacking or after losing a tower. Stops if both fall. | 2703 -> 2760 | 109 -> 104 | 1 -> 0.95 |
+| Gunner | Slow, heavy shots with a short stun. The cannonball hits a small area. | 2616 -> 2700 | 320 -> 221 | 2.2 -> 2 |
+| Hag | Quick, light curses. Enemies her towers beat become your Toads. | 2899 -> 2840 | 109 -> 78 | 0.8 -> 0.6 |
+| Juggler | Throws 4 heavy knives, then picks them up one by one. | 2768 -> 2700 | 107 -> 186 | 0.5 -> 0.55 |
+| Main Castle | Every shot hits a small area | 4824 -> 4760 | 109 -> 122 | 1 -> 1.25 |
 
-Side towers of normal opponents have 2960 health too, not 3052.
-
----
-
-# Change log: card balance (29 December 2026, on top of 1.50, not released)
-
-**Every card that started with Clash Royale's numbers now has its own numbers and its own rule.** 123 cards you can own (plus Echo) and the pieces they leave behind. Mana, names, art, rarity and IDs are unchanged, and old saves keep working.
-
-- Ken's own Leprosy and Brew are kept exactly as they were (`KENKIT`).
-- Colossus no longer leaps, Stormpine no longer reflects, Chopper drops a Brew only when Unbound, Trenchcoat no longer throws horseshoes, and Tinker no longer runs at buildings.
-- Changed Unbound forms: Hot Trail, Last Swing and Overload (every 5 bolts). Fourth Wave is now Last Wave.
-- Card screens show the new rules. Speed words follow the new in-between speeds.
+## Cards
 
 | Card | Mana | What it does now | Health | Damage | Hit speed |
 |---|---|---|---|---|---|
-| Husk | 3 | A tough all-round fighter. His armour takes 32 off every hit. | 1766 -> 1480 | 202 -> 186 | 1.2 -> 1.15 |
-| Longbow | 3 | Very long range, very low health. Hits 45% harder against troops at full health. | 261 -> 290 | 168 -> 144 | 3 -> 2.8 |
-| Crate | 3 | Lands on your side and drops a Rustguard. Your troops there get a shield. |  | 437 -> 365 |  |
-| Phantom | 3 | Invisible until it attacks, and that first hit does double damage. Crosses the river. | 1152 -> 1090 | 263 -> 218 | 1.8 -> 1.6 |
+| Husk | 3 | A tough fighter with a long sword that reaches further than most. | 1766 -> 1640 | 202 -> 192 | 1.2 -> 1.15 |
+| Longbow | 3 | Very long range and a very wide shot, but very low health. | 261 -> 290 | 168 -> 152 | 3 -> 2.8 |
+| Crate | 3 | Lands on your side, knocks enemies away and drops a Rustguard. |  | 437 -> 415 |  |
+| Phantom | 3 | Invisible until it attacks. Hits a wide area. Crosses the river. | 1152 -> 1090 | 263 -> 248 | 1.8 -> 1.6 |
 | Lantern | 4 | Its light heals nearby troops all the time. | 1920 -> 2010 | 268 -> 255 | 2 -> 1.6 |
-| Whirler | 4 | Hits everything around it. The more enemies are near, the faster it spins. | 1907 -> 1880 | 266 -> 252 | 1.5 -> 1.55 |
-| Lancer | 4 | Hits groups and charges for double damage. Rides 30% faster while his shield holds. | 1200 -> 1130 | 266 -> 242 | 1.4 -> 1.3 |
-| Cadet | 4 | Every fourth shot is three at once. On Deploy: calls Nanny. Repeats. | 698 -> 680 | 110 -> 92 | 1.2 -> 1.05 |
-| Headsman | 5 | His axe hits going out and coming back. Finishes troops under 10% health. | 1280 -> 1360 | 168 -> 152 | 2.4 -> 2.3 |
+| Whirler | 4 | Spins and hits everything in a very wide circle. | 1907 -> 1880 | 266 -> 228 | 1.5 -> 1.55 |
+| Lancer | 4 | Fast and shielded. Hits groups and charges for double damage. | 1200 -> 1130 | 266 -> 242 | 1.4 -> 1.3 |
+| Cadet | 4 | Quick, steady crossbow. On Deploy: calls Nanny. Repeats. | 698 -> 680 | 110 -> 91 | 1.2 -> 0.65 |
+| Headsman | 5 | His axe flies far, and hits going out and coming back. | 1280 -> 1360 | 168 -> 150 | 2.4 -> 2.3 |
 | Jouster | 5 | Charges for double damage and throws his target back. Jumps the river. | 1920 -> 1810 | 391 -> 352 | 1.4 -> 1.45 |
-| Goldplate | 5 | Gains a shield with every kill. On Deploy: dashes from enemy to enemy. Repeats. | 1799 -> 1690 | 184 -> 172 | 0.9 -> 0.95 |
-| Colossus | 7 | Crashes down. Every 3 seconds he stomps, hurting and slowing everyone near him. | 3993 -> 4250 | 268 -> 245 | 1.7 -> 1.6 |
-| Rustguards | 7 | Six shielded fighters in a wide line. Whoever hits them up close hits 20% softer for 3 seconds. | 547 -> 585 | 133 -> 122 | 1.3 -> 1.25 |
-| Students | 3 | Two shooters who learn. Every shot is 5% stronger, up to 50%. | 304 -> 284 | 112 -> 96 | 0.9 -> 0.95 |
-| Firework | 3 | Her rocket bursts behind the target. The sparks make enemies attack slower. | 304 -> 325 | 64 -> 49 | 3 -> 2.7 |
-| Frost Wizard | 3 | Each hit slows a little more, up to 60%. Freezing burst when he lands. | 688 -> 645 | 89 -> 98 | 1.7 -> 1.6 |
-| Duellist | 4 | Long-range duels. Each shot at the same target is 10% stronger, up to 60%. | 721 -> 735 | 217 -> 201 | 1 -> 0.95 |
+| Goldplate | 5 | Fast, light sword. On Deploy: dashes from enemy to enemy. Repeats. | 1799 -> 1750 | 184 -> 134 | 0.9 -> 0.6 |
+| Colossus | 7 | Crashes down. Every hit shakes the ground, hurting and slowing everyone close. | 3993 -> 4310 | 268 -> 254 | 1.7 -> 1.6 |
+| Rustguards | 7 | Five shielded fighters in a wide line. | 547 -> 715 | 133 -> 148 | 1.3 -> 1.25 |
+| Students | 3 | Three shooters. Hit air and ground. | 304 -> 236 | 112 -> 74 | 0.9 -> 0.95 |
+| Firework | 3 | Her rocket bursts into seven sparks behind the target. | 304 -> 325 | 64 -> 56 | 3 -> 2.7 |
+| Frost Wizard | 3 | Every hit slows by half. Freezing burst when he lands. | 688 -> 645 | 89 -> 98 | 1.7 -> 1.6 |
+| Duellist | 4 | Slow, heavy shots from very far away. | 721 -> 735 | 217 -> 236 | 1 -> 1.35 |
 | Scatter Mage | 4 | Fires a spread. Pushes back anyone too close. | 885 -> 830 | 84 -> 92 | 2.2 -> 2.05 |
-| Storm Wizard | 4 | Stuns two enemies at once. Calls down an extra bolt every 6 seconds. Shocks when he lands. | 714 -> 670 | 115 -> 102 | 1.8 -> 1.65 |
-| Beam Mage | 4 | Her beam hits every enemy in a line and heals your troops in it. | 529 -> 560 | 135 -> 112 | 1.1 -> 1.05 |
-| Hex Witch | 4 | Enemies she hits do 20% less damage. Any that die cursed become your Toads. | 529 -> 495 | 133 -> 131 | 1 -> 1.05 |
-| Bell Witch | 4 | Summons Flintwings. Her bell hurts everyone near her every 4 seconds. | 906 -> 860 | 314 -> 276 | 1.3 -> 1.2 |
-| Fire Wizard | 5 | Burns groups in the air or on the ground. Every third fireball is nearly twice as wide. | 755 -> 705 | 304 -> 262 | 1.4 -> 1.3 |
-| Spore Witch | 5 | Hits groups and summons Sporelings. Enemies she hits take 15% more damage. | 839 -> 790 | 135 -> 128 | 1.1 -> 1.15 |
-| Truants | 5 | One tough Bully and two Inkers. If the Bully falls, the Inkers shoot 40% faster. | 1832 -> 1650 | 217 -> 195 | 1.5 -> 1.4 |
-| Enchantress | 6 | Every third shot also hits a second enemy. On Deploy: turns invisible and attacks much faster. Repeats. | 1000 -> 930 | 232 -> 205 | 1.2 -> 1.1 |
-| Three Duellists | 9 | Three Duellists who keep score. Each kill makes one 20% faster. | 906 -> 880 | 217 -> 221 | 1.3 -> 1.2 |
+| Storm Wizard | 4 | Stuns three enemies at once. Shocks when he lands. | 714 -> 670 | 115 -> 76 | 1.8 -> 1.65 |
+| Beam Mage | 4 | Her wide beam hits every enemy in its path. | 529 -> 560 | 135 -> 108 | 1.1 -> 1.05 |
+| Hex Witch | 4 | Curses groups. Any that die cursed become your Toads. | 529 -> 495 | 133 -> 112 | 1 -> 1.05 |
+| Bell Witch | 4 | Her bell hits groups up close. Summons Flintwings. | 906 -> 860 | 314 -> 234 | 1.3 -> 1.2 |
+| Fire Wizard | 5 | Wide fireballs that burn groups in the air or on the ground. | 755 -> 705 | 304 -> 268 | 1.4 -> 1.3 |
+| Spore Witch | 5 | Hits groups and summons three Sporelings at a time. | 839 -> 790 | 135 -> 121 | 1.1 -> 1.15 |
+| Truants | 5 | One tough Bully and three Inkers. | 1832 -> 1700 | 217 -> 195 | 1.5 -> 1.4 |
+| Enchantress | 6 | Shoots two enemies at once. On Deploy: turns invisible and attacks much faster. Repeats. | 1000 -> 930 | 232 -> 112 | 1.2 -> 1.1 |
+| Three Duellists | 9 | Three Duellists in one card. | 906 -> 735 | 217 -> 236 | 1.3 -> 1.35 |
 | Imp | 3 | Dashes for double damage and steals half a Mana. Cannot be hit while dashing. | 906 -> 860 | 194 -> 176 | 1 -> 0.95 |
-| Jailer | 3 | Hooks enemies and drags them in. Takes 20% less damage from whoever he is fighting. | 870 -> 810 | 194 -> 168 | 1.1 -> 1.05 |
+| Jailer | 3 | Hooks enemies from very far away and drags them in. | 870 -> 930 | 194 -> 187 | 1.1 -> 1.05 |
 | Fiend | 3 | Bursts up anywhere, stunning enemies around him. Weak against towers. | 1210 -> 1120 | 194 -> 178 | 1.3 -> 1.2 |
-| Demon Dragons | 4 | Two flyers that hit groups. Their fire keeps burning for 2 seconds. | 560 -> 525 | 151 -> 128 | 2 -> 1.8 |
-| Fencer | 5 | Blocks a close hit now and then, returns double, and attacks 50% faster for 3 seconds. | 1779 -> 1640 | 371 -> 325 | 1.3 -> 1.2 |
-| Driller | 5 | Drill gets stronger on one target. Heals with every kill. Retaliate: leaves a bomb and switches lanes. Repeats. | 2250 -> 2120 | 40 -> 44 | 0.4 -> 0.45 |
-| Sinner | 6 | The more he is hurt, the harder he hits. On Deploy: takes less damage and reflects shots. Repeats. | 2214 -> 2080 | 140 -> 164 | 0.8 -> 0.9 |
-| Broker | 7 | Enemies he hits do 25% less damage. Dashes for double. Retaliate: vanishes and moves back. Repeats. | 2624 -> 2520 | 245 -> 236 | 1.1 -> 1.05 |
-| Frost Flask | 1 | Jumps in and freezes a group. They take 20% more damage for a moment. | 215 -> 190 | 110 -> 94 |  |
+| Demon Dragons | 4 | Two flyers that hit groups. Their fire keeps burning for 2 seconds. | 560 -> 525 | 151 -> 137 | 2 -> 1.8 |
+| Fencer | 5 | Anyone who hits him up close takes 185 damage back, every time. | 1779 -> 1820 | 371 -> 352 | 1.3 -> 1.2 |
+| Driller | 5 | Drill hits everyone in front, and gets stronger on one target. Retaliate: leaves a bomb and switches lanes. Repeats. | 2250 -> 2120 | 40 -> 40 | 0.4 -> 0.45 |
+| Sinner | 6 | Every hit pushes his target back. On Deploy: takes less damage and reflects shots. Repeats. | 2214 -> 2080 | 140 -> 196 | 0.8 -> 0.9 |
+| Broker | 7 | Dashes from far away for double damage. Retaliate: vanishes and moves back. Repeats. | 2624 -> 2520 | 245 -> 236 | 1.1 -> 1.05 |
+| Frost Flask | 1 | Jumps in and freezes everyone in a wide area. | 215 -> 190 | 110 -> 101 |  |
 | Fire Flask | 1 | Jumps in and burns a group, then burns again a second later. | 215 -> 190 | 215 -> 165 |  |
-| Spark Flask | 1 | Jumps in and stuns a chain of enemies. Your closest troop attacks 40% faster for 4 seconds. | 215 -> 190 | 99 -> 113 |  |
+| Spark Flask | 1 | Jumps in and stuns up to seven enemies for a long moment. | 215 -> 190 | 99 -> 104 |  |
 | Heal Flask | 1 | Jumps in and heals your nearby troops. Also cures slows, freezes and burns. | 215 -> 190 | 110 -> 92 |  |
-| Flintwings | 2 | Five tiny, very fast flyers. Their sparks burn for 2 seconds. | 81 -> 92 | 81 -> 62 | 1.2 -> 1.1 |
-| Gargoyles | 3 | Three fast flyers. Still half stone when they land, so they take half damage for 1.5 seconds. | 230 -> 219 | 107 -> 109 | 1.2 -> 1.25 |
-| Ironwing | 3 | One tough iron flyer. Too heavy to push, slow or stun. | 837 -> 930 | 312 -> 272 | 1.5 -> 1.45 |
-| Grotesque | 4 | Tough flyer that only attacks buildings. Its spit makes them shoot 20% slower. | 1817 -> 1960 | 153 -> 166 | 1.7 -> 1.6 |
-| Flock | 5 | Six flyers. Each one that falls makes the rest hit 12% harder. | 230 -> 219 | 107 -> 100 | 1.2 -> 1.25 |
-| Mammoth | 2 | Heads for buildings. Enemies near it walk and attack slower. | 1228 -> 1140 | 84 -> 72 | 2.5 -> 2.3 |
+| Flintwings | 2 | Four tiny, very fast flyers. | 81 -> 112 | 81 -> 79 | 1.2 -> 1.1 |
+| Gargoyles | 3 | Two heavy stone flyers. | 230 -> 325 | 107 -> 161 | 1.2 -> 1.25 |
+| Ironwing | 3 | One tough iron flyer. Too heavy to push, slow or stun. | 837 -> 945 | 312 -> 274 | 1.5 -> 1.45 |
+| Grotesque | 4 | Tough flyer that only attacks buildings. Its spit also hits troops around them. | 1817 -> 1960 | 153 -> 166 | 1.7 -> 1.6 |
+| Flock | 5 | Four Gargoyles. | 230 -> 325 | 107 -> 161 | 1.2 -> 1.25 |
+| Mammoth | 2 | Heads for buildings. Enemies near it walk slower. | 1228 -> 1290 | 84 -> 72 | 2.5 -> 2.3 |
 | Bogback | 3 | Splits twice. Each piece beaten heals your troops near it, but gives the enemy Mana. | 1569 -> 1430 | 253 -> 225 | 1.1 -> 1.2 |
-| Tarasque | 7 | Huge flyer that hits buildings. Its shell takes 15% off tower shots. Leaves five Hatchlings. | 3581 -> 2990 | 71 -> 82 | 1.5 -> 1.4 |
-| Behemoth | 8 | Extremely tough. Rocks crash off it at every quarter of health lost. Leaves two Calves. | 5120 -> 4600 | 312 -> 282 | 2.5 -> 2.4 |
-| Leprechauns | 2 | Four fast hammer fighters. They hit buildings 20% harder. | 202 -> 214 | 125 -> 112 | 1.1 -> 1 |
-| Slingers | 2 | Three fast throwers. The further the target, the harder they hit. | 133 -> 138 | 81 -> 66 | 1.6 -> 1.45 |
-| Clover | 2 | Sneaks up on the closest enemy, then two Sprigs jump out. | 81 -> 120 |  |  |
-| Leprosy | 2 | Hurts enemies and makes them hit 20% softer. Any that die inside become Leprechauns. |  | 35 -> 42 |  |
-| Lucky Seven | 3 | Three hammers and four throwers. The last one standing hits twice as hard. | 202 -> 214 | 125 -> 112 | 1.1 -> 1 |
-| Fiddler | 3 | Plays faster with every shot in a row. | 261 -> 285 | 143 -> 138 | 0.8 -> 0.9 |
-| Rainbow | 3 | Drops two Leprechauns anywhere. A third slides down 2 seconds later. |  |  |  |
+| Tarasque | 7 | Huge flyer that hits buildings. Leaves five Hatchlings. | 3581 -> 3200 | 71 -> 82 | 1.5 -> 1.4 |
+| Behemoth | 8 | Extremely tough. Explodes and leaves three Calves. | 5120 -> 4610 | 312 -> 282 | 2.5 -> 2.4 |
+| Leprechauns | 2 | Four fast hammer fighters. They hit buildings 20% harder. | 202 -> 214 | 125 -> 107 | 1.1 -> 1 |
+| Slingers | 2 | Three fast throwers with a very long throw. | 133 -> 138 | 81 -> 75 | 1.6 -> 1.5 |
+| Clover | 2 | Sneaks up on the closest enemy, then three Sprigs jump out. | 81 -> 120 |  |  |
+| Leprosy | 2 | Hurts and slows enemies. Any that die inside become Leprechauns. |  | 35 -> 44 |  |
+| Lucky Seven | 3 | Three hammers in front, four long throwers behind. | 202 -> 214 | 125 -> 107 | 1.1 -> 1 |
+| Fiddler | 3 | Fast, with long-range notes that each hit a small area. | 261 -> 285 | 143 -> 139 | 0.8 -> 0.85 |
+| Rainbow | 3 | Drops two Leprechauns anywhere. A third slides down a second later. |  |  |  |
 | Gold Pot | 4 | Lures enemies. Breaks with a flash that stuns, and frees the Collector. | 780 -> 805 |  |  |
 | Tinker | 4 | Throws kettles. At half health he drops his pack, which explodes, and fights on faster. | 1300 -> 1330 | 186 -> 199 | 1.1 -> 1.2 |
-| Boot House | 4 | Sends out Slingers when enemies are near. Kicks away anyone too close. | 1180 -> 1060 |  |  |
+| Boot House | 4 | Sends out Slingers when enemies are near. Kicks enemies away when it breaks. | 1180 -> 1115 |  |  |
 | Burrow | 4 | Opens anywhere and lets out Leprechauns. Caves in at the end, hurting and slowing enemies. | 1313 -> 1180 |  |  |
-| Stamper | 5 | Fires coins from range. Every third punch shakes everyone around it. | 2265 -> 2380 | 232 -> 205 | 1.2 -> 1.1 |
-| Trenchcoat | 6 | Heads for buildings. A Slinger climbs out for every fifth of health lost. | 3110 -> 3220 | 176 -> 205 | 1.5 -> 1.6 |
-| Banker & Vault | 6 | Banker stuns. Vault hits buildings, and takes 30% less damage while Banker lives. On Deploy: the chain between them burns enemies. Repeats. | 721 -> 760 | 135 -> 122 | 1.8 -> 1.7 |
+| Stamper | 5 | His punches hit everyone in front of him. Fires coins from range. | 2265 -> 2380 | 232 -> 186 | 1.2 -> 1.1 |
+| Trenchcoat | 6 | Heads for buildings and throws one heavy horseshoe at a time. Three Slingers jump out when he falls. | 3110 -> 3280 | 176 -> 205 | 1.5 -> 1.6 |
+| Banker & Vault | 6 | Banker stuns, Vault hits buildings. On Deploy: the chain between them burns enemies. Repeats. | 721 -> 760 | 135 -> 122 | 1.8 -> 1.7 |
 | Wheeler | 4 | Fast. Jumps the river, hits buildings and runs over ground troops on the way. | 1697 -> 1560 | 317 -> 290 | 1.6 -> 1.5 |
-| Pilot | 4 | Long-range flyer with low health. Every third shot is a bomb that hits a group. | 614 -> 575 | 179 -> 158 | 1.1 -> 1 |
+| Pilot | 4 | Long-range flyer with low health. Every shot hits a small area. | 614 -> 575 | 179 -> 150 | 1.1 -> 1 |
 | Buggy | 5 | Ploughs troops aside and charges buildings. The gunner slows nearby troops. | 1861 -> 1740 | 271 -> 246 | 1.7 -> 1.6 |
-| Scooters | 5 | Four riders that jump the river and hit buildings. Each one lost makes the rest faster and stronger. | 837 -> 770 | 74 -> 80 | 1.2 -> 1.15 |
+| Scooters | 5 | Three heavy riders that jump the river and hit buildings. | 837 -> 1030 | 74 -> 118 | 1.2 -> 1.15 |
 | Wagon | 5 | A moving gun. Loses its wheels at half health, then fires much faster. | 1809 -> 1740 | 202 -> 214 | 0.9 -> 1 |
-| Sporelings | 1 | Three tiny shrooms. Each pops in a puff of spores when it falls. | 81 -> 88 | 81 -> 68 | 1.1 -> 1 |
+| Sporelings | 1 | Four tiny shrooms. | 81 -> 76 | 81 -> 71 | 1.1 -> 1 |
 | Puffer | 2 | Throws puffballs at ground troops. Each leaves a cloud of spores for 2 seconds. | 304 -> 330 | 212 -> 184 | 1.8 -> 1.7 |
-| Stinkhorns | 2 | Two runners that explode on buildings. The stink makes a tower shoot slower for 5 seconds. | 330 -> 355 | 302 -> 262 |  |
-| Deadwood | 3 | Spawns Sporelings over time, one more for every quarter of health lost, and three when it breaks. | 529 -> 610 |  |  |
-| Bloom | 3 | A crowd of nine Sporelings. Four more come up 2 seconds later. | 81 -> 88 | 81 -> 68 | 1.1 -> 1 |
+| Stinkhorns | 2 | Three runners that explode on buildings. | 330 -> 248 | 302 -> 192 |  |
+| Deadwood | 3 | Spawns Sporelings one at a time, and five more when it breaks. | 529 -> 705 |  |  |
+| Bloom | 3 | A crowd of twelve Sporelings. Eight more come up 2 seconds later. | 81 -> 76 | 81 -> 71 | 1.1 -> 1 |
 | Pod | 3 | Floats to a building and bursts. Six Sporelings fall out and the spores slow enemies. | 532 -> 580 |  |  |
 | Shelfcaps | 3 | Three shielded fighters. A breaking shield knocks enemies back. | 81 -> 96 | 117 -> 122 | 1 -> 1.05 |
 | Toadstool | 4 | Bombs ground troops and slows them. Leaves a Spore when it falls. | 1356 -> 1240 | 222 -> 196 | 1.8 -> 1.6 |
-| Puffball | 5 | Floats to buildings and drops heavy bombs. The more it is hurt, the faster it goes. | 1676 -> 1540 | 640 -> 560 | 2 -> 2.2 |
-| Fairy Ring | 5 | Sporelings rise around the ring, and your troops inside heal. Play it anywhere. |  |  |  |
+| Puffball | 5 | Floats to buildings. Its heavy bombs also hurt troops around them. | 1676 -> 1740 | 640 -> 622 | 2 -> 2.1 |
+| Fairy Ring | 5 | Fourteen Sporelings rise around the ring, always in the same order. Play it anywhere. |  |  |  |
 | Spore King | 5 | Hits groups and slows them. Retaliate: raises Sporelings, more for each fallen troop. Repeats. | 2298 -> 2430 | 222 -> 230 | 1.6 -> 1.5 |
 | Rotcap | 6 | Rots as he walks, hurting everyone near him. Leaves a big Spore when he dies. | 3361 -> 3580 | 276 -> 235 | 1.3 -> 1.4 |
-| Siren | 3 | Her song makes nearby enemies attack slower. With enough Mana, she flies in on a serpent. | 1121 -> 1040 | 320 -> 285 | 1.2 -> 1.15 |
-| Griffin | 4 | Tough flyer that hits groups. Takes about half damage from spells. | 1152 -> 1130 | 168 -> 163 | 1.5 -> 1.35 |
-| Cockatrice | 4 | Hurts more the longer it stares. After 3 seconds, troops turn to stone for a moment. | 1295 -> 1140 | 35 -> 40 | 0.4 -> 0.45 |
-| Firebird | 4 | Burns enemies close to it. Explodes when it dies and leaves a Nest. | 1052 -> 960 | 217 -> 192 | 1 -> 0.95 |
-| Roc | 5 | Its lightning jumps between four enemies with a short stun. Hits 50% harder when it starts on a flyer. | 1049 -> 1075 | 192 -> 131 | 2.1 -> 1.9 |
+| Siren | 3 | Her song makes nearby enemies walk slower. With enough Mana, she flies in on a serpent. | 1121 -> 1040 | 320 -> 285 | 1.2 -> 1.15 |
+| Griffin | 4 | Tough flyer with a wide breath that hits groups. | 1152 -> 1130 | 168 -> 158 | 1.5 -> 1.35 |
+| Cockatrice | 4 | Hurts more the longer it stares, and slows its target. | 1295 -> 1200 | 35 -> 40 | 0.4 -> 0.45 |
+| Firebird | 4 | Burns enemies close to it. Explodes when it dies and leaves a Nest. | 1052 -> 1000 | 217 -> 202 | 1 -> 0.95 |
+| Roc | 5 | Its lightning jumps between four enemies with a short stun. | 1049 -> 1075 | 192 -> 152 | 2.1 -> 1.9 |
 | Echo | 1 | Copies your last card, at +2, for 1 more Mana. Copied troops are ready twice as fast. |  |  |  |
-| Snow Globe | 2 | Light hit that pushes back. The snow stays for 4 seconds and slows. |  | 179 -> 199 |  |
-| Snap | 2 | Quick hit with a short stun. Enemies take 25% more damage for 2.5 seconds. |  | 192 -> 184 |  |
-| Cauldron | 2 | Rolls forward, pushes ground troops back and covers them in slow, sticky stew. |  | 268 -> 236 |  |
-| Needles | 3 | Five light waves over a wide area. Each slows a little. |  | 122 -> 61 |  |
+| Snow Globe | 2 | Light hit that pushes back. The snow stays for 4 seconds and slows. |  | 179 -> 206 |  |
+| Snap | 2 | Quick hit on a small area with a long stun. |  | 192 -> 186 |  |
+| Cauldron | 2 | Rolls forward, pushes ground troops back and covers them in slow, sticky stew. |  | 268 -> 250 |  |
+| Needles | 3 | Five light waves over a wide area. Each slows a little. |  | 122 -> 58 |  |
 | Stomp | 3 | Three stomps that wreck buildings. Ground troops stumble at each one. |  | 81 -> 92 |  |
 | Doubles | 3 | Copies your troops. Copies die in one hit, and burst when they do. |  |  |  |
 | Broom | 3 | Pulls enemies to the middle and leaves them dizzy. |  | 84 -> 72 |  |
 | Brambles | 3 | Holds the four healthiest enemies while the thorns hurt them. Grounds flyers. |  | 153 -> 118 |  |
-| Comet | 4 | Heavy blast that pushes troops back and leaves the ground burning. |  | 688 -> 570 |  |
-| Nightshade | 4 | Hurts enemies more with every second they stay inside. |  | 92 -> 73 |  |
-| Winter | 4 | Freezes enemies in the area. Your own troops inside get a shield of ice. |  | 148 -> 120 |  |
+| Comet | 4 | Heavy blast that pushes troops back and leaves the ground burning. |  | 688 -> 612 |  |
+| Nightshade | 4 | Strong poison that lasts 5 seconds. |  | 92 -> 138 |  |
+| Winter | 4 | Freezes everything in a very wide area. |  | 148 -> 120 |  |
 | Maw | 5 | Three bites, each bigger than the last. Stronger against fewer enemies. |  | 696 -> 640 |  |
 | Starfall | 6 | Slow, with huge damage. Pulls enemies to the middle as it lands. |  | 1484 -> 1390 |  |
 | Thunder | 6 | Hits and stuns the three healthiest enemies. Each bolt jumps to one more for less. |  | 1057 -> 930 |  |
-| Steam Gun | 3 | Cheap defence against ground troops. Shoots faster and faster, then stops to cool down. | 824 -> 765 | 202 -> 182 | 1 -> 1.1 |
-| Coil | 4 | Hides underground. Its first shock after a rest is more than twice as strong. | 1182 -> 1090 | 220 -> 192 | 1.1 -> 1.05 |
-| Stove | 4 | Shoots fire and sends out Fire Flasks. Friends near its heat attack 15% faster. | 727 -> 835 | 179 -> 186 | 1.7 -> 1.6 |
+| Steam Gun | 3 | Cheap, quick-firing defence against ground troops. | 824 -> 765 | 202 -> 94 | 1 -> 0.5 |
+| Coil | 4 | Hides underground. Its shock also hits a second enemy. | 1182 -> 1090 | 220 -> 158 | 1.1 -> 1.05 |
+| Stove | 4 | Shoots fire that hits a small area and sends out Fire Flasks. | 727 -> 835 | 179 -> 156 | 1.7 -> 1.6 |
 | Kettle | 4 | Long-range shells that leave boiling water. Cannot hit up close. | 1369 -> 1240 | 266 -> 214 | 4.7 -> 4.4 |
-| Piston | 4 | Fast. The first punch on every new target is 50% stronger. | 1390 -> 1260 | 755 -> 530 | 1.6 -> 1.5 |
-| Tin Mice | 4 | Three machines that stun. Freshly wound up, so they shoot 40% faster for 8 seconds. | 529 -> 490 | 117 -> 102 | 2.3 -> 2.4 |
-| Lens | 5 | Its beam gets stronger on one target. Each kill ends in a flash that hurts enemies nearby. | 1748 -> 1620 | 43 -> 48 | 0.4 -> 0.45 |
-| Mint | 5 | Earns coins over time. The first troop to attack it stops for 3 seconds to pick up coins. | 1070 -> 960 |  |  |
+| Piston | 4 | Fast, with two quick fists. | 1390 -> 1335 | 755 -> 391 | 1.6 -> 0.75 |
+| Tin Mice | 4 | Four machines that stun. | 529 -> 392 | 117 -> 77 | 2.3 -> 2.4 |
+| Lens | 5 | Its long beam gets stronger on one target. | 1748 -> 1620 | 43 -> 48 | 0.4 -> 0.45 |
+| Mint | 5 | Slowly earns coins until it runs out. | 1070 -> 960 |  |  |
 | Mana Pump | 5 | Gives 1 Mana when it lands, then more over time. | 1070 -> 960 |  |  |
 | Riveter | 6 | Slow to set up. Fires fast across the arena and slows whoever it hits. | 1600 -> 1480 | 61 -> 54 | 0.4 -> 0.37 |
-| Blaster | 6 | Charges up, then fires a massive blast. 25% stronger after a 6 second wait. Stuns reset it. | 1451 -> 1490 | 1331 -> 1080 | 4 -> 3.7 |
-| Boiler | 7 | Slow, tough and hits very hard. Every third punch lets off steam that burns everyone around. | 3891 -> 4010 | 867 -> 762 | 1.8 -> 1.7 |
-| Runewood | 4 | Attacks buildings. Powers up two nearby troops and keeps healing them. | 2816 -> 2480 | 153 -> 138 | 1.5 -> 1.4 |
-| Oak | 5 | Slow and very tough. Only attacks buildings. Heals as he walks. | 3968 -> 3720 | 253 -> 232 | 1.5 -> 1.6 |
-| Willow | 6 | Throws rocks at buildings from range. Every third rock is a huge one. | 3164 -> 2980 | 307 -> 262 | 1.8 -> 1.7 |
-| Stormpine | 7 | Attacks buildings. Lightning jumps from it to the closest enemy, faster when it is badly hurt. | 3952 -> 4180 | 184 -> 165 | 1.8 -> 1.7 |
+| Blaster | 6 | Charges up, then fires a massive, wide blast. Stuns reset it. | 1451 -> 1490 | 1331 -> 1120 | 4 -> 3.7 |
+| Boiler | 7 | Slow, tough and hits very hard. Steam from every punch burns everyone in front of it. | 3891 -> 4010 | 867 -> 735 | 1.8 -> 1.7 |
+| Runewood | 4 | Attacks buildings. Two nearby troops do 75 more damage with every hit. | 2816 -> 2790 | 153 -> 138 | 1.5 -> 1.4 |
+| Oak | 5 | Slow and very tough. Only attacks buildings. Two Saplings grow where he falls. | 3968 -> 3340 | 253 -> 232 | 1.5 -> 1.6 |
+| Willow | 6 | Throws rocks at buildings from range. They also hit troops around them. | 3164 -> 2980 | 307 -> 276 | 1.8 -> 1.7 |
+| Stormpine | 7 | Attacks buildings. Its lightning strikes the closest enemy every 1.4 seconds. | 3952 -> 4180 | 184 -> 165 | 1.8 -> 1.7 |
 | Whelp | 2 | Small, fast and always biting. Heals with every bite. | 896 -> 820 | 102 -> 99 | 0.6 -> 0.55 |
 | Roller | 2 | Rolls a long way over ground troops, then a Troll gets up and fights. |  | 230 -> 222 |  |
-| Brew | 2 | Hurts enemies a little. Your troops inside are faster and tougher. |  | 179 -> 110 |  |
-| Loggers | 4 | Ram a building and stun it for a second. Then two Trolls fight on. | 967 -> 1040 | 286 -> 255 |  |
-| Chopper | 4 | Very fast. At half health he drinks from his jug: he heals and attacks faster for 5 seconds. | 1282 -> 1140 | 256 -> 228 | 0.8 -> 0.75 |
-| Trolls | 5 | Five tough fighters. They heal while nobody hurts them. | 716 -> 745 | 192 -> 176 | 1.4 -> 1.35 |
-| Skittler | 5 | Rolls a boulder that pushes ground troops back. After a kill he throws again at once. | 2081 -> 1960 | 289 -> 262 | 2.5 -> 2.3 |
-| Brutes | 6 | Two fast, strong fighters. Their planks take half of the first three hits. | 1341 -> 1180 | 384 -> 345 | 1.4 -> 1.3 |
-| Troll Bridge | 6 | Keeps sending out Trolls. Enemies near the bridge walk slower. | 1164 -> 1290 |  |  |
-| Troll King | 8 | Heals while nobody hurts him. Gets angry after enough enemy cards. Retaliate: pulls troops in and smashes them. Repeats. | 3520 -> 3600 | 419 -> 374 | 1.4 -> 1.3 |
+| Brew | 2 | Your troops inside move and attack faster. Covers a wide area and does no damage. |  |  |  |
+| Loggers | 4 | Ram a building and stun it for a second. Then two Trolls fight on. | 967 -> 1040 | 286 -> 242 |  |
+| Chopper | 4 | Very fast. His axe hits everyone in front of him. | 1282 -> 1140 | 256 -> 226 | 0.8 -> 0.75 |
+| Trolls | 5 | Four big, tough fighters. | 716 -> 865 | 192 -> 212 | 1.4 -> 1.45 |
+| Skittler | 5 | Rolls a very wide boulder that pushes ground troops back. | 2081 -> 1960 | 289 -> 276 | 2.5 -> 2.3 |
+| Brutes | 6 | Two fast, strong fighters with planks for shields. | 1341 -> 1070 | 384 -> 352 | 1.4 -> 1.3 |
+| Troll Bridge | 6 | Keeps sending out Trolls. Enemies near the bridge walk slower. | 1164 -> 1370 |  |  |
+| Troll King | 8 | His club hits groups. Gets angry after enough enemy cards. Retaliate: pulls troops in and smashes them. Repeats. | 3520 -> 3600 | 419 -> 348 | 1.4 -> 1.3 |
 
 ---
 

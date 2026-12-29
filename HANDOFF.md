@@ -164,7 +164,7 @@ All names: `reference/IDS.md`. Card strength is stored in percent (`buff`) and s
 
 **Arcana** (`tests/t98.js`): an Arcana card has `fate`, which names its job. There is no left and right any more. With the artifact Full Spread (ID `cutdeck`) bodies carry `both` and show a second effect, listed in `OTHER`. `fateTick` runs every step, `fateHurt` and `fateEnd` on hits and deaths, `fateSpell` for the two spells. Every number is in `FATE`. A troop on the wrong side for a while has `charm` and `home` (`turnCoat`). `S.fallen` is the last 6 fallen troops of a side, for Judgement.
 
-**The first cards** (`tests/t107.js`): the ones that began with Clash Royale's numbers. `C` still holds the old line, and `REMAKE`, right after the cards, overwrites it with our own numbers, text and `way`. One key in `way` is one rule, played out in `ACT.way`, and shown on the card screen by `WAYROWS`. Never copy numbers back from another game. `KENKIT` keeps Ken's own Leprosy and Brew as they were. The older family tests switch `way` off, because those cards are only targets there.
+**The first cards** (`tests/t107.js`): the ones that began with Clash Royale's numbers. `C` still holds the old line, and `REMAKE`, right after the cards, overwrites it with our own numbers, text and `way`. The owner's rule: learn a card once and you are always right, so nothing may count hits, build up or change what other cards do. Prefer plain numbers (range, area, count, speed). Where that is not enough, one key in `way` is one fixed rule, played out in `ACT.way`, and shown on the card screen by `WAYROWS`. Never copy numbers back from another game. `KENKIT` keeps Ken's own Leprosy and Brew as they were. The older family tests switch `way` off, because those cards are only targets there.
 
 **Ghosts** (`tests/t99.js`): the same pattern with `spook`, `SPOOK`, `spookTick`, `spookSpell`. `b.tomb` is who died where in the last 10 seconds, for Seance.
 
@@ -278,7 +278,7 @@ Inside `run`:
 ### Design decisions by the owner
 
 - Keep it simple. Every number a player sees must be true.
-- Card stats and rules are our own since the card balance update (`REMAKE`). Commanders use the same `way` rules, and the Main Castle's numbers are in `KEEP` and `KEEPER` (`tests/t108.js`). Ken's numbers are written out in full and must not change.
+- Card stats and rules are our own since the card balance update (`REMAKE`). Commanders follow the same idea, and the Main Castle's numbers are in `KEEP` and `KEEPER` (`tests/t108.js`). Ken's numbers are written out in full and must not change.
 - Prestige is cosmetic only. All 15 classes are free.
 - Every rune, grimoire, artifact and relic works in every class, unless its text says otherwise (Runesmith's shop has no grimoires).
 - Boss Cards and boss artifacts are red. Grimoires have no rarity, except The One and Only: **Mystic**, glowing purple.
