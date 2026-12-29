@@ -1197,7 +1197,7 @@
    "rarity": "common",
    "cost": 3,
    "k": "unit",
-   "n": 6,
+   "n": 7,
    "hp": 202,
    "dmg": 125,
    "cd": 1.1,
@@ -1218,7 +1218,7 @@
     ],
     [
      "speargoblins",
-     3,
+     4,
      0,
      14
     ]
@@ -5046,7 +5046,7 @@
  },
  "GRIMS": {
   "evolve": [
-   "Unbind",
+   "Unbound",
    "Choose 1 of 4 cards. It becomes Unbound for good and gains an ability of its own."
   ],
   "frank": [

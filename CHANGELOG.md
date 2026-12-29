@@ -1,3 +1,11 @@
+# Change log: v96, Version 1.31 (29 December 2026)
+
+A bug fix patch on Version 1.30. Old saves and runs keep working.
+
+- **Coil:** when its time ran out while it was hidden underground, it stayed in the arena, invisible, and nothing could be placed on its space. Now it leaves and the space is free. The same fix covers Coil dying underground from poison-like damage over time.
+- **Lucky Seven:** a 4th thrower, so it is really 7 troops (3 hammers and 4 throwers). Its picture shows all 7. The Mana cost is still 3. Unbound, it now becomes 9, as its name Lucky Nine says, and all 7 have to survive the 5 seconds.
+- **The Unbind grimoire is now called Unbound.** What it does did not change.
+
 # Change log: v95, Version 1.30, release (29 December 2026)
 
 Everything for 1.30 in one version. The details are in the sections below.
