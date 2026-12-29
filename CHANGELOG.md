@@ -1,3 +1,17 @@
+# Change log: Version 1.35, part 2 (29 December 2026, not released yet)
+
+- **Casual lobbies are Public or Private.** Public ones are in a scrolling list on the Casual screen with their code. One tap joins.
+- **Lobby mode:** Custom (the lobby as it was) or Endless (the rules of Casual Endless).
+- **Players Online** on the Multiplayer screen: red for 0 or 1, green from 2. Below it, how many are in multiplayer: a match, a lobby or a search.
+- **The extra player:** while one person is in multiplayer, a bot turns up with a 1% chance every second. It joins their public lobby or random search as a player, without the word Bot. 20% chance to leave every minute, never during a match, and 30 seconds until it may return.
+- **Cancel** on a Competitive search goes back to Competitive.
+- **Mail** in the top right corner of the main menu, with a letter for every numbered update. Add one to `MAIL` with each release.
+- Fixed: a host who tapped a player's name in the lobby caused an error.
+
+**Still to do before release, all of it needs the database:** date of birth at sign-up, friends (list, requests, friendly battles, their private lobbies), direct messages, Global Chat in the game, the 1000-message limit, mutes and bans. The live chat's rules (chat.sql, reviews.sql) are not in either repository. **At release:** version 1.35, build 100, `app.json`, and v1.50 becomes build 101.
+
+For developers: `world`, `note_`, `tally`, `lobbies`, `ph`, `extra_`, `kind_`, `comp` in `MP`; `MAIL`, `mail`. Every open game now holds one Supabase Realtime connection. Test: tests/browser/lobbies35.py. tests/browser/lobby.py works again with the login screen.
+
 # Change log: profile editor and name colors (29 December 2026, not released yet)
 
 Made from Version 1.34. The version number is unchanged: set it at release. Old saves keep working.
