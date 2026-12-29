@@ -1,5 +1,6 @@
 // Elder Dragons: the power each has over the arena, all eight Unbound forms, the Dragon Crown, and one of each at a time
 const fs=require('fs');const E=new Function(fs.readFileSync(process.argv[2]||'index.html','utf8').split('<script id="engine">')[1].split('</script>')[0]+';return E')();
+for(const k in E.C)if(E.C[k].act=='way'){E.C[k].act=0;E.C[k].way=0} // the first cards are only targets here: their own rules are tested in t107
 let n=0,bad=0;const ok=(t,c,x='')=>{n++;if(!c){bad++;console.log('FAIL',t,x)}},near=(a,b,q=.02)=>Math.abs(a-b)<=Math.abs(b)*q+1e-6;
 const {C,REALM,DRAGONS}=E,F=C.dragonfire,G=C.golddragon,ent=(id,o={})=>({...E.entry(id),...o});
 const fresh=(gear={},o={})=>{for(const k in gear)gear.on=1;const D=['knight','goblins','giant','minions','archers','musketeer','valkyrie','cannon'].map(k=>ent(k));const b=E.battle({gear,me:{deck:D,ai:false,...o.me},foe:{deck:D.map(e=>({...e})),ai:false,...o.foe},...o.cfg});for(const S of b.sides)S.nectar=0;return b};

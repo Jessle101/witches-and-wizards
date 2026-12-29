@@ -22,7 +22,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `skeletonarmy` | Bloom | epic | 3 | unit | Big Cap |
 | `babydragon` | Griffin | epic | 4 | unit | Tailwind |
 | `witch` | Spore Witch | epic | 5 | unit | Compost |
-| `arrows` | Needles | common | 3 | spell | Fourth Wave |
+| `arrows` | Needles | common | 3 | spell | Last Wave |
 | `fireball` | Comet | rare | 4 | spell | Meteor Shower |
 | `ramrider` | Buggy | legendary | 5 | unit | Tow Rope |
 | `princess` | Longbow | legendary | 3 | unit | Hot Tar |

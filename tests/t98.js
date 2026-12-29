@@ -1,5 +1,6 @@
 // Arcana: what each card does, the same wherever it is played, its other side with Full Spread, and all twelve Unbound forms
 const fs=require('fs');const E=new Function(fs.readFileSync(process.argv[2]||'index.html','utf8').split('<script id="engine">')[1].split('</script>')[0]+';return E')();
+for(const k in E.C)if(E.C[k].act=='way'){E.C[k].act=0;E.C[k].way=0} // the first cards are only targets here: their own rules are tested in t107
 let n=0,bad=0;const ok=(t,c,x='')=>{n++;if(!c){bad++;console.log('FAIL',t,x)}},near=(a,b,q=.03)=>Math.abs(a-b)<=Math.abs(b)*q+1e-6;
 const {C,FATE}=E,ent=(id,o={})=>({...E.entry(id),...o}),K=['arfool','arstar','archariot','arjudge','arstrength','arhanged','arwheel','arworld','artower','arsun','arlovers','ardeath'];
 const fresh=(gear={},pvp=0)=>{for(const k in gear)gear.on=1;const D=['knight','goblins','giant','minions','archers','musketeer','valkyrie','cannon'].map(k=>ent(k)),b=E.battle({pvp,gear:pvp?{}:gear,me:{deck:D,ai:false,gear},foe:{deck:D.map(e=>({...e})),ai:false,gear}});for(const S of b.sides)S.nectar=0;for(const e of b.ents)if(e.kind=='tower')e.dmg=0;return b};

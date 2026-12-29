@@ -505,7 +505,7 @@ const GREEDY={round:180,boss:240},foeHp=(p,boss,m={})=>boss?(1+(m.wall??.2)*p)*(
  KEEPUP={hp:.2,hit:.5}; // enemy towers as a share of a full Sentry castle
 const limitOf=run=>run.greedy?isBoss(run.at)?GREEDY.boss:GREEDY.round:isBoss(run.at)?0:ROUND;
 // hp, dmg, cd = seconds between hits, range = reach, sp = speed, r = body size
-// The first 16 cards, with level 11 numbers. 1 tile = 20 units, so speed 60 = 1 tile a second = 20.
+// The first 16 cards. Their numbers and rules today are in REMAKE, below. 1 tile = 20 units, so speed 60 = 1 tile a second = 20.
 // range and see (sight) are in units, first = wait before the first hit, m = weight in a shove, ps = projectile speed, sz = drawing size
 const C={
  icespirit:{name:'Frost Flask',school:'troop',rarity:'common',cost:1,k:'unit',n:1,hp:215,dmg:110,cd:1,first:.2,range:50,see:110,sp:40,r:8,m:1,air:1,splash:30,freeze:1.1,suicide:1,shot:'icespirit',ps:133,sz:.72,d:'Jumps in and freezes a group.'},
@@ -561,7 +561,7 @@ const C={
  trapchest:{name:'Cursed Chest',school:'building',rarity:'common',cost:.5,token:1,k:'bld',n:1,hp:420,dmg:0,cd:9,range:0,sp:0,r:12,two:1,life:26,deploy:.6,sz:.85,good:0,d:''},
  snapper:{name:'Snapper',school:'troop',rarity:'common',cost:1,token:1,k:'unit',n:1,hp:330,dmg:150,cd:1.1,first:.4,range:14,see:120,sp:32,r:10,m:3,gapx:12,deploy:.5,sz:.62,d:''},
  hydrahead:{name:'Hydra Head',school:'building',rarity:'epic',cost:2,token:1,k:'bld',n:1,hp:880,dmg:118,cd:1.5,first:.6,range:115,sp:0,r:13,two:1,air:1,shot:'spit',ps:260,deploy:.9,sz:1,d:''}};
-// ---------- The rest of the cards. Level 11 numbers, December 2026. ----------
+// ---------- The rest of the cards. REMAKE, below, gives the older ones their own numbers and rules. ----------
 {const T=(name,rarity,cost,hp,dmg,cd,first,range,sp,r,m,d,o)=>({name,school:'troop',rarity,cost,k:'unit',n:1,hp,dmg,cd,first,range,see:110,sp,r,m,sz:.92,d,...o}),
  B=(name,rarity,cost,hp,dmg,cd,first,range,r,life,d,o)=>({name,school:'building',rarity,cost,k:'bld',n:1,hp,dmg,cd,first,range,sp:0,r,life,sz:1.05,d,...o}),
  S=(name,rarity,cost,rad,dmg,twr,d,o)=>({name,school:'spell',rarity,cost,k:'spell',rad,dmg,twr,d,...o}),K=(o)=>({...o,token:1});
@@ -844,6 +844,169 @@ Object.assign(C,{
  gsdoctor:K(T('Banker','champion',3,721,135,1.8,.5,110,20,10,4,'',{air:1,stun:.5,shot:'spark2',ps:167,deploy:1.4,auto:{k:'link',every:25},sz:.92})),
  gsmonster:K(T('Vault','champion',3,2240,128,1.5,.8,24,20,15,18,'',{only:1,see:150,sz:1.3})),
 });}
+// ---------- Our own numbers and rules for the first cards. Nothing here follows another game any more ----------
+// Kept as they were for Ken's own Leprosy and Brew: the owner wants him unchanged
+const KENKIT={goblincurse:{...C.goblincurse},rage:{...C.rage}};
+const REMAKE={
+ // Leprechauns
+ goblins:{hp:214,dmg:112,cd:1,first:.45,sp:36,way:{bld:1.2},d:'Four fast hammer fighters. They hit buildings 20% harder.'},
+ speargoblins:{hp:138,dmg:66,cd:1.45,first:.4,range:110,sp:36,way:{far:.25},d:'Three fast throwers. The further the target, the harder they hit.'},
+ goblingang:{hp:214,dmg:112,cd:1,first:.45,sp:36,n:7,squad:[['goblins',3,0,-12],['speargoblins',4,0,14]],way:{last:2},d:'Three hammers and four throwers. The last one standing hits twice as hard.'},
+ dartgoblin:{hp:285,dmg:138,cd:.9,first:.45,range:128,sp:34,way:{streak:{k:.08,most:6}},d:'Plays faster with every shot in a row.'},
+ suspiciousbush:{hp:120,sp:26,only:0,see:130,way:{},d:'Sneaks up on the closest enemy, then two Sprigs jump out.'},
+ bushgoblin:{hp:285,dmg:180,cd:1.2,first:.35,sp:33,way:{newt:1.4}},
+ goblincage:{hp:805,life:22,nova:{dmg:60,r:50,stun:.7},way:{},d:'Lures enemies. Breaks with a flash that stuns, and frees the Collector.'},
+ goblinbrawler:{hp:1115,dmg:290,cd:1,first:.35,sp:28,way:{feast:.12}},
+ goblindemolisher:{hp:1330,dmg:199,cd:1.2,first:.6,range:96,at50:0,nova:0,way:{half:{bomb:440,r:52,sp:34}},d:'Throws kettles. At half health he drops his pack, which explodes, and fights on faster.'},
+ goblinhut:{hp:1060,cd:2.5,life:28,wakeup:130,way:{stomp:{every:4,r:44,dmg:70,push:30}},d:'Sends out Slingers when enemies are near. Kicks away anyone too close.'},
+ goblincurse:{dmg:42,twr:9,rad:64,waves:5,way:{foes:{L:[['hard',.8]],secs:1.15}},d:'Hurts enemies and makes them hit 20% softer. Any that die inside become Leprechauns.'},
+ goblinbarrel:{rad:32,ps:145,brings:[['goblins',2]],way:{late:2.4},d:'Drops two Leprechauns anywhere. A third slides down 2 seconds later.'},
+ goblindrill:{hp:1180,cd:3.2,life:11,drop:{dmg:70,r:44,knock:24},nova:{dmg:110,r:55,slow:2.5,slowk:.6},way:{},d:'Opens anywhere and lets out Leprechauns. Caves in at the end, hurting and slowing enemies.'},
+ goblingiant:{hp:3220,dmg:205,cd:1.6,first:.7,sp:19,gun:0,leave:[['speargoblins',2]],way:{shed:{parts:5,id:'speargoblins'}},d:'Heads for buildings. A Slinger climbs out for every fifth of health lost.'},
+ goblinmachine:{hp:2380,dmg:205,cd:1.1,first:.45,sp:21,gun:{dmg:235,twr:118,cd:4.2,first:2.4,range:105,min:50,splash:30,shot:'rocket',v:125},way:{vent:{n:3,r:44,dmg:150}},d:'Fires coins from range. Every third punch shakes everyone around it.'},
+ goblinstein:{hp:760,dmg:122,cd:1.7,way:{},d:'Banker stuns. Vault hits buildings, and takes 30% less damage while Banker lives. <b>On Deploy:</b> the chain between them burns enemies. Repeats.'},
+ gsdoctor:{hp:760,dmg:122,cd:1.7,first:.6,range:106,stun:.4,way:{}},
+ gsmonster:{hp:1760,dmg:150,cd:1.6,first:.7,way:{partner:{id:'gsdoctor',k:.7}}},
+ // Shrooms
+ skeleton:{hp:88,dmg:68,cd:1,first:.4,sp:29,nova:{dmg:14,r:16},way:{}},
+ skeletons:{hp:88,dmg:68,cd:1,first:.4,sp:29,nova:{dmg:14,r:16},way:{},d:'Three tiny shrooms. Each pops in a puff of spores when it falls.'},
+ skeletonarmy:{hp:88,dmg:68,cd:1,first:.4,sp:29,n:9,nova:{dmg:14,r:16},way:{wave:{n:4,secs:2}},d:'A crowd of nine Sporelings. Four more come up 2 seconds later.'},
+ tombstone:{hp:610,cd:5,life:28,dies:3,way:{shed:{parts:4,id:'skeleton'}},d:'Spawns Sporelings over time, one more for every quarter of health lost, and three when it breaks.'},
+ skeletonbarrel:{hp:580,sp:28,dies:6,nova:{dmg:165,r:52,slow:2,slowk:.6},way:{},d:'Floats to a building and bursts. Six Sporelings fall out and the spores slow enemies.'},
+ bomber:{hp:330,dmg:184,cd:1.7,first:.35,range:94,way:{cloud:{id:'poison',r:28,dps:26,secs:2}},d:'Throws puffballs at ground troops. Each leaves a cloud of spores for 2 seconds.'},
+ bombtower:{hp:1240,dmg:196,cd:1.6,first:.6,range:116,life:28,bang:260,way:{peps:{L:[['pace',.7]],secs:1.5}},d:'Bombs ground troops and slows them. Leaves a Spore when it falls.'},
+ giantskeleton:{hp:3580,dmg:235,cd:1.4,first:.4,sp:19,bang:520,bangr:56,way:{aura:{r:46,dps:70}},d:'Rots as he walks, hurting everyone near him. Leaves a big Spore when he dies.'},
+ guards:{hp:96,dmg:122,cd:1.05,first:.4,range:30,sp:28,shield:270,way:{crack:{r:36,push:20}},d:'Three shielded fighters. A breaking shield knocks enemies back.'},
+ wallbreakers:{hp:355,dmg:262,sp:38,way:{peps:{L:[['hast',.65]],secs:5,tw:1}},d:'Two runners that explode on buildings. The stink makes a tower shoot slower for 5 seconds.'},
+ balloon:{hp:1540,dmg:560,cd:2.2,first:.3,sp:18,bang:205,bangr:54,way:{light:.6},d:'Floats to buildings and drops heavy bombs. The more it is hurt, the faster it goes.'},
+ graveyard:{rad:76,waves:12,gap:.55,way:{mend:18},d:'Sporelings rise around the ring, and your troops inside heal. Play it anywhere.'},
+ skeletonking:{hp:2430,dmg:230,cd:1.5,first:.4,sp:19,way:{peps:{L:[['pace',.75]],secs:1.5}},d:'Hits groups and slows them. <b>Retaliate:</b> raises Sporelings, more for each fallen troop. Repeats.'},
+ // Trolls
+ barbarian:{hp:745,dmg:176,cd:1.35,first:.5,range:16,way:{regen:{calm:3,n:.05}}},
+ barbarians:{hp:745,dmg:176,cd:1.35,first:.5,range:16,way:{regen:{calm:3,n:.05}},d:'Five tough fighters. They heal while nobody hurts them.'},
+ elitebarbarians:{hp:1180,dmg:345,cd:1.3,first:.45,range:22,sp:28,way:{planks:{n:3,k:.45}},d:'Two fast, strong fighters. Their planks take half of the first three hits.'},
+ barbarianhut:{hp:1290,cd:13,sn:2,life:32,leave:[['barbarian',2]],way:{aura:{r:80,pace:.75}},d:'Keeps sending out Trolls. Enemies near the bridge walk slower.'},
+ battleram:{hp:1040,dmg:255,sp:21,stun:1,way:{},d:'Ram a building and stun it for a second. Then two Trolls fight on.'},
+ barbarianbarrel:{dmg:222,twr:62,rad:28,roll:{len:105,v:74,end:[['barbarian',1]]},way:{},d:'Rolls a long way over ground troops, then a Troll gets up and fights.'},
+ berserker:{hp:820,dmg:99,cd:.55,first:.25,sp:31,feast:.25,way:{},d:'Small, fast and always biting. Heals with every bite.'},
+ lumberjack:{hp:1140,dmg:228,cd:.75,first:.35,sp:37,ragedrop:0,way:{half:{heal:.3,hast:1.45,secs:5}},d:'Very fast. At half health he drinks from his jug: he heals and attacks faster for 5 seconds.'},
+ rage:{dmg:110,twr:30,rad:64,waves:15,way:{mine:{L:[['soft',.88]],secs:.5}},d:'Hurts enemies a little. Your troops inside are faster and tougher.'},
+ bowler:{hp:1960,dmg:262,cd:2.3,first:.6,range:84,sp:16,lance:{len:140,w:19,v:62,knock:16,ground:1},way:{reload:.5},d:'Rolls a boulder that pushes ground troops back. After a kill he throws again at once.'},
+ barbarianking:{hp:3600,dmg:374,cd:1.3,first:.5,range:34,way:{regen:{calm:3,n:.03}},d:'Heals while nobody hurts him. Gets angry after enough enemy cards. <b>Retaliate:</b> pulls troops in and smashes them. Repeats.'},
+ // Gargoyles
+ minions:{hp:219,dmg:109,cd:1.25,first:.4,range:46,way:{skin:{k:.5,secs:1.5}},d:'Three fast flyers. Still half stone when they land, so they take half damage for 1.5 seconds.'},
+ minionhorde:{hp:219,dmg:100,cd:1.25,first:.4,range:46,way:{mob:{dmg:.12}},d:'Six flyers. Each one that falls makes the rest hit 12% harder.'},
+ bats:{hp:92,dmg:62,cd:1.1,first:.5,range:22,sp:37,way:{burn:{dps:14,secs:2}},d:'Five tiny, very fast flyers. Their sparks burn for 2 seconds.'},
+ megaminion:{hp:930,dmg:272,cd:1.45,first:.5,range:30,sp:19,firm:1,way:{},d:'One tough iron flyer. Too heavy to push, slow or stun.'},
+ miniongiant:{hp:1960,dmg:166,cd:1.6,first:.7,range:76,way:{peps:{L:[['hast',.8]],secs:2,tw:1}},d:'Tough flyer that only attacks buildings. Its spit makes them shoot 20% slower.'},
+ // Armour
+ knight:{hp:1480,dmg:186,cd:1.15,first:.45,range:22,way:{plate:32},d:'A tough all-round fighter. His armour takes 32 off every hit.'},
+ royalrecruits:{hp:585,dmg:122,cd:1.25,first:.45,range:30,shield:205,way:{rust:{k:.8,secs:3}},d:'Six shielded fighters in a wide line. Whoever hits them up close hits 20% softer for 3 seconds.'},
+ recruit:{hp:585,dmg:122,cd:1.25,first:.45,range:30,shield:205,way:{rust:{k:.8,secs:3}}},
+ royaldelivery:{dmg:365,rad:56,lead:2.4,way:{shield:120},d:'Lands on your side and drops a Rustguard. Your troops there get a shield.'},
+ royalghost:{hp:1090,dmg:218,cd:1.6,first:.5,range:22,sp:29,cloak:{after:2.2},way:{ambush:2},d:'Invisible until it attacks, and that first hit does double damage. Crosses the river.'},
+ prince:{hp:1810,dmg:352,cd:1.45,first:.4,range:34,way:{unhorse:44},d:'Charges for double damage and throws his target back. Jumps the river.'},
+ darkprince:{hp:1130,dmg:242,cd:1.3,first:.5,shield:310,way:{shieldrun:1.3},d:'Hits groups and charges for double damage. Rides 30% faster while his shield holds.'},
+ princess:{hp:290,dmg:144,cd:2.8,first:.45,range:174,see:184,splash:36,way:{fresh:1.45},d:'Very long range, very low health. Hits 45% harder against troops at full health.'},
+ valkyrie:{hp:1880,dmg:252,cd:1.55,first:.2,range:22,splash:42,way:{crowd:{r:56,k:.12,most:5}},d:'Hits everything around it. The more enemies are near, the faster it spins.'},
+ battlehealer:{hp:2010,dmg:255,cd:1.6,first:.5,range:30,mend:0,healdrop:0,way:{mends:{n:62,r:76}},d:'Its light heals nearby troops all the time.'},
+ axeman:{hp:1360,dmg:152,cd:2.3,first:.6,range:86,lance:{len:124,w:19,v:170,back:1},way:{exec:.1},d:'His axe hits going out and coming back. Finishes troops under 10% health.'},
+ megaknight:{hp:4250,dmg:245,cd:1.6,first:.6,range:26,sp:18,splash:28,leap:0,drop:{dmg:360,r:48,knock:24},way:{stomp:{every:3,r:56,dmg:195,slow:1.5,slowk:.6}},d:'Crashes down. Every 3 seconds he stomps, hurting and slowing everyone near him.'},
+ goldenknight:{hp:1690,dmg:172,cd:.95,first:.3,range:22,way:{trophy:110},d:'Gains a shield with every kill. <b>On Deploy:</b> dashes from enemy to enemy. Repeats.'},
+ littleprince:{hp:680,dmg:92,cd:1.05,first:.5,range:114,spool:0,way:{volley:{n:4,shots:3}},d:'Every fourth shot is three at once. <b>On Deploy:</b> calls Nanny. Repeats.'},
+ guardienne:{hp:1480,dmg:215,cd:1.3,first:.5,way:{plate:30}},
+ // Trees
+ giant:{hp:3720,dmg:232,cd:1.6,first:.6,range:22,sp:16,way:{stroll:45},d:'Slow and very tough. Only attacks buildings. Heals as he walks.'},
+ royalgiant:{hp:2980,dmg:262,cd:1.7,first:.8,range:104,way:{nth:{n:3,k:1.8}},d:'Throws rocks at buildings from range. Every third rock is a huge one.'},
+ runegiant:{hp:2480,dmg:138,cd:1.4,first:.6,sp:19,rune:{n:2,r:130,dmg:180},way:{mends:{n:20,r:150,rune:1}},d:'Attacks buildings. Powers up two nearby troops and keeps healing them.'},
+ electrogiant:{hp:4180,dmg:165,cd:1.7,first:.9,reflect:0,way:{bolt:{every:1.6,rush:1.6,r:62,dmg:175,stun:.3}},d:'Attacks buildings. Lightning jumps from it to the closest enemy, faster when it is badly hurt.'},
+ // Riders
+ hogrider:{hp:1560,dmg:290,cd:1.5,first:.5,range:18,sp:37,way:{plough:{r:18,dmg:220}},d:'Fast. Jumps the river, hits buildings and runs over ground troops on the way.'},
+ ramrider:{hp:1740,dmg:246,cd:1.6,first:.5,sp:21,gun:{dmg:92,cd:.9,first:.4,range:104,slow:1.6,slowk:.45},way:{plough:{r:20,dmg:160,push:14}},d:'Ploughs troops aside and charges buildings. The gunner slows nearby troops.'},
+ royalhogs:{hp:770,dmg:80,cd:1.15,first:.5,sp:36,way:{mob:{pace:.12,dmg:.15}},d:'Four riders that jump the river and hit buildings. Each one lost makes the rest faster and stronger.'},
+ cannoncart:{hp:1740,dmg:214,cd:1,first:.6,range:112,sp:29,at50:{kind:'bld',sp:0,life:34,cd:.6},way:{},d:'A moving gun. Loses its wheels at half health, then fires much faster.'},
+ flyingmachine:{hp:575,dmg:158,cd:1,first:.6,range:116,sp:28,way:{big:{n:3,r:34},nth:{n:3,k:1.4}},d:'Long-range flyer with low health. Every third shot is a bomb that hits a group.'},
+ // Flasks
+ firespirit:{hp:190,dmg:165,first:.3,range:46,splash:42,sp:38,way:{again:{secs:1,k:.5,r:42}},d:'Jumps in and burns a group, then burns again a second later.'},
+ icespirit:{hp:190,dmg:94,first:.3,range:46,splash:33,sp:38,freeze:.9,way:{peps:{L:[['soft',1.2]],secs:2.5}},d:'Jumps in and freezes a group. They take 20% more damage for a moment.'},
+ electrospirit:{hp:190,dmg:113,first:.3,range:46,sp:38,chain:{n:7,r:84},stun:.4,way:{cheer:{k:1.4,secs:4,r:120}},d:'Jumps in and stuns a chain of enemies. Your closest troop attacks 40% faster for 4 seconds.'},
+ healspirit:{hp:190,dmg:92,first:.3,range:46,splash:28,sp:38,mend:{n:430,r:56},way:{cure:1},d:'Jumps in and heals your nearby troops. Also cures slows, freezes and burns.'},
+ // Sky Beasts and the Demon Dragons
+ babydragon:{hp:1130,dmg:163,cd:1.35,first:.4,range:66,sp:28,splash:32,way:{spell:.55},d:'Tough flyer that hits groups. Takes about half damage from spells.'},
+ electrodragon:{hp:1075,dmg:131,cd:1.9,first:.6,range:74,sp:21,chain:{n:4,r:76},stun:.3,way:{sky:1.5},d:'Its lightning jumps between four enemies with a short stun. Hits 50% harder when it starts on a flyer.'},
+ infernodragon:{hp:1140,dmg:40,cd:.45,first:.5,range:74,sp:21,ramp:[1,2.8,6.8],way:{gaze:{secs:3,stone:1}},d:'Hurts more the longer it stares. After 3 seconds, troops turn to stone for a moment.'},
+ skeledragons:{hp:525,dmg:128,cd:1.8,first:.5,range:66,sp:28,splash:28,way:{burn:{dps:28,secs:2}},d:'Two flyers that hit groups. Their fire keeps burning for 2 seconds.'},
+ phoenix:{hp:960,dmg:192,cd:.95,first:.5,range:30,sp:21,nova:{dmg:140,r:54,knock:28},way:{aura:{r:36,dps:42,air:1}},d:'Burns enemies close to it. Explodes when it dies and leaves a Nest.'},
+ phoenixegg:{hp:355,hatch:4.4,way:{mends:{n:35,r:60}}},
+ phoenixreborn:{hp:960,dmg:192,cd:.95,first:.5,range:30,sp:21,nova:{dmg:140,r:54,knock:28},way:{aura:{r:36,dps:42,air:1}}},
+ spiritempress:{hp:1040,dmg:285,cd:1.15,first:.5,range:22,sp:28,way:{aura:{r:70,hast:.8,air:1}},d:'Her song makes nearby enemies attack slower. With enough Mana, she flies in on a serpent.'},
+ spiritempressfly:{hp:1190,dmg:282,cd:1.35,first:.6,range:94,way:{aura:{r:70,hast:.8,air:1}}},
+ // Great Beasts
+ golem:{hp:4600,dmg:282,cd:2.4,first:1.1,nova:{dmg:190,r:44,knock:30},way:{shed:{parts:4,r:52,dmg:110}},d:'Extremely tough. Rocks crash off it at every quarter of health lost. Leaves two Calves.'},
+ golemite:{hp:960,dmg:95,cd:2.3,first:.9,sp:16,nova:{dmg:85,r:34},way:{}},
+ icegolem:{hp:1140,dmg:72,cd:2.3,first:.9,nova:{dmg:65,r:44,slow:1.5,slowk:.6,chill:1},way:{aura:{r:42,pace:.75,hast:.88}},d:'Heads for buildings. Enemies near it walk and attack slower.'},
+ elixirgolem:{hp:1430,dmg:225,cd:1.2,first:.7,way:{healpop:{n:130,r:60}},d:'Splits twice. Each piece beaten heals your troops near it, but gives the enemy Mana.'},
+ elixirgolemite:{hp:705,dmg:118,cd:1.2,first:.7,way:{healpop:{n:80,r:50}}},
+ elixirblob:{hp:335,dmg:58,cd:1.05,first:.4,way:{healpop:{n:45,r:40}}},
+ lavahound:{hp:2990,dmg:82,cd:1.4,first:.9,range:66,leave:[['lavapup',5]],way:{tower:.85},d:'Huge flyer that hits buildings. Its shell takes 15% off tower shots. Leaves five Hatchlings.'},
+ lavapup:{hp:245,dmg:88,cd:1.6,first:.4,range:34,way:{burn:{dps:12,secs:2}}},
+ // Steamworks
+ pekka:{hp:4010,dmg:762,cd:1.7,first:.6,range:26,way:{vent:{n:3,r:56,dmg:330}},d:'Slow, tough and hits very hard. Every third punch lets off steam that burns everyone around.'},
+ minipekka:{hp:1260,dmg:530,cd:1.5,first:.4,range:18,sp:29,way:{newt:1.5},d:'Fast. The first punch on every new target is 50% stronger.'},
+ sparky:{hp:1490,dmg:1080,cd:3.7,first:.9,range:96,see:100,splash:38,ps:440,way:{rested:{secs:6,k:1.25}},d:'Charges up, then fires a massive blast. 25% stronger after a 6 second wait. Stuns reset it.'},
+ zappies:{hp:490,dmg:102,cd:2.4,first:.7,range:94,stun:.4,way:{wound:{k:1.4,secs:8}},d:'Three machines that stun. Freshly wound up, so they shoot 40% faster for 8 seconds.'},
+ tesla:{hp:1090,dmg:192,cd:1.05,first:.5,range:106,life:27,way:{rested:{secs:3,k:2.4}},d:'Hides underground. Its first shock after a rest is more than twice as strong.'},
+ cannon:{hp:765,dmg:182,cd:1.1,first:.8,range:106,life:28,way:{heat:{k:.1,n:8,rest:2.2}},d:'Cheap defence against ground troops. Shoots faster and faster, then stops to cool down.'},
+ mortar:{hp:1240,dmg:214,cd:4.4,first:1.2,range:224,life:28,splash:38,way:{cloud:{r:38,dps:50,secs:3}},d:'Long-range shells that leave boiling water. Cannot hit up close.'},
+ xbow:{hp:1480,dmg:54,cd:.37,first:.5,range:224,life:28,deploy:3.2,way:{peps:{L:[['pace',.75]],secs:.6}},d:'Slow to set up. Fires fast across the arena and slows whoever it hits.'},
+ infernotower:{hp:1620,dmg:48,cd:.45,first:.5,range:114,life:28,ramp:[1,3.4,17],way:{flash:{dmg:160,r:44}},d:'Its beam gets stronger on one target. Each kill ends in a flash that hurts enemies nearby.'},
+ furnace:{hp:835,dmg:186,cd:1.6,first:.6,range:106,see:116,every:6.2,way:{warm:{r:70,k:1.15}},d:'Shoots fire and sends out Fire Flasks. Friends near its heat attack 15% faster.'},
+ goldmine:{hp:960,life:176,mine:29,mt:29,way:{bribe:3},d:'Earns coins over time. The first troop to attack it stops for 3 seconds to pick up coins.'},
+ elixircollector:{hp:960,life:88,pump:13,way:{cash:1},d:'Gives 1 Mana when it lands, then more over time.'},
+ // Demons
+ bandit:{hp:860,dmg:176,cd:.95,first:.5,range:17,sp:29,dash:{min:66,max:114,dmg:345,wind:.75,v:175},way:{steal:.5},d:'Dashes for double damage and steals half a Mana. Cannot be hit while dashing.'},
+ bossbandit:{hp:2520,dmg:236,cd:1.05,first:.5,range:18,sp:28,dash:{min:66,max:114,dmg:475,wind:.75,v:175},way:{peps:{L:[['hard',.75]],secs:3}},d:'Enemies he hits do 25% less damage. Dashes for double. <b>Retaliate:</b> vanishes and moves back. Repeats.'},
+ miner:{hp:1120,dmg:178,cd:1.2,first:.4,range:22,sp:28,tw:.27,drop:{dmg:75,r:34,stun:.7},way:{},d:'Bursts up anywhere, stunning enemies around him. Weak against towers.'},
+ mightyminer:{hp:2120,dmg:44,cd:.45,first:.5,range:30,ramp:[1,4.6,9.6],way:{feast:.15},d:'Drill gets stronger on one target. Heals with every kill. <b>Retaliate:</b> leaves a bomb and switches lanes. Repeats.'},
+ fisherman:{hp:810,dmg:168,cd:1.05,first:.4,range:22,hook:{min:66,max:150,wind:1.2},way:{duel:.8},d:'Hooks enemies and drags them in. Takes 20% less damage from whoever he is fighting.'},
+ monk:{hp:2080,dmg:164,cd:.9,first:.3,range:22,combo:0,way:{wrath:.9},d:'The more he is hurt, the harder he hits. <b>On Deploy:</b> takes less damage and reflects shots. Repeats.'},
+ ronin:{hp:1640,dmg:325,cd:1.2,first:.5,range:26,sp:28,parry:4.2,way:{riposte:{k:1.5,secs:3}},d:'Blocks a close hit now and then, returns double, and attacks 50% faster for 3 seconds.'},
+ // Coven
+ wizard:{hp:705,dmg:262,cd:1.3,first:.6,range:106,way:{big:{n:3,r:52}},d:'Burns groups in the air or on the ground. Every third fireball is nearly twice as wide.'},
+ icewizard:{hp:645,dmg:98,cd:1.6,first:.6,range:106,slow:0,slowk:0,chill:0,drop:{dmg:65,r:56,knock:0,air:1,slow:1.5,slowk:.6,chill:1},way:{chill:{k:.15,most:4,secs:2.5}},d:'Each hit slows a little more, up to 60%. Freezing burst when he lands.'},
+ electrowizard:{hp:670,dmg:102,cd:1.65,first:.5,range:104,sp:28,stun:.35,drop:{dmg:150,r:54,knock:0,air:1,stun:.4},way:{bolt:{every:6,r:130,dmg:130}},d:'Stuns two enemies at once. Calls down an extra bolt every 6 seconds. Shocks when he lands.'},
+ witch:{hp:790,dmg:128,cd:1.15,first:.6,range:106,raise:3,every:5.2,way:{peps:{L:[['soft',1.15]],secs:2}},d:'Hits groups and summons Sporelings. Enemies she hits take 15% more damage.'},
+ nightwitch:{hp:860,dmg:276,cd:1.2,first:.6,range:30,sp:21,every:5.5,way:{stomp:{every:4,r:60,dmg:85,air:1}},d:'Summons Flintwings. Her bell hurts everyone near her every 4 seconds.'},
+ motherwitch:{hp:495,dmg:131,cd:1.05,first:.4,range:106,hogcurse:4.5,way:{peps:{L:[['hard',.8]],secs:3}},d:'Enemies she hits do 20% less damage. Any that die cursed become your Toads.'},
+ cursedhog:{hp:585,dmg:60,cd:1.3,first:.35,sp:37,way:{slime:{k:.7,secs:1.5}}},
+ archers:{hp:284,dmg:96,cd:.95,first:.6,range:104,way:{learn:{k:.05,most:10}},d:'Two shooters who learn. Every shot is 5% stronger, up to 50%.'},
+ firecracker:{hp:325,dmg:49,cd:2.7,first:.5,range:116,sp:28,recoil:0,shards:{n:6,len:90,w:7},way:{peps:{L:[['hast',.7]],secs:2}},d:'Her rocket bursts behind the target. The sparks make enemies attack slower.'},
+ musketeer:{hp:735,dmg:201,cd:.95,first:.6,range:116,see:116,way:{focus:{k:.1,most:6}},d:'Long-range duels. Each shot at the same target is 10% stronger, up to 60%.'},
+ threemusketeers:{hp:880,dmg:221,cd:1.2,first:.7,range:116,see:116,way:{score:{k:.2,most:4}},d:'Three Duellists who keep score. Each kill makes one 20% faster.'},
+ hunter:{hp:830,dmg:92,cd:2.05,first:.6,range:76,pellets:8,ps:200,way:{push:{near:34,n:3}},d:'Fires a spread. Pushes back anyone too close.'},
+ magicarcher:{hp:560,dmg:112,cd:1.05,first:.6,range:134,see:144,lance:{len:205,w:6,v:310},way:{beam:45},d:'Her beam hits every enemy in a line and heals your troops in it.'},
+ rascals:{hp:1650,dmg:195,cd:1.4,way:{},d:'One tough Bully and two Inkers. If the Bully falls, the Inkers shoot 40% faster.'},
+ rascalboy:{hp:1650,dmg:195,cd:1.4,first:.5,range:18,way:{}},
+ rascalgirl:{hp:285,dmg:112,cd:1.15,first:.6,range:104,way:{orphan:{id:'rascalboy',k:1.4}}},
+ archerqueen:{hp:930,dmg:205,cd:1.1,first:.4,range:104,way:{fork:3},d:'Every third shot also hits a second enemy. <b>On Deploy:</b> turns invisible and attacks much faster. Repeats.'},
+ // Spells
+ arrows:{dmg:61,twr:15,rad:74,waves:5,gap:.25,ps:340,slow:.6,slowk:.7,way:{},d:'Five light waves over a wide area. Each slows a little.'},
+ fireball:{dmg:570,twr:132,rad:54,knock:16,ps:215,way:{snow:{r:44,secs:3,dps:50}},d:'Heavy blast that pushes troops back and leaves the ground burning.'},
+ poison:{dmg:73,twr:22,rad:72,waves:8,slow:0,slowk:0,way:{rise:20},d:'Hurts enemies more with every second they stay inside.'},
+ earthquake:{dmg:92,twr:52,bld:300,rad:66,slow:0,slowk:0,way:{trip:.6},d:'Three stomps that wreck buildings. Ground troops stumble at each one.'},
+ giantsnowball:{dmg:199,twr:58,rad:52,knock:26,slow:0,slowk:0,chill:0,ps:250,way:{snow:{r:58,secs:4,slowk:.5}},d:'Light hit that pushes back. The snow stays for 4 seconds and slows.'},
+ zap:{dmg:184,twr:56,rad:52,stun:.4,lead:.16,way:{hex:2.5},d:'Quick hit with a short stun. Enemies take 25% more damage for 2.5 seconds.'},
+ rocket:{dmg:1390,twr:325,rad:44,ps:125,knock:0,way:{draw:34},d:'Slow, with huge damage. Pulls enemies to the middle as it lands.'},
+ clone:{rad:64,way:{pop:85},d:'Copies your troops. Copies die in one hit, and burst when they do.'},
+ tornado:{dmg:72,twr:22,rad:104,tug:7.5,way:{dizzy:.6},d:'Pulls enemies to the middle and leaves them dizzy.'},
+ vines:{dmg:118,twr:30,rad:44,pick:4,hold:2.2,way:{thorns:{dps:40,secs:3}},d:'Holds the four healthiest enemies while the thorns hurt them. Grounds flyers.'},
+ freeze:{dmg:120,twr:28,rad:64,freeze:3.4,way:{shield:140},d:'Freezes enemies in the area. Your own troops inside get a shield of ice.'},
+ void:{dmg:640,twr:88,rad:52,gap:.9,voids:[[640,88],[310,46],[160,32]],way:{bites:[.6,1,1.5]},d:'Three bites, each bigger than the last. Stronger against fewer enemies.'},
+ lightning:{dmg:930,twr:255,rad:66,stun:.4,way:{jump:{r:70,k:.35}},d:'Hits and stuns the three healthiest enemies. Each bolt jumps to one more for less.'},
+ thelog:{dmg:236,twr:38,rad:37,roll:{len:190,v:72,knock:11,slow:2,slowk:.65},way:{},d:'Rolls forward, pushes ground troops back and covers them in slow, sticky stew.'},
+ mirror:{way:{quick:.5},d:'Copies your last card, at +2, for 1 more Mana. Copied troops are ready twice as fast. Never starts in your opening hand, unless you have nothing else to draw.'},
+ deathbomb:{dmg:205,rad:32}};
+for(const k in REMAKE){Object.assign(C[k],REMAKE[k]);if(C[k].way&&C[k].k!='spell')C[k].act='way'}
 // Commanders stand on both side towers. Sentry, Gunner, Cook and Juggler use level 11
 // numbers (December 2026). "Slower" lengthens the time between hits: 70% slower than 0.8 s is 1.36 s.
 const TP={hp:3052,dmg:109,cd:.8,first:.8,range:150},cmdr=(name,rarity,d,o)=>({name,rarity,d,k:'tower',n:1,sp:0,r:18,air:1,...TP,...o});
@@ -1106,7 +1269,7 @@ function boost(c,q){for(const k of ['hp','max','shield','dmg','bang','bangt','tw
 function glaze(c){for(const k of ['dmg','bang','bangt','twr','bld'])if(c[k])c[k]*=GLASS.up;for(const k of NEST)if(c[k]?.dmg)c[k]={...c[k],dmg:c[k].dmg*GLASS.up,...(c[k].twr?{twr:c[k].twr*GLASS.up}:{})};
  for(const k of ['hp','max','shield'])if(c[k])c[k]*=GLASS.down;c.glass=1;return c}
 // A card with its buffs and Unbound form applied
-function stat(e,mul=1){const c={...C[e.id]},q=Math.max(.25,1+pct(e)/100),p=mul*q;
+function stat(e,mul=1){const c={...e.was&&KENKIT[e.id]||C[e.id]},q=Math.max(.25,1+pct(e)/100),p=mul*q;
  c.id=e.id;if(e.price!=null)c.cost=e.price;else if(e.of&&c.boss)c.cost=DARK.boss;if(e.shift)c.cost=Math.max(c.cost>0?1:0,Math.min(10,c.cost+e.shift));boost(c,p);if(c.heal)c.heal*=p;c.drain=e.drain;
  if(c.k=='spell')for(const k of ['slow','freeze','hides','ground','hold'])if(c[k])c[k]*=q;
  c.leechF=c.feast||0;if((e.wings||e.fledge)&&c.k=='unit'&&!c.fly)c.fly=c.wing=1; // wings: a card that never flew before now does
@@ -1151,7 +1314,7 @@ const EVOS={
  skeledragons:EV('Reborn',`When one dies, it has a ${REVIVE}% chance to come back 2 seconds later. This can repeat.`,c=>{c.ondie=(b,e)=>{const up=rand()*100<REVIVE,m={s:e.s,q:e.q||1,grp:e.grp,who:e.who,glass:e.glass,...Object.fromEntries(BRANDS.filter(k=>e[k]).map(k=>[k,e[k]]))};b.fx.push({t:'bones',x:e.x,y:e.y,s:e.s,up});
   if(up)later(b,e.s,e.x,e.y,3,(b,p)=>{const {s,q,grp,who,...w}=m,k=boost(stat({...entry('skeledragons'),evo:1,...w}),q);k.deploy=.25;k.grp=grp;k.who=who;b.born.push(...bodies(s,k,p.x,p.y,1));b.fx.push({t:'raise',x:p.x,y:p.y})})}}),
  speargoblins:EV('Heavy Shoes','Each hit slows by 15%, up to 45%.',c=>{c.onhit=(b,a,o)=>{o.pin=Math.min(3,(o.slow>0?o.pin||0:0)+1);slowed(o,{slow:2,slowk:1-.15*o.pin})}}),
- arrows:EV('Fourth Wave','A fourth wave lands where most enemies are.',c=>{c.onhurl=(b,s,c,x,y,t)=>later(b,s,x,y,t+2.2,(b,p)=>{let top=0;const F=b.ents.filter(o=>o.s!=s&&o.hp>0&&o.kind!='tower'&&!o.sunk);for(const f of F){const v=F.filter(o=>hyp(o.x-f.x,o.y-f.y)<c.rad).length;if(v>top){top=v;x=f.x;y=f.y}}b.pend.push({c:{...c,waves:0,onhurl:null},s,x,y,t:.35,w:1})})}),
+ arrows:EV('Last Wave','One more wave lands where most enemies are.',c=>{c.onhurl=(b,s,c,x,y,t)=>later(b,s,x,y,t+2.2,(b,p)=>{let top=0;const F=b.ents.filter(o=>o.s!=s&&o.hp>0&&o.kind!='tower'&&!o.sunk);for(const f of F){const v=F.filter(o=>hyp(o.x-f.x,o.y-f.y)<c.rad).length;if(v>top){top=v;x=f.x;y=f.y}}b.pend.push({c:{...c,waves:0,onhurl:null},s,x,y,t:.35,w:1})})}),
  bomber:EV('Bouncer','His bomb bounces twice more.',c=>{c.onstrike=(b,a,e,d,x,y)=>{const L=hyp(x-a.x,y-a.y)||1,dx=(x-a.x)/L*40,dy=(y-a.y)/L*40;for(const i of [1,2])later(b,a.s,x+dx*i,y+dy*i,i*.28,(b,p)=>blast(b,p.s,p.x,p.y,30,d,{tw:1}))}}),
  tesla:EV('Jump Scare','Shocks and stuns everything in range when it pops up.',(c,p)=>{c.onup=(b,u)=>blast(b,u.s,u.x,u.y,u.range+u.r+4,60*p,{nova:1,air:1,stun:.5});c.tick=(b,u)=>{if(!u.woke&&foesNear(b,u,u.range).length){u.woke=1;c.onup(b,u)}}}),
  cannon:EV('Punch Through','Shots pass through and hit whatever is behind for half damage.',c=>{c.onstrike=(b,a,e,d,x,y)=>{const L=hyp(x-a.x,y-a.y)||1;b.rolls.push({s:a.s,x,y,dx:(x-a.x)/L,dy:(y-a.y)/L,left:100,v:300,w:9,ground:1,dmg:d/2,k:'pellet',hit:[e.id]})}}),
@@ -1192,7 +1355,7 @@ const EVOS={
  battleram:EV('Headbutt','If the log breaks early, the Trolls charge for double damage.',c=>{c.pass=(k,e)=>{if(!e.done){k.charge=2;k.run0=RUNUP;k.dm=spent}}}),
  flyingmachine:EV('Barrel Roll','Dodges one shot every 5 seconds.',c=>{c.dodge=5}),
  goblincage:EV('Backup','A second Collector comes out 3 seconds later.',c=>{c.ondie=(b,e)=>{const m=parent(e);later(b,e.s,e.x,e.y,3,(b,p)=>birth(b,m,'goblinbrawler',p.x,p.y))}}),
- goblindemolisher:EV('Hot Trail','Drops explosives behind him as he runs.',(c,p)=>{c.tick=(b,u)=>{if(u.suicide&&trod(u,20))later(b,u.s,u.x,u.y,.6,(b,q)=>blast(b,q.s,q.x,q.y,32,130*p),'mine')}}),
+ goblindemolisher:EV('Hot Trail','Once his pack is gone, he drops explosives behind him.',(c,p)=>{c.tick=(b,u)=>{if(u.w4&&trod(u,20))later(b,u.s,u.x,u.y,.6,(b,q)=>blast(b,q.s,q.x,q.y,32,130*p),'mine')}}),
  goblinhut:EV('Live Music','Every fourth troop out is a Fiddler.',c=>{c.next=(b,u)=>every(u,'n4',4)?kid(u,'dartgoblin'):null}),
  minipekka:EV('Win Streak','Each kill gives it +4, up to 5 times.',c=>{c.onkill=(b,u)=>{if((u.fed||0)<5){grow(u,1.2);b.fx.push({t:'fed',x:u.x,y:u.y})}}}),
  miniongiant:EV('Crumble','Drops a Gargoyle for each quarter of health lost.',c=>{c.tick=(b,u)=>{const n=Math.floor((1-u.hp/u.max)*4);if(n>(u.nq||0)){u.nq=(u.nq||0)+1;birth(b,u,'minions',u.x,u.y+(u.s?18:-18))}};c.ondie=(b,e)=>birth(b,e,'minions',e.x,e.y)}),
@@ -1237,9 +1400,9 @@ const EVOS={
  axeman:EV('Hang Time','His axe hovers for 1 second and keeps hitting.',c=>{c.hover=1}),
  prince:EV('Unstoppable','Nothing can stop his charge.',c=>{c.bull=1}),
  void:EV('Big Bite','Up to 3 enemies each take full damage.',c=>{c.lone=3}),
- goblingiant:EV('Deep Pockets','Also carries 2 Fiddlers.',c=>{c.gun={...c.gun,n:3};c.leave=[...c.leave,['dartgoblin',2]]}),
+ goblingiant:EV('Deep Pockets','Also carries 2 Fiddlers.',c=>{c.leave=[...c.leave,['dartgoblin',2]]}),
  lightning:EV('Storm Cloud','The cloud stays for 3 seconds and strikes one more enemy.',c=>{c.after=(b,p,c)=>{const seen=around(b,p.x,p.y,c.rad,o=>o.s!=p.s).map(o=>o.id);later(b,p.s,p.x,p.y,.3,(b,q)=>{q.age=(q.age||0)+1;const o=around(b,q.x,q.y,c.rad,o=>o.s!=q.s&&!seen.includes(o.id))[0];if(o){b.fx.push({t:'zap',x:o.x+20,y:o.y-150,tx:o.x,ty:o.y});hurt(b,o,o.kind=='tower'?c.twr:c.dmg);if(o.hp>0)stun(o,.5)}else if(q.age<15)q.t=.2},'storm')}}),
- electrogiant:EV('Overload','Every 10 shocks, it blasts everything within 4 tiles.',(c,p)=>{c.onshock=(b,u)=>{if(every(u,'n10',10))blast(b,u.s,u.x,u.y,80,260*p,{nova:1,air:1,stun:.5})}}),
+ electrogiant:EV('Overload','Every 5 bolts, it blasts everything within 4 tiles.',(c,p)=>{c.onshock=(b,u)=>{if(every(u,'n10',5))blast(b,u.s,u.x,u.y,80,260*p,{nova:1,air:1,stun:.5})}}),
  golem:EV('Big Family','Each Calf splits into 2 smaller ones.',c=>{c.pass=k=>{k.leave=[['golemite',2]];k.pass=g=>{boost(g,.4);g.sz=.66;g.r=9;g.m=6}}}),
  // ----- legendaries -----
  ramrider:EV('Tow Rope','Drags slowed troops behind it.',c=>{c.gun={...c.gun,onhit:(b,a,o)=>{o.las=b.t+2;o.lasby=a.mum}};c.tick=(b,u,dt)=>{for(const o of b.ents)if(o.las>b.t&&o.lasby==u.id&&o.hp>0&&small(o)&&!firm(o)){const D=hyp(o.x-u.x,o.y-u.y);if(D>36){const v=Math.min(D-36,70*dt)/D;o.x-=(o.x-u.x)*v;o.y-=(o.y-u.y)*v;o.lock=0}}}}),
@@ -1254,7 +1417,7 @@ const EVOS={
  royalghost:EV('Haunt','Turns invisible again after every kill.',c=>{c.onkill=(b,u)=>{u.lock=0;u.tgt=null;u.cl=9;u.hide=1}}),
  electrowizard:EV('Short Circuit','Every tenth hit drains 1 enemy Mana.',c=>{c.onhit=(b,a,o)=>{if(every(a,'n10',10))mana(b,o.s,-1,o)}}),
  infernodragon:EV('Glare','At full power, it also hurts everything within 2 tiles of its target.',c=>{c.onhit=(b,a,o,d)=>{if((a.heat||0)>=4)for(const e of around(b,o.x,o.y,40,e=>e!=o&&e.s!=a.s))hurt(b,e,d*.4,a)}}),
- lumberjack:EV('Last Swing','His ghost fights for 4 seconds inside the Brew.',c=>{c.ondie=(b,e)=>birth(b,e,'lumberjack',e.x,e.y,1,k=>{k.ragedrop=0;k.life=4;k.hide=9;k.deploy=.1;k.first=.1;k.evo=1})}),
+ lumberjack:EV('Last Swing','Drops a Brew when he dies, and his ghost fights on in it for 4 seconds.',c=>{c.ragedrop=1;c.ondie=(b,e)=>birth(b,e,'lumberjack',e.x,e.y,1,k=>{k.ragedrop=0;k.life=4;k.hide=9;k.deploy=.1;k.first=.1;k.evo=1})}),
  magicarcher:EV('Triple Beam','Fires 3 beams. The outer two do half damage.',c=>{c.fan=[-.16,.16]}),
  motherwitch:EV('Fat Toads','Her Toads have double health and explode when they die.',c=>{c.onhit=(b,a,o)=>{o.hogx=1}}),
  nightwitch:EV('Last Bell','Each dead Flintwing heals her by 10%. Leaves 4 more when she dies.',c=>{c.leave=[['bats',5]];c.next=(b,u,k)=>{k.mum=u.id;k.ondie=(b,e)=>{const m=b.ents.find(o=>o.id==e.mum&&o.hp>0);if(m)m.hp=Math.min(m.max,m.hp+m.max*.1)};return k}}),
@@ -2305,6 +2468,111 @@ const chase_=(b,o,x,y,k,secs)=>{if(o.boss||o.bulk||firm(o)||o.jp)return false;o.
 const onFoot=(b,u,dt)=>{let x=u.fleeX,y=u.fleeY;if(!aloft(u)&&!u.hop&&(u.y>MID)!=(y>MID)){const bx=BR[u.x<W/2?0:1];if(Math.abs(u.x-bx)>BW-u.r*.5&&u.y>RIV[0]-40&&u.y<RIV[1]+40){x=bx;y=u.y}else if(u.y>RIV[0]-40&&u.y<RIV[1]+40)x=bx;else if(Math.abs(u.y-MID)>60)x=bx}drift(u,x,y,Math.max(16,u.sp)*u.fleeK*dt)};
 // once a tick, whatever is on the field
 const EVERY=[];
+// ---------- The first cards, made our own ----------
+// Every card that began as somebody else's has its own numbers (REMAKE, next to the cards) and its own rule: `way`, played out here. One key is one rule, and the card screens read the same numbers (WAYROWS).
+const alike=(b,u)=>b.ents.filter(o=>o.grp==u.grp&&o.s==u.s&&o.type==u.type&&o.hp>0).length,byGrp=(b,u,id)=>u.grp&&b.ents.some(o=>o.grp==u.grp&&o.s==u.s&&o.type==id&&o.hp>0);
+const aside=(b,u,o,n)=>{if(o.kind!='unit'||o.boss||o.bulk||o.m>=15||firm(o)||o.jp)return;o.x=inX(o.x+(o.x>=u.x?n:-n));o.run=o.jw=0};
+ACT.way={
+ land(b,u){const w=u.way,q=u.q||1;
+  if(w.skin)pep(b,u,'soft',w.skin.k,w.skin.secs);
+  if(w.wound)pep(b,u,'hast',w.wound.k,w.wound.secs);
+  if(w.cash)pay(b,u.s,w.cash,u.x,u.y);
+  if(w.wave&&!u.w1){for(const o of b.ents)if(o.grp==u.grp&&o.type==u.type&&o.s==u.s)o.w1=1;const m=parent(u);later(b,u.s,u.x,u.y,w.wave.secs,(b,p)=>{birth(b,m,'skeleton',p.x,p.y,w.wave.n);b.fx.push({t:'raise',x:p.x,y:p.y})})}},
+ tick(b,u,dt){const w=u.way,q=u.q||1,hurt_=1-u.hp/u.max;
+  if(w.regen&&hurt_>0&&b.t-(u.lh??-9)>w.regen.calm)u.hp=Math.min(u.max,u.hp+u.max*w.regen.n*dt);
+  if(w.stroll&&hurt_>0&&!u.lock)u.hp=Math.min(u.max,u.hp+w.stroll*q*dt);
+  if(w.light)pep(b,u,'pace',1+w.light*hurt_,.1);
+  if(w.shieldrun&&u.shield>0)pep(b,u,'pace',w.shieldrun,.1);
+  if(w.streak&&!u.lock)u.w2=0;
+  if(w.half&&!u.w4&&hurt_>=.5){const H=w.half;u.w4=1;if(H.heal){u.hp=Math.min(u.max,u.hp+u.max*H.heal);b.fx.push({t:'heal',x:u.x,y:u.y,r:24})}if(H.hast)pep(b,u,'hast',H.hast,H.secs);if(H.sp)u.sp=H.sp;
+   if(H.bomb)b.pend.push({c:{...C.deathbomb,id:'deathbomb',dmg:H.bomb*q,twr:H.bomb*q*.4,rad:H.r,floor:1},s:u.s,x:u.x,y:u.y,t:1.2})}
+  if(w.shed){const L=Math.min(w.shed.parts-1,Math.floor(hurt_*w.shed.parts+1e-9));while((u.w3||0)<L){u.w3=(u.w3||0)+1;
+   if(w.shed.id)bring(b,u.s,w.shed.id,u.x+(u.w3%2?-20:20),u.y+(u.s?12:-12),1,q,k=>{k.grp=u.grp});else{b.fx.push({t:'slam',x:u.x,y:u.y,r:w.shed.r});for(const o of foesIn(b,u.s,u.x,u.y,w.shed.r,o=>o.kind!='tower'))hurt(b,o,w.shed.dmg*q,u)}}}
+  if(w.crack){if(u.w5>0&&!(u.shield>0)){b.fx.push({t:'puff',x:u.x,y:u.y,r:w.crack.r});for(const o of foesIn(b,u.s,u.x,u.y,w.crack.r,o=>o.kind=='unit'))shove(o,u.x,u.y,w.crack.push,1)}u.w5=u.shield||0}
+  if(w.riposte){if((u.pt||0)>(u.w5||0)+.5)pep(b,u,'hast',w.riposte.k,w.riposte.secs);u.w5=u.pt||0}
+  if(w.bolt&&(u.w6=(u.w6??1)-dt*(hurt_>.5?w.bolt.rush||1:1))<=0){const o=foesIn(b,u.s,u.x,u.y,w.bolt.r,o=>!(o.hide>0)&&!o.decoy).sort((x,y)=>gap(u,x)-gap(u,y)||x.id-y.id)[0];if(!o)u.w6=.2;else{u.w6=w.bolt.every;b.fx.push({t:'zap',x:u.x,y:u.y-14,tx:o.x,ty:o.y});hurt(b,o,w.bolt.dmg*q*(o.kind=='tower'?.4:1),u);if(w.bolt.stun&&o.hp>0)stun(o,w.bolt.stun);u.onshock?.(b,u)}}
+  if(w.stomp&&(u.w7=(u.w7??w.stomp.every*.6)-dt)<=0){const S=w.stomp,L=foesIn(b,u.s,u.x,u.y,S.r,o=>o.kind!='tower'&&!(o.hide>0)&&(S.air||!aloft(o)));if(!L.length)u.w7=.2;else{u.w7=S.every;b.fx.push({t:S.air?'nova':'slam',x:u.x,y:u.y,r:S.r});for(const o of L){hurt(b,o,S.dmg*q,u);if(S.slow&&o.hp>0)slowed(o,S);if(S.push&&o.hp>0)shove(o,u.x,u.y,S.push,1)}}}
+  // the slower things are looked at four times a second
+  if((u.w8=(u.w8||0)-dt)>0)return;u.w8=.25;
+  if(w.orphan&&!byGrp(b,u,w.orphan.id))pep(b,u,'hast',w.orphan.k,.4);
+  if(w.mob&&u.grp){u.w2=Math.max(0,C[u.type].n-alike(b,u));if(w.mob.pace)pep(b,u,'pace',1+w.mob.pace*u.w2,.4)}
+  if(w.crowd){const n=Math.min(w.crowd.most,foesIn(b,u.s,u.x,u.y,w.crowd.r,o=>o.kind!='tower'&&!aloft(o)).length);if(n)pep(b,u,'hast',1+w.crowd.k*n,.4)}
+  if(w.warm)for(const o of buds(b,u,w.warm.r))pep(b,o,'hast',w.warm.k,.4);
+  if(w.mends)for(const o of buds(b,u,w.mends.r,o=>o.hp<o.max&&(!w.mends.rune||o.ench>0)))o.hp=Math.min(o.max,o.hp+w.mends.n*q*.25);
+  if(w.aura){const A=w.aura;for(const o of foesIn(b,u.s,u.x,u.y,A.r,o=>o.kind=='unit'&&!o.decoy&&(A.air||!aloft(o)))){if(A.dps)hurt(b,o,A.dps*q*.25);if(A.pace)pep(b,o,'pace',A.pace,.4);if(A.hast)pep(b,o,'hast',A.hast,.4)}}
+  if(w.plough&&!u.lock)for(const o of foesIn(b,u.s,u.x,u.y+(u.s?6:-6),w.plough.r,o=>o.kind=='unit'&&!aloft(o)&&!o.decoy)){hurt(b,o,w.plough.dmg*q*.25,u);if(w.plough.push&&o.hp>0)aside(b,u,o,w.plough.push)}},
+ dm(b,u,e,d){const w=u.way,t=e.kind=='tower',o=e.kind=='unit';
+  if(w.bld&&!o)d*=w.bld;
+  if(w.sky&&aloft(e))d*=w.sky;
+  if(w.far)d*=1+w.far*Math.max(0,Math.min(1,gap(u,e)/u.range));
+  if(w.last&&u.grp&&b.ents.filter(o=>o.grp==u.grp&&o.s==u.s&&o.hp>0).length==1)d*=w.last;
+  if(w.fresh&&o&&e.hp>=e.max-.5)d*=w.fresh;
+  if(w.wrath)d*=1+w.wrath*(1-u.hp/u.max);
+  if(w.mob?.dmg)d*=1+w.mob.dmg*(u.w2||0);
+  if(w.ambush&&u.hide>0)d*=w.ambush;
+  if(w.rested){if(b.t-(u.w6??-99)>=w.rested.secs)d*=w.rested.k;u.w6=b.t}
+  if(w.newt){if(u.w1!=e.id)d*=w.newt;u.w1=e.id}
+  if(w.focus){if(u.w1==e.id)u.w2=Math.min(w.focus.most,(u.w2||0)+1);else{u.w1=e.id;u.w2=0}d*=1+w.focus.k*u.w2}
+  if(w.learn){d*=1+w.learn.k*(u.w2||0);u.w2=Math.min(w.learn.most,(u.w2||0)+1)}
+  if(w.streak){u.w2=Math.min(w.streak.most,(u.w2||0)+1);u.atk/=1+w.streak.k*u.w2}
+  if(w.heat){u.w2=(u.w2||0)+1;if(u.w2>=w.heat.n){u.w2=0;u.atk=w.heat.rest;b.fx.push({t:'puff',x:u.x,y:u.y-8,r:16})}else u.atk/=1+w.heat.k*u.w2}
+  if(w.nth||w.big||w.volley||w.vent||w.fork){u.w3=(u.w3||0)+1;const n=u.w3;
+   if(w.nth&&n%w.nth.n==0)d*=w.nth.k;
+   if(w.big)u.splash=n%w.big.n==0?w.big.r:C[u.type].splash||0;
+   if(w.vent&&n%w.vent.n==0){b.fx.push({t:'nova',x:u.x,y:u.y,r:w.vent.r});for(const o of foesIn(b,u.s,u.x,u.y,w.vent.r,o=>o!=e&&o.kind!='tower'))hurt(b,o,w.vent.dmg*(u.q||1),u)}
+   if(w.volley&&n%w.volley.n==0)for(let i=1;i<w.volley.shots;i++)b.shots.push({a:u,e,x:u.x+(i%2?-7:7),y:u.y-u.r,d,k:u.shot,v:u.ps*(1-.12*i)});
+   if(w.fork&&n%w.fork==0){const o=b.ents.filter(o=>o!=e&&canAim(u,o)&&gap(u,o)<=u.range).sort((p,q)=>gap(u,p)-gap(u,q)||p.id-q.id)[0];if(o)b.shots.push({a:u,e:o,x:u.x,y:u.y-u.r,d,k:u.shot,v:u.ps})}}
+  if(w.beam){const L=hyp(e.x-u.x,e.y-u.y)||1,X=(e.x-u.x)/L,Y=(e.y-u.y)/L;for(const o of b.ents)if(o.s==u.s&&o!=u&&trooper(o)&&o.hp<o.max){const p=(o.x-u.x)*X+(o.y-u.y)*Y;if(p>0&&p<u.lance.len&&Math.abs((o.x-u.x)*Y-(o.y-u.y)*X)<o.r+8)mendOne(b,o,w.beam*(u.q||1))}}
+  return d},
+ hit(b,a,o,d){const w=a.way,q=a.q||1,unit=o.kind=='unit';
+  if(w.peps&&(o.kind!='tower'||w.peps.tw)&&!firm(o))for(const [k,K] of w.peps.L)pep(b,o,k,K,w.peps.secs);
+  if(!(o.hp>0))return;
+  if(w.burn&&unit&&!(o.ven?.d>=w.burn.dps*q*2))venom(o,w.burn.dps*q,w.burn.secs);
+  if(w.chill&&o.kind!='tower'&&!firm(o)){o.w9=o.wT>b.t?Math.min(w.chill.most,(o.w9||0)+1):1;o.wT=b.t+w.chill.secs;slowed(o,{slow:w.chill.secs,slowk:1-w.chill.k*o.w9})}
+  if(w.exec&&unit&&!o.boss&&!o.decoy&&o.hp<o.max*w.exec*(C[o.type]?.rarity=='champion'?.5:1)){shout(b,o,'Finished!','#ff7a6b');hurt(b,o,o.hp+1+(o.shield||0),a);return}
+  if(w.push&&unit&&gap(a,o)<w.push.near)shove(o,a.x,a.y,w.push.n,1);
+  if(w.unhorse&&unit&&d>a.dmg*1.5)shove(o,a.x,a.y,w.unhorse,1);
+  if(w.gaze&&(a.heat||0)>=w.gaze.secs&&unit&&a.w1!=o.id){a.w1=o.id;daze(b,o,w.gaze.stone,'trap')}},
+ // once for each attack that lands, however many it hits
+ struck(b,a,e,x,y,d){const w=a.way,q=a.q||1;
+  if(w.cloud)zone(b,a.s,x,y,{id:w.cloud.id||'burn',rad:w.cloud.r,dmg:w.cloud.dps*q/2,twr:w.cloud.dps*q*.1,waves:w.cloud.secs*2,gap:.5,floor:1});
+  if(w.again)later(b,a.s,x,y,w.again.secs,(b,p)=>blast(b,p.s,p.x,p.y,w.again.r,d*w.again.k,{air:1}));
+  if(w.cheer){const o=b.ents.filter(o=>o.s==a.s&&trooper(o)&&!o.suicide&&o.dmg).sort((p,q)=>hyp(p.x-x,p.y-y)-hyp(q.x-x,q.y-y)||p.id-q.id)[0];if(o&&hyp(o.x-x,o.y-y)<w.cheer.r){pep(b,o,'hast',w.cheer.k,w.cheer.secs);b.fx.push({t:'fed',x:o.x,y:o.y})}}
+  if(w.cure)for(const o of b.ents)if(o.s==a.s&&trooper(o)&&hyp(o.x-x,o.y-y)<a.mend.r+o.r)cure(o)},
+ dash(b,u,o){if(u.way.steal&&!(b.sides[o.s].nectar<=0)){mana(b,o.s,-u.way.steal,o)}},
+ ward(b,e,n,by){const w=e.way,close=by?.kind=='unit'&&by.hp>0&&gap(e,by)<=34;
+  if(w.spell&&b.magic)n*=w.spell;
+  if(w.tower&&by?.kind=='tower')n*=w.tower;
+  if(w.duel&&by&&by==e.tgt)n*=w.duel;
+  if(w.partner&&byGrp(b,e,w.partner.id))n*=w.partner.k;
+  if(w.planks&&by&&(e.w9||0)<w.planks.n){e.w9=(e.w9||0)+1;n*=w.planks.k}
+  if(w.plate&&by)n=Math.max(n*.3,n-w.plate*(e.q||1));
+  if(w.rust&&close)pep(b,by,'hard',w.rust.k,w.rust.secs);
+  if(w.slime&&close)slowed(by,{slow:w.slime.secs,slowk:w.slime.k});
+  if(w.bribe&&!e.w1&&by?.kind=='unit'&&by.hp>0&&!by.decoy){e.w1=1;if(daze(b,by,w.bribe,'think'))shout(b,by,'Coins!','#ffd84a')}
+  return n},
+ die(b,e){const w=e.way;if(w.healpop){b.fx.push({t:'heal',x:e.x,y:e.y,r:w.healpop.r});for(const o of buds(b,e,w.healpop.r))o.hp=Math.min(o.max,o.hp+w.healpop.n*(e.q||1))}},
+ kill(b,a,e){const w=a.way,q=a.q||1;if(!(a.hp>0))return;
+  if(w.feast)mendOne(b,a,a.max*w.feast);
+  if(w.trophy)a.shield=Math.min(w.trophy*3*q,(a.shield||0)+w.trophy*q);
+  if(w.reload)a.atk=Math.min(a.atk,w.reload);
+  if(w.score&&(a.w2||0)<w.score.most){a.w2=(a.w2||0)+1;a.cd/=1+w.score.k}
+  if(w.flash)blast(b,a.s,e.x,e.y,w.flash.r,w.flash.dmg*q,{air:1,tw:0})},
+ // a spell, just before each of its waves does its work
+ cast(b,p,c){const w=c.way,q=c.dmg&&C[c.id].dmg?c.dmg/C[c.id].dmg:b.sides[p.s].mul,foes=()=>foesIn(b,p.s,p.x,p.y,c.rad,o=>o.kind!='tower'),mine=()=>b.ents.filter(o=>o.s==p.s&&trooper(o)&&hyp(o.x-p.x,o.y-p.y)<c.rad+o.r);
+  if(w.foes)for(const o of foes())if(!firm(o))for(const [k,K] of w.foes.L)pep(b,o,k,K,w.foes.secs);
+  if(w.mine)for(const o of mine())for(const [k,K] of w.mine.L)pep(b,o,k,K,w.mine.secs);
+  if(w.mend)for(const o of mine())o.hp=Math.min(o.max,o.hp+w.mend*q);
+  if(w.shield&&!p.w)for(const o of mine()){o.shield=Math.max(o.shield||0,w.shield*q);b.fx.push({t:'fed',x:o.x,y:o.y})}
+  if(w.rise&&p.w)for(const o of foesIn(b,p.s,p.x,p.y,c.rad))hurt(b,o,w.rise*p.w*q*(o.kind=='tower'?.2:1));
+  if(w.trip)for(const o of foes())if(!aloft(o))stun(o,w.trip);
+  if(w.hex)for(const o of foes())o.hex=Math.max(o.hex||0,w.hex);
+  if(w.draw)for(const o of foes()){if(o.kind!='unit'||o.boss||o.bulk||firm(o)||o.jp)continue;const D=hyp(o.x-p.x,o.y-p.y),v=Math.min(D,w.draw)/(D||1);o.x+=(p.x-o.x)*v;o.y+=(p.y-o.y)*v}
+  if(w.dizzy&&p.w==c.waves-1)for(const o of foes())if(o.kind=='unit')daze(b,o,w.dizzy,'think');
+  if(w.thorns&&!c.again)for(const o of foes().sort((x,y)=>y.hp-x.hp).slice(0,c.pick))if(o.kind=='unit')venom(o,w.thorns.dps*q,w.thorns.secs);
+  if(w.snow&&!p.w)zone(b,p.s,p.x,p.y,{id:c.id=='fireball'?'burn':'giantsnowball',rad:w.snow.r,dmg:(w.snow.dps||0)*q/2,twr:0,waves:w.snow.secs*2,gap:.5,floor:1,...(w.snow.slowk?{slow:.6,slowk:w.snow.slowk}:{})});
+  if(w.late&&!p.w&&c.brings[0][1]>1){const m=b.sides[p.s].mul;later(b,p.s,p.x,p.y,w.late,(b,p)=>{const k=boost(stat(entry(c.brings[0][0])),m);k.deploy=.5;k.grp=c.grp;b.born.push(...bodies(p.s,k,p.x,p.y,1));b.fx.push({t:'raise',x:p.x,y:p.y})})}
+  if(w.jump){const T=b.ents.filter(o=>o.s!=p.s&&o.hp>0&&!o.sunk&&hyp(offX(o,p.x),o.y-p.y)<c.rad+o.r).sort((x,y)=>y.hp-x.hp).slice(0,c.pick);for(const e of T){const o=foesIn(b,p.s,e.x,e.y,w.jump.r,o=>!T.includes(o)&&o.kind!='tower')[0];if(o){b.fx.push({t:'zap',x:e.x,y:e.y,tx:o.x,ty:o.y});hurt(b,o,c.dmg*w.jump.k)}}}}};
 // ---------- More Riders ----------
 ACT.uni={tick(b,u){if(u.rope)u.fly=u.lock?0:1}};
 ACT.pogo={n:{beat:1.2,jump:60},up:u=>(u.age%1.2)<.6,ward(b,e,n){return this.up(e)&&!(e.frozen>0)?0:n},tick(b,u,dt){if(!u.springy||(u.ft=(u.ft??.6)-dt)>0)return;u.ft=this.n.beat;b.springs=[...(b.springs||[]).slice(-20),{x:u.x,y:u.y,s:u.s,t:b.t+15}]}};
@@ -2605,7 +2873,7 @@ function canPlace(b,s,c,x,y){x=fit(c,x);y=fit(c,y);const h=c.two?20:c.k=='bld'?3
  return c.k=='spell'||!b.ents.some(e=>e.sp==0&&e.hp>0&&Math.abs(e.x-x)<half(e)+h&&Math.abs(e.y-y)<half(e)+h)}
 // bodies of one card, set out in a ring, or packed in a disc when there are many
 const FORM={2:[[-1,0],[1,0]],3:[[0,-1.15],[-1,.6],[1,.6]],4:[[-1,-1],[1,-1],[-1,1],[1,1]]};
-const BLANK=(()=>{const K=new Set;for(const k in C)if(C[k].k!='spell')for(const q in C[k])K.add(q);for(const q of 'base id s kind type cmd keep x y max atk wait age look tgt nap drain venom leech leechF burst echo grp q run face rt sunk ab jw alert gk gkd jp hide lock heat sc flash swing frozen meal fed haste vine hogt hogby hogq guard gt daggers dag charging recharge gs cl ga up pu gobt gobby gobq ground ench enchd rn eh clone fn mad pt frz shell cn link lt decoy trick ven hex slow slowk chill stack souls evo tick dm onfire onstrike onhit onkill ondie onbreak onhurl ondash onblink onshock onsoul onup next pass last safe cover ward half hits armor thornt mark und lh spr tail firm bull dodge dg rush rusht cd0 done aged pf plague plagueby plaguen shat shatn hogx gobbig hot big down land hooked las lasby pin dart ice5 took risen gen mum reg tr ox oy trod n2 n3 n4 n10 pt1 pierce fan hover strikeback surge circuit pilot stoked keep again dug giftown old oldd sn holds good dove woke nq family glass undying headhunter regrowing strings shadowed strung drafted clan veil road grown gro sky cavein ready run0 life struck dressed fin oak base graved wing ember embern embt dusk gaze lying rested swept swepby arc hand warmed hoarded ert moonT moonN seen gust forged both high leapt ft fu pain lost out_ spins paced bold meek loved charm home hearted knocked raised gallows rebuilt noon runover heart sunlit astray led ledt felt grabbed held five fivet fives laundry draped grief woe woes choir moving toll_ dayoff tour toured indoors aboard doomed doomby hushed misty fogid mazed fade spirit tossed act odd paceT paceK hastT hastK hardT hardK softT softK waxT waxS sneeze sneezes bait swift sappy peace oily comb queen dazeT dazed agonyT rope springy crashed leaflets clamps clampT pancakes flatT lifts rescues carry field_ wrong hn again_ fetch stay rocks bears brews book fury_ pups eyes house roofed roof needles curl shotout volley_ hermit shelled naps hugs moves hx hy guards eats upT tarred fossil skips skipT rains spies stone_ dial angle mud caught shakes pops laughs laughed rusts heads grownup breaks vial mixes vends acidT acidN acidW adoreT hoards planted ripe crabs bounce ricochet nexti autumn bare truce stumps spreads spread_ hedgeT fleeT fleeX fleeY fleeK mutiny heldon heldT heldB parT pinned gn polly digs dug_ potato kegT kegS kegN fishing seat market smug broad crew_ crew zip zipped rise line_ camp slid huddle castle mail figure turn gifts gifted sack sacked list ball myth splinter hang cold snowed icy frost frosted glide tied tiedT batty uninvited bury buriedby tidy flip lifted paints painted robbed blood tombs cheers thirst wolf ate cocoon wrapped picnic builder pollen escort candle lurk sweet stung jelly jellied jar nectar_ pot wt'.split(' '))K.add(q);const o=JSON.parse('{'+[...K].map(k=>JSON.stringify(k)+':null').join()+'}');for(const k in o)o[k]=undefined;return o})();
+const BLANK=(()=>{const K=new Set;for(const k in C)if(C[k].k!='spell')for(const q in C[k])K.add(q);for(const q of 'base id s kind type cmd keep x y max atk wait age look tgt nap drain venom leech leechF burst echo grp q run face rt sunk ab jw alert gk gkd jp hide lock heat sc flash swing frozen meal fed haste vine hogt hogby hogq guard gt daggers dag charging recharge gs cl ga up pu gobt gobby gobq ground ench enchd rn eh clone fn mad pt frz shell cn link lt decoy trick ven hex slow slowk chill stack souls evo tick dm onfire onstrike onhit onkill ondie onbreak onhurl ondash onblink onshock onsoul onup next pass last safe cover ward half hits armor thornt mark und lh spr tail firm bull dodge dg rush rusht cd0 done aged pf plague plagueby plaguen shat shatn hogx gobbig hot big down land hooked las lasby pin dart ice5 took risen gen mum reg tr ox oy trod n2 n3 n4 n10 pt1 pierce fan hover strikeback surge circuit pilot stoked keep again dug giftown old oldd sn holds good dove woke nq family glass undying headhunter regrowing strings shadowed strung drafted clan veil road grown gro sky cavein ready run0 life struck dressed fin oak base graved wing ember embern embt dusk gaze lying rested swept swepby arc hand warmed hoarded ert moonT moonN seen gust forged both high leapt ft fu pain lost out_ spins paced bold meek loved charm home hearted knocked raised gallows rebuilt noon runover heart sunlit astray led ledt felt grabbed held five fivet fives laundry draped grief woe woes choir moving toll_ dayoff tour toured indoors aboard doomed doomby hushed misty fogid mazed fade spirit tossed act odd paceT paceK hastT hastK hardT hardK softT softK waxT waxS sneeze sneezes bait swift sappy peace oily comb queen dazeT dazed agonyT rope springy crashed leaflets clamps clampT pancakes flatT lifts rescues carry field_ wrong hn again_ fetch stay rocks bears brews book fury_ pups eyes house roofed roof needles curl shotout volley_ hermit shelled naps hugs moves hx hy guards eats upT tarred fossil skips skipT rains spies stone_ dial angle mud caught shakes pops laughs laughed rusts heads grownup breaks vial mixes vends acidT acidN acidW w1 w2 w3 w4 w5 w6 w7 w8 w9 wT adoreT hoards planted ripe crabs bounce ricochet nexti autumn bare truce stumps spreads spread_ hedgeT fleeT fleeX fleeY fleeK mutiny heldon heldT heldB parT pinned gn polly digs dug_ potato kegT kegS kegN fishing seat market smug broad crew_ crew zip zipped rise line_ camp slid huddle castle mail figure turn gifts gifted sack sacked list ball myth splinter hang cold snowed icy frost frosted glide tied tiedT batty uninvited bury buriedby tidy flip lifted paints painted robbed blood tombs cheers thirst wolf ate cocoon wrapped picnic builder pollen escort candle lurk sweet stung jelly jellied jar nectar_ pot wt'.split(' '))K.add(q);const o=JSON.parse('{'+[...K].map(k=>JSON.stringify(k)+':null').join()+'}');for(const k in o)o[k]=undefined;return o})();
 const TOUCH=.25; // seconds from being placed to touching the ground
 const bodies=(s,c,x,y,n=c.n)=>[...Array(n)].map((_,i)=>{const a=i*2.4,q=c.r*1.05*Math.sqrt(i),h=c.gapx||c.r,f=n>1&&FORM[n];let w=(c.deploy||1)+(n==c.n?i*(c.lag||0):0);
   if(c.line)x=Math.max(c.line*(n-1)/2+10,Math.min(W-10-c.line*(n-1)/2,x));
@@ -2618,7 +2886,7 @@ const kid=(u,id)=>{const c=boost(stat(entry(id)),u.q||1);if(!C[id].token)c.deplo
 const helper=u=>kid(u,u.spawns||u.brood||'skeleton'),brood=(b,u)=>{const k=helper(u);return u.next?.(b,u,k)||k};
 // one card can put several kinds of troop on the field
 function deploy(b,s,c,x,y){if(!c.squad)return spawn(b,s,c,x,y);const q=c.hp/C[c.id].hp;
- for(const [id,n,dx,dy] of c.squad){const k=boost(stat(entry(id)),q);k.cd/=C[c.id].cd/c.cd;k.grp=c.grp;k.drain=c.drain;k.leechF=c.leechF;k.evo=c.evo;k.oak=c.oak;k.base=c.base;for(const m of BRANDS)if(c[m])k[m]=c[m];if(c.glass)glaze(k);if(c.veil&&suits(id,'veil')){k.veil=1;k.hide=VEIL}if(c.wing&&!k.fly)k.fly=k.wing=1;c.sq?.(k,id);b.ents.push(...bodies(s,k,x+dx,y+dy*(s?-1:1),n))}}
+ for(const [id,n,dx,dy] of c.squad){const k=boost(stat(entry(id)),q);k.cd/=C[c.id].cd/c.cd;k.grp=c.grp;k.drain=c.drain;k.leechF=c.leechF;k.evo=c.evo;k.oak=c.oak;k.base=c.base;if(c.way?.last)k.way={...k.way,last:c.way.last};for(const m of BRANDS)if(c[m])k[m]=c[m];if(c.glass)glaze(k);if(c.veil&&suits(id,'veil')){k.veil=1;k.hide=VEIL}if(c.wing&&!k.fly)k.fly=k.wing=1;c.sq?.(k,id);b.ents.push(...bodies(s,k,x+dx,y+dy*(s?-1:1),n))}}
 // spells fly out from the caster's keep
 const flight=(s,c,x,y)=>c.lead||.35+(c.ps?hyp(x-180,y-(s?60:H-60))/c.ps:.2);
 // The card as it stands right now: Buy 1 Get 1 Free makes the first play of a battle cost 1 more and the second nothing
@@ -2630,7 +2898,7 @@ const effOf=(S,e)=>{const o=S.spy;if(!e.copycat||!o)return e;const n={...e,buff:
 const DARK={lag:1,boss:10,pendant:5},shown=(b,s,c,e,mul)=>{const O=b.sides[1-s];O.dq=[...O.dq,{t:b.t+DARK.lag,c:{...c,cost:c.base??c.cost},e,mul}]},seenBy=S=>S.dark,cut=(e,n)=>Math.max(0,n-(e.evo?1:0)),mirrorOf=(S,e)=>C[e.id].dark?seenBy(S,e)?.e:S.prev;
 const reflect=(S,e)=>{const o=seenBy(S,e);if(!o)return{...C.darkmirror,id:'darkmirror',cost:99};return{...e.frail?{...stat({...o.e,frail:1},o.mul),}:o.c,cost:cut(e,o.c.boss?S.pendant?DARK.pendant:DARK.boss:o.c.cost)}};
 const faceOf=(S,e)=>{e=effOf(S,e);let c;if(C[e.id].dark){c=reflect(S,e);if(c.cost==99||c.boss){c.base=c.cost;return c}}else if(C[e.id].mirror){if(!S.prev)return{...C.mirror,id:'mirror',cost:99};
-  c=tier(S,e.frail?S.prev:{...S.prev,buff:S.prev.buff+pct(e)+(e.evo?30:10)},S.mul,1);c.cost=Math.min(10,c.cost+1)}else c=tier(S,e,S.mul,0);c.base=c.cost;if(e.free){const n=S.used[e.of||e.id]||0;if(n==0)c.cost++;if(n==1)c.cost=0}if(e.opener&&!C[e.id].mirror&&!S.used[e.of||e.id])c.cost=Math.max(0,c.cost-OPENER);return c};
+  c=tier(S,e.frail?S.prev:{...S.prev,buff:S.prev.buff+pct(e)+(e.evo?30:10)},S.mul,1);c.cost=Math.min(10,c.cost+1);if(c.k!='spell')c.deploy=(c.deploy||1)*C.mirror.way.quick}else c=tier(S,e,S.mul,0);c.base=c.cost;if(e.free){const n=S.used[e.of||e.id]||0;if(n==0)c.cost++;if(n==1)c.cost=0}if(e.opener&&!C[e.id].mirror&&!S.used[e.of||e.id])c.cost=Math.max(0,c.cost-OPENER);return c};
 const cardOf=(S,e)=>{const c=faceOf(S,e);if(S.hat&&c.cost<99&&spellish(e.id,e.of))c.cost=Math.max(0,c.cost-1);if(e.gratis)c.cost=0;else if(S.blood&&c.cost<99&&!c.boss){c.blood=c.cost;c.cost=0}else if(c.cost<99&&(S.tax||S.sale))c.cost=Math.max(0,Math.min(10,c.cost+S.tax-S.sale));return c};
 // your weakest tower heals or pays. The Main Castle only goes first when it is clearly the weakest.
 function toll(b,s,k,why='Cursed'){const T=towers(b,s).sort((x,y)=>x.hp/x.max-y.hp/y.max||(x.keep?1:0)-(y.keep?1:0))[0];if(!T||k>0&&T.hp>=T.max)return;
@@ -2638,7 +2906,7 @@ function toll(b,s,k,why='Cursed'){const T=towers(b,s).sort((x,y)=>x.hp/x.max-y.h
 // Doubled: the second one lands a moment later, as close to the first as there is space
 function twin(b,s,c,x,y){if(b.over)return;c={...c,grp:uid++};let p=null;if(c.k!='bld')p={x,y};else for(let r=1;r<8&&!p;r++)for(let i=-r;i<=r&&!p;i++)for(let j=-r;j<=r&&!p;j++)if(Math.max(Math.abs(i),Math.abs(j))==r&&canPlace(b,s,c,x+i*TILE,y+j*TILE))p={x:fit(c,x+i*TILE),y:fit(c,y+j*TILE)};if(p)cast(b,s,c,p.x,p.y)}
 function hurl(b,s,c,x,y,t=flight(s,c,x,y)){
- if(c.roll){const e=c.roll;b.rolls.push({who:c.who,mid:e.mid,boom:e.boom,len:e.len,s,x,y,dx:0,dy:s?1:-1,left:e.len,v:e.v,w:c.rad,bar:1,ground:e.sky?0:1,forks:e.forks||0,full:c.forge||0,dmg:c.dmg,twr:c.twr,knock:e.knock||0,stun:e.stun||0,k:c.id,hit:[],end:e.end,q:c.dmg/C[c.id].dmg});if(c.forge)forge(b,s);if(c.lift){const l=lane(x),Y=s?RIV[0]-14:RIV[1]+14;for(const o of b.ents)if(o.s==s&&trooper(o)&&lane(o.x)==l&&!o.jp&&!o.bulk&&(s?o.y<Y-10:o.y>Y+10)){haul(o,inX(BR[l]+(o.x-BR[l])*.5),Y,330);b.fx.push({t:'icy',x:o.x,y:o.y,r:14})}}return}
+ if(c.roll){const e=c.roll;b.rolls.push({who:c.who,mid:e.mid,boom:e.boom,len:e.len,s,x,y,dx:0,dy:s?1:-1,left:e.len,v:e.v,w:c.rad,bar:1,ground:e.sky?0:1,forks:e.forks||0,full:c.forge||0,dmg:c.dmg,twr:c.twr,knock:e.knock||0,stun:e.stun||0,slow:e.slow||0,slowk:e.slowk||0,k:c.id,hit:[],end:e.end,q:c.dmg/C[c.id].dmg});if(c.forge)forge(b,s);if(c.lift){const l=lane(x),Y=s?RIV[0]-14:RIV[1]+14;for(const o of b.ents)if(o.s==s&&trooper(o)&&lane(o.x)==l&&!o.jp&&!o.bulk&&(s?o.y<Y-10:o.y>Y+10)){haul(o,inX(BR[l]+(o.x-BR[l])*.5),Y,330);b.fx.push({t:'icy',x:o.x,y:o.y,r:14})}}return}
  for(let w=0;w<(c.waves||1);w++)b.pend.push({c,s,x,y:y+(c.creep||0)*w*(s?1:-1),t:t+w*(c.gap||.2),w});c.onhurl?.(b,s,c,x,y,t);if(c.twice)b.pend.push({c:{...c,again:1},s,x,y,t:t+1,w:1});
  if(c.echo)b.pend.push({c:{...c,twr:c.twr/2||0,knock:0,dmg:c.dmg/2,freeze:c.freeze/2||0,heal:c.heal/2||0,slow:c.slow/2||0,ground:c.ground/2||0,hides:c.hides/2||0,brings:c.brings?.map(([id,n])=>[id,Math.ceil(n/2)])},s,x,y,t:t+1})}
 // Shapeshifter picks its next shape the moment it is played
@@ -2751,7 +3019,7 @@ function hurt(b,e,n,by,deep){if(e.hp<=0||e.sunk&&!deep||e.jp?.dash)return;if(e.s
  if(e.parry&&n>0&&by&&by.kind=='unit'&&!by.shot&&by.hp>0&&!(e.pt>0)&&!aloft(by)){e.pt=e.parry;e.pf=1;b.fx.push({t:'parry',x:e.x,y:e.y});hurt(b,by,n*2);return}
  // Stormpine shocks whatever hits him up close
  if(e.reflect&&n>0&&by?.id&&by.hp>0&&!(e.frozen>0)&&gap(e,by)<=e.reflect.r){b.fx.push({t:'zap',x:e.x,y:e.y-10,tx:by.x,ty:by.y});hurt(b,by,by.kind=='tower'?e.reflect.twr:e.reflect.dmg);if(by.hp>0)stun(by,.5);e.onshock?.(b,e)}
- if(e.kind=='tower'&&e.ken&&!e.raged&&n>0){const S=b.sides[e.s];e.raged=1;e.range+=e.ken.reach;e.kt=Math.min(e.kt,e.ken.mad);b.rages=[...b.rages,{s:e.s,x:e.x,y:e.y,r:e.ken.r}];hurl(b,e.s,stat({...entry('rage'),evo:e.evo?1:0},S.mul*S.boost),e.x,e.y,.25)}
+ if(e.kind=='tower'&&e.ken&&!e.raged&&n>0){const S=b.sides[e.s];e.raged=1;e.range+=e.ken.reach;e.kt=Math.min(e.kt,e.ken.mad);b.rages=[...b.rages,{s:e.s,x:e.x,y:e.y,r:e.ken.r}];hurl(b,e.s,stat({...entry('rage'),evo:e.evo?1:0,was:1},S.mul*S.boost),e.x,e.y,.25)}
  if(n>0&&e.auto?.hit)e.struck=1;
  if(b.log&&!b.sim)note_(b,e,n,by);
  if(e.shield>0){e.shield-=n;e.flash=.12;if(e.shield<=0){e.shield=0;b.fx.push({t:'crack',x:e.x,y:e.y});e.onbreak?.(b,e)}return}
@@ -2804,7 +3072,7 @@ function strike(b,a,e,dmg,x,y){if(a.clan)dmg=clanHit(b,a,e,dmg);
  else if(e.shell>0&&a.shot&&a.hp>0&&a.id){b.shots.push({a:{s:e.s,air:1,hp:1,r:0,type:e.type,shot:a.shot},e:a,x:e.x,y:e.y,d:dmg,k:a.shot,v:a.ps||270})}
  else if(e.hp>0)hitOne(e);
  if(a.shards){const S=a.shards,g=at2(y-a.y,x-a.x);for(let i=0;i<S.n;i++){const z=g+(i-(S.n-1)/2)*.2;b.rolls.push({s:a.s,a,x,y,dx:cs(z),dy:sn(z),left:S.len,v:200,w:S.w,dmg,k:'ember',hit:[]})}}
- a.onstrike?.(b,a,e,dmg,x,y);if(a.fate=='star')starlight(b,a,e);if(a.clan)clanAfter(b,a,e,x,y);
+ a.onstrike?.(b,a,e,dmg,x,y);if(a.act)ACT[a.act].struck?.(b,a,e,x,y,dmg);if(a.fate=='star')starlight(b,a,e);if(a.clan)clanAfter(b,a,e,x,y);
  if(a.mend)mendAll(b,a.s,a.suicide?x:a.x,a.suicide?y:a.y,a.mend);
  if(a.leechF&&a.hp>0)a.hp=Math.min(a.max,a.hp+dmg*a.leechF);if(a.thirst>b.t&&a.hp>0)a.hp=Math.min(a.max,a.hp+dmg*ACT.moon.n.share)}
 // Invisible: hidden until the first attack of any kind. The Archer Queen's own cloak goes on for as long as it lasts
@@ -2841,14 +3109,14 @@ const ABIL={
   b.pend.push({c:{id:'kingsmash',token:1,k:'spell',dmg:563*(u.q||1),twr:419*(u.q||1),rad:40},s:u.s,x:u.x,y:u.y,t:.6});b.fx.push({t:'nova',x:u.x,y:u.y,r:110});if(u.family){const m=parent(u);later(b,u.s,u.x,u.y,.7,(b,p)=>birth(b,m,'barbarian',p.x,p.y,2))}return true}};
 // ---------- Spells that do more than damage. Returns true when there is nothing left for the ordinary blast to do. ----------
 function special(b,p,c){const inR=o=>o.hp>0&&hyp(offX(o,p.x),o.y-p.y)<c.rad+o.r,foe=o=>o.s!=p.s&&inR(o)&&!o.sunk,q=c.dmg&&C[c.id]?.dmg?c.dmg/C[c.id].dmg:1;
- if(c.brings){for(const [id,n] of c.brings){const k=boost(stat(entry(id)),b.sides[p.s].mul*(c.dmg?q:1));k.deploy=.5;k.grp=c.grp;b.born.push(...bodies(p.s,k,p.x,p.y,n))}if(!c.dmg)return true}
+ if(c.way)ACT.way.cast(b,p,c);if(c.brings){for(const [id,n] of c.brings){const k=boost(stat(entry(id)),b.sides[p.s].mul*(c.dmg?q:1));k.deploy=.5;k.grp=c.grp;b.born.push(...bodies(p.s,k,p.x,p.y,n))}if(!c.dmg)return true}
  if(c.grave){const a=rand()*6.283,R=c.rad*(.55+rand()*.45),big=c.plot&&p.w==c.waves-1,k=boost(stat(entry(big?'giantskeleton':'skeleton')),b.sides[p.s].mul);if(big){k.hp*=.5;k.evo=1}k.deploy=.5;let x=p.x+cs(a)*R,y=p.y+sn(a)*R;b.born.push(...bodies(p.s,k,Math.max(12,Math.min(W-12,x)),Math.max(12,Math.min(H-12,y)),1));return true}
  if(c.fate){fateSpell(b,p,c);return true}if(c.spook){spookSpell(b,p,c);return true}if(c.act&&ACT[c.act].spell?.(b,p,c))return true;
- if(c.clones){for(const u of b.ents)if(u.s==p.s&&u.kind=='unit'&&inR(u)&&!u.clone&&!u.boss&&!u.decoy&&!u.sunk){const hp=c.solid?u.max*c.solid:1,o={...u,id:uid++,hp,max:hp,shield:0,clone:1,auto:null,tgt:null,lock:0,jp:null,x:Math.max(u.r,Math.min(W-u.r,u.x+(u.x<p.x?-1:1)*(u.r+6))),wait:.2,deploy:.2,grp:0,drain:0,gift:0};b.born.push(o)}return true}
+ if(c.clones){for(const u of b.ents)if(u.s==p.s&&u.kind=='unit'&&inR(u)&&!u.clone&&!u.boss&&!u.decoy&&!u.sunk){const hp=c.solid?u.max*c.solid:1,o={...u,id:uid++,hp,max:hp,shield:0,clone:1,auto:null,tgt:null,lock:0,jp:null,x:Math.max(u.r,Math.min(W-u.r,u.x+(u.x<p.x?-1:1)*(u.r+6))),wait:.2,deploy:.2,grp:0,drain:0,gift:0,...(c.way?.pop?{nova:{dmg:c.way.pop*b.sides[p.s].mul,r:32}}:{})};b.born.push(o)}return true}
  if(c.rageup){for(const o of b.ents)if(o.s==p.s&&inR(o))o.haste=Math.max(o.haste||0,1);if(p.w)return true;for(const o of b.ents)if(foe(o))hurt(b,o,o.kind=='tower'?c.twr:c.dmg);return true}
  if(c.tug){for(const o of b.ents)if(foe(o)){if(o.kind=='unit'&&!o.boss&&!o.bulk&&!o.jp){const D=hyp(o.x-p.x,o.y-p.y),v=Math.min(D,c.tug*(o.m>=18?.45:o.m>=10?.7:1));if(D>.5){o.x-=(o.x-p.x)/D*v;o.y-=(o.y-p.y)/D*v}o.run=0;o.lock=0;o.look=0}if(c.ticks.includes(p.w))hurt(b,o,o.kind=='tower'?c.twr:c.dmg)}return true}
  if(c.pick){const T=b.ents.filter(foe).sort((x,y)=>y.hp-x.hp).slice(0,c.pick);for(const o of T){if(!c.hold)b.fx.push({t:'zap',x:o.x+20,y:o.y-150,tx:o.x,ty:o.y});hurt(b,o,o.kind=='tower'?c.twr:c.dmg);if(o.hp>0){if(c.stun)stun(o,c.stun);if(c.hold&&!c.again){if(o.kind=='unit'&&!firm(o)){o.frozen=Math.max(o.frozen||0,c.hold);o.lock=0;o.vine=c.hold;if(o.fly)o.ground=c.hold}}}}return true}
- if(c.voids){const T=b.ents.filter(foe),[d,t]=c.voids[c.lone?T.length>c.lone?1:0:T.length>4?2:T.length>1?1:0];b.fx.push({t:'spell',k:'void',x:p.x,y:p.y,r:c.rad,n:d});for(const o of T)hurt(b,o,o.kind=='tower'?t:d);return true}
+ if(c.voids){const T=b.ents.filter(foe),[d,t]=c.voids[c.lone?T.length>c.lone?1:0:T.length>4?2:T.length>1?1:0];b.fx.push({t:'spell',k:'void',x:p.x,y:p.y,r:c.rad,n:d});const z=c.way?.bites?.[p.w]??1;for(const o of T)hurt(b,o,(o.kind=='tower'?t:d)*z);return true}
  if(c.gcurse)for(const o of b.ents)if(foe(o)&&o.kind=='unit'){o.gobt=1.2;o.gobby=p.s;o.gobq=b.sides[p.s].mul}
  return false}
 
@@ -2914,7 +3182,7 @@ function step(b,dt){if(b.over)return;for(const S of b.sides)if(S.guild)S.hat=b.e
   // Ken: Leprosy on whoever is closest. With nobody in his range he holds on to it
   if(u.ken&&u.evo&&(u.bt=(u.bt??KENEVO.every)-dt)<=0){u.bt+=KENEVO.every;const S=b.sides[u.s];b.born.push(...bodies(u.s,stat(entry('berserker'),S.mul*S.boost),u.x,u.y+(u.s?-28:28),1));b.fx.push({t:'cast',x:u.x,y:u.y-20,s:u.s})} // a plain Whelp behind each of his towers
   if(u.ken&&(u.kt-=dt)<=0){const L=b.ents.filter(o=>o.s!=u.s&&o.kind!='tower'&&o.hp>0&&!o.sunk&&!(o.hide>0)&&gap(u,o)<=u.range).map(o=>[gap(u,o),o]).sort((p,q)=>p[0]-q[0]).slice(0,1);
-   if(L.length){const S=b.sides[u.s];u.kt=u.raged?u.ken.mad:u.ken.calm;const e=L[0][1],flask=id=>stat({...entry(id),evo:u.evo?1:0},S.mul*S.boost);hurl(b,u.s,flask('goblincurse'),e.x,e.y,.7);hurl(b,u.s,flask('rage'),e.x,e.y,1.2); // an ordinary, timed Brew on the same spot, half a second after the curse lands
+   if(L.length){const S=b.sides[u.s];u.kt=u.raged?u.ken.mad:u.ken.calm;const e=L[0][1],flask=id=>stat({...entry(id),evo:u.evo?1:0,was:1},S.mul*S.boost);hurl(b,u.s,flask('goblincurse'),e.x,e.y,.7);hurl(b,u.s,flask('rage'),e.x,e.y,1.2); // an ordinary, timed Brew on the same spot, half a second after the curse lands
    b.fx.push({t:'cast',x:u.x,y:u.y-20,s:u.s})}else u.kt=.1}
   if(u.guard&&(u.gt-=dt)<=0){u.gt=u.guard;const y=u.y+(u.s?-42:42);spawn(b,u.s,stat(entry('skeleton'),b.sides[u.s].mul*b.sides[u.s].boost),u.x,y,u.evo?3:1);b.fx.push({t:'raise',x:u.x,y})}
   // Juggler: knives come back one at a time, whenever she is not throwing
@@ -2924,7 +3192,7 @@ function step(b,dt){if(b.over)return;for(const S of b.sides)if(S.guild)S.hat=b.e
   if(u.mine&&(u.mt-=dt*steamy(b,u))<=0){u.mt+=u.mine;if(!u.s)paydirt(b,u,u.rich2?2:1)}
   if(u.pump&&(u.pu=(u.pu??u.pump)-dt*steamy(b,u))<=0){u.pu+=u.pump;const O=b.sides[u.s];O.nectar=Math.min(10,O.nectar+1);b.fx.push({t:'gift',x:u.x,y:u.y,n:1})}
   // Colossus in the air, a dash, or being dragged
-  if(u.jp){const j=u.jp;j.t+=dt;const q=Math.min(1,j.t/j.T);u.x=j.x+(j.tx-j.x)*q;u.y=j.y+(j.ty-j.y)*q;if(q>=1){u.jp=null;if(j.drag){u.lock=0;if(u.hooked){const big=u.hooked>1;u.hooked=0;stun(u,big?1.5:REEL.stun);slowed(u,REEL);if(big)u.mark=b.t+4;b.fx.push({t:'reel',x:u.x,y:u.y,r:u.r+12})}}else{u.lock=0;u.tgt=null;u.atk=Math.max(u.atk,.5);if(j.dash){if(j.e?.hp>0){hurt(b,j.e,j.dmg,u);u.ondash?.(b,u,j.e);b.fx.push({t:'boom',x:j.e.x,y:j.e.y,r:18})}}else slam(b,u,u.leap)}}continue}
+  if(u.jp){const j=u.jp;j.t+=dt;const q=Math.min(1,j.t/j.T);u.x=j.x+(j.tx-j.x)*q;u.y=j.y+(j.ty-j.y)*q;if(q>=1){u.jp=null;if(j.drag){u.lock=0;if(u.hooked){const big=u.hooked>1;u.hooked=0;stun(u,big?1.5:REEL.stun);slowed(u,REEL);if(big)u.mark=b.t+4;b.fx.push({t:'reel',x:u.x,y:u.y,r:u.r+12})}}else{u.lock=0;u.tgt=null;u.atk=Math.max(u.atk,.5);if(j.dash){if(j.e?.hp>0){hurt(b,j.e,j.dmg,u);u.ondash?.(b,u,j.e);if(u.act)ACT[u.act].dash?.(b,u,j.e);b.fx.push({t:'boom',x:j.e.x,y:j.e.y,r:18})}}else slam(b,u,u.leap)}}continue}
   // Champions use their ability 3 seconds after landing (On Deploy) or as soon as something hurts them (Retaliate), then again whenever its timer runs out
   if(u.auto&&!mute&&(u.auto.hit&&u.ab==null?u.struck&&!(u.wait>0):(u.ab=(u.ab??3)-dt)<=0)&&ABIL[u.auto.k](b,u,u.ab==null)){u.ab=u.auto.every-(u.wait>0?u.wait:0);b.fx.push({t:'cast',x:u.x,y:u.y,s:u.s});if(u.wait>0)continue}
   if(u.gk>0){const o=foesNear(b,u,110).filter(o=>!aloft(o)&&!u.gkd.includes(o.id)).sort((x,y)=>gap(u,x)-gap(u,y))[0];if(o){u.gkd=[...u.gkd,o.id];u.gk--;if(Math.abs(o.x-u.x)>3)u.face=o.x>u.x?1:-1;lunge(u,o,220,335*(u.q||1));continue}u.gk=0}
@@ -2990,7 +3258,7 @@ function step(b,dt){if(b.over)return;for(const S of b.sides)if(S.guild)S.hat=b.e
  const forked=[];for(const p of b.rolls){WHO=p.s?'':p.who||p.a?.who||'';b.magic=!p.a;if(p.hold>0){p.hold-=dt;if((p.hk=(p.hk??.4)-dt)<=0){p.hk=.4;p.hit=[]}}const d=p.hold>0?0:p.v*dt;p.x+=p.dx*d;p.y+=p.dy*d;p.left-=d;
   if(p.mid&&p.left<=p.len/2){for(const [id,n] of p.mid)b.born.push(...bodies(p.s,boost(stat(entry(id)),p.q||1),p.x,p.y,n));p.mid=0}
   for(const o of by[1-p.s]){if(Math.abs(offX(o,p.x))>=p.w+o.r||!(o.hp>0)||o.sunk||p.ground&&aloft(o)||p.hit.includes(o.id))continue;
-   if(p.bar?Math.abs(o.y-p.y)<10+o.r:hyp(offX(o,p.x),o.y-p.y)<p.w+o.r){p.hit.push(o.id);let n=o.kind=='tower'?p.twr??p.dmg:p.dmg;if(p.a?.ench>0&&p.hit.length==1){p.a.eh=(p.a.eh||0)+1;if(p.a.eh%3==0)n+=p.a.enchd}hurt(b,o,n,p.a?.hp>0?p.a:null);
+   if(p.bar?Math.abs(o.y-p.y)<10+o.r:hyp(offX(o,p.x),o.y-p.y)<p.w+o.r){p.hit.push(o.id);let n=o.kind=='tower'?p.twr??p.dmg:p.dmg;if(p.a?.ench>0&&p.hit.length==1){p.a.eh=(p.a.eh||0)+1;if(p.a.eh%3==0)n+=p.a.enchd}hurt(b,o,n,p.a?.hp>0?p.a:null);if(p.a?.act=='way')ACT.way.hit(b,p.a,o,n);if(p.slow&&o.hp>0)slowed(o,p);
     if(p.k=='dragonfire'){b.fx.push({t:'boom',x:p.bar?o.x:p.x,y:p.y,r:18});if(p.forks>0)for(const z of [-.5,.5]){const a=at2(p.dy,p.dx)+z;forked.push({...p,bar:0,w:9,x:p.bar?Math.max(p.x-p.w,Math.min(p.x+p.w,o.x)):p.x,dx:cs(a),dy:sn(a),left:Math.max(p.left,120),dmg:p.full?p.dmg:p.dmg/2,twr:p.full?p.twr:p.twr/2,forks:p.forks-1,hit:[...p.hit]})}p.left=0;break}
     if(p.stun&&o.hp>0)stun(o,p.stun);
     if(p.knock)p.bar?shove(o,o.x,o.y-p.dy*9,p.knock,1):shove(o,p.x-p.dx*9,p.y-p.dy*9,p.knock,1);if(p.stop){p.left=0;break}}}
@@ -6701,7 +6969,7 @@ function unpack(){bars(false);const q=run.queue[0],pick=x=>{E.choose(run,x);go()
  if(q.t=='aim'){const T={rune:E.RUNES,grimoire:E.GRIMS,artifact:E.ARTS}[q.k][q.x],by=q.by&&E.ARTS[q.by][0],bans=['ban','ban2','lucky2'].includes(q.x);let on=null;const d=q.from.map(id=>run.own.find(e=>e.id==id));
   show(`<div class="foe">${cvs(q.x,104,98)}<div>${by&&q.by!=q.x?`<p class="gold"><b>${by}</b></p>`:''}<h2>${T[0]}</h2><p class="soft">${q.x=='favor'?'The boss is beaten. Choose 1 of these cards to be blessed with every enchantment it can use, except Cursed, Wild and Heroic.':q.x=='flyhigh'?'Choose 1 of these cards to gain the Flying enchantment.':T[1]}</p></div></div>${deck(d,'button')}<div id="info">Tap a card to choose it.</div><div class="row">${q.by=='binder'?'<button class="alt" id="skip">Skip</button>':''}<button class="go" disabled>${q.x=='favor'?'Bless This Card':bans?'Ban This Card':['enchant','unenchant'].includes(q.x)?'Choose This Card':'Use It on This Card'}</button></div>`,
   {'.card':x=>{on=x.dataset.k;scr.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',c==x));const e=run.own.find(e=>e.id==on);$('info').innerHTML=about(e)+(q.x=='evolve'?`<br><b>If you unbind it, ${E.EVOS[on].n}:</b> ${E.evoText(on)}`:'');scr.querySelector('.go').disabled=false},'#skip':()=>pick(null),'.go':function me(){if(!on||sure('use',`Use ${T[0]} on ${E.C[on].name}?`,'You cannot take this back.','Use It',me))return;pick(on)}})}}
-const pace=v=>v>=40?'Very Fast':v>=30?'Fast':v>=20?'Medium':'Slow',some=(id,n)=>`${n} ${n>1?E.many(E.C[id].name):E.C[id].name.replace(/s$/,'')}`;
+const pace=v=>v>=34?'Very Fast':v>=26?'Fast':v>=18?'Medium':'Slow',some=(id,n)=>`${n} ${n>1?E.many(E.C[id].name):E.C[id].name.replace(/s$/,'')}`;
 function rows(e){const c=E.stat(e),f=n=>+n.toFixed(2),R=Math.round,x=[],add=(a,b)=>x.push([a,b]);add('Mana Cost',c.morph?'?':c.dark?e.evo?'1 Less Than Theirs':'Same as Theirs':c.mirror?'Last Card + 1':c.grand?c.cost+' or '+E.C[c.grand].cost:c.cost);
  if(c.morph){add('Changes','Every Play');return x}
  if(c.dark){add('Copy Strength','Identical');add('Updates After',E.DARK.lag+' s');add('Boss Cost',(run&&E.pow(run,'pendant')?E.DARK.pendant:E.DARK.boss)-(e.evo?1:0));return x}
@@ -6711,7 +6979,7 @@ function rows(e){const c=E.stat(e),f=n=>+n.toFixed(2),R=Math.round,x=[],add=(a,b
   else if(c.dmg){const m=c.ticks?c.ticks.length:c.twice?2:c.zone||!c.waves?0:c.waves;add(c.gcurse||c.zone&&c.gap==1&&!c.rageup?'Damage per Second':'Damage',R(c.dmg)+(m&&!(c.gcurse||c.zone&&c.gap==1&&!c.rageup)?` x ${m}`:''));if(c.bld)add('Building Damage',R(c.bld)+' per s');if(c.twr)add('Tower Damage',R(c.twr)+(m?` x ${m}`:''))}
   if(c.brings)add('Brings',c.brings.map(([k,n])=>some(k,n)).join(', '));if(c.grave)add('Sporelings',c.waves);if(c.pick)add('Targets',c.pick+' Healthiest');
   if(c.roll){add('Length',f(c.roll.len/20)+' tiles');add('Width',f(c.rad/10)+' tiles');if(c.roll.forks)add('Splits',c.roll.forks+' times');if(c.roll.end)add('Leaves',c.roll.end.map(([k,n])=>some(k,n)).join(', '))}else add('Radius',f(c.rad/20)+' tiles');
-  if(c.zone)add('Duration',f(c.waves*c.gap)+' s');if(c.rageup)add('Speed Boost','+30%');if(c.slowk)add('Slow',R(100-c.slowk*100)+'%');if(c.stun)add('Stun',f(c.stun)+' s');if(c.freeze)add('Freeze',f(c.freeze)+' s');if(c.hold)add('Hold',f(c.hold)+' s');if(c.fate)fateRows(add,R,f,c);if(ROWX[c.id])moreRows(add,R,f,c);return x}
+  if(c.zone)add('Duration',f(c.waves*c.gap)+' s');if(c.rageup)add('Speed Boost','+30%');if(c.slowk)add('Slow',R(100-c.slowk*100)+'%');if(c.stun)add('Stun',f(c.stun)+' s');if(c.freeze)add('Freeze',f(c.freeze)+' s');if(c.hold)add('Hold',f(c.hold)+' s');if(c.fate)fateRows(add,R,f,c);if(ROWX[c.id])moreRows(add,R,f,c);wayRows(add,R,f,c);return x}
  if(c.squad){const q=c.hp/E.C[c.id].hp;for(const [id,n] of c.squad){const k=E.C[id];add(k.name,'x'+n);add('Hitpoints',R(k.hp*q));add('Damage',R(k.dmg*q))}if(c.show)add('Ability','Every '+c.show.every+' s');return x}
  add('Hitpoints',R(c.hp));if(c.shield)add('Shield',R(c.shield));
  if(c.dmg){const z=c.ramp?1:0;add('Damage',z?R(c.dmg)+' to '+R(c.dmg*c.ramp[2]):R(c.dmg)+(c.pellets?' x '+c.pellets:c.shards?' x '+c.shards.n:c.lance?.back?' x 2':c.multi?' x '+c.multi:''));
@@ -6722,10 +6990,26 @@ function rows(e){const c=E.stat(e),f=n=>+n.toFixed(2),R=Math.round,x=[],add=(a,b
  if(c.bang||c.nova)add('Death Damage',R(c.bang||c.nova.dmg));if(c.drop)add('Landing Damage',R(c.drop.dmg));if(c.leap)add('Jump Damage',R(c.leap.dmg));if(c.hogcurse)add('Curse',c.hogcurse+' s');
  if(c.leave)add(c.pop&&c.suicide?'Releases':'On Death',c.leave.map(([k,n])=>some(k,n)).join(', '));if(c.dies)add('On Death',c.dies+' Sporelings');if(c.raise)add('Sends Out',some(c.brood||'skeleton',c.raise)+' / '+f(c.every)+' s');if(c.spawns)add('Sends Out',some(c.spawns,c.sn||1)+' / '+f(c.cd)+' s');
  if(c.pump)add('Mana','1 / '+c.pump+' s');if(c.mine)add('Coins',(c.rich2?2:1)+' / '+c.mine+' s');if(c.gift)add('Gives Opponent','Up to 4 Mana');if(c.auto)add('Ability','Every '+c.auto.every+' s');if(c.deploy&&c.deploy!=1)add('Deploy Time',f(c.deploy)+' s');if(c.sp)add('Speed',pace(c.sp));if(c.n>1)add('Count','x'+c.n);if(c.life)add('Lifetime',f(c.life)+' s');
- if(c.fate&&!c.token)fateRows(add,R,f,c);if(ROWX[c.id]&&!c.token)moreRows(add,R,f,c);
+ if(c.fate&&!c.token)fateRows(add,R,f,c);if(ROWX[c.id]&&!c.token)moreRows(add,R,f,c);if(!c.token)wayRows(add,R,f,c);
  if(c.realm&&!c.token){const q=c.dmg/E.C[c.id].dmg/(c.glass?1.4:1),Q=E.REALM;add('Arena Power',{ash:`${R(Q.ash*q)} / s`,stone:`Blocks ${R(Q.stone*100)}%`,storm:`${R(Q.storm*q)} / ${Q.every} s`,gold:`+${R(Q.gold*100)}% Mana`,moon:`-${Q.moon/20} tiles`,wind:`+${R(Q.wind*100)}% and -${R(Q.wind*100)}%`}[c.realm]);if(c.realm=='ash')add('Burns For',Q.burns+' s');if(c.realm=='storm')add('Power on Towers',R(Q.bolt*q));add('Limit','One at a Time')}
  if(c.warm){add('Reach',f(c.warm/20)+' tiles');add('Friends Attack',`+${R(E.REALM.warm*100)}%`)}if(c.egg){const k=E.C.drake,q=c.hp/E.C[c.id].hp/(c.glass?.75:1);add('Hatches After',c.egg+' s');add('Drake Hitpoints',R(k.hp*q));add('Drake Damage',R(k.dmg*q))}return x}
 // what an Arcana card does, in numbers
+// the lines of the first cards, from their `way`. r as in ROWX, v: the numbers of that rule
+const PEPS={pace:'Walk Slow',hast:'Attack Slow',hard:'Damage Cut',soft:'Extra Damage'},pepRows=(r,v)=>{for(const [k,K] of v.L)r.add(PEPS[k],`${r.P(Math.abs(1-K))} for ${r.f(v.secs)} s`)};
+const WAYROWS={bld:(r,v)=>r.add('To Buildings',r.R(r.c.dmg*v)),far:(r,v)=>r.add('At Full Range',r.R(r.c.dmg*(1+v))),last:(r,v)=>r.add('Last One','x'+v+' Damage'),streak:(r,v)=>r.add('Speeds Up',`+${r.P(v.k)} a shot, up to +${r.P(v.k*v.most)}`),newt:(r,v)=>r.add('First Punch',r.R(r.c.dmg*v)),
+ half:(r,v)=>{if(v.bomb)r.add('Pack Explodes',r.R(v.bomb*r.q));if(v.heal)r.add('Jug Heals',r.P(v.heal));if(v.hast)r.add('Then',`+${r.P(v.hast-1)} speed for ${v.secs} s`)},
+ stomp:(r,v)=>{r.add('Area Hit',`${r.R(v.dmg*r.q)} every ${v.every} s`);r.add('Reach',r.t(v.r));if(v.slow)r.add('Slow',r.P(1-v.slowk))},vent:(r,v)=>r.add('Every Third Hit',`${r.R(v.dmg*r.q)} around it`),wave:(r,v)=>r.add('Second Wave',`${v.n} after ${v.secs} s`),
+ shed:(r,v)=>v.id?r.add('Comes Out',`1 per ${r.P(1/v.parts)} health`):r.add('Falling Rocks',`${r.R(v.dmg*r.q)} per quarter`),cloud:(r,v)=>r.add('Leaves Behind',`${r.R(v.dps*r.q)} a second for ${v.secs} s`),peps:pepRows,foes:pepRows,aura:(r,v)=>{r.add('Aura',r.t(v.r));if(v.dps)r.add('Aura Damage',r.R(v.dps*r.q)+' a second');if(v.pace)r.add('Walk Slow',r.P(1-v.pace));if(v.hast)r.add('Attack Slow',r.P(1-v.hast))},
+ crack:(r,v)=>r.add('Shield Break Pushes',r.t(v.push)),light:(r,v)=>r.add('Speeds Up','Up to +'+r.P(v)),mend:(r,v)=>r.add('Heals',r.R(v)+` every ${r.f(r.c.gap)} s`),regen:(r,v)=>r.add('Heals',`${r.P(v.n)} a second after ${v.calm} s`),planks:(r,v)=>r.add('First 3 Hits','-'+r.P(1-v.k)),reload:(r,v)=>r.add('After a Kill',`Throws in ${v} s`),
+ skin:(r,v)=>r.add('Stone Skin',`-${r.P(1-v.k)} for ${v.secs} s`),mob:(r,v)=>{if(v.dmg)r.add('Each One Lost',`+${r.P(v.dmg)} Damage`);if(v.pace)r.add('And',`+${r.P(v.pace)} Speed`)},burn:(r,v)=>r.add('Burns',`${r.R(v.dps*r.q)} a second for ${v.secs} s`),plate:(r,v)=>r.add('Off Every Hit',r.R(v*r.q)),rust:(r,v)=>r.add('Rust',`-${r.P(1-v.k)} Damage for ${v.secs} s`),shield:(r,v)=>r.add('Shield',r.R(v)),
+ ambush:(r,v)=>r.add('From Hiding',r.R(r.c.dmg*v)),unhorse:(r,v)=>r.add('Charge Pushes',r.t(v)),shieldrun:(r,v)=>r.add('With Shield',`+${r.P(v-1)} Speed`),fresh:(r,v)=>r.add('Full Health Targets',r.R(r.c.dmg*v)),crowd:(r,v)=>r.add('Per Enemy Near',`+${r.P(v.k)}, up to +${r.P(v.k*v.most)}`),mends:(r,v)=>{r.add('Heals',r.R(v.n*r.q)+' a second');if(!v.rune)r.add('Reach',r.t(v.r))},exec:(r,v)=>r.add('Finishes Under',r.P(v)+' HP'),
+ trophy:(r,v)=>r.add('Shield per Kill',`${r.R(v*r.q)}, up to ${r.R(v*3*r.q)}`),volley:(r,v)=>r.add('Every Fourth Shot','x'+v.shots),stroll:(r,v)=>r.add('Heals Walking',r.R(v*r.q)+' a second'),nth:(r,v)=>r.add(`Every ${v.n==3?'Third':'Fourth'} Hit`,r.R(r.c.dmg*v.k)),bolt:(r,v)=>{r.add('Bolt',`${r.R(v.dmg*r.q)} every ${v.every} s`);r.add('Bolt Reach',r.t(v.r))},plough:(r,v)=>r.add('Runs Over',r.R(v.dmg*r.q)+' a second'),
+ big:(r,v)=>r.add('Every Third Shot',r.t(v.r)+' wide'),again:(r,v)=>r.add('Second Burn',r.R(r.c.dmg*v.k)),cheer:(r,v)=>r.add('Speeds Up a Troop',`+${r.P(v.k-1)} for ${v.secs} s`),spell:(r,v)=>r.add('From Spells',`-${r.P(1-v)}`),sky:(r,v)=>r.add('Against Flyers',r.R(r.c.dmg*v)),gaze:(r,v)=>r.add('Turns to Stone',`After ${v.secs} s, for ${v.stone} s`),healpop:(r,v)=>r.add('Heals When Beaten',r.R(v.n*r.q)),tower:(r,v)=>r.add('From Towers',`-${r.P(1-v)}`),
+ rested:(r,v)=>r.add(`After ${v.secs} s Rest`,r.R(r.c.dmg*v.k)),wound:(r,v)=>r.add('Wound Up',`+${r.P(v.k-1)} for ${v.secs} s`),heat:(r,v)=>r.add('Cools Down',`${v.rest} s after ${v.n} shots`),flash:(r,v)=>r.add('Flash',r.R(v.dmg*r.q)),warm:(r,v)=>r.add('Friends Near',`+${r.P(v.k-1)} Hit Speed`),bribe:(r,v)=>r.add('Distracts',v+' s'),steal:(r,v)=>r.add('Steals',v+' Mana a dash'),feast:(r,v)=>r.add('Heals per Kill',r.P(v)),duel:(r,v)=>r.add('From His Target',`-${r.P(1-v)}`),wrath:(r,v)=>r.add('When Hurt','Up to +'+r.P(v)+' Damage'),riposte:(r,v)=>r.add('After a Block',`+${r.P(v.k-1)} for ${v.secs} s`),
+ chill:(r,v)=>r.add('Slow',`${r.P(v.k)} a hit, up to ${r.P(v.k*v.most)}`),learn:(r,v)=>r.add('Learns',`+${r.P(v.k)} a shot, up to +${r.P(v.k*v.most)}`),focus:(r,v)=>r.add('Same Target',`+${r.P(v.k)} a shot, up to +${r.P(v.k*v.most)}`),score:(r,v)=>r.add('Per Kill',`+${r.P(v.k)} Hit Speed, up to ${v.most} times`),push:(r,v)=>r.add('Pushes Within',r.t(v.near)),beam:(r,v)=>r.add('Heals Friends',r.R(v*r.q)),fork:()=>{},
+ snow:(r,v)=>{r.add('Stays',v.secs+' s');if(v.dps)r.add('Burning',r.R(v.dps)+' a second');if(v.slowk)r.add('Slow',r.P(1-v.slowk))},rise:(r,v)=>r.add('Each Second','+'+r.R(v)),trip:(r,v)=>r.add('Stumble',r.f(v)+' s'),hex:(r,v)=>r.add('Extra Damage',`25% for ${v} s`),draw:(r,v)=>r.add('Pulls',r.t(v)),pop:(r,v)=>r.add('Copies Burst',r.R(v)),dizzy:(r,v)=>r.add('Dizzy',r.f(v)+' s'),thorns:(r,v)=>r.add('Thorns',`${r.R(v.dps)} a second for ${v.secs} s`),jump:(r,v)=>r.add('Jumps For',r.R(r.c.dmg*v.k)),mine:(r,v)=>r.add('Damage Taken',`-${r.P(1-v.L[0][1])}`),late:(r,v)=>r.add('Third One',`After ${r.f(v)} s`),
+ cash:(r,v)=>r.add('When It Lands',`+${v} Mana`),bites:(r,v)=>r.add('Bites',v.map(k=>r.P(k)).join(', ')),quick:()=>{},partner:()=>{},orphan:()=>{},slime:()=>{},cure:()=>{}};
+const wayRows=(add,R,f,c)=>{if(!c.way||c.token)return;const q=c.hp?c.hp/E.C[c.id].hp/(c.glass?.75:1):1,r={add,R,f,c,q,t:n=>f(n/20)+(n==20?' tile':' tiles'),P:n=>R(n*100)+'%'};for(const k in c.way)WAYROWS[k]?.(r,c.way[k])};
 // the lines of the new families, from ROWX. t: a distance in tiles, P: a share, q: how strong this copy is
 const NUMS={spook:E.SPOOK},rowNums=c=>c.act?E.ACT[c.act].n||{}:NUMS[Object.keys(NUMS).find(k=>c[k])],moreRows=(add,R,f,c)=>{const q=c.hp?c.hp/E.C[c.id].hp/(c.glass?.75:1):1;ROWX[c.id]({add,R,f,c,q,t:n=>f(n/20)+(n==20?' tile':' tiles'),P:n=>R(n*100)+'%'},rowNums(c))};
 const fateRows=(add,R,f,c)=>{const F=E.FATE,q=c.hp?c.hp/E.C[c.id].hp/(c.glass?.75:1):1,t=n=>f(n/20)+' tiles',P=n=>R(n*100)+'%';({fool:()=>add('First Hit',R(c.dmg*F.ambush)),star:()=>add('Heals',R(F.star*q)),chariot:()=>add('Knock Damage',R(F.tram*q)),judge:()=>add('Brings Back',`Every ${F.horn} s, ${P(F.rise)} HP`),strength:()=>add('Reach',t(F.aura)),hanged:()=>add('Reach',t(F.hung)),wheel:()=>{add('Each Hit',`+${P(F.spin)}, up to +${P(F.spin*F.most)}`)},world:()=>{add('Pull Damage',R(F.quake*q));add('Reach',t(F.wide))},tower:()=>{const p=E.C.arpage;add('Pages',E.FATE.let*3);add('Page',`${R(p.hp*q)} HP, ${R(p.dmg*q)} Damage`)},sun:()=>{add('Every Second',R(F.shine*q));add('To Towers',R(F.lit*q))},lovers:()=>{},death:()=>{}})[c.fate]()};

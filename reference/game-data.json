@@ -7,23 +7,35 @@
    "cost": 1,
    "k": "unit",
    "n": 1,
-   "hp": 215,
-   "dmg": 110,
+   "hp": 190,
+   "dmg": 94,
    "cd": 1,
-   "first": 0.2,
-   "range": 50,
+   "first": 0.3,
+   "range": 46,
    "see": 110,
-   "sp": 40,
+   "sp": 38,
    "r": 8,
    "m": 1,
    "air": 1,
-   "splash": 30,
-   "freeze": 1.1,
+   "splash": 33,
+   "freeze": 0.9,
    "suicide": 1,
    "shot": "icespirit",
    "ps": 133,
    "sz": 0.72,
-   "d": "Jumps in and freezes a group."
+   "d": "Jumps in and freezes a group. They take 20% more damage for a moment.",
+   "way": {
+    "peps": {
+     "L": [
+      [
+       "soft",
+       1.2
+      ]
+     ],
+     "secs": 2.5
+    }
+   },
+   "act": "way"
   },
   "tombstone": {
    "name": "Deadwood",
@@ -32,18 +44,25 @@
    "cost": 3,
    "k": "bld",
    "n": 1,
-   "hp": 529,
+   "hp": 610,
    "dmg": 0,
-   "cd": 3.5,
+   "cd": 5,
    "range": 0,
    "sp": 0,
    "r": 20,
-   "life": 30,
+   "life": 28,
    "spawns": "skeleton",
    "sn": 2,
-   "dies": 4,
+   "dies": 3,
    "sz": 1.05,
-   "d": "Spawns Sporelings, and more when it breaks."
+   "d": "Spawns Sporelings over time, one more for every quarter of health lost, and three when it breaks.",
+   "way": {
+    "shed": {
+     "parts": 4,
+     "id": "skeleton"
+    }
+   },
+   "act": "way"
   },
   "archers": {
    "name": "Students",
@@ -54,11 +73,11 @@
    "cost": 3,
    "k": "unit",
    "n": 2,
-   "hp": 304,
-   "dmg": 112,
-   "cd": 0.9,
-   "first": 0.5,
-   "range": 100,
+   "hp": 284,
+   "dmg": 96,
+   "cd": 0.95,
+   "first": 0.6,
+   "range": 104,
    "see": 110,
    "sp": 20,
    "r": 10,
@@ -67,7 +86,14 @@
    "shot": "arrow",
    "ps": 200,
    "sz": 0.8,
-   "d": "Two shooters. Hit air and ground."
+   "d": "Two shooters who learn. Every shot is 5% stronger, up to 50%.",
+   "way": {
+    "learn": {
+     "k": 0.05,
+     "most": 10
+    }
+   },
+   "act": "way"
   },
   "goblins": {
    "name": "Leprechauns",
@@ -78,17 +104,21 @@
    "cost": 2,
    "k": "unit",
    "n": 4,
-   "hp": 202,
-   "dmg": 125,
-   "cd": 1.1,
-   "first": 0.6,
+   "hp": 214,
+   "dmg": 112,
+   "cd": 1,
+   "first": 0.45,
    "range": 10,
    "see": 110,
-   "sp": 40,
+   "sp": 36,
    "r": 10,
    "m": 2,
    "sz": 0.72,
-   "d": "Four fast hammer fighters."
+   "d": "Four fast hammer fighters. They hit buildings 20% harder.",
+   "way": {
+    "bld": 1.2
+   },
+   "act": "way"
   },
   "knight": {
    "name": "Husk",
@@ -97,17 +127,21 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 1766,
-   "dmg": 202,
-   "cd": 1.2,
-   "first": 0.5,
-   "range": 24,
+   "hp": 1480,
+   "dmg": 186,
+   "cd": 1.15,
+   "first": 0.45,
+   "range": 22,
    "see": 110,
    "sp": 20,
    "r": 10,
    "m": 6,
    "sz": 0.95,
-   "d": "A tough all-round fighter."
+   "d": "A tough all-round fighter. His armour takes 32 off every hit.",
+   "way": {
+    "plate": 32
+   },
+   "act": "way"
   },
   "minions": {
    "name": "Gargoyles",
@@ -118,11 +152,11 @@
    "cost": 3,
    "k": "unit",
    "n": 3,
-   "hp": 230,
-   "dmg": 107,
-   "cd": 1.2,
-   "first": 0.5,
-   "range": 50,
+   "hp": 219,
+   "dmg": 109,
+   "cd": 1.25,
+   "first": 0.4,
+   "range": 46,
    "see": 110,
    "sp": 30,
    "r": 10,
@@ -132,7 +166,14 @@
    "shot": "spit",
    "ps": 333,
    "sz": 0.74,
-   "d": "Three fast flyers."
+   "d": "Three fast flyers. Still half stone when they land, so they take half damage for 1.5 seconds.",
+   "way": {
+    "skin": {
+     "k": 0.5,
+     "secs": 1.5
+    }
+   },
+   "act": "way"
   },
   "skeledragons": {
    "name": "Demon Dragons",
@@ -143,22 +184,29 @@
    "cost": 4,
    "k": "unit",
    "n": 2,
-   "hp": 560,
-   "dmg": 151,
-   "cd": 2,
-   "first": 0.4,
-   "range": 70,
+   "hp": 525,
+   "dmg": 128,
+   "cd": 1.8,
+   "first": 0.5,
+   "range": 66,
    "see": 110,
-   "sp": 30,
+   "sp": 28,
    "r": 14,
    "m": 4,
    "fly": 1,
    "air": 1,
-   "splash": 30,
+   "splash": 28,
    "shot": "bonefire",
    "ps": 167,
    "sz": 0.9,
-   "d": "Two flyers that hit groups."
+   "d": "Two flyers that hit groups. Their fire keeps burning for 2 seconds.",
+   "way": {
+    "burn": {
+     "dps": 28,
+     "secs": 2
+    }
+   },
+   "act": "way"
   },
   "speargoblins": {
    "name": "Slingers",
@@ -169,20 +217,24 @@
    "cost": 2,
    "k": "unit",
    "n": 3,
-   "hp": 133,
-   "dmg": 81,
-   "cd": 1.6,
-   "first": 0.5,
-   "range": 100,
+   "hp": 138,
+   "dmg": 66,
+   "cd": 1.45,
+   "first": 0.4,
+   "range": 110,
    "see": 110,
-   "sp": 40,
+   "sp": 36,
    "r": 10,
    "m": 1,
    "air": 1,
    "shot": "spear",
    "ps": 167,
    "sz": 0.72,
-   "d": "Three fast throwers. Hit air and ground."
+   "d": "Three fast throwers. The further the target, the harder they hit.",
+   "way": {
+    "far": 0.25
+   },
+   "act": "way"
   },
   "giant": {
    "name": "Oak",
@@ -191,18 +243,22 @@
    "cost": 5,
    "k": "unit",
    "n": 1,
-   "hp": 3968,
-   "dmg": 253,
-   "cd": 1.5,
-   "first": 0.5,
-   "range": 24,
+   "hp": 3720,
+   "dmg": 232,
+   "cd": 1.6,
+   "first": 0.6,
+   "range": 22,
    "see": 150,
-   "sp": 15,
+   "sp": 16,
    "r": 15,
    "m": 18,
    "only": 1,
    "sz": 1.4,
-   "d": "Slow and very tough. Only attacks buildings."
+   "d": "Slow and very tough. Only attacks buildings. Heals as he walks.",
+   "way": {
+    "stroll": 45
+   },
+   "act": "way"
   },
   "wizard": {
    "name": "Fire Wizard",
@@ -211,11 +267,11 @@
    "cost": 5,
    "k": "unit",
    "n": 1,
-   "hp": 755,
-   "dmg": 304,
-   "cd": 1.4,
-   "first": 0.5,
-   "range": 110,
+   "hp": 705,
+   "dmg": 262,
+   "cd": 1.3,
+   "first": 0.6,
+   "range": 106,
    "see": 110,
    "sp": 20,
    "r": 10,
@@ -225,7 +281,14 @@
    "shot": "fire",
    "ps": 200,
    "sz": 0.95,
-   "d": "Burns groups in the air or on the ground."
+   "d": "Burns groups in the air or on the ground. Every third fireball is nearly twice as wide.",
+   "way": {
+    "big": {
+     "n": 3,
+     "r": 52
+    }
+   },
+   "act": "way"
   },
   "hogrider": {
    "name": "Wheeler",
@@ -234,19 +297,26 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 1697,
-   "dmg": 317,
-   "cd": 1.6,
-   "first": 0.6,
-   "range": 16,
+   "hp": 1560,
+   "dmg": 290,
+   "cd": 1.5,
+   "first": 0.5,
+   "range": 18,
    "see": 190,
-   "sp": 40,
+   "sp": 37,
    "r": 12,
    "m": 4,
    "only": 1,
    "hop": 1,
    "sz": 1.05,
-   "d": "Fast. Jumps the river and hits buildings."
+   "d": "Fast. Jumps the river, hits buildings and runs over ground troops on the way.",
+   "way": {
+    "plough": {
+     "r": 18,
+     "dmg": 220
+    }
+   },
+   "act": "way"
   },
   "musketeer": {
    "name": "Duellist",
@@ -255,12 +325,12 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 721,
-   "dmg": 217,
-   "cd": 1,
-   "first": 0.7,
-   "range": 120,
-   "see": 120,
+   "hp": 735,
+   "dmg": 201,
+   "cd": 0.95,
+   "first": 0.6,
+   "range": 116,
+   "see": 116,
    "sp": 20,
    "r": 10,
    "m": 5,
@@ -268,7 +338,14 @@
    "shot": "bullet",
    "ps": 333,
    "sz": 0.92,
-   "d": "Strong long-range shots at one target."
+   "d": "Long-range duels. Each shot at the same target is 10% stronger, up to 60%.",
+   "way": {
+    "focus": {
+     "k": 0.1,
+     "most": 6
+    }
+   },
+   "act": "way"
   },
   "bombtower": {
    "name": "Toadstool",
@@ -277,20 +354,32 @@
    "cost": 4,
    "k": "bld",
    "n": 1,
-   "hp": 1356,
-   "dmg": 222,
-   "cd": 1.8,
-   "first": 0.5,
-   "range": 120,
+   "hp": 1240,
+   "dmg": 196,
+   "cd": 1.6,
+   "first": 0.6,
+   "range": 116,
    "sp": 0,
    "r": 16,
-   "life": 30,
+   "life": 28,
    "splash": 30,
    "shot": "bomb",
    "ps": 167,
-   "bang": 222,
+   "bang": 260,
    "sz": 1.1,
-   "d": "Bombs ground troops. Leaves a Spore when it falls."
+   "d": "Bombs ground troops and slows them. Leaves a Spore when it falls.",
+   "way": {
+    "peps": {
+     "L": [
+      [
+       "pace",
+       0.7
+      ]
+     ],
+     "secs": 1.5
+    }
+   },
+   "act": "way"
   },
   "skeletonarmy": {
    "name": "Bloom",
@@ -298,18 +387,29 @@
    "rarity": "epic",
    "cost": 3,
    "k": "unit",
-   "n": 15,
-   "hp": 81,
-   "dmg": 81,
-   "cd": 1.1,
-   "first": 0.5,
+   "n": 9,
+   "hp": 88,
+   "dmg": 68,
+   "cd": 1,
+   "first": 0.4,
    "range": 10,
    "see": 110,
-   "sp": 30,
+   "sp": 29,
    "r": 9,
    "m": 1,
    "sz": 0.62,
-   "d": "A big crowd of Sporelings."
+   "d": "A crowd of nine Sporelings. Four more come up 2 seconds later.",
+   "nova": {
+    "dmg": 14,
+    "r": 16
+   },
+   "way": {
+    "wave": {
+     "n": 4,
+     "secs": 2
+    }
+   },
+   "act": "way"
   },
   "babydragon": {
    "name": "Griffin",
@@ -318,22 +418,26 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 1152,
-   "dmg": 168,
-   "cd": 1.5,
-   "first": 0.3,
-   "range": 70,
+   "hp": 1130,
+   "dmg": 163,
+   "cd": 1.35,
+   "first": 0.4,
+   "range": 66,
    "see": 110,
-   "sp": 30,
+   "sp": 28,
    "r": 12,
    "m": 5,
    "fly": 1,
    "air": 1,
-   "splash": 30,
+   "splash": 32,
    "shot": "fire",
    "ps": 167,
    "sz": 1.02,
-   "d": "Tough flyer that hits groups."
+   "d": "Tough flyer that hits groups. Takes about half damage from spells.",
+   "way": {
+    "spell": 0.55
+   },
+   "act": "way"
   },
   "witch": {
    "name": "Spore Witch",
@@ -342,11 +446,11 @@
    "cost": 5,
    "k": "unit",
    "n": 1,
-   "hp": 839,
-   "dmg": 135,
-   "cd": 1.1,
-   "first": 0.7,
-   "range": 110,
+   "hp": 790,
+   "dmg": 128,
+   "cd": 1.15,
+   "first": 0.6,
+   "range": 106,
    "see": 110,
    "sp": 20,
    "r": 10,
@@ -355,10 +459,22 @@
    "splash": 30,
    "shot": "hex",
    "ps": 200,
-   "raise": 4,
-   "every": 7,
+   "raise": 3,
+   "every": 5.2,
    "sz": 0.95,
-   "d": "Hits groups and summons Sporelings."
+   "d": "Hits groups and summons Sporelings. Enemies she hits take 15% more damage.",
+   "way": {
+    "peps": {
+     "L": [
+      [
+       "soft",
+       1.15
+      ]
+     ],
+     "secs": 2
+    }
+   },
+   "act": "way"
   },
   "arrows": {
    "name": "Needles",
@@ -366,12 +482,16 @@
    "rarity": "common",
    "cost": 3,
    "k": "spell",
-   "rad": 70,
-   "dmg": 122,
-   "twr": 25,
-   "waves": 3,
-   "ps": 367,
-   "d": "Three waves over a wide area."
+   "rad": 74,
+   "dmg": 61,
+   "twr": 15,
+   "waves": 5,
+   "ps": 340,
+   "d": "Five light waves over a wide area. Each slows a little.",
+   "gap": 0.25,
+   "slow": 0.6,
+   "slowk": 0.7,
+   "way": {}
   },
   "fireball": {
    "name": "Comet",
@@ -379,12 +499,19 @@
    "rarity": "rare",
    "cost": 4,
    "k": "spell",
-   "rad": 50,
-   "dmg": 688,
-   "twr": 159,
-   "knock": 20,
-   "ps": 200,
-   "d": "Heavy blast that pushes troops back."
+   "rad": 54,
+   "dmg": 570,
+   "twr": 132,
+   "knock": 16,
+   "ps": 215,
+   "d": "Heavy blast that pushes troops back and leaves the ground burning.",
+   "way": {
+    "snow": {
+     "r": 44,
+     "secs": 3,
+     "dps": 50
+    }
+   }
   },
   "ramrider": {
    "name": "Buggy",
@@ -393,28 +520,36 @@
    "cost": 5,
    "k": "unit",
    "n": 1,
-   "hp": 1861,
-   "dmg": 271,
-   "cd": 1.7,
-   "first": 0.6,
+   "hp": 1740,
+   "dmg": 246,
+   "cd": 1.6,
+   "first": 0.5,
    "range": 16,
    "see": 150,
-   "sp": 20,
+   "sp": 21,
    "r": 12,
    "m": 4,
    "only": 1,
    "hop": 1,
    "charge": 2,
    "gun": {
-    "dmg": 104,
-    "cd": 1,
-    "first": 0.3,
-    "range": 110,
-    "slow": 2,
-    "slowk": 0.3
+    "dmg": 92,
+    "cd": 0.9,
+    "first": 0.4,
+    "range": 104,
+    "slow": 1.6,
+    "slowk": 0.45
    },
    "sz": 1.1,
-   "d": "Charges buildings and slows nearby troops."
+   "d": "Ploughs troops aside and charges buildings. The gunner slows nearby troops.",
+   "way": {
+    "plough": {
+     "r": 20,
+     "dmg": 160,
+     "push": 14
+    }
+   },
+   "act": "way"
   },
   "princess": {
    "name": "Longbow",
@@ -424,21 +559,25 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 261,
-   "dmg": 168,
-   "cd": 3,
-   "first": 0.3,
-   "range": 180,
-   "see": 190,
+   "hp": 290,
+   "dmg": 144,
+   "cd": 2.8,
+   "first": 0.45,
+   "range": 174,
+   "see": 184,
    "sp": 20,
    "r": 10,
    "m": 3,
    "air": 1,
-   "splash": 40,
+   "splash": 36,
    "shot": "volley",
    "ps": 200,
    "sz": 0.86,
-   "d": "Very long range, very low health."
+   "d": "Very long range, very low health. Hits 45% harder against troops at full health.",
+   "way": {
+    "fresh": 1.45
+   },
+   "act": "way"
   },
   "poison": {
    "name": "Nightshade",
@@ -446,15 +585,18 @@
    "rarity": "epic",
    "cost": 4,
    "k": "spell",
-   "rad": 70,
-   "dmg": 92,
-   "twr": 20,
+   "rad": 72,
+   "dmg": 73,
+   "twr": 22,
    "waves": 8,
    "gap": 1,
    "zone": 1,
-   "slow": 1.1,
-   "slowk": 0.85,
-   "d": "Damages and slows enemies over time."
+   "slow": 0,
+   "slowk": 0,
+   "d": "Hurts enemies more with every second they stay inside.",
+   "way": {
+    "rise": 20
+   }
   },
   "bomber": {
    "name": "Puffer",
@@ -463,11 +605,11 @@
    "cost": 2,
    "k": "unit",
    "n": 1,
-   "hp": 304,
-   "dmg": 212,
-   "cd": 1.8,
-   "first": 0.2,
-   "range": 90,
+   "hp": 330,
+   "dmg": 184,
+   "cd": 1.7,
+   "first": 0.35,
+   "range": 94,
    "see": 110,
    "sp": 20,
    "r": 10,
@@ -476,7 +618,16 @@
    "shot": "bomb",
    "ps": 133,
    "sz": 0.8,
-   "d": "Throws splash bombs at ground troops."
+   "d": "Throws puffballs at ground troops. Each leaves a cloud of spores for 2 seconds.",
+   "way": {
+    "cloud": {
+     "id": "poison",
+     "r": 28,
+     "dps": 26,
+     "secs": 2
+    }
+   },
+   "act": "way"
   },
   "tesla": {
    "name": "Coil",
@@ -486,20 +637,27 @@
    "cost": 4,
    "k": "bld",
    "n": 1,
-   "hp": 1182,
-   "dmg": 220,
-   "cd": 1.1,
-   "first": 0.4,
-   "range": 110,
+   "hp": 1090,
+   "dmg": 192,
+   "cd": 1.05,
+   "first": 0.5,
+   "range": 106,
    "sp": 0,
    "r": 11,
-   "life": 25,
+   "life": 27,
    "air": 1,
    "burrow": 0.8,
    "shot": "zap",
    "ps": 1500,
    "sz": 1,
-   "d": "Hides underground, then shocks nearby enemies."
+   "d": "Hides underground. Its first shock after a rest is more than twice as strong.",
+   "way": {
+    "rested": {
+     "secs": 3,
+     "k": 2.4
+    }
+   },
+   "act": "way"
   },
   "cannon": {
    "name": "Steam Gun",
@@ -508,18 +666,26 @@
    "cost": 3,
    "k": "bld",
    "n": 1,
-   "hp": 824,
-   "dmg": 202,
-   "cd": 1,
-   "first": 0.9,
-   "range": 110,
+   "hp": 765,
+   "dmg": 182,
+   "cd": 1.1,
+   "first": 0.8,
+   "range": 106,
    "sp": 0,
    "r": 12,
-   "life": 30,
+   "life": 28,
    "shot": "ball",
    "ps": 333,
    "sz": 1,
-   "d": "Cheap defence against ground troops."
+   "d": "Cheap defence against ground troops. Shoots faster and faster, then stops to cool down.",
+   "way": {
+    "heat": {
+     "k": 0.1,
+     "n": 8,
+     "rest": 2.2
+    }
+   },
+   "act": "way"
   },
   "firespirit": {
    "name": "Fire Flask",
@@ -528,22 +694,30 @@
    "cost": 1,
    "k": "unit",
    "n": 1,
-   "hp": 215,
-   "dmg": 215,
+   "hp": 190,
+   "dmg": 165,
    "cd": 1,
-   "first": 0.2,
-   "range": 50,
+   "first": 0.3,
+   "range": 46,
    "see": 110,
-   "sp": 40,
+   "sp": 38,
    "r": 8,
    "m": 1,
    "air": 1,
-   "splash": 46,
+   "splash": 42,
    "suicide": 1,
    "shot": "firespirit",
    "ps": 133,
    "sz": 0.74,
-   "d": "Jumps in and burns a group."
+   "d": "Jumps in and burns a group, then burns again a second later.",
+   "way": {
+    "again": {
+     "secs": 1,
+     "k": 0.5,
+     "r": 42
+    }
+   },
+   "act": "way"
   },
   "berserker": {
    "name": "Whelp",
@@ -552,17 +726,20 @@
    "cost": 2,
    "k": "unit",
    "n": 1,
-   "hp": 896,
-   "dmg": 102,
-   "cd": 0.6,
-   "first": 0.2,
+   "hp": 820,
+   "dmg": 99,
+   "cd": 0.55,
+   "first": 0.25,
    "range": 16,
    "see": 110,
-   "sp": 30,
+   "sp": 31,
    "r": 9,
    "m": 2,
    "sz": 0.86,
-   "d": "Small, fast and always hitting."
+   "d": "Small, fast and always biting. Heals with every bite.",
+   "feast": 0.25,
+   "way": {},
+   "act": "way"
   },
   "icegolem": {
    "name": "Mammoth",
@@ -571,10 +748,10 @@
    "cost": 2,
    "k": "unit",
    "n": 1,
-   "hp": 1228,
-   "dmg": 84,
-   "cd": 2.5,
-   "first": 1,
+   "hp": 1140,
+   "dmg": 72,
+   "cd": 2.3,
+   "first": 0.9,
    "range": 15,
    "see": 140,
    "sp": 15,
@@ -582,14 +759,22 @@
    "m": 6,
    "only": 1,
    "nova": {
-    "dmg": 84,
-    "r": 40,
-    "slow": 2,
-    "slowk": 0.65,
+    "dmg": 65,
+    "r": 44,
+    "slow": 1.5,
+    "slowk": 0.6,
     "chill": 1
    },
    "sz": 1.02,
-   "d": "Heads for buildings. Slows nearby enemies when it dies."
+   "d": "Heads for buildings. Enemies near it walk and attack slower.",
+   "way": {
+    "aura": {
+     "r": 42,
+     "pace": 0.75,
+     "hast": 0.88
+    }
+   },
+   "act": "way"
   },
   "earthquake": {
    "name": "Stomp",
@@ -597,18 +782,21 @@
    "rarity": "rare",
    "cost": 3,
    "k": "spell",
-   "rad": 70,
-   "dmg": 81,
-   "twr": 48,
-   "bld": 286,
+   "rad": 66,
+   "dmg": 92,
+   "twr": 52,
+   "bld": 300,
    "waves": 3,
    "gap": 1,
    "zone": 1,
    "quake": 1,
    "floor": 1,
-   "slow": 1.1,
-   "slowk": 0.5,
-   "d": "Wrecks buildings and slows ground troops."
+   "slow": 0,
+   "slowk": 0,
+   "d": "Three stomps that wreck buildings. Ground troops stumble at each one.",
+   "way": {
+    "trip": 0.6
+   }
   },
   "furnace": {
    "name": "Stove",
@@ -617,12 +805,12 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 727,
-   "dmg": 179,
-   "cd": 1.7,
-   "first": 0.5,
-   "range": 110,
-   "see": 120,
+   "hp": 835,
+   "dmg": 186,
+   "cd": 1.6,
+   "first": 0.6,
+   "range": 106,
+   "see": 116,
    "sp": 20,
    "r": 12,
    "m": 6,
@@ -630,10 +818,17 @@
    "shot": "fire",
    "ps": 200,
    "raise": 1,
-   "every": 6,
+   "every": 6.2,
    "brood": "firespirit",
    "sz": 0.98,
-   "d": "Shoots fire and sends out Fire Flasks."
+   "d": "Shoots fire and sends out Fire Flasks. Friends near its heat attack 15% faster.",
+   "way": {
+    "warm": {
+     "r": 70,
+     "k": 1.15
+    }
+   },
+   "act": "way"
   },
   "darkmirror": {
    "name": "Dark Echo",
@@ -656,7 +851,10 @@
    "mirror": 1,
    "rad": 0,
    "dmg": 0,
-   "d": "Copies your last card, at +2, for 1 more Mana. Never starts in your opening hand, unless you have nothing else to draw."
+   "d": "Copies your last card, at +2, for 1 more Mana. Copied troops are ready twice as fast. Never starts in your opening hand, unless you have nothing else to draw.",
+   "way": {
+    "quick": 0.5
+   }
   },
   "giantskeleton": {
    "name": "Rotcap",
@@ -665,21 +863,28 @@
    "cost": 6,
    "k": "unit",
    "n": 1,
-   "hp": 3361,
-   "dmg": 276,
-   "cd": 1.3,
-   "first": 0.3,
+   "hp": 3580,
+   "dmg": 235,
+   "cd": 1.4,
+   "first": 0.4,
    "range": 16,
    "see": 110,
-   "sp": 20,
+   "sp": 19,
    "r": 15,
    "m": 18,
-   "bang": 688,
-   "bangr": 60,
+   "bang": 520,
+   "bangr": 56,
    "bangk": 20,
    "bangair": 1,
    "sz": 1.35,
-   "d": "Hits hard. Leaves a huge Spore when he dies."
+   "d": "Rots as he walks, hurting everyone near him. Leaves a big Spore when he dies.",
+   "way": {
+    "aura": {
+     "r": 46,
+     "dps": 70
+    }
+   },
+   "act": "way"
   },
   "pekka": {
    "name": "Boiler",
@@ -688,17 +893,25 @@
    "cost": 7,
    "k": "unit",
    "n": 1,
-   "hp": 3891,
-   "dmg": 867,
-   "cd": 1.8,
-   "first": 0.5,
-   "range": 24,
+   "hp": 4010,
+   "dmg": 762,
+   "cd": 1.7,
+   "first": 0.6,
+   "range": 26,
    "see": 110,
    "sp": 15,
    "r": 15,
    "m": 18,
    "sz": 1.36,
-   "d": "Slow, tough and hits very hard."
+   "d": "Slow, tough and hits very hard. Every third punch lets off steam that burns everyone around.",
+   "way": {
+    "vent": {
+     "n": 3,
+     "r": 56,
+     "dmg": 330
+    }
+   },
+   "act": "way"
   },
   "xbow": {
    "name": "Riveter",
@@ -707,19 +920,31 @@
    "cost": 6,
    "k": "bld",
    "n": 1,
-   "hp": 1600,
-   "dmg": 61,
-   "cd": 0.4,
-   "first": 0.4,
-   "range": 230,
+   "hp": 1480,
+   "dmg": 54,
+   "cd": 0.37,
+   "first": 0.5,
+   "range": 224,
    "sp": 0,
    "r": 12,
-   "life": 30,
-   "deploy": 3.5,
+   "life": 28,
+   "deploy": 3.2,
    "shot": "quarrel",
    "ps": 533,
    "sz": 1.12,
-   "d": "Slow to set up. Fires fast across the arena."
+   "d": "Slow to set up. Fires fast across the arena and slows whoever it hits.",
+   "way": {
+    "peps": {
+     "L": [
+      [
+       "pace",
+       0.75
+      ]
+     ],
+     "secs": 0.6
+    }
+   },
+   "act": "way"
   },
   "megaknight": {
    "name": "Colossus",
@@ -728,31 +953,34 @@
    "cost": 7,
    "k": "unit",
    "n": 1,
-   "hp": 3993,
-   "dmg": 268,
-   "cd": 1.7,
-   "first": 0.5,
-   "range": 24,
+   "hp": 4250,
+   "dmg": 245,
+   "cd": 1.6,
+   "first": 0.6,
+   "range": 26,
    "see": 110,
-   "sp": 20,
+   "sp": 18,
    "r": 15,
    "m": 18,
-   "splash": 26,
+   "splash": 28,
    "drop": {
-    "dmg": 430,
-    "r": 44,
-    "knock": 20
+    "dmg": 360,
+    "r": 48,
+    "knock": 24
    },
-   "leap": {
-    "dmg": 537,
-    "r": 44,
-    "knock": 20,
-    "min": 70,
-    "max": 100,
-    "wind": 0.9
-   },
+   "leap": 0,
    "sz": 1.36,
-   "d": "Crashes down, then leaps at enemies."
+   "d": "Crashes down. Every 3 seconds he stomps, hurting and slowing everyone near him.",
+   "way": {
+    "stomp": {
+     "every": 3,
+     "r": 56,
+     "dmg": 195,
+     "slow": 1.5,
+     "slowk": 0.6
+    }
+   },
+   "act": "way"
   },
   "sparky": {
    "name": "Blaster",
@@ -761,22 +989,29 @@
    "cost": 6,
    "k": "unit",
    "n": 1,
-   "hp": 1451,
-   "dmg": 1331,
-   "cd": 4,
-   "first": 1,
-   "range": 100,
+   "hp": 1490,
+   "dmg": 1080,
+   "cd": 3.7,
+   "first": 0.9,
+   "range": 96,
    "see": 100,
    "sp": 15,
    "r": 18,
    "m": 18,
-   "splash": 36,
+   "splash": 38,
    "load": 1,
    "recoil": 15,
    "shot": "surge",
-   "ps": 467,
+   "ps": 440,
    "sz": 1.18,
-   "d": "Charges up, then fires a massive blast. Stuns reset it."
+   "d": "Charges up, then fires a massive blast. 25% stronger after a 6 second wait. Stuns reset it.",
+   "way": {
+    "rested": {
+     "secs": 6,
+     "k": 1.25
+    }
+   },
+   "act": "way"
   },
   "cursedhog": {
    "name": "Toad",
@@ -786,20 +1021,27 @@
    "token": 1,
    "k": "unit",
    "n": 1,
-   "hp": 629,
-   "dmg": 53,
-   "cd": 1.2,
-   "first": 0.25,
+   "hp": 585,
+   "dmg": 60,
+   "cd": 1.3,
+   "first": 0.35,
    "range": 15,
    "see": 190,
-   "sp": 40,
+   "sp": 37,
    "r": 12,
    "m": 2,
    "only": 1,
    "hop": 1,
    "deploy": 0.6,
    "sz": 0.8,
-   "d": ""
+   "d": "",
+   "way": {
+    "slime": {
+     "k": 0.7,
+     "secs": 1.5
+    }
+   },
+   "act": "way"
   },
   "skeleton": {
    "name": "Sporeling",
@@ -809,17 +1051,23 @@
    "token": 1,
    "k": "unit",
    "n": 4,
-   "hp": 81,
-   "dmg": 81,
-   "cd": 1.1,
-   "first": 0.5,
+   "hp": 88,
+   "dmg": 68,
+   "cd": 1,
+   "first": 0.4,
    "range": 10,
    "see": 110,
-   "sp": 30,
+   "sp": 29,
    "r": 9,
    "m": 1,
    "sz": 0.62,
-   "d": ""
+   "d": "",
+   "nova": {
+    "dmg": 14,
+    "r": 16
+   },
+   "way": {},
+   "act": "way"
   },
   "deathbomb": {
    "name": "Spore",
@@ -829,8 +1077,8 @@
    "token": 1,
    "floor": 1,
    "k": "spell",
-   "rad": 30,
-   "dmg": 222,
+   "rad": 32,
+   "dmg": 205,
    "d": ""
   },
   "bonewarden": {
@@ -1071,26 +1319,34 @@
    "cost": 1,
    "k": "unit",
    "n": 1,
-   "hp": 215,
-   "dmg": 99,
+   "hp": 190,
+   "dmg": 113,
    "cd": 1,
-   "first": 0.2,
-   "range": 50,
+   "first": 0.3,
+   "range": 46,
    "see": 110,
-   "sp": 40,
+   "sp": 38,
    "r": 8,
    "m": 1,
    "sz": 0.72,
-   "d": "Jumps in and stuns a chain of enemies.",
+   "d": "Jumps in and stuns a chain of enemies. Your closest troop attacks 40% faster for 4 seconds.",
    "air": 1,
    "suicide": 1,
    "chain": {
-    "n": 9,
-    "r": 80
+    "n": 7,
+    "r": 84
    },
-   "stun": 0.5,
+   "stun": 0.4,
    "shot": "spark2",
-   "ps": 333
+   "ps": 333,
+   "way": {
+    "cheer": {
+     "k": 1.4,
+     "secs": 4,
+     "r": 120
+    }
+   },
+   "act": "way"
   },
   "skeletons": {
    "name": "Sporelings",
@@ -1099,18 +1355,24 @@
    "cost": 1,
    "k": "unit",
    "n": 3,
-   "hp": 81,
-   "dmg": 81,
-   "cd": 1.1,
-   "first": 0.5,
+   "hp": 88,
+   "dmg": 68,
+   "cd": 1,
+   "first": 0.4,
    "range": 10,
    "see": 110,
-   "sp": 30,
+   "sp": 29,
    "r": 9,
    "m": 1,
    "sz": 0.62,
-   "d": "Three tiny shrooms.",
-   "gapx": 11
+   "d": "Three tiny shrooms. Each pops in a puff of spores when it falls.",
+   "gapx": 11,
+   "nova": {
+    "dmg": 14,
+    "r": 16
+   },
+   "way": {},
+   "act": "way"
   },
   "bats": {
    "name": "Flintwings",
@@ -1119,20 +1381,27 @@
    "cost": 2,
    "k": "unit",
    "n": 5,
-   "hp": 81,
-   "dmg": 81,
-   "cd": 1.2,
-   "first": 0.6,
-   "range": 24,
+   "hp": 92,
+   "dmg": 62,
+   "cd": 1.1,
+   "first": 0.5,
+   "range": 22,
    "see": 110,
-   "sp": 40,
+   "sp": 37,
    "r": 9,
    "m": 1,
    "sz": 0.62,
-   "d": "Five tiny, very fast flyers.",
+   "d": "Five tiny, very fast flyers. Their sparks burn for 2 seconds.",
    "lag": 0.1,
    "fly": 1,
-   "air": 1
+   "air": 1,
+   "way": {
+    "burn": {
+     "dps": 14,
+     "secs": 2
+    }
+   },
+   "act": "way"
   },
   "giantsnowball": {
    "name": "Snow Globe",
@@ -1140,15 +1409,22 @@
    "rarity": "common",
    "cost": 2,
    "k": "spell",
-   "rad": 50,
-   "dmg": 179,
-   "twr": 54,
-   "d": "Light hit that pushes back and slows.",
-   "knock": 36,
-   "slow": 3,
-   "slowk": 0.65,
-   "chill": 1,
-   "ps": 267
+   "rad": 52,
+   "dmg": 199,
+   "twr": 58,
+   "d": "Light hit that pushes back. The snow stays for 4 seconds and slows.",
+   "knock": 26,
+   "slow": 0,
+   "slowk": 0,
+   "chill": 0,
+   "ps": 250,
+   "way": {
+    "snow": {
+     "r": 58,
+     "secs": 4,
+     "slowk": 0.5
+    }
+   }
   },
   "zap": {
    "name": "Snap",
@@ -1156,12 +1432,15 @@
    "rarity": "common",
    "cost": 2,
    "k": "spell",
-   "rad": 50,
-   "dmg": 192,
-   "twr": 58,
-   "d": "Quick hit with a short stun.",
-   "stun": 0.5,
-   "lead": 0.12
+   "rad": 52,
+   "dmg": 184,
+   "twr": 56,
+   "d": "Quick hit with a short stun. Enemies take 25% more damage for 2.5 seconds.",
+   "stun": 0.4,
+   "lead": 0.16,
+   "way": {
+    "hex": 2.5
+   }
   },
   "firecracker": {
    "name": "Firework",
@@ -1170,26 +1449,38 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 304,
-   "dmg": 64,
-   "cd": 3,
-   "first": 0.65,
-   "range": 120,
+   "hp": 325,
+   "dmg": 49,
+   "cd": 2.7,
+   "first": 0.5,
+   "range": 116,
    "see": 110,
-   "sp": 30,
+   "sp": 28,
    "r": 10,
    "m": 6,
    "sz": 0.86,
-   "d": "Her rocket bursts behind the target and pushes her back.",
+   "d": "Her rocket bursts behind the target. The sparks make enemies attack slower.",
    "air": 1,
    "shot": "rocket",
    "ps": 167,
    "shards": {
-    "n": 5,
-    "len": 100,
+    "n": 6,
+    "len": 90,
     "w": 7
    },
-   "recoil": 20
+   "recoil": 0,
+   "way": {
+    "peps": {
+     "L": [
+      [
+       "hast",
+       0.7
+      ]
+     ],
+     "secs": 2
+    }
+   },
+   "act": "way"
   },
   "goblingang": {
    "name": "Lucky Seven",
@@ -1198,17 +1489,17 @@
    "cost": 3,
    "k": "unit",
    "n": 7,
-   "hp": 202,
-   "dmg": 125,
-   "cd": 1.1,
-   "first": 0.6,
+   "hp": 214,
+   "dmg": 112,
+   "cd": 1,
+   "first": 0.45,
    "range": 10,
    "see": 110,
-   "sp": 40,
+   "sp": 36,
    "r": 10,
    "m": 2,
    "sz": 0.92,
-   "d": "Hammers in front, throwers behind.",
+   "d": "Three hammers and four throwers. The last one standing hits twice as hard.",
    "squad": [
     [
      "goblins",
@@ -1222,7 +1513,11 @@
      0,
      14
     ]
-   ]
+   ],
+   "way": {
+    "last": 2
+   },
+   "act": "way"
   },
   "royaldelivery": {
    "name": "Crate",
@@ -1230,18 +1525,21 @@
    "rarity": "common",
    "cost": 3,
    "k": "spell",
-   "rad": 60,
-   "dmg": 437,
+   "rad": 56,
+   "dmg": 365,
    "twr": 0,
-   "d": "Lands on your side and drops a Rustguard.",
+   "d": "Lands on your side and drops a Rustguard. Your troops there get a shield.",
    "own": 1,
-   "lead": 3,
+   "lead": 2.4,
    "brings": [
     [
      "recruit",
      1
     ]
-   ]
+   ],
+   "way": {
+    "shield": 120
+   }
   },
   "skeletonbarrel": {
    "name": "Pod",
@@ -1250,26 +1548,30 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 532,
+   "hp": 580,
    "dmg": 0,
    "cd": 1,
    "first": 0.1,
    "range": 6,
    "see": 150,
-   "sp": 30,
+   "sp": 28,
    "r": 11,
    "m": 7,
    "sz": 0.98,
-   "d": "Floats to a building and drops Sporelings.",
+   "d": "Floats to a building and bursts. Six Sporelings fall out and the spores slow enemies.",
    "fly": 1,
    "only": 1,
    "pop": 1,
    "suicide": 1,
    "nova": {
-    "dmg": 145,
-    "r": 40
+    "dmg": 165,
+    "r": 52,
+    "slow": 2,
+    "slowk": 0.6
    },
-   "dies": 7
+   "dies": 6,
+   "way": {},
+   "act": "way"
   },
   "mortar": {
    "name": "Kettle",
@@ -1278,22 +1580,30 @@
    "cost": 4,
    "k": "bld",
    "n": 1,
-   "hp": 1369,
-   "dmg": 266,
-   "cd": 4.7,
-   "first": 1,
-   "range": 230,
+   "hp": 1240,
+   "dmg": 214,
+   "cd": 4.4,
+   "first": 1.2,
+   "range": 224,
    "sp": 0,
    "r": 12,
-   "life": 30,
+   "life": 28,
    "sz": 1.05,
-   "d": "Long-range shells. Cannot hit up close.",
+   "d": "Long-range shells that leave boiling water. Cannot hit up close.",
    "deploy": 3.5,
    "blind": 70,
-   "splash": 40,
+   "splash": 38,
    "shot": "shell",
    "ps": 100,
-   "lob": 1
+   "lob": 1,
+   "way": {
+    "cloud": {
+     "r": 38,
+     "dps": 50,
+     "secs": 3
+    }
+   },
+   "act": "way"
   },
   "barbarians": {
    "name": "Trolls",
@@ -1302,19 +1612,26 @@
    "cost": 5,
    "k": "unit",
    "n": 5,
-   "hp": 716,
-   "dmg": 192,
-   "cd": 1.4,
-   "first": 0.4,
-   "range": 14,
+   "hp": 745,
+   "dmg": 176,
+   "cd": 1.35,
+   "first": 0.5,
+   "range": 16,
    "see": 110,
    "sp": 20,
    "r": 10,
    "m": 4,
    "sz": 0.78,
-   "d": "Five tough fighters.",
+   "d": "Five tough fighters. They heal while nobody hurts them.",
    "lag": 0.1,
-   "gapx": 13
+   "gapx": 13,
+   "way": {
+    "regen": {
+     "calm": 3,
+     "n": 0.05
+    }
+   },
+   "act": "way"
   },
   "minionhorde": {
    "name": "Flock",
@@ -1323,22 +1640,28 @@
    "cost": 5,
    "k": "unit",
    "n": 6,
-   "hp": 230,
-   "dmg": 107,
-   "cd": 1.2,
-   "first": 0.5,
-   "range": 50,
+   "hp": 219,
+   "dmg": 100,
+   "cd": 1.25,
+   "first": 0.4,
+   "range": 46,
    "see": 110,
    "sp": 30,
    "r": 10,
    "m": 2,
    "sz": 0.74,
-   "d": "Six Gargoyles.",
+   "d": "Six flyers. Each one that falls makes the rest hit 12% harder.",
    "lag": 0.1,
    "fly": 1,
    "air": 1,
    "shot": "spit",
-   "ps": 333
+   "ps": 333,
+   "way": {
+    "mob": {
+     "dmg": 0.12
+    }
+   },
+   "act": "way"
   },
   "rascals": {
    "name": "Truants",
@@ -1347,9 +1670,9 @@
    "cost": 5,
    "k": "unit",
    "n": 3,
-   "hp": 1832,
-   "dmg": 217,
-   "cd": 1.5,
+   "hp": 1650,
+   "dmg": 195,
+   "cd": 1.4,
    "first": 0.4,
    "range": 16,
    "see": 110,
@@ -1357,7 +1680,7 @@
    "r": 15,
    "m": 10,
    "sz": 0.92,
-   "d": "One tough Bully and two Inkers.",
+   "d": "One tough Bully and two Inkers. If the Bully falls, the Inkers shoot 40% faster.",
    "squad": [
     [
      "rascalboy",
@@ -1371,7 +1694,9 @@
      0,
      16
     ]
-   ]
+   ],
+   "way": {},
+   "act": "way"
   },
   "elitebarbarians": {
    "name": "Brutes",
@@ -1380,19 +1705,26 @@
    "cost": 6,
    "k": "unit",
    "n": 2,
-   "hp": 1341,
-   "dmg": 384,
-   "cd": 1.4,
-   "first": 0.5,
-   "range": 24,
+   "hp": 1180,
+   "dmg": 345,
+   "cd": 1.3,
+   "first": 0.45,
+   "range": 22,
    "see": 110,
-   "sp": 30,
+   "sp": 28,
    "r": 10,
    "m": 4,
    "sz": 0.96,
-   "d": "Two fast, strong fighters.",
+   "d": "Two fast, strong fighters. Their planks take half of the first three hits.",
    "lag": 0.1,
-   "gapx": 13
+   "gapx": 13,
+   "way": {
+    "planks": {
+     "n": 3,
+     "k": 0.45
+    }
+   },
+   "act": "way"
   },
   "royalgiant": {
    "name": "Willow",
@@ -1401,20 +1733,27 @@
    "cost": 6,
    "k": "unit",
    "n": 1,
-   "hp": 3164,
-   "dmg": 307,
-   "cd": 1.8,
-   "first": 0.9,
-   "range": 100,
+   "hp": 2980,
+   "dmg": 262,
+   "cd": 1.7,
+   "first": 0.8,
+   "range": 104,
    "see": 150,
    "sp": 15,
    "r": 15,
    "m": 18,
    "sz": 1.38,
-   "d": "Throws rocks at buildings from range.",
+   "d": "Throws rocks at buildings from range. Every third rock is a huge one.",
    "only": 1,
    "shot": "ball",
-   "ps": 333
+   "ps": 333,
+   "way": {
+    "nth": {
+     "n": 3,
+     "k": 1.8
+    }
+   },
+   "act": "way"
   },
   "royalrecruits": {
    "name": "Rustguards",
@@ -1423,19 +1762,26 @@
    "cost": 7,
    "k": "unit",
    "n": 6,
-   "hp": 547,
-   "dmg": 133,
-   "cd": 1.3,
-   "first": 0.5,
-   "range": 32,
+   "hp": 585,
+   "dmg": 122,
+   "cd": 1.25,
+   "first": 0.45,
+   "range": 30,
    "see": 110,
    "sp": 20,
    "r": 10,
    "m": 5,
    "sz": 0.84,
-   "d": "Six shielded fighters in a wide line.",
-   "shield": 240,
-   "line": 48
+   "d": "Six shielded fighters in a wide line. Whoever hits them up close hits 20% softer for 3 seconds.",
+   "shield": 205,
+   "line": 48,
+   "way": {
+    "rust": {
+     "k": 0.8,
+     "secs": 3
+    }
+   },
+   "act": "way"
   },
   "healspirit": {
    "name": "Heal Flask",
@@ -1444,26 +1790,30 @@
    "cost": 1,
    "k": "unit",
    "n": 1,
-   "hp": 215,
-   "dmg": 110,
+   "hp": 190,
+   "dmg": 92,
    "cd": 1,
-   "first": 0.2,
-   "range": 50,
+   "first": 0.3,
+   "range": 46,
    "see": 110,
-   "sp": 40,
+   "sp": 38,
    "r": 8,
    "m": 1,
    "sz": 0.72,
-   "d": "Jumps in and heals your nearby troops.",
+   "d": "Jumps in and heals your nearby troops. Also cures slows, freezes and burns.",
    "air": 1,
-   "splash": 30,
+   "splash": 28,
    "suicide": 1,
    "mend": {
-    "n": 400,
-    "r": 50
+    "n": 430,
+    "r": 56
    },
    "shot": "healspirit",
-   "ps": 133
+   "ps": 133,
+   "way": {
+    "cure": 1
+   },
+   "act": "way"
   },
   "suspiciousbush": {
    "name": "Clover",
@@ -1472,18 +1822,18 @@
    "cost": 2,
    "k": "unit",
    "n": 1,
-   "hp": 81,
+   "hp": 120,
    "dmg": 0,
    "cd": 1,
    "first": 0.1,
    "range": 10,
-   "see": 150,
-   "sp": 20,
+   "see": 130,
+   "sp": 26,
    "r": 10,
    "m": 2,
    "sz": 0.9,
-   "d": "Sneaks to a building, then two Sprigs jump out.",
-   "only": 1,
+   "d": "Sneaks up on the closest enemy, then two Sprigs jump out.",
+   "only": 0,
    "cloak": {
     "after": 0
    },
@@ -1494,7 +1844,9 @@
      "bushgoblin",
      2
     ]
-   ]
+   ],
+   "way": {},
+   "act": "way"
   },
   "dartgoblin": {
    "name": "Fiddler",
@@ -1503,20 +1855,27 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 261,
-   "dmg": 143,
-   "cd": 0.8,
-   "first": 0.35,
-   "range": 130,
+   "hp": 285,
+   "dmg": 138,
+   "cd": 0.9,
+   "first": 0.45,
+   "range": 128,
    "see": 140,
-   "sp": 40,
+   "sp": 34,
    "r": 10,
    "m": 3,
    "sz": 0.8,
-   "d": "Fast, with quick long-range shots.",
+   "d": "Plays faster with every shot in a row.",
    "air": 1,
    "shot": "dart",
-   "ps": 267
+   "ps": 267,
+   "way": {
+    "streak": {
+     "k": 0.08,
+     "most": 6
+    }
+   },
+   "act": "way"
   },
   "elixirgolem": {
    "name": "Bogback",
@@ -1525,17 +1884,17 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 1569,
-   "dmg": 253,
-   "cd": 1.1,
-   "first": 0.8,
+   "hp": 1430,
+   "dmg": 225,
+   "cd": 1.2,
+   "first": 0.7,
    "range": 15,
    "see": 150,
    "sp": 15,
    "r": 14,
    "m": 15,
    "sz": 1.25,
-   "d": "Splits twice. Each piece beaten gives the enemy Mana.",
+   "d": "Splits twice. Each piece beaten heals your troops near it, but gives the enemy Mana.",
    "only": 1,
    "leave": [
     [
@@ -1543,7 +1902,14 @@
      2
     ]
    ],
-   "gift": 1
+   "gift": 1,
+   "way": {
+    "healpop": {
+     "n": 130,
+     "r": 60
+    }
+   },
+   "act": "way"
   },
   "megaminion": {
    "name": "Ironwing",
@@ -1552,21 +1918,24 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 837,
-   "dmg": 312,
-   "cd": 1.5,
-   "first": 0.4,
-   "range": 32,
+   "hp": 930,
+   "dmg": 272,
+   "cd": 1.45,
+   "first": 0.5,
+   "range": 30,
    "see": 110,
-   "sp": 20,
+   "sp": 19,
    "r": 12,
    "m": 6,
    "sz": 0.98,
-   "d": "One tough flyer that hits hard.",
+   "d": "One tough iron flyer. Too heavy to push, slow or stun.",
    "fly": 1,
    "air": 1,
    "shot": "spit",
-   "ps": 333
+   "ps": 333,
+   "firm": 1,
+   "way": {},
+   "act": "way"
   },
   "battlehealer": {
    "name": "Lantern",
@@ -1575,25 +1944,26 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 1920,
-   "dmg": 268,
-   "cd": 2,
-   "first": 0.4,
-   "range": 32,
+   "hp": 2010,
+   "dmg": 255,
+   "cd": 1.6,
+   "first": 0.5,
+   "range": 30,
    "see": 110,
    "sp": 20,
    "r": 12,
    "m": 6,
    "sz": 1.02,
-   "d": "Heals nearby troops with every hit.",
-   "mend": {
-    "n": 100,
-    "r": 80
+   "d": "Its light heals nearby troops all the time.",
+   "mend": 0,
+   "healdrop": 0,
+   "way": {
+    "mends": {
+     "n": 62,
+     "r": 76
+    }
    },
-   "healdrop": {
-    "n": 200,
-    "r": 50
-   }
+   "act": "way"
   },
   "battleram": {
    "name": "Loggers",
@@ -1602,17 +1972,17 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 967,
-   "dmg": 286,
+   "hp": 1040,
+   "dmg": 255,
    "cd": 1,
    "first": 0.05,
    "range": 10,
    "see": 150,
-   "sp": 20,
+   "sp": 21,
    "r": 14,
    "m": 6,
    "sz": 1.05,
-   "d": "Ram a building, then fight.",
+   "d": "Ram a building and stun it for a second. Then two Trolls fight on.",
    "only": 1,
    "charge": 2,
    "suicide": 1,
@@ -1621,7 +1991,10 @@
      "barbarian",
      2
     ]
-   ]
+   ],
+   "stun": 1,
+   "way": {},
+   "act": "way"
   },
   "flyingmachine": {
    "name": "Pilot",
@@ -1630,21 +2003,32 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 614,
-   "dmg": 179,
-   "cd": 1.1,
-   "first": 0.5,
-   "range": 120,
+   "hp": 575,
+   "dmg": 158,
+   "cd": 1,
+   "first": 0.6,
+   "range": 116,
    "see": 120,
-   "sp": 30,
+   "sp": 28,
    "r": 11,
    "m": 3,
    "sz": 1,
-   "d": "Long-range flyer with low health.",
+   "d": "Long-range flyer with low health. Every third shot is a bomb that hits a group.",
    "fly": 1,
    "air": 1,
    "shot": "bullet",
-   "ps": 267
+   "ps": 267,
+   "way": {
+    "big": {
+     "n": 3,
+     "r": 34
+    },
+    "nth": {
+     "n": 3,
+     "k": 1.4
+    }
+   },
+   "act": "way"
   },
   "goblincage": {
    "name": "Gold Pot",
@@ -1653,22 +2037,29 @@
    "cost": 4,
    "k": "bld",
    "n": 1,
-   "hp": 780,
+   "hp": 805,
    "dmg": 0,
    "cd": 1,
    "first": 0,
    "range": 0,
    "sp": 0,
    "r": 18,
-   "life": 20,
+   "life": 22,
    "sz": 1.05,
-   "d": "Lures enemies. Frees the Collector when broken.",
+   "d": "Lures enemies. Breaks with a flash that stuns, and frees the Collector.",
    "leave": [
     [
      "goblinbrawler",
      1
     ]
-   ]
+   ],
+   "nova": {
+    "dmg": 60,
+    "r": 50,
+    "stun": 0.7
+   },
+   "way": {},
+   "act": "way"
   },
   "goblindemolisher": {
    "name": "Tinker",
@@ -1677,38 +2068,30 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 1300,
-   "dmg": 186,
-   "cd": 1.1,
-   "first": 0.5,
-   "range": 100,
+   "hp": 1330,
+   "dmg": 199,
+   "cd": 1.2,
+   "first": 0.6,
+   "range": 96,
    "see": 110,
    "sp": 20,
    "r": 12,
    "m": 6,
    "sz": 0.95,
-   "d": "Throws kettles. At half health, runs at a building and explodes.",
+   "d": "Throws kettles. At half health he drops his pack, which explodes, and fights on faster.",
    "splash": 30,
    "shot": "tnt",
    "ps": 133,
-   "at50": {
-    "sp": 40,
-    "only": 1,
-    "air": 0,
-    "see": 110,
-    "range": 10,
-    "suicide": 1,
-    "life": 20,
-    "first": 0.2,
-    "shot": "",
-    "splash": 0,
-    "dmg": 0,
-    "pop": 1
+   "at50": 0,
+   "nova": 0,
+   "way": {
+    "half": {
+     "bomb": 440,
+     "r": 52,
+     "sp": 34
+    }
    },
-   "nova": {
-    "dmg": 404,
-    "r": 50
-   }
+   "act": "way"
   },
   "goblinhut": {
    "name": "Boot House",
@@ -1717,25 +2100,34 @@
    "cost": 4,
    "k": "bld",
    "n": 1,
-   "hp": 1180,
+   "hp": 1060,
    "dmg": 0,
-   "cd": 2.1,
+   "cd": 2.5,
    "first": 0,
    "range": 0,
    "sp": 0,
    "r": 20,
-   "life": 30,
+   "life": 28,
    "sz": 1.05,
-   "d": "Sends out Slingers when enemies are near.",
+   "d": "Sends out Slingers when enemies are near. Kicks away anyone too close.",
    "spawns": "speargoblins",
    "sn": 1,
-   "wakeup": 120,
+   "wakeup": 130,
    "leave": [
     [
      "speargoblins",
      1
     ]
-   ]
+   ],
+   "way": {
+    "stomp": {
+     "every": 4,
+     "r": 44,
+     "dmg": 70,
+     "push": 30
+    }
+   },
+   "act": "way"
   },
   "minipekka": {
    "name": "Piston",
@@ -1744,17 +2136,21 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 1390,
-   "dmg": 755,
-   "cd": 1.6,
-   "first": 0.5,
-   "range": 16,
+   "hp": 1260,
+   "dmg": 530,
+   "cd": 1.5,
+   "first": 0.4,
+   "range": 18,
    "see": 110,
-   "sp": 30,
+   "sp": 29,
    "r": 10,
    "m": 4,
    "sz": 0.95,
-   "d": "Fast, with one huge punch."
+   "d": "Fast. The first punch on every new target is 50% stronger.",
+   "way": {
+    "newt": 1.5
+   },
+   "act": "way"
   },
   "miniongiant": {
    "name": "Grotesque",
@@ -1763,21 +2159,34 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 1817,
-   "dmg": 153,
-   "cd": 1.7,
-   "first": 0.8,
-   "range": 80,
+   "hp": 1960,
+   "dmg": 166,
+   "cd": 1.6,
+   "first": 0.7,
+   "range": 76,
    "see": 130,
    "sp": 20,
    "r": 15,
    "m": 15,
    "sz": 1.22,
-   "d": "Tough flyer that only attacks buildings.",
+   "d": "Tough flyer that only attacks buildings. Its spit makes them shoot 20% slower.",
    "fly": 1,
    "only": 1,
    "shot": "spit",
-   "ps": 200
+   "ps": 200,
+   "way": {
+    "peps": {
+     "L": [
+      [
+       "hast",
+       0.8
+      ]
+     ],
+     "secs": 2,
+     "tw": 1
+    }
+   },
+   "act": "way"
   },
   "valkyrie": {
    "name": "Whirler",
@@ -1786,19 +2195,27 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 1907,
-   "dmg": 266,
-   "cd": 1.5,
-   "first": 0.1,
-   "range": 24,
+   "hp": 1880,
+   "dmg": 252,
+   "cd": 1.55,
+   "first": 0.2,
+   "range": 22,
    "see": 110,
    "sp": 20,
    "r": 10,
    "m": 5,
    "sz": 0.98,
-   "d": "Hits everything around it.",
-   "splash": 40,
-   "selfc": 1
+   "d": "Hits everything around it. The more enemies are near, the faster it spins.",
+   "splash": 42,
+   "selfc": 1,
+   "way": {
+    "crowd": {
+     "r": 56,
+     "k": 0.12,
+     "most": 5
+    }
+   },
+   "act": "way"
   },
   "zappies": {
    "name": "Tin Mice",
@@ -1807,23 +2224,30 @@
    "cost": 4,
    "k": "unit",
    "n": 3,
-   "hp": 529,
-   "dmg": 117,
-   "cd": 2.3,
-   "first": 0.8,
-   "range": 90,
+   "hp": 490,
+   "dmg": 102,
+   "cd": 2.4,
+   "first": 0.7,
+   "range": 94,
    "see": 110,
    "sp": 20,
    "r": 11,
    "m": 4,
    "sz": 0.84,
-   "d": "Three machines that stun.",
+   "d": "Three machines that stun. Freshly wound up, so they shoot 40% faster for 8 seconds.",
    "lag": 0.1,
    "gapx": 14,
    "air": 1,
-   "stun": 0.5,
+   "stun": 0.4,
    "shot": "zap",
-   "ps": 1500
+   "ps": 1500,
+   "way": {
+    "wound": {
+     "k": 1.4,
+     "secs": 8
+    }
+   },
+   "act": "way"
   },
   "infernotower": {
    "name": "Lens",
@@ -1832,22 +2256,29 @@
    "cost": 5,
    "k": "bld",
    "n": 1,
-   "hp": 1748,
-   "dmg": 43,
-   "cd": 0.4,
-   "first": 0.4,
-   "range": 120,
+   "hp": 1620,
+   "dmg": 48,
+   "cd": 0.45,
+   "first": 0.5,
+   "range": 114,
    "sp": 0,
    "r": 14,
-   "life": 30,
+   "life": 28,
    "sz": 1.05,
-   "d": "Its beam gets stronger on one target.",
+   "d": "Its beam gets stronger on one target. Each kill ends in a flash that hurts enemies nearby.",
    "air": 1,
    "ramp": [
     1,
-    3.6744186046511627,
-    19.697674418604652
-   ]
+    3.4,
+    17
+   ],
+   "way": {
+    "flash": {
+     "dmg": 160,
+     "r": 44
+    }
+   },
+   "act": "way"
   },
   "royalhogs": {
    "name": "Scooters",
@@ -1856,20 +2287,27 @@
    "cost": 5,
    "k": "unit",
    "n": 4,
-   "hp": 837,
-   "dmg": 74,
-   "cd": 1.2,
-   "first": 0.4,
+   "hp": 770,
+   "dmg": 80,
+   "cd": 1.15,
+   "first": 0.5,
    "range": 15,
    "see": 190,
-   "sp": 40,
+   "sp": 36,
    "r": 12,
    "m": 2,
    "sz": 0.8,
-   "d": "Four riders that jump the river and hit buildings.",
+   "d": "Four riders that jump the river and hit buildings. Each one lost makes the rest faster and stronger.",
    "only": 1,
    "hop": 1,
-   "gapx": 17
+   "gapx": 17,
+   "way": {
+    "mob": {
+     "pace": 0.12,
+     "dmg": 0.15
+    }
+   },
+   "act": "way"
   },
   "barbarianhut": {
    "name": "Troll Bridge",
@@ -1878,24 +2316,31 @@
    "cost": 6,
    "k": "bld",
    "n": 1,
-   "hp": 1164,
+   "hp": 1290,
    "dmg": 0,
-   "cd": 15,
+   "cd": 13,
    "first": 0,
    "range": 0,
    "sp": 0,
    "r": 20,
-   "life": 30,
+   "life": 32,
    "sz": 1.05,
-   "d": "Keeps sending out Trolls.",
+   "d": "Keeps sending out Trolls. Enemies near the bridge walk slower.",
    "spawns": "barbarian",
-   "sn": 3,
+   "sn": 2,
    "leave": [
     [
      "barbarian",
-     1
+     2
     ]
-   ]
+   ],
+   "way": {
+    "aura": {
+     "r": 80,
+     "pace": 0.75
+    }
+   },
+   "act": "way"
   },
   "goldmine": {
    "name": "Mint",
@@ -1904,18 +2349,22 @@
    "cost": 5,
    "k": "bld",
    "n": 1,
-   "hp": 1070,
+   "hp": 960,
    "dmg": 0,
    "cd": 1,
    "first": 0,
    "range": 0,
    "sp": 0,
    "r": 18,
-   "life": 186,
+   "life": 176,
    "sz": 1.05,
-   "d": "Earns coins over time.",
-   "mine": 30,
-   "mt": 30
+   "d": "Earns coins over time. The first troop to attack it stops for 3 seconds to pick up coins.",
+   "mine": 29,
+   "mt": 29,
+   "way": {
+    "bribe": 3
+   },
+   "act": "way"
   },
   "elixircollector": {
    "name": "Mana Pump",
@@ -1924,17 +2373,21 @@
    "cost": 5,
    "k": "bld",
    "n": 1,
-   "hp": 1070,
+   "hp": 960,
    "dmg": 0,
    "cd": 1,
    "first": 0,
    "range": 0,
    "sp": 0,
    "r": 18,
-   "life": 93,
+   "life": 88,
    "sz": 1.05,
-   "d": "Makes Mana over time.",
-   "pump": 12
+   "d": "Gives 1 Mana when it lands, then more over time.",
+   "pump": 13,
+   "way": {
+    "cash": 1
+   },
+   "act": "way"
   },
   "rocket": {
    "name": "Starfall",
@@ -1942,12 +2395,15 @@
    "rarity": "rare",
    "cost": 6,
    "k": "spell",
-   "rad": 40,
-   "dmg": 1484,
-   "twr": 371,
-   "d": "Slow, with huge damage in a small area.",
-   "ps": 117,
-   "knock": 36
+   "rad": 44,
+   "dmg": 1390,
+   "twr": 325,
+   "d": "Slow, with huge damage. Pulls enemies to the middle as it lands.",
+   "ps": 125,
+   "knock": 0,
+   "way": {
+    "draw": 34
+   }
   },
   "threemusketeers": {
    "name": "Three Duellists",
@@ -1956,22 +2412,29 @@
    "cost": 9,
    "k": "unit",
    "n": 3,
-   "hp": 906,
-   "dmg": 217,
-   "cd": 1.3,
-   "first": 0.6,
-   "range": 120,
-   "see": 120,
+   "hp": 880,
+   "dmg": 221,
+   "cd": 1.2,
+   "first": 0.7,
+   "range": 116,
+   "see": 116,
    "sp": 20,
    "r": 10,
    "m": 5,
    "sz": 0.92,
-   "d": "Three Duellists at once.",
+   "d": "Three Duellists who keep score. Each kill makes one 20% faster.",
    "lag": 0.1,
    "gapx": 16,
    "air": 1,
    "shot": "bullet",
-   "ps": 333
+   "ps": 333,
+   "way": {
+    "score": {
+     "k": 0.2,
+     "most": 4
+    }
+   },
+   "act": "way"
   },
   "barbarianbarrel": {
    "name": "Roller",
@@ -1979,21 +2442,22 @@
    "rarity": "epic",
    "cost": 2,
    "k": "spell",
-   "rad": 26,
-   "dmg": 230,
-   "twr": 70,
-   "d": "Rolls over ground troops, then fights.",
+   "rad": 28,
+   "dmg": 222,
+   "twr": 62,
+   "d": "Rolls a long way over ground troops, then a Troll gets up and fights.",
    "own": 1,
    "roll": {
-    "len": 90,
-    "v": 67,
+    "len": 105,
+    "v": 74,
     "end": [
      [
       "barbarian",
       1
      ]
     ]
-   }
+   },
+   "way": {}
   },
   "goblincurse": {
    "name": "Leprosy",
@@ -2001,14 +2465,25 @@
    "rarity": "epic",
    "cost": 2,
    "k": "spell",
-   "rad": 60,
-   "dmg": 35,
-   "twr": 10,
-   "d": "Hurts enemies. Any that die inside become Leprechauns.",
+   "rad": 64,
+   "dmg": 42,
+   "twr": 9,
+   "d": "Hurts enemies and makes them hit 20% softer. Any that die inside become Leprechauns.",
    "zone": 1,
-   "waves": 6,
+   "waves": 5,
    "gap": 1,
-   "gcurse": 1
+   "gcurse": 1,
+   "way": {
+    "foes": {
+     "L": [
+      [
+       "hard",
+       0.8
+      ]
+     ],
+     "secs": 1.15
+    }
+   }
   },
   "rage": {
    "name": "Brew",
@@ -2016,16 +2491,27 @@
    "rarity": "epic",
    "cost": 2,
    "k": "spell",
-   "rad": 60,
-   "dmg": 179,
-   "twr": 54,
-   "d": "Hurts enemies. Speeds up your troops.",
+   "rad": 64,
+   "dmg": 110,
+   "twr": 30,
+   "d": "Hurts enemies a little. Your troops inside are faster and tougher.",
    "ally": 1,
    "rageup": 1,
    "zone": 1,
-   "waves": 16,
+   "waves": 15,
    "gap": 0.3,
-   "lead": 0.3
+   "lead": 0.3,
+   "way": {
+    "mine": {
+     "L": [
+      [
+       "soft",
+       0.88
+      ]
+     ],
+     "secs": 0.5
+    }
+   }
   },
   "wallbreakers": {
    "name": "Stinkhorns",
@@ -2034,22 +2520,35 @@
    "cost": 2,
    "k": "unit",
    "n": 2,
-   "hp": 330,
-   "dmg": 302,
+   "hp": 355,
+   "dmg": 262,
    "cd": 1,
    "first": 0.2,
    "range": 10,
    "see": 150,
-   "sp": 40,
+   "sp": 38,
    "r": 8,
    "m": 4,
    "sz": 0.78,
-   "d": "Two runners that explode on buildings.",
+   "d": "Two runners that explode on buildings. The stink makes a tower shoot slower for 5 seconds.",
    "lag": 0.1,
    "gapx": 11,
    "only": 1,
    "splash": 30,
-   "suicide": 1
+   "suicide": 1,
+   "way": {
+    "peps": {
+     "L": [
+      [
+       "hast",
+       0.65
+      ]
+     ],
+     "secs": 5,
+     "tw": 1
+    }
+   },
+   "act": "way"
   },
   "clone": {
    "name": "Doubles",
@@ -2057,13 +2556,16 @@
    "rarity": "epic",
    "cost": 3,
    "k": "spell",
-   "rad": 60,
+   "rad": 64,
    "dmg": 0,
    "twr": 0,
-   "d": "Copies your troops. Copies die in one hit.",
+   "d": "Copies your troops. Copies die in one hit, and burst when they do.",
    "ally": 1,
    "clones": 1,
-   "lead": 0.6
+   "lead": 0.6,
+   "way": {
+    "pop": 85
+   }
   },
   "goblinbarrel": {
    "name": "Rainbow",
@@ -2071,18 +2573,21 @@
    "rarity": "epic",
    "cost": 3,
    "k": "spell",
-   "rad": 30,
+   "rad": 32,
    "dmg": 0,
    "twr": 0,
-   "d": "Drops three Leprechauns anywhere.",
+   "d": "Drops two Leprechauns anywhere. A third slides down 2 seconds later.",
    "siege": 1,
    "brings": [
     [
      "goblins",
-     3
+     2
     ]
    ],
-   "ps": 133
+   "ps": 145,
+   "way": {
+    "late": 2.4
+   }
   },
   "guards": {
    "name": "Shelfcaps",
@@ -2091,19 +2596,26 @@
    "cost": 3,
    "k": "unit",
    "n": 3,
-   "hp": 81,
-   "dmg": 117,
-   "cd": 1,
-   "first": 0.5,
-   "range": 32,
+   "hp": 96,
+   "dmg": 122,
+   "cd": 1.05,
+   "first": 0.4,
+   "range": 30,
    "see": 110,
-   "sp": 30,
+   "sp": 28,
    "r": 9,
    "m": 1,
    "sz": 0.78,
-   "d": "Three fighters. Each shield blocks one hit.",
+   "d": "Three shielded fighters. A breaking shield knocks enemies back.",
    "gapx": 14,
-   "shield": 256
+   "shield": 270,
+   "way": {
+    "crack": {
+     "r": 36,
+     "push": 20
+    }
+   },
+   "act": "way"
   },
   "tornado": {
    "name": "Broom",
@@ -2111,19 +2623,22 @@
    "rarity": "epic",
    "cost": 3,
    "k": "spell",
-   "rad": 110,
-   "dmg": 84,
-   "twr": 27,
-   "d": "Pulls enemies to the middle.",
+   "rad": 104,
+   "dmg": 72,
+   "twr": 22,
+   "d": "Pulls enemies to the middle and leaves them dizzy.",
    "zone": 1,
    "waves": 21,
    "gap": 0.05,
-   "tug": 7,
+   "tug": 7.5,
    "ticks": [
     9,
     20
    ],
-   "lead": 0.3
+   "lead": 0.3,
+   "way": {
+    "dizzy": 0.6
+   }
   },
   "vines": {
    "name": "Brambles",
@@ -2131,14 +2646,20 @@
    "rarity": "epic",
    "cost": 3,
    "k": "spell",
-   "rad": 40,
-   "dmg": 153,
-   "twr": 38,
-   "d": "Holds the three healthiest enemies. Grounds flyers.",
-   "pick": 3,
+   "rad": 44,
+   "dmg": 118,
+   "twr": 30,
+   "d": "Holds the four healthiest enemies while the thorns hurt them. Grounds flyers.",
+   "pick": 4,
    "twice": 1,
-   "hold": 2.5,
-   "lead": 0.6
+   "hold": 2.2,
+   "lead": 0.6,
+   "way": {
+    "thorns": {
+     "dps": 40,
+     "secs": 3
+    }
+   }
   },
   "darkprince": {
    "name": "Lancer",
@@ -2147,21 +2668,25 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 1200,
-   "dmg": 266,
-   "cd": 1.4,
-   "first": 0.4,
+   "hp": 1130,
+   "dmg": 242,
+   "cd": 1.3,
+   "first": 0.5,
    "range": 24,
    "see": 110,
    "sp": 20,
    "r": 12,
    "m": 6,
    "sz": 1.05,
-   "d": "Shielded. Hits groups and charges for double damage.",
-   "shield": 240,
+   "d": "Hits groups and charges for double damage. Rides 30% faster while his shield holds.",
+   "shield": 310,
    "splash": 22,
    "charge": 2,
-   "hop": 1
+   "hop": 1,
+   "way": {
+    "shieldrun": 1.3
+   },
+   "act": "way"
   },
   "freeze": {
    "name": "Winter",
@@ -2169,12 +2694,15 @@
    "rarity": "epic",
    "cost": 4,
    "k": "spell",
-   "rad": 60,
-   "dmg": 148,
-   "twr": 35,
-   "d": "Freezes everything in the area.",
-   "freeze": 4,
-   "lead": 0.12
+   "rad": 64,
+   "dmg": 120,
+   "twr": 28,
+   "d": "Freezes enemies in the area. Your own troops inside get a shield of ice.",
+   "freeze": 3.4,
+   "lead": 0.12,
+   "way": {
+    "shield": 140
+   }
   },
   "goblindrill": {
    "name": "Burrow",
@@ -2183,22 +2711,22 @@
    "cost": 4,
    "k": "bld",
    "n": 1,
-   "hp": 1313,
+   "hp": 1180,
    "dmg": 0,
-   "cd": 3,
+   "cd": 3.2,
    "first": 0,
    "range": 0,
    "sp": 0,
    "r": 14,
-   "life": 10,
+   "life": 11,
    "sz": 1.05,
-   "d": "Opens anywhere and lets out Leprechauns.",
+   "d": "Opens anywhere and lets out Leprechauns. Caves in at the end, hurting and slowing enemies.",
    "tunnel": 1,
    "siege": 1,
    "drop": {
-    "dmg": 84,
-    "r": 40,
-    "knock": 20
+    "dmg": 70,
+    "r": 44,
+    "knock": 24
    },
    "spawns": "goblins",
    "sn": 1,
@@ -2207,7 +2735,15 @@
      "goblins",
      2
     ]
-   ]
+   ],
+   "nova": {
+    "dmg": 110,
+    "r": 55,
+    "slow": 2.5,
+    "slowk": 0.6
+   },
+   "way": {},
+   "act": "way"
   },
   "hunter": {
    "name": "Scatter Mage",
@@ -2216,21 +2752,28 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 885,
-   "dmg": 84,
-   "cd": 2.2,
-   "first": 0.7,
-   "range": 80,
+   "hp": 830,
+   "dmg": 92,
+   "cd": 2.05,
+   "first": 0.6,
+   "range": 76,
    "see": 110,
    "sp": 20,
    "r": 10,
    "m": 5,
    "sz": 0.95,
-   "d": "Fires a spread. Best up close.",
+   "d": "Fires a spread. Pushes back anyone too close.",
    "air": 1,
-   "pellets": 10,
+   "pellets": 8,
    "shot": "pellet",
-   "ps": 183
+   "ps": 200,
+   "way": {
+    "push": {
+     "near": 34,
+     "n": 3
+    }
+   },
+   "act": "way"
   },
   "runegiant": {
    "name": "Runewood",
@@ -2239,23 +2782,31 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 2816,
-   "dmg": 153,
-   "cd": 1.5,
-   "first": 0.5,
+   "hp": 2480,
+   "dmg": 138,
+   "cd": 1.4,
+   "first": 0.6,
    "range": 24,
    "see": 150,
-   "sp": 20,
+   "sp": 19,
    "r": 15,
    "m": 18,
    "sz": 1.34,
-   "d": "Attacks buildings. Powers up two nearby troops.",
+   "d": "Attacks buildings. Powers up two nearby troops and keeps healing them.",
    "only": 1,
    "rune": {
     "n": 2,
-    "r": 140,
-    "dmg": 220
-   }
+    "r": 130,
+    "dmg": 180
+   },
+   "way": {
+    "mends": {
+     "n": 20,
+     "r": 150,
+     "rune": 1
+    }
+   },
+   "act": "way"
   },
   "balloon": {
    "name": "Puffball",
@@ -2264,22 +2815,26 @@
    "cost": 5,
    "k": "unit",
    "n": 1,
-   "hp": 1676,
-   "dmg": 640,
-   "cd": 2,
-   "first": 0.2,
+   "hp": 1540,
+   "dmg": 560,
+   "cd": 2.2,
+   "first": 0.3,
    "range": 2,
    "see": 150,
-   "sp": 20,
+   "sp": 18,
    "r": 14,
    "m": 6,
    "sz": 1.25,
-   "d": "Flies to buildings and drops heavy bombs.",
+   "d": "Floats to buildings and drops heavy bombs. The more it is hurt, the faster it goes.",
    "fly": 1,
    "only": 1,
-   "bang": 240,
-   "bangr": 60,
-   "bangair": 1
+   "bang": 205,
+   "bangr": 54,
+   "bangair": 1,
+   "way": {
+    "light": 0.6
+   },
+   "act": "way"
   },
   "bowler": {
    "name": "Skittler",
@@ -2288,25 +2843,29 @@
    "cost": 5,
    "k": "unit",
    "n": 1,
-   "hp": 2081,
-   "dmg": 289,
-   "cd": 2.5,
-   "first": 0.5,
-   "range": 80,
+   "hp": 1960,
+   "dmg": 262,
+   "cd": 2.3,
+   "first": 0.6,
+   "range": 84,
    "see": 110,
-   "sp": 15,
+   "sp": 16,
    "r": 15,
    "m": 18,
    "sz": 1.28,
-   "d": "Rolls a boulder that pushes ground troops back.",
+   "d": "Rolls a boulder that pushes ground troops back. After a kill he throws again at once.",
    "lance": {
-    "len": 150,
-    "w": 18,
-    "v": 57,
-    "knock": 20,
+    "len": 140,
+    "w": 19,
+    "v": 62,
+    "knock": 16,
     "ground": 1
    },
-   "shot": "boulder"
+   "shot": "boulder",
+   "way": {
+    "reload": 0.5
+   },
+   "act": "way"
   },
   "cannoncart": {
    "name": "Wagon",
@@ -2315,24 +2874,27 @@
    "cost": 5,
    "k": "unit",
    "n": 1,
-   "hp": 1809,
-   "dmg": 202,
-   "cd": 0.9,
-   "first": 0.5,
-   "range": 110,
+   "hp": 1740,
+   "dmg": 214,
+   "cd": 1,
+   "first": 0.6,
+   "range": 112,
    "see": 110,
-   "sp": 30,
+   "sp": 29,
    "r": 13,
    "m": 6,
    "sz": 1.1,
-   "d": "A moving gun. Loses its wheels at half health.",
+   "d": "A moving gun. Loses its wheels at half health, then fires much faster.",
    "shot": "ball",
    "ps": 333,
    "at50": {
     "kind": "bld",
     "sp": 0,
-    "life": 30
-   }
+    "life": 34,
+    "cd": 0.6
+   },
+   "way": {},
+   "act": "way"
   },
   "electrodragon": {
    "name": "Roc",
@@ -2341,26 +2903,30 @@
    "cost": 5,
    "k": "unit",
    "n": 1,
-   "hp": 1049,
-   "dmg": 192,
-   "cd": 2.1,
-   "first": 0.5,
-   "range": 70,
+   "hp": 1075,
+   "dmg": 131,
+   "cd": 1.9,
+   "first": 0.6,
+   "range": 74,
    "see": 110,
-   "sp": 20,
+   "sp": 21,
    "r": 13,
    "m": 7,
    "sz": 1.1,
-   "d": "Its lightning stuns several enemies.",
+   "d": "Its lightning jumps between four enemies with a short stun. Hits 50% harder when it starts on a flyer.",
    "fly": 1,
    "air": 1,
    "chain": {
-    "n": 3,
-    "r": 80
+    "n": 4,
+    "r": 76
    },
-   "stun": 0.5,
+   "stun": 0.3,
    "shot": "zap",
-   "ps": 1500
+   "ps": 1500,
+   "way": {
+    "sky": 1.5
+   },
+   "act": "way"
   },
   "axeman": {
    "name": "Headsman",
@@ -2369,25 +2935,29 @@
    "cost": 5,
    "k": "unit",
    "n": 1,
-   "hp": 1280,
-   "dmg": 168,
-   "cd": 2.4,
-   "first": 0.5,
-   "range": 90,
+   "hp": 1360,
+   "dmg": 152,
+   "cd": 2.3,
+   "first": 0.6,
+   "range": 86,
    "see": 110,
    "sp": 20,
    "r": 11,
    "m": 4,
    "sz": 1.05,
-   "d": "Throws an axe that hits going out and coming back.",
+   "d": "His axe hits going out and coming back. Finishes troops under 10% health.",
    "air": 1,
    "lance": {
-    "len": 130,
-    "w": 18,
-    "v": 183,
+    "len": 124,
+    "w": 19,
+    "v": 170,
     "back": 1
    },
-   "shot": "axe"
+   "shot": "axe",
+   "way": {
+    "exec": 0.1
+   },
+   "act": "way"
   },
   "prince": {
    "name": "Jouster",
@@ -2396,19 +2966,23 @@
    "cost": 5,
    "k": "unit",
    "n": 1,
-   "hp": 1920,
-   "dmg": 391,
-   "cd": 1.4,
-   "first": 0.5,
-   "range": 32,
+   "hp": 1810,
+   "dmg": 352,
+   "cd": 1.45,
+   "first": 0.4,
+   "range": 34,
    "see": 110,
    "sp": 20,
    "r": 12,
    "m": 6,
    "sz": 1.08,
-   "d": "Charges for double damage. Jumps the river.",
+   "d": "Charges for double damage and throws his target back. Jumps the river.",
    "charge": 2,
-   "hop": 1
+   "hop": 1,
+   "way": {
+    "unhorse": 44
+   },
+   "act": "way"
   },
   "void": {
    "name": "Maw",
@@ -2416,28 +2990,35 @@
    "rarity": "epic",
    "cost": 5,
    "k": "spell",
-   "rad": 50,
-   "dmg": 696,
-   "twr": 97,
-   "d": "Hits three times. Stronger against fewer enemies.",
+   "rad": 52,
+   "dmg": 640,
+   "twr": 88,
+   "d": "Three bites, each bigger than the last. Stronger against fewer enemies.",
    "zone": 1,
    "waves": 3,
-   "gap": 1,
+   "gap": 0.9,
    "lead": 0.8,
    "voids": [
     [
-     696,
-     97
+     640,
+     88
     ],
     [
-     335,
-     51
+     310,
+     46
     ],
     [
-     168,
-     35
+     160,
+     32
     ]
-   ]
+   ],
+   "way": {
+    "bites": [
+     0.6,
+     1,
+     1.5
+    ]
+   }
   },
   "goblingiant": {
    "name": "Trenchcoat",
@@ -2446,33 +3027,32 @@
    "cost": 6,
    "k": "unit",
    "n": 1,
-   "hp": 3110,
-   "dmg": 176,
-   "cd": 1.5,
-   "first": 0.8,
+   "hp": 3220,
+   "dmg": 205,
+   "cd": 1.6,
+   "first": 0.7,
    "range": 24,
    "see": 150,
-   "sp": 20,
+   "sp": 19,
    "r": 15,
    "m": 18,
    "sz": 1.36,
-   "d": "Heads for buildings and throws horseshoes.",
+   "d": "Heads for buildings. A Slinger climbs out for every fifth of health lost.",
    "only": 1,
-   "gun": {
-    "dmg": 81,
-    "cd": 1.6,
-    "first": 0.5,
-    "range": 110,
-    "n": 2,
-    "shot": "spear",
-    "v": 167
-   },
+   "gun": 0,
    "leave": [
     [
      "speargoblins",
      2
     ]
-   ]
+   ],
+   "way": {
+    "shed": {
+     "parts": 5,
+     "id": "speargoblins"
+    }
+   },
+   "act": "way"
   },
   "lightning": {
    "name": "Thunder",
@@ -2480,13 +3060,19 @@
    "rarity": "epic",
    "cost": 6,
    "k": "spell",
-   "rad": 70,
-   "dmg": 1057,
-   "twr": 286,
-   "d": "Hits and stuns the three healthiest enemies.",
+   "rad": 66,
+   "dmg": 930,
+   "twr": 255,
+   "d": "Hits and stuns the three healthiest enemies. Each bolt jumps to one more for less.",
    "pick": 3,
-   "stun": 0.5,
-   "lead": 0.8
+   "stun": 0.4,
+   "lead": 0.8,
+   "way": {
+    "jump": {
+     "r": 70,
+     "k": 0.35
+    }
+   }
   },
   "electrogiant": {
    "name": "Stormpine",
@@ -2495,23 +3081,29 @@
    "cost": 7,
    "k": "unit",
    "n": 1,
-   "hp": 3952,
-   "dmg": 184,
-   "cd": 1.8,
-   "first": 1,
+   "hp": 4180,
+   "dmg": 165,
+   "cd": 1.7,
+   "first": 0.9,
    "range": 24,
    "see": 150,
    "sp": 15,
    "r": 15,
    "m": 18,
    "sz": 1.4,
-   "d": "Shocks anything that hits it up close.",
+   "d": "Attacks buildings. Lightning jumps from it to the closest enemy, faster when it is badly hurt.",
    "only": 1,
-   "reflect": {
-    "dmg": 192,
-    "twr": 97,
-    "r": 50
-   }
+   "reflect": 0,
+   "way": {
+    "bolt": {
+     "every": 1.6,
+     "rush": 1.6,
+     "r": 62,
+     "dmg": 175,
+     "stun": 0.3
+    }
+   },
+   "act": "way"
   },
   "golem": {
    "name": "Behemoth",
@@ -2520,29 +3112,37 @@
    "cost": 8,
    "k": "unit",
    "n": 1,
-   "hp": 5120,
-   "dmg": 312,
-   "cd": 2.5,
-   "first": 1,
+   "hp": 4600,
+   "dmg": 282,
+   "cd": 2.4,
+   "first": 1.1,
    "range": 15,
    "see": 150,
    "sp": 15,
    "r": 15,
    "m": 20,
    "sz": 1.44,
-   "d": "Extremely tough. Explodes and leaves two Calves.",
+   "d": "Extremely tough. Rocks crash off it at every quarter of health lost. Leaves two Calves.",
    "only": 1,
    "nova": {
-    "dmg": 225,
-    "r": 40,
-    "knock": 36
+    "dmg": 190,
+    "r": 44,
+    "knock": 30
    },
    "leave": [
     [
      "golemite",
      2
     ]
-   ]
+   ],
+   "way": {
+    "shed": {
+     "parts": 4,
+     "r": 52,
+     "dmg": 110
+    }
+   },
+   "act": "way"
   },
   "thelog": {
    "name": "Cauldron",
@@ -2550,16 +3150,19 @@
    "rarity": "legendary",
    "cost": 2,
    "k": "spell",
-   "rad": 39,
-   "dmg": 268,
-   "twr": 44,
-   "d": "Rolls forward and pushes ground troops back.",
+   "rad": 37,
+   "dmg": 236,
+   "twr": 38,
+   "d": "Rolls forward, pushes ground troops back and covers them in slow, sticky stew.",
    "own": 1,
    "roll": {
-    "len": 202,
-    "v": 67,
-    "knock": 14
-   }
+    "len": 190,
+    "v": 72,
+    "knock": 11,
+    "slow": 2,
+    "slowk": 0.65
+   },
+   "way": {}
   },
   "bandit": {
    "name": "Imp",
@@ -2568,24 +3171,28 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 906,
-   "dmg": 194,
-   "cd": 1,
-   "first": 0.4,
-   "range": 15,
+   "hp": 860,
+   "dmg": 176,
+   "cd": 0.95,
+   "first": 0.5,
+   "range": 17,
    "see": 120,
-   "sp": 30,
+   "sp": 29,
    "r": 10,
    "m": 3,
    "sz": 0.94,
-   "d": "Dashes for double damage. Cannot be hit while dashing.",
+   "d": "Dashes for double damage and steals half a Mana. Cannot be hit while dashing.",
    "dash": {
-    "min": 70,
-    "max": 120,
-    "dmg": 389,
-    "wind": 0.8,
-    "v": 167
-   }
+    "min": 66,
+    "max": 114,
+    "dmg": 345,
+    "wind": 0.75,
+    "v": 175
+   },
+   "way": {
+    "steal": 0.5
+   },
+   "act": "way"
   },
   "fisherman": {
    "name": "Jailer",
@@ -2594,24 +3201,28 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 870,
-   "dmg": 194,
-   "cd": 1.1,
-   "first": 0.3,
-   "range": 24,
+   "hp": 810,
+   "dmg": 168,
+   "cd": 1.05,
+   "first": 0.4,
+   "range": 22,
    "see": 150,
    "sp": 20,
    "r": 10,
    "m": 10,
    "sz": 0.98,
-   "d": "Hooks enemies and drags them in.",
+   "d": "Hooks enemies and drags them in. Takes 20% less damage from whoever he is fighting.",
    "hook": {
-    "min": 70,
-    "max": 140,
-    "wind": 1.3
+    "min": 66,
+    "max": 150,
+    "wind": 1.2
    },
    "slow": 1.5,
-   "slowk": 0.65
+   "slowk": 0.65,
+   "way": {
+    "duel": 0.8
+   },
+   "act": "way"
   },
   "icewizard": {
    "name": "Frost Wizard",
@@ -2620,33 +3231,41 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 688,
-   "dmg": 89,
-   "cd": 1.7,
-   "first": 0.5,
-   "range": 110,
+   "hp": 645,
+   "dmg": 98,
+   "cd": 1.6,
+   "first": 0.6,
+   "range": 106,
    "see": 110,
    "sp": 20,
    "r": 10,
    "m": 5,
    "sz": 0.95,
-   "d": "Slows with every hit. Freezing burst when he lands.",
+   "d": "Each hit slows a little more, up to 60%. Freezing burst when he lands.",
    "air": 1,
    "splash": 30,
-   "slow": 2.5,
-   "slowk": 0.65,
-   "chill": 1,
+   "slow": 0,
+   "slowk": 0,
+   "chill": 0,
    "shot": "ice",
    "ps": 233,
    "drop": {
-    "dmg": 84,
-    "r": 60,
+    "dmg": 65,
+    "r": 56,
     "knock": 0,
     "air": 1,
-    "slow": 1,
-    "slowk": 0.65,
+    "slow": 1.5,
+    "slowk": 0.6,
     "chill": 1
-   }
+   },
+   "way": {
+    "chill": {
+     "k": 0.15,
+     "most": 4,
+     "secs": 2.5
+    }
+   },
+   "act": "way"
   },
   "miner": {
    "name": "Fiend",
@@ -2655,20 +3274,27 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 1210,
-   "dmg": 194,
-   "cd": 1.3,
-   "first": 0.5,
-   "range": 24,
+   "hp": 1120,
+   "dmg": 178,
+   "cd": 1.2,
+   "first": 0.4,
+   "range": 22,
    "see": 110,
-   "sp": 30,
+   "sp": 28,
    "r": 10,
    "m": 6,
    "sz": 0.95,
-   "d": "Appears anywhere. Weak against towers.",
+   "d": "Bursts up anywhere, stunning enemies around him. Weak against towers.",
    "tunnel": 1,
    "siege": 1,
-   "tw": 0.25
+   "tw": 0.27,
+   "drop": {
+    "dmg": 75,
+    "r": 34,
+    "stun": 0.7
+   },
+   "way": {},
+   "act": "way"
   },
   "royalghost": {
    "name": "Phantom",
@@ -2677,22 +3303,26 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 1152,
-   "dmg": 263,
-   "cd": 1.8,
-   "first": 0.6,
-   "range": 24,
+   "hp": 1090,
+   "dmg": 218,
+   "cd": 1.6,
+   "first": 0.5,
+   "range": 22,
    "see": 110,
-   "sp": 30,
+   "sp": 29,
    "r": 10,
    "m": 3,
    "sz": 0.98,
-   "d": "Invisible until it attacks. Crosses the river.",
+   "d": "Invisible until it attacks, and that first hit does double damage. Crosses the river.",
    "splash": 20,
    "cloak": {
-    "after": 1.8
+    "after": 2.2
    },
-   "hop": 2
+   "hop": 2,
+   "way": {
+    "ambush": 2
+   },
+   "act": "way"
   },
   "electrowizard": {
    "name": "Storm Wizard",
@@ -2701,29 +3331,37 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 714,
-   "dmg": 115,
-   "cd": 1.8,
-   "first": 0.6,
-   "range": 100,
+   "hp": 670,
+   "dmg": 102,
+   "cd": 1.65,
+   "first": 0.5,
+   "range": 104,
    "see": 110,
-   "sp": 30,
+   "sp": 28,
    "r": 10,
    "m": 5,
    "sz": 0.95,
-   "d": "Stuns two enemies at once. Shocks when he lands.",
+   "d": "Stuns two enemies at once. Calls down an extra bolt every 6 seconds. Shocks when he lands.",
    "air": 1,
    "multi": 2,
-   "stun": 0.5,
+   "stun": 0.35,
    "shot": "zap",
    "ps": 1500,
    "drop": {
-    "dmg": 192,
-    "r": 50,
+    "dmg": 150,
+    "r": 54,
     "knock": 0,
     "air": 1,
-    "stun": 0.5
-   }
+    "stun": 0.4
+   },
+   "way": {
+    "bolt": {
+     "every": 6,
+     "r": 130,
+     "dmg": 130
+    }
+   },
+   "act": "way"
   },
   "infernodragon": {
    "name": "Cockatrice",
@@ -2732,24 +3370,31 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 1295,
-   "dmg": 35,
-   "cd": 0.4,
-   "first": 0.4,
-   "range": 70,
+   "hp": 1140,
+   "dmg": 40,
+   "cd": 0.45,
+   "first": 0.5,
+   "range": 74,
    "see": 110,
-   "sp": 20,
+   "sp": 21,
    "r": 12,
    "m": 5,
    "sz": 1.04,
-   "d": "Hurts more the longer it stares.",
+   "d": "Hurts more the longer it stares. After 3 seconds, troops turn to stone for a moment.",
    "fly": 1,
    "air": 1,
    "ramp": [
     1,
-    3.4,
-    12.057142857142857
-   ]
+    2.8,
+    6.8
+   ],
+   "way": {
+    "gaze": {
+     "secs": 3,
+     "stone": 1
+    }
+   },
+   "act": "way"
   },
   "lumberjack": {
    "name": "Chopper",
@@ -2758,18 +3403,26 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 1282,
-   "dmg": 256,
-   "cd": 0.8,
-   "first": 0.4,
+   "hp": 1140,
+   "dmg": 228,
+   "cd": 0.75,
+   "first": 0.35,
    "range": 14,
    "see": 110,
-   "sp": 40,
+   "sp": 37,
    "r": 10,
    "m": 4,
    "sz": 0.96,
-   "d": "Very fast. Drops a Brew when he dies.",
-   "ragedrop": 1
+   "d": "Very fast. At half health he drinks from his jug: he heals and attacks faster for 5 seconds.",
+   "ragedrop": 0,
+   "way": {
+    "half": {
+     "heal": 0.3,
+     "hast": 1.45,
+     "secs": 5
+    }
+   },
+   "act": "way"
   },
   "magicarcher": {
    "name": "Beam Mage",
@@ -2778,24 +3431,28 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 529,
-   "dmg": 135,
-   "cd": 1.1,
-   "first": 0.7,
-   "range": 140,
-   "see": 150,
+   "hp": 560,
+   "dmg": 112,
+   "cd": 1.05,
+   "first": 0.6,
+   "range": 134,
+   "see": 144,
    "sp": 20,
    "r": 10,
    "m": 3,
    "sz": 0.94,
-   "d": "Her beam hits everything in a line.",
+   "d": "Her beam hits every enemy in a line and heals your troops in it.",
    "air": 1,
    "lance": {
-    "len": 220,
-    "w": 5,
-    "v": 333
+    "len": 205,
+    "w": 6,
+    "v": 310
    },
-   "shot": "beam"
+   "shot": "beam",
+   "way": {
+    "beam": 45
+   },
+   "act": "way"
   },
   "motherwitch": {
    "name": "Hex Witch",
@@ -2804,21 +3461,33 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 529,
-   "dmg": 133,
-   "cd": 1,
-   "first": 0.3,
-   "range": 110,
+   "hp": 495,
+   "dmg": 131,
+   "cd": 1.05,
+   "first": 0.4,
+   "range": 106,
    "see": 110,
    "sp": 20,
    "r": 10,
    "m": 6,
    "sz": 0.95,
-   "d": "Cursed troops that die become your Toads.",
+   "d": "Enemies she hits do 20% less damage. Any that die cursed become your Toads.",
    "air": 1,
-   "hogcurse": 5,
+   "hogcurse": 4.5,
    "shot": "curse",
-   "ps": 200
+   "ps": 200,
+   "way": {
+    "peps": {
+     "L": [
+      [
+       "hard",
+       0.8
+      ]
+     ],
+     "secs": 3
+    }
+   },
+   "act": "way"
   },
   "nightwitch": {
    "name": "Bell Witch",
@@ -2827,26 +3496,35 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 906,
-   "dmg": 314,
-   "cd": 1.3,
-   "first": 0.75,
-   "range": 32,
+   "hp": 860,
+   "dmg": 276,
+   "cd": 1.2,
+   "first": 0.6,
+   "range": 30,
    "see": 110,
-   "sp": 20,
+   "sp": 21,
    "r": 11,
    "m": 4,
    "sz": 1,
-   "d": "Fights up close and summons Flintwings.",
+   "d": "Summons Flintwings. Her bell hurts everyone near her every 4 seconds.",
    "brood": "bats",
    "raise": 2,
-   "every": 5,
+   "every": 5.5,
    "leave": [
     [
      "bats",
      1
     ]
-   ]
+   ],
+   "way": {
+    "stomp": {
+     "every": 4,
+     "r": 60,
+     "dmg": 85,
+     "air": 1
+    }
+   },
+   "act": "way"
   },
   "phoenix": {
    "name": "Firebird",
@@ -2855,30 +3533,38 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 1052,
-   "dmg": 217,
-   "cd": 1,
-   "first": 0.6,
-   "range": 32,
+   "hp": 960,
+   "dmg": 192,
+   "cd": 0.95,
+   "first": 0.5,
+   "range": 30,
    "see": 110,
-   "sp": 20,
+   "sp": 21,
    "r": 11,
    "m": 2,
    "sz": 1.05,
-   "d": "Explodes when it dies and leaves a Nest.",
+   "d": "Burns enemies close to it. Explodes when it dies and leaves a Nest.",
    "fly": 1,
    "air": 1,
    "nova": {
-    "dmg": 163,
-    "r": 50,
-    "knock": 36
+    "dmg": 140,
+    "r": 54,
+    "knock": 28
    },
    "leave": [
     [
      "phoenixegg",
      1
     ]
-   ]
+   ],
+   "way": {
+    "aura": {
+     "r": 36,
+     "dps": 42,
+     "air": 1
+    }
+   },
+   "act": "way"
   },
   "goblinmachine": {
    "name": "Stamper",
@@ -2887,28 +3573,36 @@
    "cost": 5,
    "k": "unit",
    "n": 1,
-   "hp": 2265,
-   "dmg": 232,
-   "cd": 1.2,
-   "first": 0.5,
+   "hp": 2380,
+   "dmg": 205,
+   "cd": 1.1,
+   "first": 0.45,
    "range": 24,
    "see": 110,
-   "sp": 20,
+   "sp": 21,
    "r": 15,
    "m": 18,
    "sz": 1.26,
-   "d": "Punches up close. Fires coins from range.",
+   "d": "Fires coins from range. Every third punch shakes everyone around it.",
    "gun": {
-    "dmg": 304,
-    "twr": 152,
-    "cd": 5,
-    "first": 2,
-    "range": 100,
+    "dmg": 235,
+    "twr": 118,
+    "cd": 4.2,
+    "first": 2.4,
+    "range": 105,
     "min": 50,
     "splash": 30,
     "shot": "rocket",
-    "v": 117
-   }
+    "v": 125
+   },
+   "way": {
+    "vent": {
+     "n": 3,
+     "r": 44,
+     "dmg": 150
+    }
+   },
+   "act": "way"
   },
   "graveyard": {
    "name": "Fairy Ring",
@@ -2916,16 +3610,19 @@
    "rarity": "legendary",
    "cost": 5,
    "k": "spell",
-   "rad": 80,
+   "rad": 76,
    "dmg": 0,
    "twr": 0,
-   "d": "Sporelings rise around the ring. Play it anywhere.",
+   "d": "Sporelings rise around the ring, and your troops inside heal. Play it anywhere.",
    "siege": 1,
    "zone": 1,
-   "waves": 13,
-   "gap": 0.5,
+   "waves": 12,
+   "gap": 0.55,
    "grave": 1,
-   "lead": 2
+   "lead": 2,
+   "way": {
+    "mend": 18
+   }
   },
   "ronin": {
    "name": "Fencer",
@@ -2934,18 +3631,25 @@
    "cost": 5,
    "k": "unit",
    "n": 1,
-   "hp": 1779,
-   "dmg": 371,
-   "cd": 1.3,
-   "first": 0.4,
-   "range": 24,
+   "hp": 1640,
+   "dmg": 325,
+   "cd": 1.2,
+   "first": 0.5,
+   "range": 26,
    "see": 110,
-   "sp": 30,
+   "sp": 28,
    "r": 12,
    "m": 6,
    "sz": 1.04,
-   "d": "Blocks a close hit now and then, and returns double.",
-   "parry": 3.5
+   "d": "Blocks a close hit now and then, returns double, and attacks 50% faster for 3 seconds.",
+   "parry": 4.2,
+   "way": {
+    "riposte": {
+     "k": 1.5,
+     "secs": 3
+    }
+   },
+   "act": "way"
   },
   "spiritempress": {
    "name": "Siren",
@@ -2954,18 +3658,26 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 1121,
-   "dmg": 320,
-   "cd": 1.2,
-   "first": 0.4,
-   "range": 24,
+   "hp": 1040,
+   "dmg": 285,
+   "cd": 1.15,
+   "first": 0.5,
+   "range": 22,
    "see": 110,
-   "sp": 30,
+   "sp": 28,
    "r": 10,
    "m": 5,
    "sz": 1,
-   "d": "Fights on foot. With enough Mana, flies in for more.",
-   "grand": "spiritempressfly"
+   "d": "Her song makes nearby enemies attack slower. With enough Mana, she flies in on a serpent.",
+   "grand": "spiritempressfly",
+   "way": {
+    "aura": {
+     "r": 70,
+     "hast": 0.8,
+     "air": 1
+    }
+   },
+   "act": "way"
   },
   "lavahound": {
    "name": "Tarasque",
@@ -2974,17 +3686,17 @@
    "cost": 7,
    "k": "unit",
    "n": 1,
-   "hp": 3581,
-   "dmg": 71,
-   "cd": 1.5,
-   "first": 1,
-   "range": 70,
+   "hp": 2990,
+   "dmg": 82,
+   "cd": 1.4,
+   "first": 0.9,
+   "range": 66,
    "see": 150,
    "sp": 15,
    "r": 15,
    "m": 5,
    "sz": 1.4,
-   "d": "Huge flyer that hits buildings. Leaves six Hatchlings.",
+   "d": "Huge flyer that hits buildings. Its shell takes 15% off tower shots. Leaves five Hatchlings.",
    "fly": 1,
    "air": 1,
    "only": 1,
@@ -2993,9 +3705,13 @@
    "leave": [
     [
      "lavapup",
-     6
+     5
     ]
-   ]
+   ],
+   "way": {
+    "tower": 0.85
+   },
+   "act": "way"
   },
   "ashdragon": {
    "name": "Ash Dragon",
@@ -5524,29 +6240,32 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 698,
-   "dmg": 110,
-   "cd": 1.2,
-   "first": 0.4,
-   "range": 110,
+   "hp": 680,
+   "dmg": 92,
+   "cd": 1.05,
+   "first": 0.5,
+   "range": 114,
    "see": 110,
    "sp": 20,
    "r": 10,
    "m": 4,
    "sz": 0.86,
-   "d": "Shoots faster while standing still. <b>On Deploy:</b> calls Nanny. Repeats.",
+   "d": "Every fourth shot is three at once. <b>On Deploy:</b> calls Nanny. Repeats.",
    "air": 1,
-   "spool": [
-    1.2,
-    0.8,
-    0.4
-   ],
+   "spool": 0,
    "shot": "arrow",
    "ps": 267,
    "auto": {
     "k": "guardian",
     "every": 30
-   }
+   },
+   "way": {
+    "volley": {
+     "n": 4,
+     "shots": 3
+    }
+   },
+   "act": "way"
   },
   "goldenknight": {
    "name": "Goldplate",
@@ -5555,21 +6274,25 @@
    "cost": 5,
    "k": "unit",
    "n": 1,
-   "hp": 1799,
-   "dmg": 184,
-   "cd": 0.9,
-   "first": 0.2,
-   "range": 24,
+   "hp": 1690,
+   "dmg": 172,
+   "cd": 0.95,
+   "first": 0.3,
+   "range": 22,
    "see": 110,
    "sp": 20,
    "r": 12,
    "m": 10,
    "sz": 1.06,
-   "d": "<b>On Deploy:</b> dashes from enemy to enemy. Repeats.",
+   "d": "Gains a shield with every kill. <b>On Deploy:</b> dashes from enemy to enemy. Repeats.",
    "auto": {
     "k": "dashing",
     "every": 15
-   }
+   },
+   "way": {
+    "trophy": 110
+   },
+   "act": "way"
   },
   "mightyminer": {
    "name": "Driller",
@@ -5578,27 +6301,31 @@
    "cost": 5,
    "k": "unit",
    "n": 1,
-   "hp": 2250,
-   "dmg": 40,
-   "cd": 0.4,
-   "first": 0.4,
-   "range": 32,
+   "hp": 2120,
+   "dmg": 44,
+   "cd": 0.45,
+   "first": 0.5,
+   "range": 30,
    "see": 110,
    "sp": 20,
    "r": 12,
    "m": 6,
    "sz": 1.04,
-   "d": "Drill gets stronger on one target. <b>Retaliate:</b> leaves a bomb and switches lanes. Repeats.",
+   "d": "Drill gets stronger on one target. Heals with every kill. <b>Retaliate:</b> leaves a bomb and switches lanes. Repeats.",
    "ramp": [
     1,
-    5,
-    10.225
+    4.6,
+    9.6
    ],
    "auto": {
     "k": "escape",
     "every": 20,
     "hit": 1
-   }
+   },
+   "way": {
+    "feast": 0.15
+   },
+   "act": "way"
   },
   "skeletonking": {
    "name": "Spore King",
@@ -5607,24 +6334,36 @@
    "cost": 5,
    "k": "unit",
    "n": 1,
-   "hp": 2298,
-   "dmg": 222,
-   "cd": 1.6,
-   "first": 0.3,
+   "hp": 2430,
+   "dmg": 230,
+   "cd": 1.5,
+   "first": 0.4,
    "range": 24,
    "see": 110,
-   "sp": 20,
+   "sp": 19,
    "r": 15,
    "m": 10,
    "sz": 1.24,
-   "d": "Hits groups. <b>Retaliate:</b> raises Sporelings, more for each fallen troop. Repeats.",
+   "d": "Hits groups and slows them. <b>Retaliate:</b> raises Sporelings, more for each fallen troop. Repeats.",
    "splash": 26,
    "graves": 1,
    "auto": {
     "k": "summon",
     "every": 25,
     "hit": 1
-   }
+   },
+   "way": {
+    "peps": {
+     "L": [
+      [
+       "pace",
+       0.75
+      ]
+     ],
+     "secs": 1.5
+    }
+   },
+   "act": "way"
   },
   "archerqueen": {
    "name": "Enchantress",
@@ -5633,24 +6372,28 @@
    "cost": 6,
    "k": "unit",
    "n": 1,
-   "hp": 1000,
-   "dmg": 232,
-   "cd": 1.2,
-   "first": 0.3,
-   "range": 100,
+   "hp": 930,
+   "dmg": 205,
+   "cd": 1.1,
+   "first": 0.4,
+   "range": 104,
    "see": 110,
    "sp": 20,
    "r": 10,
    "m": 6,
    "sz": 1.02,
-   "d": "<b>On Deploy:</b> turns invisible and attacks much faster. Repeats.",
+   "d": "Every third shot also hits a second enemy. <b>On Deploy:</b> turns invisible and attacks much faster. Repeats.",
    "air": 1,
    "shot": "quarrel",
    "ps": 267,
    "auto": {
     "k": "cloak",
     "every": 20
-   }
+   },
+   "way": {
+    "fork": 3
+   },
+   "act": "way"
   },
   "goblinstein": {
    "name": "Banker & Vault",
@@ -5659,9 +6402,9 @@
    "cost": 6,
    "k": "unit",
    "n": 2,
-   "hp": 721,
-   "dmg": 135,
-   "cd": 1.8,
+   "hp": 760,
+   "dmg": 122,
+   "cd": 1.7,
    "first": 0.5,
    "range": 110,
    "see": 110,
@@ -5669,7 +6412,7 @@
    "r": 10,
    "m": 4,
    "sz": 0.92,
-   "d": "Banker stuns, Vault hits buildings. <b>On Deploy:</b> the chain between them burns enemies. Repeats.",
+   "d": "Banker stuns. Vault hits buildings, and takes 30% less damage while Banker lives. <b>On Deploy:</b> the chain between them burns enemies. Repeats.",
    "squad": [
     [
      "gsdoctor",
@@ -5686,7 +6429,9 @@
    ],
    "show": {
     "every": 25
-   }
+   },
+   "way": {},
+   "act": "way"
   },
   "sfqueen": {
    "name": "Snow Queen",
@@ -5881,25 +6626,26 @@
    "cost": 6,
    "k": "unit",
    "n": 1,
-   "hp": 2214,
-   "dmg": 140,
-   "cd": 0.8,
-   "first": 0.2,
-   "range": 24,
+   "hp": 2080,
+   "dmg": 164,
+   "cd": 0.9,
+   "first": 0.3,
+   "range": 22,
    "see": 110,
    "sp": 20,
    "r": 10,
    "m": 6,
    "sz": 0.98,
-   "d": "Every third hit is heavy. <b>On Deploy:</b> takes less damage and reflects shots. Repeats.",
-   "combo": {
-    "dmg": 422,
-    "knock": 36
-   },
+   "d": "The more he is hurt, the harder he hits. <b>On Deploy:</b> takes less damage and reflects shots. Repeats.",
+   "combo": 0,
    "auto": {
     "k": "shell",
     "every": 20
-   }
+   },
+   "way": {
+    "wrath": 0.9
+   },
+   "act": "way"
   },
   "bossbandit": {
    "name": "Broker",
@@ -5908,29 +6654,41 @@
    "cost": 7,
    "k": "unit",
    "n": 1,
-   "hp": 2624,
-   "dmg": 245,
-   "cd": 1.1,
-   "first": 0.4,
-   "range": 16,
+   "hp": 2520,
+   "dmg": 236,
+   "cd": 1.05,
+   "first": 0.5,
+   "range": 18,
    "see": 120,
-   "sp": 30,
+   "sp": 28,
    "r": 12,
    "m": 4,
    "sz": 1.12,
-   "d": "Dashes for double damage. <b>Retaliate:</b> vanishes and moves back. Repeats.",
+   "d": "Enemies he hits do 25% less damage. Dashes for double. <b>Retaliate:</b> vanishes and moves back. Repeats.",
    "dash": {
-    "min": 70,
-    "max": 120,
-    "dmg": 491,
-    "wind": 0.8,
-    "v": 167
+    "min": 66,
+    "max": 114,
+    "dmg": 475,
+    "wind": 0.75,
+    "v": 175
    },
    "auto": {
     "k": "blink",
     "every": 15,
     "hit": 1
-   }
+   },
+   "way": {
+    "peps": {
+     "L": [
+      [
+       "hard",
+       0.75
+      ]
+     ],
+     "secs": 3
+    }
+   },
+   "act": "way"
   },
   "shapeshifter": {
    "name": "Shapeshifter",
@@ -5959,23 +6717,30 @@
    "cost": 8,
    "k": "unit",
    "n": 1,
-   "hp": 3520,
-   "dmg": 419,
-   "cd": 1.4,
-   "first": 0.4,
-   "range": 32,
+   "hp": 3600,
+   "dmg": 374,
+   "cd": 1.3,
+   "first": 0.5,
+   "range": 34,
    "see": 110,
    "sp": 20,
    "r": 15,
    "m": 18,
    "sz": 1.36,
-   "d": "Gets angry after enough enemy cards. <b>Retaliate:</b> pulls troops in and smashes them. Repeats.",
+   "d": "Heals while nobody hurts him. Gets angry after enough enemy cards. <b>Retaliate:</b> pulls troops in and smashes them. Repeats.",
    "fury": 4,
    "auto": {
     "k": "grab",
     "every": 25,
     "hit": 1
-   }
+   },
+   "way": {
+    "regen": {
+     "calm": 3,
+     "n": 0.03
+    }
+   },
+   "act": "way"
   },
   "recruit": {
    "name": "Rustguard",
@@ -5984,19 +6749,26 @@
    "cost": 1,
    "k": "unit",
    "n": 1,
-   "hp": 547,
-   "dmg": 133,
-   "cd": 1.3,
-   "first": 0.5,
-   "range": 32,
+   "hp": 585,
+   "dmg": 122,
+   "cd": 1.25,
+   "first": 0.45,
+   "range": 30,
    "see": 110,
    "sp": 20,
    "r": 10,
    "m": 5,
    "sz": 0.84,
    "d": "",
-   "shield": 240,
-   "token": 1
+   "shield": 205,
+   "token": 1,
+   "way": {
+    "rust": {
+     "k": 0.8,
+     "secs": 3
+    }
+   },
+   "act": "way"
   },
   "rascalboy": {
    "name": "Bully",
@@ -6005,18 +6777,20 @@
    "cost": 2.5,
    "k": "unit",
    "n": 1,
-   "hp": 1832,
-   "dmg": 217,
-   "cd": 1.5,
-   "first": 0.4,
-   "range": 16,
+   "hp": 1650,
+   "dmg": 195,
+   "cd": 1.4,
+   "first": 0.5,
+   "range": 18,
    "see": 110,
    "sp": 20,
    "r": 15,
    "m": 10,
    "sz": 1.2,
    "d": "",
-   "token": 1
+   "token": 1,
+   "way": {},
+   "act": "way"
   },
   "rascalgirl": {
    "name": "Inker",
@@ -6025,11 +6799,11 @@
    "cost": 1.25,
    "k": "unit",
    "n": 1,
-   "hp": 261,
-   "dmg": 125,
-   "cd": 1.1,
-   "first": 0.5,
-   "range": 100,
+   "hp": 285,
+   "dmg": 112,
+   "cd": 1.15,
+   "first": 0.6,
+   "range": 104,
    "see": 110,
    "sp": 20,
    "r": 10,
@@ -6041,7 +6815,14 @@
    "gapx": 14,
    "shot": "pebble",
    "ps": 267,
-   "token": 1
+   "token": 1,
+   "way": {
+    "orphan": {
+     "id": "rascalboy",
+     "k": 1.4
+    }
+   },
+   "act": "way"
   },
   "bushgoblin": {
    "name": "Sprig",
@@ -6050,20 +6831,24 @@
    "cost": 1,
    "k": "unit",
    "n": 1,
-   "hp": 304,
-   "dmg": 256,
-   "cd": 1.4,
-   "first": 0.4,
+   "hp": 285,
+   "dmg": 180,
+   "cd": 1.2,
+   "first": 0.35,
    "range": 16,
    "see": 110,
-   "sp": 30,
+   "sp": 33,
    "r": 10,
    "m": 2,
    "sz": 0.82,
    "d": "",
    "gapx": 11,
    "deploy": 0.5,
-   "token": 1
+   "token": 1,
+   "way": {
+    "newt": 1.4
+   },
+   "act": "way"
   },
   "elixirgolemite": {
    "name": "Bogling",
@@ -6072,10 +6857,10 @@
    "cost": 1,
    "k": "unit",
    "n": 1,
-   "hp": 762,
-   "dmg": 128,
-   "cd": 1.1,
-   "first": 0.8,
+   "hp": 705,
+   "dmg": 118,
+   "cd": 1.2,
+   "first": 0.7,
    "range": 15,
    "see": 150,
    "sp": 20,
@@ -6093,7 +6878,14 @@
    "gift": 0.5,
    "deploy": 0.2,
    "gapx": 13,
-   "token": 1
+   "token": 1,
+   "way": {
+    "healpop": {
+     "n": 80,
+     "r": 50
+    }
+   },
+   "act": "way"
   },
   "elixirblob": {
    "name": "Mudlet",
@@ -6102,10 +6894,10 @@
    "cost": 0.4,
    "k": "unit",
    "n": 1,
-   "hp": 360,
-   "dmg": 64,
-   "cd": 1.1,
-   "first": 0.5,
+   "hp": 335,
+   "dmg": 58,
+   "cd": 1.05,
+   "first": 0.4,
    "range": 12,
    "see": 150,
    "sp": 30,
@@ -6117,7 +6909,14 @@
    "gift": 0.5,
    "deploy": 0.2,
    "gapx": 11,
-   "token": 1
+   "token": 1,
+   "way": {
+    "healpop": {
+     "n": 45,
+     "r": 40
+    }
+   },
+   "act": "way"
   },
   "barbarian": {
    "name": "Troll",
@@ -6126,11 +6925,11 @@
    "cost": 1,
    "k": "unit",
    "n": 1,
-   "hp": 716,
-   "dmg": 192,
-   "cd": 1.4,
-   "first": 0.4,
-   "range": 14,
+   "hp": 745,
+   "dmg": 176,
+   "cd": 1.35,
+   "first": 0.5,
+   "range": 16,
    "see": 110,
    "sp": 20,
    "r": 10,
@@ -6139,7 +6938,14 @@
    "d": "",
    "gapx": 12,
    "deploy": 0.5,
-   "token": 1
+   "token": 1,
+   "way": {
+    "regen": {
+     "calm": 3,
+     "n": 0.05
+    }
+   },
+   "act": "way"
   },
   "goblinbrawler": {
    "name": "Collector",
@@ -6148,19 +6954,23 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 1080,
-   "dmg": 337,
-   "cd": 1.1,
-   "first": 0.3,
+   "hp": 1115,
+   "dmg": 290,
+   "cd": 1,
+   "first": 0.35,
    "range": 16,
    "see": 110,
-   "sp": 30,
+   "sp": 28,
    "r": 12,
    "m": 6,
    "sz": 1.05,
    "d": "",
    "deploy": 0.3,
-   "token": 1
+   "token": 1,
+   "way": {
+    "feast": 0.12
+   },
+   "act": "way"
   },
   "golemite": {
    "name": "Calf",
@@ -6169,25 +6979,27 @@
    "cost": 2,
    "k": "unit",
    "n": 1,
-   "hp": 1039,
-   "dmg": 84,
-   "cd": 2.5,
-   "first": 1,
+   "hp": 960,
+   "dmg": 95,
+   "cd": 2.3,
+   "first": 0.9,
    "range": 10,
    "see": 150,
-   "sp": 15,
+   "sp": 16,
    "r": 13,
    "m": 12,
    "sz": 1,
    "d": "",
    "only": 1,
    "nova": {
-    "dmg": 99,
-    "r": 30
+    "dmg": 85,
+    "r": 34
    },
    "deploy": 0.2,
    "gapx": 16,
-   "token": 1
+   "token": 1,
+   "way": {},
+   "act": "way"
   },
   "lavapup": {
    "name": "Hatchling",
@@ -6196,11 +7008,11 @@
    "cost": 0.5,
    "k": "unit",
    "n": 1,
-   "hp": 217,
-   "dmg": 81,
-   "cd": 1.7,
-   "first": 0.5,
-   "range": 32,
+   "hp": 245,
+   "dmg": 88,
+   "cd": 1.6,
+   "first": 0.4,
+   "range": 34,
    "see": 110,
    "sp": 20,
    "r": 9,
@@ -6212,7 +7024,14 @@
    "shot": "fire",
    "ps": 167,
    "deploy": 0.2,
-   "token": 1
+   "token": 1,
+   "way": {
+    "burn": {
+     "dps": 12,
+     "secs": 2
+    }
+   },
+   "act": "way"
   },
   "phoenixegg": {
    "name": "Nest",
@@ -6221,7 +7040,7 @@
    "cost": 1.5,
    "k": "unit",
    "n": 1,
-   "hp": 317,
+   "hp": 355,
    "dmg": 0,
    "cd": 1,
    "first": 0,
@@ -6232,9 +7051,16 @@
    "m": 3,
    "sz": 1,
    "d": "",
-   "hatch": 3.8,
+   "hatch": 4.4,
    "deploy": 0.01,
-   "token": 1
+   "token": 1,
+   "way": {
+    "mends": {
+     "n": 35,
+     "r": 60
+    }
+   },
+   "act": "way"
   },
   "phoenixreborn": {
    "name": "Firebird",
@@ -6243,13 +7069,13 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 1052,
-   "dmg": 217,
-   "cd": 1,
-   "first": 0.6,
-   "range": 32,
+   "hp": 960,
+   "dmg": 192,
+   "cd": 0.95,
+   "first": 0.5,
+   "range": 30,
    "see": 110,
-   "sp": 20,
+   "sp": 21,
    "r": 11,
    "m": 2,
    "sz": 1.05,
@@ -6258,11 +7084,19 @@
    "air": 1,
    "deploy": 0.4,
    "nova": {
-    "dmg": 163,
-    "r": 50,
-    "knock": 36
+    "dmg": 140,
+    "r": 54,
+    "knock": 28
    },
-   "token": 1
+   "token": 1,
+   "way": {
+    "aura": {
+     "r": 36,
+     "dps": 42,
+     "air": 1
+    }
+   },
+   "act": "way"
   },
   "spiritempressfly": {
    "name": "Siren",
@@ -6271,11 +7105,11 @@
    "cost": 6,
    "k": "unit",
    "n": 1,
-   "hp": 1121,
-   "dmg": 320,
-   "cd": 1.4,
-   "first": 0.5,
-   "range": 100,
+   "hp": 1190,
+   "dmg": 282,
+   "cd": 1.35,
+   "first": 0.6,
+   "range": 94,
    "see": 110,
    "sp": 20,
    "r": 12,
@@ -6286,7 +7120,15 @@
    "air": 1,
    "shot": "ice",
    "ps": 200,
-   "token": 1
+   "token": 1,
+   "way": {
+    "aura": {
+     "r": 70,
+     "hast": 0.8,
+     "air": 1
+    }
+   },
+   "act": "way"
   },
   "drake": {
    "name": "Drake",
@@ -6783,10 +7625,10 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 1600,
-   "dmg": 232,
-   "cd": 1.2,
-   "first": 0.4,
+   "hp": 1480,
+   "dmg": 215,
+   "cd": 1.3,
+   "first": 0.5,
    "range": 24,
    "see": 110,
    "sp": 20,
@@ -6795,7 +7637,11 @@
    "sz": 1.05,
    "d": "",
    "deploy": 0.3,
-   "token": 1
+   "token": 1,
+   "way": {
+    "plate": 30
+   },
+   "act": "way"
   },
   "gsdoctor": {
    "name": "Banker",
@@ -6804,11 +7650,11 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 721,
-   "dmg": 135,
-   "cd": 1.8,
-   "first": 0.5,
-   "range": 110,
+   "hp": 760,
+   "dmg": 122,
+   "cd": 1.7,
+   "first": 0.6,
+   "range": 106,
    "see": 110,
    "sp": 20,
    "r": 10,
@@ -6816,7 +7662,7 @@
    "sz": 0.92,
    "d": "",
    "air": 1,
-   "stun": 0.5,
+   "stun": 0.4,
    "shot": "spark2",
    "ps": 167,
    "deploy": 1.4,
@@ -6824,7 +7670,9 @@
     "k": "link",
     "every": 25
    },
-   "token": 1
+   "token": 1,
+   "way": {},
+   "act": "way"
   },
   "gsmonster": {
    "name": "Vault",
@@ -6833,10 +7681,10 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 2240,
-   "dmg": 128,
-   "cd": 1.5,
-   "first": 0.8,
+   "hp": 1760,
+   "dmg": 150,
+   "cd": 1.6,
+   "first": 0.7,
    "range": 24,
    "see": 150,
    "sp": 20,
@@ -6845,7 +7693,14 @@
    "sz": 1.3,
    "d": "",
    "only": 1,
-   "token": 1
+   "token": 1,
+   "way": {
+    "partner": {
+     "id": "gsdoctor",
+     "k": 0.7
+    }
+   },
+   "act": "way"
   },
   "shapeshifter2": {
    "name": "Shapeshifter",
@@ -9994,8 +10849,8 @@
    "d": "Each hit slows by 15%, up to 45%."
   },
   "arrows": {
-   "n": "Fourth Wave",
-   "d": "A fourth wave lands where most enemies are."
+   "n": "Last Wave",
+   "d": "One more wave lands where most enemies are."
   },
   "bomber": {
    "n": "Bouncer",
@@ -10155,7 +11010,7 @@
   },
   "goblindemolisher": {
    "n": "Hot Trail",
-   "d": "Drops explosives behind him as he runs."
+   "d": "Once his pack is gone, he drops explosives behind him."
   },
   "goblinhut": {
    "n": "Live Music",
@@ -10335,7 +11190,7 @@
   },
   "electrogiant": {
    "n": "Overload",
-   "d": "Every 10 shocks, it blasts everything within 4 tiles."
+   "d": "Every 5 bolts, it blasts everything within 4 tiles."
   },
   "golem": {
    "n": "Big Family",
@@ -10391,7 +11246,7 @@
   },
   "lumberjack": {
    "n": "Last Swing",
-   "d": "His ghost fights for 4 seconds inside the Brew."
+   "d": "Drops a Brew when he dies, and his ghost fights on in it for 4 seconds."
   },
   "magicarcher": {
    "n": "Triple Beam",

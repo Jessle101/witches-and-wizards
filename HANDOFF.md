@@ -164,6 +164,8 @@ All names: `reference/IDS.md`. Card strength is stored in percent (`buff`) and s
 
 **Arcana** (`tests/t98.js`): an Arcana card has `fate`, which names its job. There is no left and right any more. With the artifact Full Spread (ID `cutdeck`) bodies carry `both` and show a second effect, listed in `OTHER`. `fateTick` runs every step, `fateHurt` and `fateEnd` on hits and deaths, `fateSpell` for the two spells. Every number is in `FATE`. A troop on the wrong side for a while has `charm` and `home` (`turnCoat`). `S.fallen` is the last 6 fallen troops of a side, for Judgement.
 
+**The first cards** (`tests/t107.js`): the ones that began with Clash Royale's numbers. `C` still holds the old line, and `REMAKE`, right after the cards, overwrites it with our own numbers, text and `way`. One key in `way` is one rule, played out in `ACT.way`, and shown on the card screen by `WAYROWS`. Never copy numbers back from another game. `KENKIT` keeps Ken's own Leprosy and Brew as they were. The older family tests switch `way` off, because those cards are only targets there.
+
 **Ghosts** (`tests/t99.js`): the same pattern with `spook`, `SPOOK`, `spookTick`, `spookSpell`. `b.tomb` is who died where in the last 10 seconds, for Seance.
 
 **Every other new card** (`tests/t100.js` to `t106.js`, shared helpers in `tests/help.js`): the card has `act`, and `ACT[act]` says what it does. `n` holds every number, and the card screens read the same `n`. Hooks, all optional: `land`, `tick` (true = nothing else this step), `want` (whom to go for), `dm` (how hard), `fire`, `hit`, `ward` (how much of a hit gets through), `hurt`, `die`, `kill`, `spell`. They are called from `step`, `hurt`, `strike`, `fire` and `special`. Unbound forms only set a flag that the same entry reads. New body properties must be added to the long string in `BLANK`.
@@ -276,7 +278,7 @@ Inside `run`:
 ### Design decisions by the owner
 
 - Keep it simple. Every number a player sees must be true.
-- Card stats as in Clash Royale (level 11, December 2026) for now. Names, text and art are being replaced with our own (see `CHANGELOG.md`, card redesign).
+- Card stats and rules are our own since the card balance update (`REMAKE`). Commanders and the Main Castle still have the old numbers.
 - Prestige is cosmetic only. All 15 classes are free.
 - Every rune, grimoire, artifact and relic works in every class, unless its text says otherwise (Runesmith's shop has no grimoires).
 - Boss Cards and boss artifacts are red. Grimoires have no rarity, except The One and Only: **Mystic**, glowing purple.
