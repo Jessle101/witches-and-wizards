@@ -487,7 +487,7 @@ Wide PC screens: one CSS block, "PC: use the whole width", at the end of the las
 Live on `main`. Version 1.26 plus only the `magistra` class and the random starting decks from this branch. Version 1.30 is therefore build 95.
 
 ### v1.31 (96) and v1.50 (97)
-Live on `main`: Version 1.31, which is 1.30 plus three bug fixes (branch `v1.31-bugfix`, test `tests/t96.js`). Branch `v1.50` is the next major update, not released: it has 1.31 plus everything from branch `v1.31` (Arcana, Elder Dragons, family artifacts).
+(As of 1.31; `main` is at 1.33 now.) Live on `main`: Version 1.31, which is 1.30 plus three bug fixes (branch `v1.31-bugfix`, test `tests/t96.js`). Branch `v1.50` is the next major update, not released: it has 1.31 plus everything from branch `v1.31` (Arcana, Elder Dragons, family artifacts).
 
 ### v1.50 (99)
-1.33 plus the Arcana rework, five new families and new cards for nine older ones: 107 new cards, 5 new artifacts, 254 cards in all. Not released, and not on GitHub until the owner says so. Tests `t98` to `t106`.
+1.33 plus the Arcana rework, five new families and new cards for nine older ones: 107 new cards, 5 new artifacts, 254 cards in all. On branch `v1.50` since 29 December 2026, not released: `main` is still Version 1.33 (98). Tests `t98` to `t106`. Known: `tests/browser/lobby.py` stops at its last step (leaving a match) with a KeyError, on 1.33 too, so leaving is not covered.
