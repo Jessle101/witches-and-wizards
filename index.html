@@ -1300,72 +1300,71 @@ const mines=b=>b.ents.filter(u=>u.mine&&!u.s&&u.hp>0).length;
 const PURSE=8,coin=(b,u)=>{const S=b.sides[u.s];if(u.s||(S.found||0)>=PURSE)return;S.found=(S.found||0)+1;S.gold=(S.gold||0)+1;shout(b,u,'+1 Coin','#ffd45e')};
 const mana=(b,s,n,u)=>{const S=b.sides[s];S.nectar=Math.max(0,Math.min(10,S.nectar+n));shout(b,u,`${n>0?'+':''}${n} Mana`,'#7fe4ff')};
 const spent=(b,u,e,d)=>{u.charge=0;return d}; // a charge that only works once
-const REVIVE=50; // Undead Revival: percent. Loaded Dice leaves it alone, or a dragon could never die
 const EV=(n,d,f)=>({n,d,f});
 const EVOS={
  // ----- commons -----
  icespirit:EV('Deep Chill','After the freeze, enemies are 30% slower for 3 seconds.',c=>{c.slow=3;c.slowk=.7}),
  tombstone:EV('Deep Roots','After it breaks, a Sporeling rises every 2 seconds for 10 seconds.',c=>{c.ondie=(b,e)=>{const m=parent(e);for(let i=1;i<6;i++)later(b,e.s,e.x,e.y,i*2,(b,p)=>birth(b,m,'skeleton',p.x,p.y))}}),
- archers:EV('Split Spark','Every third shot also hits a second enemy.',c=>{c.onstrike=(b,a,e,d)=>{if(!every(a,'n3',3))return;const o=around(b,e.x,e.y,60,o=>o!=e&&canAim(a,o))[0];if(o)b.shots.push({a:{s:a.s,air:1,hp:1,r:0,type:a.type,shot:a.shot},e:o,x:e.x,y:e.y,d,k:a.shot,v:a.ps})}}),
+ archers:EV('Split Spark','Each shot also hits a second enemy for half damage.',c=>{c.onstrike=(b,a,e,d)=>{const o=around(b,e.x,e.y,60,o=>o!=e&&canAim(a,o))[0];if(o)b.shots.push({a:{s:a.s,air:1,hp:1,r:0,type:a.type,shot:a.shot},e:o,x:e.x,y:e.y,d:d/2,k:a.shot,v:a.ps})}}),
  goblins:EV('Pickpocket','Their first hit on a tower steals half a Mana each.',c=>{c.onhit=(b,a,o)=>{if(o.kind=='tower'&&!a.took){a.took=1;mana(b,o.s,-.5,o)}}}),
  knight:EV('Last Stand','The first time he would die, he stays at 1 health and is safe for 2 seconds.',c=>{c.last=1}),
- minions:EV('Dive Bomb','Their first hit does triple damage.',c=>{c.dm=(b,u,e,d)=>u.dove?d:(u.dove=1,b.fx.push({t:'boom',x:e.x,y:e.y,r:16}),d*3)}),
- skeledragons:EV('Reborn',`When one dies, it has a ${REVIVE}% chance to come back 2 seconds later. This can repeat.`,c=>{c.ondie=(b,e)=>{const up=rand()*100<REVIVE,m={s:e.s,q:e.q||1,grp:e.grp,who:e.who,glass:e.glass,...Object.fromEntries(BRANDS.filter(k=>e[k]).map(k=>[k,e[k]]))};b.fx.push({t:'bones',x:e.x,y:e.y,s:e.s,up});
-  if(up)later(b,e.s,e.x,e.y,3,(b,p)=>{const {s,q,grp,who,...w}=m,k=boost(stat({...entry('skeledragons'),evo:1,...w}),q);k.deploy=.25;k.grp=grp;k.who=who;b.born.push(...bodies(s,k,p.x,p.y,1));b.fx.push({t:'raise',x:p.x,y:p.y})})}}),
- speargoblins:EV('Heavy Shoes','Each hit slows by 15%, up to 45%.',c=>{c.onhit=(b,a,o)=>{o.pin=Math.min(3,(o.slow>0?o.pin||0:0)+1);slowed(o,{slow:2,slowk:1-.15*o.pin})}}),
+ minions:EV('Dive Bomb','When one dies, it crashes down and does 300 damage.',(c,p)=>{c.ondie=(b,e)=>{blast(b,e.s,e.x,e.y,34,300*p,{});b.fx.push({t:'boom',x:e.x,y:e.y,r:24})}}),
+ skeledragons:EV('Reborn','The first time each one dies, it comes back 3 seconds later.',c=>{c.ondie=(b,e)=>{const up=!e.again,m={s:e.s,q:e.q||1,grp:e.grp,who:e.who,glass:e.glass,...Object.fromEntries(BRANDS.filter(k=>e[k]).map(k=>[k,e[k]]))};b.fx.push({t:'bones',x:e.x,y:e.y,s:e.s,up});
+  if(up)later(b,e.s,e.x,e.y,3,(b,p)=>{const {s,q,grp,who,...w}=m,k=boost(stat({...entry('skeledragons'),evo:1,...w}),q);k.deploy=.25;k.again=1;k.grp=grp;k.who=who;b.born.push(...bodies(s,k,p.x,p.y,1));b.fx.push({t:'raise',x:p.x,y:p.y})})}}),
+ speargoblins:EV('Heavy Shoes','Each hit slows by 45%.',c=>{c.slow=2;c.slowk=.55}),
  arrows:EV('Last Wave','One more wave lands where most enemies are.',c=>{c.onhurl=(b,s,c,x,y,t)=>later(b,s,x,y,t+2.2,(b,p)=>{let top=0;const F=b.ents.filter(o=>o.s!=s&&o.hp>0&&o.kind!='tower'&&!o.sunk);for(const f of F){const v=F.filter(o=>hyp(o.x-f.x,o.y-f.y)<c.rad).length;if(v>top){top=v;x=f.x;y=f.y}}b.pend.push({c:{...c,waves:0,onhurl:null},s,x,y,t:.35,w:1})})}),
  bomber:EV('Bouncer','His bomb bounces twice more.',c=>{c.onstrike=(b,a,e,d,x,y)=>{const L=hyp(x-a.x,y-a.y)||1,dx=(x-a.x)/L*40,dy=(y-a.y)/L*40;for(const i of [1,2])later(b,a.s,x+dx*i,y+dy*i,i*.28,(b,p)=>blast(b,p.s,p.x,p.y,30,d,{tw:1}))}}),
  tesla:EV('Jump Scare','Shocks and stuns everything in range when it pops up.',(c,p)=>{c.onup=(b,u)=>blast(b,u.s,u.x,u.y,u.range+u.r+4,60*p,{nova:1,air:1,stun:.5});c.tick=(b,u)=>{if(!u.woke&&foesNear(b,u,u.range).length){u.woke=1;c.onup(b,u)}}}),
  cannon:EV('Punch Through','Shots pass through and hit whatever is behind for half damage.',c=>{c.onstrike=(b,a,e,d,x,y)=>{const L=hyp(x-a.x,y-a.y)||1;b.rolls.push({s:a.s,x,y,dx:(x-a.x)/L,dy:(y-a.y)/L,left:100,v:300,w:9,ground:1,dmg:d/2,k:'pellet',hit:[e.id]})}}),
  firespirit:EV('Spill','Leaves burning ground for 4 seconds.',(c,p)=>{c.onstrike=(b,a,e,d,x,y)=>burn(b,a.s,x,y,40,60*p,4)}),
- berserker:EV('Tantrum','Each hit makes the next 6% faster, up to 60%. Ends after 3 seconds without a hit.',c=>{c.onhit=(b,a)=>{a.rush=Math.min(10,(a.rush||0)+1);a.rusht=b.t+3;a.cd0??=a.cd;a.cd=a.cd0/(1+.06*a.rush);a.atk=Math.min(a.atk,a.cd)};c.tick=(b,u)=>{if(u.rush&&u.rusht<b.t){u.rush=0;u.cd=u.cd0}}}),
- electrospirit:EV('Round Two','If it hits 5 or more, the chain goes round again.',c=>{c.circuit=1}),
+ berserker:EV('Tantrum','Attacks 40% faster.',c=>{c.cd/=1.4}),
+ electrospirit:EV('Round Two','The chain goes round again for half damage.',c=>{c.circuit=1}),
  skeletons:EV('Regrow','The first to die comes back after 1 second.',c=>{c.ondie=(b,e)=>{if(e.grp&&once(b,'sk'+e.grp)){const m=parent(e);later(b,e.s,e.x,e.y,1,(b,p)=>birth(b,m,'skeleton',p.x,p.y))}}}),
- bats:EV('Bloodsuckers','Each kill heals them all and adds one more, up to 7.',c=>{c.onkill=(b,u)=>{const L=pals(b,u);for(const o of [u,...L])o.hp=o.max;if(L.length<6)b.born.push(...bodies(u.s,{...boost(stat({...entry('bats'),evo:1}),u.q||1),deploy:.3,grp:u.grp},u.x,u.y,1))}}),
+ bats:EV('Bloodsuckers','Each bite heals it by half the damage.',c=>{c.feast=.5}),
  giantsnowball:EV('Avalanche','Enemies knocked into something freeze for 1 second.',c=>{c.after=(b,p,c)=>{const F=around(b,p.x,p.y,c.rad+c.knock,o=>o.s!=p.s);for(const o of F)if(o.kind=='unit'&&F.some(q=>q!=o&&hyp(q.x-o.x,q.y-o.y)<q.r+o.r+7))stun(o,1)}}),
  zap:EV('Double Snap','A weaker snap hits the same spot 1.5 seconds later.',c=>{c.onhurl=(b,s,c,x,y,t)=>b.pend.push({c:{...c,dmg:c.dmg/2,twr:c.twr/2,onhurl:null},s,x,y,t:t+1.5,w:1})}),
  firecracker:EV('Finale','Her sparks leave a trail that burns for 2 seconds.',(c,p)=>{c.onstrike=(b,a,e,d,x,y)=>{const g=at2(y-a.y,x-a.x);for(const i of [0,1,2])burn(b,a.s,x+cs(g)*(12+i*32),y+sn(g)*(12+i*32),17,70*p,2)}}),
- goblingang:EV('Lucky Nine','If all survive 5 seconds, two more Leprechauns join.',(c,p)=>{c.ondeploy=(b,s,c,x,y)=>{const g=c.grp;later(b,s,x,y,6,b=>{const L=b.ents.filter(o=>o.grp==g&&o.hp>0&&o.s==s);if(L.length>=7){birth(b,{s,q:p,grp:g},'goblins',L[0].x,L[0].y+(s?-14:14),2);shout(b,L[0],'Lucky Nine!')}})}}),
+ goblingang:EV('Lucky Nine','Two more Leprechauns join 5 seconds later.',(c,p)=>{c.ondeploy=(b,s,c,x,y)=>{const g=c.grp;later(b,s,x,y,6,b=>{birth(b,{s,q:p,grp:g},'goblins',x,y,2);shout(b,{x,y},'Lucky Nine!')})}}),
  royaldelivery:EV('Two for One','Drops 2 Rustguards.',c=>{c.brings=[['recruit',2]]}),
  skeletonbarrel:EV('Leaky Pod','Drops a Sporeling every 3 tiles.',c=>{c.tick=(b,u)=>{if(trod(u,60))birth(b,u,'skeleton',u.x,u.y)}}),
- mortar:EV('Stowaway','Every second shell leaves a Leprechaun.',c=>{c.onstrike=(b,a,e,d,x,y)=>{if(every(a,'n2',2))birth(b,a,'goblins',x,y)}}),
- barbarians:EV('Mob Rule','30% faster while 3 or more are alive.',c=>{c.tick=(b,u)=>{if(pulse(b,u,'pt1',.5)&&pals(b,u).length>1)u.haste=.7}}),
+ mortar:EV('Stowaway','Every shell leaves a Sporeling.',c=>{c.onstrike=(b,a,e,d,x,y)=>birth(b,a,'skeleton',x,y)}),
+ barbarians:EV('Mob Rule','Move and attack 30% faster.',c=>{c.tick=(b,u)=>{if(pulse(b,u,'pt1',.5))u.haste=.7}}),
  minionhorde:EV('Spread Out','Splash and spells only hurt half of them at once.',c=>{c.half=1}),
  rascals:EV('Bodyguard','While Bully lives, the Inkers take no damage.',c=>{c.sq=(k,id)=>{if(id=='rascalgirl')k.ward='rascalboy'}}),
  elitebarbarians:EV('Rivals','When one gets a kill, the other sprints for 3 seconds.',c=>{c.onkill=(b,u)=>{for(const o of pals(b,u))o.spr=b.t+3}}),
  royalgiant:EV('Backswing','Every shot pushes back nearby enemies.',(c,p)=>{c.onfire=(b,u)=>{b.fx.push({t:'boom',x:u.x,y:u.y,r:44});for(const o of around(b,u.x,u.y,44,o=>o.s!=u.s&&small(o)&&!aloft(o))){hurt(b,o,50*p);shove(o,u.x,u.y,26,1)}}}),
  royalrecruits:EV('Break Rank','When a shield breaks, that one charges for double damage.',c=>{c.dm=spent;c.onbreak=(b,u)=>{u.charge=2;u.run=RUNUP}}),
  // ----- rares -----
- giant:EV('Shade','Your troops behind it take 30% less damage.',c=>{c.tick=(b,u)=>{if(pulse(b,u,'pt1',.2))for(const o of around(b,u.x,u.y,90,o=>o!=u&&o.s==u.s&&o.kind=='unit'&&(u.s?o.y<u.y:o.y>u.y)))o.cover=b.t+.35}}),
+ giant:EV('Shade','Heals your troops behind it by 40 a second.',(c,p)=>{c.tick=(b,u)=>{if(pulse(b,u,'pt1',.25))for(const o of around(b,u.x,u.y,90,o=>o!=u&&o.s==u.s&&o.kind=='unit'&&(u.s?o.y<u.y:o.y>u.y)))o.hp=Math.min(o.max,o.hp+10*p)}}),
  wizard:EV('Hot Coat','Lands with a fire shield that explodes when it breaks.',(c,p)=>{c.shield=220*p;c.onbreak=(b,u)=>blast(b,u.s,u.x,u.y,55,250*p,{air:1,nova:1,knock:20})}),
  hogrider:EV('Crash','His first hit on a building or tower stuns it for 1.5 seconds.',c=>{c.onhit=(b,a,o)=>{if(!a.took&&o.kind!='unit'){a.took=1;stun(o,1.5)}}}),
- musketeer:EV('Long Shot','Her first 3 shots have double range and do 50% more damage.',c=>{const r=c.range;c.range*=2;c.see=c.range;c.dm=(b,u,e,d)=>{u.sn=(u.sn||0)+1;if(u.sn>3)return d;if(u.sn==3){u.range=r;u.see=r}return d*1.5}}),
- bombtower:EV('Spore Mines','Hides a mine in front every 8 seconds.',(c,p)=>{c.tick=(b,u)=>{if(!pulse(b,u,'pt1',8))return;const y=u.y+(u.s?55:-55),x=u.x+(rand()-.5)*60;later(b,u.s,x,y,1,(b,q)=>{q.age=(q.age||0)+1;if(around(b,q.x,q.y,16,o=>o.s!=q.s&&o.kind=='unit'&&!aloft(o)).length)blast(b,q.s,q.x,q.y,40,222*p,{knock:20});else if(q.age<200)q.t=.2},'mine')}}),
+ musketeer:EV('Long Shot','Shoots 2 tiles further.',c=>{c.range+=40;c.see=c.range}),
+ bombtower:EV('Spore Mines','Hides a mine in front every 8 seconds.',(c,p)=>{c.tick=(b,u)=>{if(!pulse(b,u,'pt1',8))return;const y=u.y+(u.s?55:-55),x=u.x;later(b,u.s,x,y,1,(b,q)=>{q.age=(q.age||0)+1;if(around(b,q.x,q.y,16,o=>o.s!=q.s&&o.kind=='unit'&&!aloft(o)).length)blast(b,q.s,q.x,q.y,40,222*p,{knock:20});else if(q.age<200)q.t=.2},'mine')}}),
  fireball:EV('Meteor Shower','Three small blasts land around the edge.',c=>{c.onhurl=(b,s,c,x,y,t)=>{for(let i=0;i<3;i++){const a=i*2.094+.5;b.pend.push({c:{...c,dmg:c.dmg*.3,twr:c.twr*.3,rad:30,knock:0,onhurl:null},s,x:x+cs(a)*c.rad,y:y+sn(a)*c.rad,t:t+1+i*.15,w:0})}}}),
  icegolem:EV('Frozen Heart','Freezes enemies for 1 second when it dies.',c=>{c.nova={...c.nova,stun:1}}),
  earthquake:EV('Long Walk','Lasts 2 seconds longer and moves towards the enemy castle.',c=>{c.creep=13;c.waves=5}),
- furnace:EV('Stoked','Sends Fire Flasks twice as fast when enemies are near.',c=>{c.stoked=1}),
+ furnace:EV('Stoked','Sends Fire Flasks 60% faster.',c=>{c.every/=1.6}),
  healspirit:EV('Top Up','Extra healing becomes a shield of up to 200.',(c,p)=>{c.mend={...c.mend,over:200*p}}),
  suspiciousbush:EV('Thick Patch','Takes 3 hits to reveal the Sprigs.',c=>{c.hits=3}),
- dartgoblin:EV('Earworm','Each shot adds poison that builds up.',(c,p)=>{c.onhit=(b,a,o)=>{o.dart=Math.min(6,(o.ven?.k?o.dart||0:0)+1);o.ven={d:18*p*o.dart*(o.kind=='tower'?.4:1),t:3,k:1}}}),
+ dartgoblin:EV('Earworm','Each shot poisons its target for 3 seconds.',(c,p)=>{c.onhit=(b,a,o)=>{o.ven={d:55*p*(o.kind=='tower'?.4:1),t:3,k:1}}}),
  elixirgolem:EV('Sweet Deal','You get the Mana from its pieces.',c=>{const mine=k=>{k.giftown=1;k.pass=mine};mine(c)}),
- megaminion:EV('Thick Iron','Ignores the first hit from each enemy.',c=>{c.armor=[]}),
+ megaminion:EV('Thick Iron','Starts with a 400 shield.',(c,p)=>{c.shield=400*p}),
  battlehealer:EV('Last Light','Heals nearby troops for 500 when it dies.',(c,p)=>{c.ondie=(b,e)=>mendAll(b,e.s,e.x,e.y,{n:500*p,r:80})}),
  battleram:EV('Headbutt','If the log breaks early, the Trolls charge for double damage.',c=>{c.pass=(k,e)=>{if(!e.done){k.charge=2;k.run0=RUNUP;k.dm=spent}}}),
- flyingmachine:EV('Barrel Roll','Dodges one shot every 5 seconds.',c=>{c.dodge=5}),
+ flyingmachine:EV('Barrel Roll','Dodges the first two hits.',c=>{c.hits=3}),
  goblincage:EV('Backup','A second Collector comes out 3 seconds later.',c=>{c.ondie=(b,e)=>{const m=parent(e);later(b,e.s,e.x,e.y,3,(b,p)=>birth(b,m,'goblinbrawler',p.x,p.y))}}),
  goblindemolisher:EV('Hot Trail','Once his pack is gone, he drops explosives behind him.',(c,p)=>{c.tick=(b,u)=>{if(u.w4&&trod(u,20))later(b,u.s,u.x,u.y,.6,(b,q)=>blast(b,q.s,q.x,q.y,32,130*p),'mine')}}),
- goblinhut:EV('Live Music','Every fourth troop out is a Fiddler.',c=>{c.next=(b,u)=>every(u,'n4',4)?kid(u,'dartgoblin'):null}),
- minipekka:EV('Win Streak','Each kill gives it +4, up to 5 times.',c=>{c.onkill=(b,u)=>{if((u.fed||0)<5){grow(u,1.2);b.fx.push({t:'fed',x:u.x,y:u.y})}}}),
+ goblinhut:EV('Live Music','A Fiddler comes out when it breaks, not a Slinger.',c=>{c.leave=[['dartgoblin',1]]}),
+ minipekka:EV('Haymaker','Every punch hits everyone close to it.',c=>{c.splash=38}),
  miniongiant:EV('Crumble','Drops a Gargoyle for each quarter of health lost.',c=>{c.tick=(b,u)=>{const n=Math.floor((1-u.hp/u.max)*4);if(n>(u.nq||0)){u.nq=(u.nq||0)+1;birth(b,u,'minions',u.x,u.y+(u.s?18:-18))}};c.ondie=(b,e)=>birth(b,e,'minions',e.x,e.y)}),
- valkyrie:EV('Whirlwind','Every third spin pulls enemies in and hits again.',c=>{c.onstrike=(b,a,e,d)=>{if(!every(a,'n3',3))return;b.fx.push({t:'nova',x:a.x,y:a.y,r:95});for(const o of around(b,a.x,a.y,95,o=>o.s!=a.s&&small(o))){const D=hyp(o.x-a.x,o.y-a.y)||1,v=Math.min(50,Math.max(0,D-a.r-o.r));o.x-=(o.x-a.x)/D*v;o.y-=(o.y-a.y)/D*v;if(!aloft(o))hurt(b,o,d*.6,a)}}}),
- zappies:EV('Linked Up','While close together, their shots jump to a second target.',c=>{c.onstrike=(b,a,e,d)=>{if(!pals(b,a).some(o=>hyp(o.x-a.x,o.y-a.y)<55))return;const o=around(b,e.x,e.y,75,o=>o!=e&&canAim(a,o))[0];if(o){b.fx.push({t:'zap',x:e.x,y:e.y-8,tx:o.x,ty:o.y-8});hurt(b,o,d,a);if(o.hp>0)stun(o,.5)}}}),
+ valkyrie:EV('Whirlwind','Every spin pulls enemies in.',c=>{c.onstrike=(b,a)=>{b.fx.push({t:'nova',x:a.x,y:a.y,r:85});for(const o of around(b,a.x,a.y,85,o=>o.s!=a.s&&small(o))){const D=hyp(o.x-a.x,o.y-a.y)||1,v=Math.min(24,Math.max(0,D-a.r-o.r));o.x-=(o.x-a.x)/D*v;o.y-=(o.y-a.y)/D*v}}}),
+ zappies:EV('Linked Up','Each shot jumps to a second enemy.',c=>{c.onstrike=(b,a,e,d)=>{const o=around(b,e.x,e.y,75,o=>o!=e&&canAim(a,o))[0];if(o){b.fx.push({t:'zap',x:e.x,y:e.y-8,tx:o.x,ty:o.y-8});hurt(b,o,d,a);if(o.hp>0)stun(o,.5)}}}),
  infernotower:EV('Stay Hot','Keeps half its heat when it changes target.',c=>{c.pilot=1}),
  royalhogs:EV('Full Throttle','Cannot be slowed, stunned or frozen.',c=>{c.firm=1}),
  barbarianhut:EV('Toll Guards','Its Trolls carry shields.',(c,p)=>{c.next=(b,u,k)=>{k.shield=240*p;return k}}),
  goldmine:EV('Double Pay','Earns 2 coins at a time.',c=>{c.rich2=1}),
  elixircollector:EV('Overflow','Gives 3 extra Mana if it lasts to the end.',c=>{c.ondie=(b,e)=>{if(e.aged)mana(b,e.s,3,e)}}),
- rocket:EV('Crater','Leaves a crater for 6 seconds. Enemies in it take 25% more damage.',c=>{c.after=(b,p,c)=>zone(b,p.s,p.x,p.y,{id:'crater',rad:c.rad+14,waves:12,gap:.5,after:(b,p,c)=>{for(const o of around(b,p.x,p.y,c.rad,o=>o.s!=p.s&&!aloft(o)))o.mark=b.t+.6}})}),
+ rocket:EV('Crater','Leaves a crater for 6 seconds. Enemies in it walk half as fast.',c=>{c.after=(b,p,c)=>zone(b,p.s,p.x,p.y,{id:'crater',rad:c.rad+14,dmg:0,twr:0,waves:12,gap:.5,floor:1,slow:.6,slowk:.5})}),
  threemusketeers:EV('Team Up','All three pick the same target and do 25% more damage.',c=>{c.tick=(b,u)=>{const L=b.ents.find(o=>o.type==u.type&&o.grp==u.grp&&o.hp>0&&!(o.wait>0));if(L&&L!=u&&L.lock&&L.tgt?.hp>0&&u.tgt!=L.tgt&&canAim(u,L.tgt)&&gap(u,L.tgt)<=u.range){u.tgt=L.tgt;u.lock=1}};c.dm=(b,u,e,d)=>{const L=pals(b,u);return L.length&&L.every(o=>o.tgt==e)?d*1.25:d}}),
  // ----- epics -----
  skeletonarmy:EV('Big Cap','A shielded leader joins. While it lives, each Sporeling comes back once.',(c,p)=>{c.ondeploy=(b,s,c,x,y)=>{const k=boost(stat(entry('guards')),p);k.hp*=3;k.sz=1.05;k.r=11;k.m=5;k.gen=1;k.evo=1;k.grp=c.grp;b.ents.push(...bodies(s,k,x,y+(s?-26:26),1))};
@@ -1381,40 +1380,40 @@ const EVOS={
  barbarianbarrel:EV('Two Trolls','A second Troll gets out halfway.',c=>{c.roll={...c.roll,mid:c.roll.end}}),
  goblincurse:EV('Big Debt','Enemies that cost 4 or more become Collectors.',c=>{c.after=(b,p,c)=>{for(const o of around(b,p.x,p.y,c.rad,o=>o.s!=p.s&&o.kind=='unit'))if(o.gobt>0)o.gobbig=1}}),
  rage:EV('Courage','Your troops cannot die in the first 1.5 seconds.',c=>{c.after=(b,p,c)=>{if(p.w<6)for(const o of around(b,p.x,p.y,c.rad,o=>o.s==p.s&&o.kind=='unit'))o.und=b.t+.4}}),
- wallbreakers:EV('Big Stink','If one dies, the others hit for double.',c=>{c.ondie=(b,e)=>{if(!e.done)for(const o of pals(b,e)){if(o.n2)continue;o.n2=1;o.dmg*=2;b.fx.push({t:'fed',x:o.x,y:o.y})}}}),
+ wallbreakers:EV('Big Stink','Each one leaves a cloud that burns for 3 seconds.',(c,p)=>{c.ondie=(b,e)=>burn(b,e.s,e.x,e.y,30,35*p,3)}),
  clone:EV('Thick Paper','Copies have 15% health instead of 1.',c=>{c.solid=.15}),
  goblinbarrel:EV('Double Rainbow','A second rainbow drops 1 Leprechaun beside the other tower.',c=>{c.onhurl=(b,s,c,x,y,t)=>b.pend.push({c:{...c,brings:[['goblins',1]],onhurl:null},s,x:W-x,y,t:t+.3,w:0})}),
  guards:EV('New Caps','Each shield grows back once after 2 seconds.',c=>{const n=c.shield;c.onbreak=(b,u)=>{if(!u.reg)u.reg=b.t+2};c.tick=(b,u)=>{if(u.reg>0&&b.t>=u.reg){u.reg=-1;u.shield=n}}}),
- tornado:EV('Clean Sweep','Pulls for 1 second longer, then throws enemies out for 200 damage.',(c,p)=>{c.waves=41;c.ticks=[9,20,31];c.after=(b,q,c)=>{if(q.w<40)return;b.fx.push({t:'nova',x:q.x,y:q.y,r:60});for(const o of around(b,q.x,q.y,c.rad,o=>o.s!=q.s)){hurt(b,o,(o.kind=='tower'?50:200)*p);if(small(o))shove(o,q.x+rand()-.5,q.y+rand()-.5,55,1)}}}),
- vines:EV('Thorns','Held enemies share 30% of the damage they take with others nearby.',c=>{c.after=(b,p,c)=>{for(const o of around(b,p.x,p.y,c.rad+10,o=>o.s!=p.s&&o.vine>0))o.thornt=b.t+2.5}}),
+ tornado:EV('Clean Sweep','Pulls for 1 second longer, then throws enemies out for 200 damage.',(c,p)=>{c.waves=41;c.ticks=[9,20,31];c.after=(b,q,c)=>{if(q.w<40)return;b.fx.push({t:'nova',x:q.x,y:q.y,r:60});for(const o of around(b,q.x,q.y,c.rad,o=>o.s!=q.s)){hurt(b,o,(o.kind=='tower'?50:200)*p);if(small(o))shove(o,q.x,q.y+(q.s?-.5:.5),55,1)}}}),
+ vines:EV('Long Vines','Holds 3 more enemies.',c=>{c.pick+=3}),
  darkprince:EV('Trample','His charge hits everything in the way.',c=>{c.tick=(b,u)=>{if(u.run<RUNUP){if(u.tr?.length)u.tr=[];return}for(const o of foesNear(b,u,8))if(o!=u.tgt&&!aloft(o)&&o.kind=='unit'&&!u.tr?.includes(o.id)){u.tr=[...(u.tr||[]),o.id];hurt(b,o,u.dmg,u);b.fx.push({t:'boom',x:o.x,y:o.y,r:14})}}}),
  freeze:EV('Shatter','Frozen troops that die burst for 150 damage.',(c,p)=>{c.after=(b,q,c)=>{for(const o of around(b,q.x,q.y,c.rad,o=>o.s!=q.s&&o.kind=='unit')){o.shat=b.t+c.freeze;o.shatn=150*p}}}),
  goblindrill:EV('Back Door','When it breaks, it reopens by the other tower at half health.',c=>{c.ondie=(b,e)=>{if(e.dug)return;const k=boost(stat(entry('goblindrill')),e.q||1);k.hp*=.5;k.dug=1;k.grp=e.grp;k.evo=1;b.born.push(...bodies(e.s,k,W-e.x,e.y,1))}}),
- hunter:EV('Tangle Hex','Every fourth shot holds its target for 2 seconds.',c=>{c.onfire=(b,u,e)=>{if(e.kind=='unit'&&!e.boss&&!firm(e)&&every(u,'n4',4)){e.frozen=Math.max(e.frozen||0,2);e.vine=2;e.lock=0;if(e.fly)e.ground=2;shout(b,e,'Netted')}}}),
+ hunter:EV('Tangle Hex','Every shot holds its target for half a second.',c=>{c.onfire=(b,u,e)=>{if(e.kind=='unit'&&!e.boss&&!firm(e)){e.frozen=Math.max(e.frozen||0,.5);e.vine=.5;if(e.fly)e.ground=.5}}}),
  runegiant:EV('Third Rune','Powers up 3 troops, and it lasts after the tree dies.',c=>{c.rune={...c.rune,n:3,keep:1}}),
  balloon:EV('Spore Rain','Drops small bombs on troops it flies over.',(c,p)=>{c.tick=(b,u)=>{if((u.pt1||0)<=b.t&&around(b,u.x,u.y,18,o=>o.s!=u.s&&o.kind=='unit'&&!aloft(o)).length){u.pt1=b.t+.8;blast(b,u.s,u.x,u.y,28,120*p)}}}),
- bowler:EV('Strike','If the boulder hits 5 or more, it rolls back and hits again.',c=>{c.strikeback=5}),
+ bowler:EV('Strike','The boulder rolls back for half damage.',c=>{c.strikeback=1}),
  cannoncart:EV('Repair Kit','With its wheels gone, it heals 5% a second when not being hit.',c=>{c.tick=(b,u,dt)=>{if(u.kind=='bld'&&b.t-(u.lh||0)>2)u.hp=Math.min(u.max,u.hp+u.max*(.05+1/30)*dt)}}),
- electrodragon:EV('Storm Front','Each jump does 20% more damage.',c=>{c.surge=.2}),
+ electrodragon:EV('Storm Front','Its lightning does 30% more damage.',c=>{c.dmg=Math.round(c.dmg*1.3)}),
  axeman:EV('Hang Time','His axe hovers for 1 second and keeps hitting.',c=>{c.hover=1}),
  prince:EV('Unstoppable','Nothing can stop his charge.',c=>{c.bull=1}),
  void:EV('Big Bite','Up to 3 enemies each take full damage.',c=>{c.lone=3}),
  goblingiant:EV('Deep Pockets','Also carries 2 Fiddlers.',c=>{c.leave=[...c.leave,['dartgoblin',2]]}),
  lightning:EV('Storm Cloud','The cloud stays for 3 seconds and strikes one more enemy.',c=>{c.after=(b,p,c)=>{const seen=around(b,p.x,p.y,c.rad,o=>o.s!=p.s).map(o=>o.id);later(b,p.s,p.x,p.y,.3,(b,q)=>{q.age=(q.age||0)+1;const o=around(b,q.x,q.y,c.rad,o=>o.s!=q.s&&!seen.includes(o.id))[0];if(o){b.fx.push({t:'zap',x:o.x+20,y:o.y-150,tx:o.x,ty:o.y});hurt(b,o,o.kind=='tower'?c.twr:c.dmg);if(o.hp>0)stun(o,.5)}else if(q.age<15)q.t=.2},'storm')}}),
- electrogiant:EV('Overload','Every 5 bolts, it blasts everything within 4 tiles.',(c,p)=>{c.onshock=(b,u)=>{if(every(u,'n10',5))blast(b,u.s,u.x,u.y,80,260*p,{nova:1,air:1,stun:.5})}}),
+ electrogiant:EV('Overload','Each bolt jumps on to 1 more enemy for half damage.',c=>{c.onshock=(b,u,e)=>{for(const o of around(b,e.x,e.y,70,o=>o!=e&&o.s!=u.s&&!(o.hide>0)&&!o.sunk).slice(0,1)){b.fx.push({t:'zap',x:e.x,y:e.y-8,tx:o.x,ty:o.y-8});hurt(b,o,u.way.bolt.dmg*.5*(u.q||1)*(o.kind=='tower'?.4:1),u)}}}),
  golem:EV('Big Family','Each Calf splits into 2 smaller ones.',c=>{c.pass=k=>{k.leave=[['golemite',2]];k.pass=g=>{boost(g,.4);g.sz=.66;g.r=9;g.m=6}}}),
  // ----- legendaries -----
  ramrider:EV('Tow Rope','Drags slowed troops behind it.',c=>{c.gun={...c.gun,onhit:(b,a,o)=>{o.las=b.t+2;o.lasby=a.mum}};c.tick=(b,u,dt)=>{for(const o of b.ents)if(o.las>b.t&&o.lasby==u.id&&o.hp>0&&small(o)&&!firm(o)){const D=hyp(o.x-u.x,o.y-u.y);if(D>36){const v=Math.min(D-36,70*dt)/D;o.x-=(o.x-u.x)*v;o.y-=(o.y-u.y)*v;o.lock=0}}}}),
  princess:EV('Hot Tar','Her shots leave burning tar that slows for 3 seconds.',(c,p)=>{c.onstrike=(b,a,e,d,x,y)=>zone(b,a.s,x,y,{id:'tar',rad:40,dmg:18*p,twr:4*p,waves:6,gap:.5,floor:1,slow:.7,slowk:.6})}),
- megaknight:EV('Punt','Every third hit kicks small and medium troops back 4 tiles.',c=>{c.onstrike=(b,a,e,d,x,y)=>{if(every(a,'n3',3))for(const o of around(b,x,y,40,o=>o.s!=a.s&&small(o))){const D=hyp(o.x-a.x,o.y-a.y)||1;haul(o,Math.max(12,Math.min(W-12,o.x+(o.x-a.x)/D*80)),Math.max(14,Math.min(H-14,o.y+(o.y-a.y)/D*80)),260)}}}),
+ megaknight:EV('Punt','Every hit kicks small and medium troops back 2 tiles.',c=>{c.onstrike=(b,a,e,d,x,y)=>{for(const o of around(b,x,y,40,o=>o.s!=a.s&&small(o))){const D=hyp(o.x-a.x,o.y-a.y)||1;haul(o,Math.max(12,Math.min(W-12,o.x+(o.x-a.x)/D*40)),Math.max(14,Math.min(H-14,o.y+(o.y-a.y)/D*40)),260)}}}),
  sparky:EV('Preloaded','Its first shot is ready when it lands.',c=>{c.ready=1;c.first=.15}),
  thelog:EV('Roll Back','Rolls to the end, then back again.',c=>{c.roll={...c.roll,boom:1}}),
  bandit:EV('Chain Dash','A dash kill gives her another dash.',c=>{c.ondash=(b,u,o)=>{if(o.hp<=0)u.hot=1}}),
- fisherman:EV('Tight Chains','Hooked enemies are stunned for 1.5 seconds and take 25% more damage for 4.',c=>{c.big=1}),
- icewizard:EV('Cold Snap','His fifth hit on an enemy freezes it for 1.5 seconds.',c=>{c.onhit=(b,a,o)=>{o.ice5=(o.ice5||0)+1;if(o.ice5>=5){o.ice5=0;stun(o,1.5)}}}),
+ fisherman:EV('Tight Chains','Hooked enemies are stunned for 2.5 seconds.',c=>{c.big=1}),
+ icewizard:EV('Cold Snap','Freezes enemies near him for 1.5 seconds when he lands, and again when he dies.',(c,p)=>{c.drop={...c.drop,stun:1.5};c.nova={dmg:60*p,r:56,stun:1.5}}),
  miner:EV('Tower Tax','Each hit on a tower earns 1 coin, up to 8 a battle.',c=>{c.onhit=(b,a,o)=>{if(o.kind=='tower')coin(b,a)}}),
  royalghost:EV('Haunt','Turns invisible again after every kill.',c=>{c.onkill=(b,u)=>{u.lock=0;u.tgt=null;u.cl=9;u.hide=1}}),
- electrowizard:EV('Short Circuit','Every tenth hit drains 1 enemy Mana.',c=>{c.onhit=(b,a,o)=>{if(every(a,'n10',10))mana(b,o.s,-1,o)}}),
+ electrowizard:EV('Short Circuit','Drains 1 enemy Mana when he lands.',c=>{c.ondeploy=(b,s,c,x,y)=>later(b,s,x,y,1,(b,p)=>mana(b,1-p.s,-1,p))}),
  infernodragon:EV('Glare','At full power, it also hurts everything within 2 tiles of its target.',c=>{c.onhit=(b,a,o,d)=>{if((a.heat||0)>=4)for(const e of around(b,o.x,o.y,40,e=>e!=o&&e.s!=a.s))hurt(b,e,d*.4,a)}}),
  lumberjack:EV('Last Swing','Drops a Brew when he dies, and his ghost fights on in it for 4 seconds.',c=>{c.ragedrop=1;c.ondie=(b,e)=>birth(b,e,'lumberjack',e.x,e.y,1,k=>{k.ragedrop=0;k.life=4;k.hide=9;k.deploy=.1;k.first=.1;k.evo=1})}),
  magicarcher:EV('Triple Beam','Fires 3 beams. The outer two do half damage.',c=>{c.fan=[-.16,.16]}),
@@ -1423,7 +1422,7 @@ const EVOS={
  phoenix:EV('Eternal Flame','The Nest hatches twice as fast, and it can come back twice.',c=>{c.pass=k=>{k.hatch=1.9;k.again=1}}),
  goblinmachine:EV('Loose Change','Fires 3 smaller shots at different targets.',c=>{c.gun={...c.gun,n:3,dmg:c.gun.dmg*.5,twr:c.gun.twr*.5,splash:24,spread:1}}),
  graveyard:EV('Big Finish','The last to rise is a Rotcap with half health.',c=>{c.plot=1}),
- ronin:EV('Riposte','Also blocks a close hit every 4 seconds. After a block, his next hit does triple damage and heals him.',c=>{c.parry=4;c.dm=(b,u,e,d)=>{if(!u.pf)return d;u.pf=0;u.hp=Math.min(u.max,u.hp+u.max*.2);b.fx.push({t:'boom',x:e.x,y:e.y,r:20});return d*3}}),
+ ronin:EV('Riposte','Anyone who hits him up close takes 300 damage back instead of 185.',c=>{c.thorns=300}),
  spiritempress:EV('Dive','If her serpent dies, she fights on foot. Played on foot, she starts with a 300 shield.',(c,p)=>{c.shield=300*p}),
  spiritempressfly:EV('Dive','When her serpent dies, she lands and fights on.',c=>{c.ondie=(b,e)=>birth(b,e,'spiritempress',e.x,e.y,1,k=>{k.evo=1})}),
  lavahound:EV('Lava Rain','Burns everything beneath it.',(c,p)=>{c.tick=(b,u)=>{if(pulse(b,u,'pt1',.5))for(const o of around(b,u.x,u.y,34,o=>o.s!=u.s&&!aloft(o)))hurt(b,o,(o.kind=='tower'?10:35)*p)}}),
@@ -1431,7 +1430,7 @@ const EVOS={
  littleprince:EV('Early Nanny','Nanny lands with him, and returns every 20 seconds.',c=>{c.ab=0;c.auto={...c.auto,every:20}}),
  goldenknight:EV('Golden Touch','Each enemy his dash hits earns 1 coin, up to 8 a battle.',c=>{c.ondash=(b,u)=>coin(b,u)}),
  mightyminer:EV('Cave-In','His bomb stuns for 1.5 seconds and does double to buildings.',c=>{c.cavein=1}),
- skeletonking:EV('Head Start','Starts with 6 souls. Every tenth soul raises a Shelfcap.',c=>{c.gs=6;c.onsoul=(b,u)=>{if(every(u,'n10',10))birth(b,u,'guards',u.x,u.y+(u.s?22:-22))}}),
+ skeletonking:EV('Head Start','Starts with 6 souls and brings 2 Shelfcaps.',(c,p)=>{c.gs=6;c.ondeploy=(b,s,c,x,y)=>{const g=c.grp;later(b,s,x,y,1,b=>birth(b,{s,q:p,grp:g},'guards',x,y+(s?22:-22),2))}}),
  archerqueen:EV('Star Pierce','While invisible, her shots pass through enemies.',c=>{c.pierce=1}),
  // More Riders
  riuni:EV('Tightrope','Rides on a rope high above the ground until he starts to fight. Only what can hit flyers reaches him up there.',c=>{c.rope=1;c.fly=1}),
@@ -1458,7 +1457,7 @@ const EVOS={
  totraps:EV('Actual Bears','An angry bear climbs out of each trap that snaps shut.',c=>{c.bears=1}),
  // The two on the cover
  cowitch:EV('Cauldron Queen','Keeps every spell you play while she lives. After three, she pours them all out over the arena again.',c=>{c.brews=1}),
- cowizard:EV('Open Book','Casts a random spell every 5 seconds instead.',c=>{c.auto={k:'recast',every:5};c.book=1}),
+ cowizard:EV('Open Book','Casts Comet, Snap and Thunder in turn instead, one every 5 seconds.',c=>{c.auto={k:'recast',every:5};c.book=1}),
  // More Great Beasts
  behedge:EV('Acupuncture','Also pricks your troops near it, healing them and clearing every slow and stun.',c=>{c.needles=1}),
  bearmor:EV('Cannonball','Your Main Castle fires it at an enemy tower for 300 damage. Then it runs home and goes again.',c=>{c.shotout=1}),
@@ -1476,12 +1475,12 @@ const EVOS={
  gasteeple:EV('Sundial','Also casts a shadow that sweeps round it. Each touch takes a tenth of an enemy troop\'s full health.',c=>{c.dial=1}),
  gadown:EV('Mudslide','The ground slides away as well, and carries enemies back to their side.',c=>{c.mud=1}),
  // More Flasks
- flmagnum:EV('Pop the Cork','Every hit shakes it. After every 15th, the cork flies across the arena at the nearest tower for 450 damage.',c=>{c.pops=1}),
+ flmagnum:EV('Pop the Cork','When it breaks, the cork flies across the arena at the nearest tower for 900 damage.',c=>{c.pops=1}),
  flgas:EV('Laughing Gas','Enemies below laugh too hard to fight for 2 seconds, once each.',c=>{c.laughs=1}),
  flacid:EV('Rust','The building it hits also works at half speed for 10 seconds.',c=>{c.rusts=1}),
  flgrowth:EV('Two Heads','Your troop also grows a second head and attacks two enemies at once.',c=>{c.heads=1}),
  fllove:EV('Heartbreak','Splits up a push. Every enemy troop within 3 tiles walks off to the lane it did not want, heartbroken, for 4 seconds.',c=>{c.breaks=1;c.splash=60}),
- flvials:EV('Chemistry Set','They pour into each other and make a big Flask: Acid, Gas, Growth or Love.',c=>{c.mixes=1}),
+ flvials:EV('Chemistry Set','They pour into each other and make a Gas Flask.',c=>{c.mixes=1}),
  fllauncher:EV('Vending Machine','Also makes your next card a free Flask, every 10 seconds.',c=>{c.vends=1}),
  flrain:EV('Clean Slate','Also washes every shield, boost and enchantment off the enemies inside.',c=>{c.washes=1}),
  // More Trees
@@ -1497,7 +1496,7 @@ const EVOS={
  piparrot:EV('Polly Wants Two','Your next troop arrives with a tiny second copy of itself.',c=>{c.polly=1}),
  pipeg:EV('Dig Here','Digs up a chest every 8 seconds: health for everyone near him, then 1 Mana, then a bomb, and so on.',c=>{c.digs=1}),
  pikeg:EV('Hot Potato','Straps the keg to the first enemy troop he reaches, who runs home with it. It goes off after 3 seconds for double damage.',c=>{c.potato=1;c.only=0;c.see=110}),
- piharpoon:EV('Gone Fishing','Sits down by the river and pulls out a random troop of 3 Mana or less every 10 seconds.',c=>{c.fishing=1}),
+ piharpoon:EV('Gone Fishing','Sits down by the river and pulls out four Swabbies every 10 seconds.',c=>{c.fishing=1}),
  pismuggler:EV('Black Market','Swaps the cheapest card in your hand for the most expensive one in your opponent\'s, for the rest of the battle.',c=>{c.market=1}),
  piairship:EV('Broadside','Turns side-on at the river and fires every gun it has at whoever is closest, until it falls.',c=>{c.broad=1}),
  picaptain:EV('Join the Crew','Every enemy troop he beats comes back as part of his crew, with half its health.',c=>{c.crew_=1}),
@@ -1508,9 +1507,9 @@ const EVOS={
  sfsnowlings:EV('Snowball Fight','Stay by your tower and throw slowing snowballs for as long as they live. They never melt.',c=>{c.camp=1;c.life=0;c.range=100;c.air=1;c.dmg*=.65;c.slow=1.5;c.slowk=.8;c.shot='snow';c.ps=240}),
  sfpenguins:EV('Huddle','Gather round your strongest troop in their lane. It cannot be slowed, stunned or frozen.',c=>{c.huddle=1}),
  sfsnowman:EV('Snow Castle','Turns into a snow copy of your Main Castle. Enemy troops in the lane attack that instead of anything else.',c=>{c.castle=1}),
- sfowl:EV('Special Delivery','Your next card is a free random spell.',c=>{c.mail=1}),
+ sfowl:EV('Special Delivery','Your next card is a free Winter.',c=>{c.mail=1}),
  sfskater:EV('Figure Eight','Everything inside each loop she finishes freezes for 1.2 seconds.',c=>{c.figure=1}),
- sfsled:EV('Presents','Every 3 seconds one of your troops gets a present: more health, more damage or more speed. One each.',c=>{c.gifts=1}),
+ sfsled:EV('Presents','Every 3 seconds one of your troops gets a present: more health. One each.',c=>{c.gifts=1}),
  sfkrampus:EV('Naughty List','Your opponent cannot play their favorite card for 20 seconds.',c=>{c.list=1}),
  sfyeti:EV('Blurry Photo','Only towers and spells can hurt him. Troops never believe he is there.',c=>{c.myth=1;c.hp*=.6}),
  sfqueen:EV('Cold Heart','A splinter of her mirror makes the strongest enemy troop fight for you for 6 seconds.',c=>{c.splinter=1}),
@@ -1533,7 +1532,7 @@ const EVOS={
  hvlarva:EV('Cocoon','Wraps up the first friend near it that is about to die. It hatches 4 seconds later with half its health.',c=>{c.cocoon=1}),
  hvwasps:EV('Picnic','They buzz round the enemy towers, which shoot at them and nothing else. Each can take 4 hits.',c=>{c.picnic=1;c.only=1;c.hits=4}),
  hvworkers:EV('Building Site','They repair your weakest tower for 20 seconds instead of fighting.',c=>{c.builder=1;c.dmg=0}),
- hvbumble:EV('Pollen Cloud','Enemies it flies over sneeze, and miss every other attack.',c=>{c.pollen=1}),
+ hvbumble:EV('Pollen Cloud','Enemies it flies over sneeze, and attack half as fast.',c=>{c.pollen=1}),
  hvdragonfly:EV('Wingman','Flies circles round your strongest troop and takes the shots meant for it, at half the damage.',c=>{c.escort=1}),
  hvwax:EV('Candlelight','Friends near her burn like candles: twice as fast, but slowly melting.',c=>{c.candle=1}),
  hvhornet:EV('Sting Operation','Goes into hiding, and stings the next troop or building your opponent plays as it lands.',c=>{c.lurk=1}),
@@ -1543,7 +1542,7 @@ const EVOS={
  hvhoney:EV('Bait','Pours it all on the strongest enemy inside. Everyone in the lane attacks it for 4 seconds, both sides.',c=>{c.baits=1;c.waves=1;c.zone=0}),
  // Ghosts. Most of it is in the block called Ghosts further down
  gwisps:EV('Wrong Way','Each of them leads the first enemy that comes close off into the other lane.',c=>{c.astray=1}),
- gcoldhand:EV('High Five','Every friend it touches does double damage with its next hit.',c=>{c.fives=1}),
+ gcoldhand:EV('High Five','Every friend it touches gets a shield of 250, once.',c=>{c.fives=1}),
  gsheets:EV('Laundry Day','When a sheet comes off, it lands on the closest enemy, who cannot see to fight for 2 seconds.',c=>{c.laundry=1}),
  gmourner:EV('Inheritance','When she dies, your next troop gets half her health on top of its own.',c=>{c.ondie=(b,e)=>{b.sides[e.s].heir=(b.sides[e.s].heir||0)+e.max/2;cry(b,e.x,e.y-16,'Inheritance!','#c9b8ff')}}),
  gbanshee:EV('Choir','Every 6 seconds all your troops scream with her. Enemies near any of them are pushed back and take 120 damage.',(c,p)=>{c.choir=120*p}),
@@ -1553,7 +1552,7 @@ const EVOS={
  ghouse:EV('Open House','Every enemy who comes close has to walk through it, and comes out with half the health.',c=>{c.tour=1}),
  ghush:EV('Library Rules','For 8 seconds nobody in the arena can charge, summon or use abilities. Not even you.',c=>{c.library=1}),
  gfog:EV('Lost','Enemies who walk in come out in front of their own castle.',c=>{c.maze=1}),
- gseance:EV('Special Guest','A random boss sits down with them and fights for you for 8 seconds.',c=>{c.guest=1}),
+ gseance:EV('Special Guest','The Bone Warden sits down with them and fights for you for 8 seconds.',c=>{c.guest=1}),
  // Arcana. What they do is in the block called Arcana further down
  arfool:EV('Leap of Faith','When he dies, he leaps into the other lane and starts over, once.',c=>{c.ondie=(b,e)=>{if(e.leapt)return;const k=fated(b,e.s,kid(e,'arfool'));Object.assign(k,{evo:1,leapt:1,grp:e.grp,deploy:.7});b.born.push(...bodies(e.s,k,W-e.x,e.y,1));b.fx.push({t:'raise',x:W-e.x,y:e.y})}}),
  arstar:EV('Falling Star','When it dies, it crashes into the healthiest enemy troop for 500 damage, or into a tower for 200.',(c,p)=>{c.ondie=(b,e)=>{const F=b.ents.filter(o=>o.s!=e.s&&o.kind=='unit'&&o.hp>0&&!o.sunk&&!o.decoy).sort((x,y)=>y.hp-x.hp||x.id-y.id),o=F[0]||towers(b,1-e.s).sort((x,y)=>x.hp-y.hp||x.id-y.id)[0];if(!o)return;const id=o.id;later(b,e.s,o.x,o.y,.7,(b,q)=>{const o=b.ents.find(o=>o.id==id&&o.hp>0)||q;b.fx.push({t:'zap',x:o.x+30,y:o.y-170,tx:o.x,ty:o.y});blast(b,q.s,o.x,o.y,32,500*p,{air:1,tw:.4})})}}),
@@ -1561,7 +1560,7 @@ const EVOS={
  arjudge:EV('Last Trumpet','When it dies, it brings back your last 2 fallen troops and finishes every enemy near it with less than half its health.',c=>{c.ondie=(b,e)=>{cry(b,e.x,e.y-16,'Last Trumpet!');rouse(b,e,2);finish(b,e,.5)}}),
  arstrength:EV('Lionheart','The first time a friend near her would die, it holds on with 1 health and cannot be hurt for 2 seconds.',c=>{c.heart=1}),
  arhanged:EV('Trading Places','Whoever beats him hangs in his place for 6 seconds and takes 600 damage, or 200 if it is a tower.',(c,p)=>{c.ondie=(b,e,by)=>{if(!by||!(by.hp>0)||by.s==e.s||!by.kind)return;by.frozen=Math.max(by.frozen||0,FATE.noose);by.lock=by.run=by.jw=0;by.gallows=b.t+FATE.noose;shout(b,by,'Trading Places!');const id=by.id;for(let i=1;i<=6;i++)later(b,e.s,by.x,by.y,i,(b,q)=>{const o=b.ents.find(o=>o.id==id&&o.hp>0);if(o)hurt(b,o,(o.kind=='tower'?200:600)/6*p)})}}),
- arwheel:EV('Spin Again','When it breaks, it spins once more. It comes back whole, explodes for 800 damage or pays you 3 Mana.',(c,p)=>{c.ondie=(b,e)=>{const n=rand()*3|0,m=parent(e),r=e.both;if(!n){later(b,e.s,e.x,e.y,.8,(b,q)=>birth(b,m,'arwheel',q.x,q.y,1,k=>{k.evo=1;k.ondie=c.ondie;k.both=r}));cry(b,e.x,e.y-16,'It Comes Back!','#8df09a')}else if(n==1){blast(b,e.s,e.x,e.y,60,800*p,{air:1});cry(b,e.x,e.y-16,'Boom!','#ffb347')}else mana(b,e.s,3,e)}}),
+ arwheel:EV('Last Spin','When it breaks, it explodes for 800 damage.',(c,p)=>{c.ondie=(b,e)=>{blast(b,e.s,e.x,e.y,60,800*p,{air:1});cry(b,e.x,e.y-16,'Boom!','#ffb347')}}),
  arworld:EV("World's End",'When it dies, its lane breaks open: 1000 damage to every enemy there, and 350 to towers.',(c,p)=>{c.ondie=(b,e)=>{b.fx.push({t:'crush',lane:e.x<W/2?0:1,s:e.s,x:e.x,y:e.y});cry(b,e.x,e.y-16,"World's End!",'#8fd8ff');for(const o of b.ents)if(o.s!=e.s&&o.hp>0&&!o.sunk&&(o.x<W/2)==(e.x<W/2)&&!(o.keep))hurt(b,o,(o.kind=='tower'?350:1000)*p)}}),
  artower:EV('Lightning Strikes Twice','When it breaks, lightning hits every enemy within 5 tiles for 500 damage. The first time, the tower stands up again at half health.',(c,p)=>{c.ondie=(b,e)=>{for(const o of around(b,e.x,e.y,100,o=>o.s!=e.s)){b.fx.push({t:'zap',x:o.x+14,y:o.y-150,tx:o.x,ty:o.y});hurt(b,o,(o.kind=='tower'?150:500)*p)}if(e.rebuilt)return;const m=parent(e),r=e.both;later(b,e.s,e.x,e.y,1,(b,q)=>birth(b,m,'artower',q.x,q.y,1,k=>{k.hp*=.5;k.evo=k.rebuilt=1;k.both=r;k.ondie=c.ondie}))}}),
  arsun:EV('High Noon','After 8 seconds it stands at its highest. From then on it burns both lanes and heals your side too.',c=>{c.tick=(b,u,dt)=>{if(!u.high&&(u.noon=(u.noon??FATE.noon)-dt)<=0){u.high=u.both=1;cry(b,u.x,u.y-24,'High Noon!','#ffd84a')}}}),
@@ -1574,10 +1573,10 @@ const EVOS={
  golddragon:EV('Hoard','Gains +1 for every coin you own, up to +40. Each enemy it beats pays 1 coin, up to 8 a battle.',c=>{c.tick=(b,u)=>{const S=b.sides[u.s],n=Math.min(REALM.hoard,(S.coins||0)+Math.max(S.gold||0,S.beaten||0)),was=u.hoarded||0;if(n!=was){const f=(20+n)/(20+was);u.hoarded=n;u.max*=f;u.hp*=f;mighty(u,f);if(!was)cry(b,u.x,u.y-20,`+${n}`,'#ffd45e')}};c.onkill=(b,u)=>{const S=b.sides[u.s];S.beaten=Math.min(PURSE,(S.beaten||0)+1);coin(b,u)}}),
  moondragon:EV('Eclipse','For 10 seconds every enemy stops to look up, even the ones that arrive late. The hit that wakes one does triple damage. Repeats every 25 seconds.',c=>{c.tick=eclipse}),
  winddragon:EV('Hurricane','Has twice the health and circles the edge of the arena. It drags every enemy troop it meets along with it and batters the towers it passes.',(c,p)=>{c.hp*=2;c.tick=(b,u,dt)=>hurricane(b,u,dt,p)}),
- dragonegg:EV('Mother Is Coming','If anyone breaks the egg, a random Unbound Elder Dragon comes looking for them.',c=>{c.ondie=(b,e)=>{const m=parent(e);b.fx.push({t:'wake',x:e.x,y:e.y,s:e.s});later(b,e.s,e.x,e.y,1.2,(b,p)=>mother(b,m,p.x,p.y))}}),
+ dragonegg:EV('Mother Is Coming','If anyone breaks the egg, an Unbound Storm Dragon comes looking for them.',c=>{c.ondie=(b,e)=>{const m=parent(e);b.fx.push({t:'wake',x:e.x,y:e.y,s:e.s});later(b,e.s,e.x,e.y,1.2,(b,p)=>mother(b,m,p.x,p.y))}}),
  dragonfire:EV('Forge','Splitting no longer weakens it. It also forges your own troops, wherever they are: each gets a shield as big as its health and hits 50% harder for 10 seconds.',c=>{c.forge=1}),
  goblinstein:EV('Bailout','While Banker lives, Vault comes back once at half health.',c=>{c.sq=(k,id)=>{if(id=='gsmonster')k.ondie=(b,e)=>{if(!b.ents.some(o=>o.type=='gsdoctor'&&o.grp==e.grp&&o.hp>0)||!once(b,'gs'+e.grp))return;const m=parent(e);later(b,e.s,e.x,e.y,1.5,(b,p)=>birth(b,m,'gsmonster',p.x,p.y,1,k=>{boost(k,.5);k.dmg*=2;k.evo=1}))}}}),
- monk:EV('Shared Pain','While protected, nearby friends take 30% less damage.',c=>{c.tick=(b,u)=>{if(u.shell>0&&pulse(b,u,'pt1',.2))for(const o of around(b,u.x,u.y,90,o=>o!=u&&o.s==u.s&&o.kind=='unit'))o.cover=b.t+.35}}),
+ monk:EV('Good Deed','While protected, he heals nearby friends by 100 a second.',(c,p)=>{c.tick=(b,u)=>{if(u.shell>0&&pulse(b,u,'pt1',.25))for(const o of around(b,u.x,u.y,90,o=>o!=u&&o.s==u.s&&o.kind=='unit'))o.hp=Math.min(o.max,o.hp+25*p)}}),
  bossbandit:EV('Getaway','Leaves a decoy that explodes after 2 seconds.',(c,p)=>{c.onblink=(b,u)=>{b.born.push({...u,id:uid++,decoy:1,hp:u.max,max:u.max,life:2.2,dmg:0,sp:.001,auto:null,dash:null,ondie:null,onblink:null,tgt:null,lock:0,hide:0,shield:0,cost:0,grp:0,drain:0,evo:1});later(b,u.s,u.x,u.y,2,(b,q)=>blast(b,q.s,q.x,q.y,55,350*p,{knock:30}))}}),
  shapeshifter:EV('Perfect Disguise','Turns into Unbound cards.',()=>{}),
  barbarianking:EV('Family Reunion','His smash brings 2 Trolls.',c=>{c.family=1})};
@@ -2374,7 +2373,7 @@ function hurricane(b,u,dt,p){if(!(u.arc>=0)){u.hand=u.x<180?1:-1;u.arc=Math.max(
   if(o.kind=='unit'&&!o.boss&&!o.bulk&&!o.jp){if(near||o.swept>b.t&&o.swepby==u.id){o.swept=b.t+.25;o.swepby=u.id;o.lock=o.run=o.jw=0;o.tgt=null;const a=b.t*5+o.id*2.4,q=Math.min(1,dt*9);o.x+=(u.x+cs(a)*24-o.x)*q;o.y+=(u.y+14+sn(a)*15-o.y)*q;if(hit)hurt(b,o,REALM.sweep*p,u)}}
   else if(hit&&near)hurt(b,o,REALM.batter*p,u)}}
 // Mother Is Coming: any of the six, Unbound, as strong as the egg was
-function mother(b,m,x,y){const id=DRAGONS[rand()*DRAGONS.length|0],q=m.q||1,k=stat({...entry(id),evo:1},q);k.deploy=.6;k.grp=m.grp;k.drop={dmg:250*q,r:60,knock:30,air:1};b.born.push(...bodies(m.s,k,x,y,1));cry(b,x,y-20,`${C[id].name}!`,'#ff8a5a')}
+function mother(b,m,x,y){const id='stormdragon',q=m.q||1,k=stat({...entry(id),evo:1},q);k.deploy=.6;k.grp=m.grp;k.drop={dmg:250*q,r:60,knock:30,air:1};b.born.push(...bodies(m.s,k,x,y,1));cry(b,x,y-20,`${C[id].name}!`,'#ff8a5a')}
 // Forge: every troop of yours, wherever it is
 function forge(b,s){for(const o of b.ents)if(o.s==s&&o.kind=='unit'&&o.hp>0&&!o.decoy&&!o.sunk){o.shield=Math.max(o.shield||0,o.hp);o.forged=b.t+REALM.hot;b.fx.push({t:'heal',x:o.x,y:o.y,r:o.r+8})}cry(b,180,s?200:440,'Forged!','#ffb347')}
 // Volcano: three rocks in four fall on somebody, the rest anywhere on the other side
@@ -2456,7 +2455,6 @@ function rescued(b,e,by){if(e.kind!='unit'||e.decoy||e.clone||e.boss||e.fade>0)r
 const RESCUE=[];
 // a card of the other side has come down: bodies from m on
 const LANDED=[];
-const sneezed=(b,u)=>{u.sneezes=(u.sneezes||0)+1;if(!(u.sneezes%2))return false;b.fx.push({t:'puff',x:u.x,y:u.y-6,r:12});shout(b,u,'Achoo!','#ffe98a');return true};
 // one enemy covered in something everybody wants
 const baited=(b,u)=>{let L=0;for(const k of b.bait){const o=b.ents.find(o=>o.id==k.id);if(!o||!(o.hp>0)||k.t<=b.t){L=1;continue}if(o!=u&&k.side!==u.s&&lane(o.x)==lane(u.x)&&(!u.only||o.kind!='unit')&&(k.side==null||u.kind!='tower'&&hyp(u.x-o.x,u.y-o.y)<260)&&!o.sunk&&(!aloft(o)||u.air))return o}if(L){const q=b.bait.filter(k=>k.t>b.t&&b.ents.some(o=>o.id==k.id&&o.hp>0));b.bait=q.length?q:null}return null};
 const tempt=(b,o,secs,side)=>{b.bait=[...(b.bait||[]),{id:o.id,t:b.t+secs,side}]};
@@ -2477,7 +2475,7 @@ ACT.way={
  tick(b,u,dt){const w=u.way,q=u.q||1;
   if(w.half&&!u.w4&&u.hp<=u.max/2){const H=w.half;u.w4=1;u.sp=H.sp;b.pend.push({c:{...C.deathbomb,id:'deathbomb',dmg:H.bomb*q,twr:H.bomb*q*.4,rad:H.r,floor:1},s:u.s,x:u.x,y:u.y,t:1.2})}
   if(w.crack){if(u.w5>0&&!(u.shield>0)){b.fx.push({t:'puff',x:u.x,y:u.y,r:w.crack.r});for(const o of foesIn(b,u.s,u.x,u.y,w.crack.r,o=>o.kind=='unit'))shove(o,u.x,u.y,w.crack.push,1)}u.w5=u.shield||0}
-  if(w.bolt&&(u.w6=(u.w6??1)-dt)<=0){const o=foesIn(b,u.s,u.x,u.y,w.bolt.r,o=>!(o.hide>0)&&!o.decoy).sort((x,y)=>gap(u,x)-gap(u,y)||x.id-y.id)[0];if(!o)u.w6=.2;else{u.w6=w.bolt.every;b.fx.push({t:'zap',x:u.x,y:u.y-14,tx:o.x,ty:o.y});hurt(b,o,w.bolt.dmg*q*(o.kind=='tower'?.4:1),u);if(w.bolt.stun&&o.hp>0)stun(o,w.bolt.stun);u.onshock?.(b,u)}}
+  if(w.bolt&&(u.w6=(u.w6??1)-dt)<=0){const o=foesIn(b,u.s,u.x,u.y,w.bolt.r,o=>!(o.hide>0)&&!o.decoy).sort((x,y)=>gap(u,x)-gap(u,y)||x.id-y.id)[0];if(!o)u.w6=.2;else{u.w6=w.bolt.every;b.fx.push({t:'zap',x:u.x,y:u.y-14,tx:o.x,ty:o.y});hurt(b,o,w.bolt.dmg*q*(o.kind=='tower'?.4:1),u);if(w.bolt.stun&&o.hp>0)stun(o,w.bolt.stun);u.onshock?.(b,u,o)}}
   // the slower things are looked at four times a second
   if((u.w8=(u.w8||0)-dt)>0)return;u.w8=.25;
   if(w.mends)for(const o of buds(b,u,w.mends.r,o=>o.hp<o.max))o.hp=Math.min(o.max,o.hp+w.mends.n*q*.25);
@@ -2574,16 +2572,17 @@ ACT.steeple={n:{tenth:.1,long:110,turn:5},want(b,u){return biggest(b.ents.filter
 ACT.downpour={n:{secs:5,slide:9},spell(b,p,c){for(const o of foesIn(b,p.s,p.x,p.y,c.rad,o=>o.kind=='unit')){if(o.fly){o.ground=Math.max(o.ground||0,.45);pep(b,o,'pace',.7,.45)}if(c.mud&&!o.boss&&!o.bulk&&!firm(o)&&!o.jp){o.y=inY(o.y+(p.s?1:-1)*this.n.slide);o.run=0}}return true}};
 // ---------- More Flasks ----------
 const bigger=(b,o,k)=>{swell(o,k);o.sz=Math.min(2.2,(o.sz||1)*(1+(k-1)*.55));o.r=Math.min(20,o.r*(1+(k-1)*.35));b.fx.push({t:'fed',x:o.x,y:o.y},{t:'heal',x:o.x,y:o.y,r:o.r+12})};
-ACT.magnum={n:{reach:50,burst:300,most:900,wide:60,shakes:15,cork:450},tick(b,u){for(const p of b.shots)if(p.a.s!=u.s&&!p.feed&&p.e!=u&&hyp(p.x-u.x,p.y-u.y)<this.n.reach)p.e=u},
- hurt(b,e,n,by){if(by?.shot)e.caught=Math.min(this.n.most*(e.q||1),(e.caught||0)+n);if(e.pops&&(e.shakes=(e.shakes||0)+1)>=this.n.shakes&&e.hp>0){e.shakes=0;const T=towers(b,1-e.s).filter(t=>!t.keep).sort((x,y)=>hyp(x.x-e.x,x.y-e.y)-hyp(y.x-e.x,y.y-e.y))[0]||towers(b,1-e.s)[0];if(T){b.shots.push({a:{s:e.s,air:1,hp:1,r:0,type:e.type,shot:'cork',clan:e.clan},e:T,x:e.x,y:e.y-26,d:this.n.cork*(e.q||1),k:'cork',v:300});shout(b,e,'Pop!','#ffe98a')}}},
- die(b,e){const d=this.n.burst*(e.q||1)+(e.caught||0);boom(b,e.s,e.x,e.y,this.n.wide,d,d*.35,e)}};
+const cork=(b,e,N)=>{const T=towers(b,1-e.s).filter(t=>!t.keep).sort((x,y)=>hyp(x.x-e.x,x.y-e.y)-hyp(y.x-e.x,y.y-e.y))[0]||towers(b,1-e.s)[0];if(T){b.shots.push({a:{s:e.s,air:1,hp:1,r:0,type:e.type,shot:'cork',clan:e.clan},e:T,x:e.x,y:e.y-26,d:N.cork*(e.q||1),k:'cork',v:300});shout(b,e,'Pop!','#ffe98a')}};
+ACT.magnum={n:{reach:50,burst:300,most:900,wide:60,cork:900},tick(b,u){for(const p of b.shots)if(p.a.s!=u.s&&!p.feed&&p.e!=u&&hyp(p.x-u.x,p.y-u.y)<this.n.reach)p.e=u},
+ hurt(b,e,n,by){if(by?.shot)e.caught=Math.min(this.n.most*(e.q||1),(e.caught||0)+n);},
+ die(b,e){if(e.pops)cork(b,e,this.n);const d=this.n.burst*(e.q||1)+(e.caught||0);boom(b,e.s,e.x,e.y,this.n.wide,d,d*.35,e)}};
 ACT.gas={n:{wide:26,secs:2},tick(b,u,dt){const e=u.tgt;if(u.lock&&e?.hp>0&&hyp(e.x-u.x,e.y-u.y)>4)drift(u,e.x,e.y,u.sp*1.5*dt)},hit(b,a,o){if(a.laughs&&o.kind=='unit'&&!o.laughed&&o.hp>0){o.laughed=1;daze(b,o,ACT.gas.n.secs,'laugh')}}};
 ACT.acid={n:{burn:90,secs:6,slow:.5,rust:10},hit(b,a,o){if(!(o.hp>0)||o.kind=='unit')return;o.acidT=b.t+this.n.secs+.25;o.acidN=Math.max(o.acidN||0,this.n.burn*(a.q||1));o.acidW=0;b.fx.push({t:'acid',x:o.x,y:o.y});if(a.rusts){pep(b,o,'hast',this.n.slow,this.n.rust);shout(b,o,'Rust!','#b9d05a')}}};
 EVERY.push((b,dt)=>{for(const o of b.ents)if(o.acidT>b.t&&o.hp>0&&(o.acidW=(o.acidW||0)+dt)>=.5){o.acidW-=.5;const m=b.magic;b.magic=true;hurt(b,o,o.acidN*.5);b.magic=m;b.fx.push({t:'drip',x:o.x,y:o.y})}else if(o.acidT&&o.acidT<=b.t)o.acidT=o.acidN=0});
 ACT.growth={n:{by:1.5},tick(b,u,dt){const o=b.ents.filter(o=>o.s==u.s&&o!=u&&trooper(o)&&!o.grownup&&!o.realm&&o.act!='growth'&&!o.suicide&&!(o.fade>0)&&!o.clone).sort((x,y)=>hyp(x.x-u.x,x.y-u.y)-hyp(y.x-u.x,y.y-u.y)||x.id-y.id)[0];if(!o)return true;if(gap(u,o)<6){o.grownup=1;bigger(b,o,this.n.by);if(u.heads&&o.dmg){o.fork=1;shout(b,o,'Two Heads!','#c9a4ff')}else shout(b,o,'Bigger!','#c9a4ff');u.hp=0;b.fx.push({t:'poof',x:u.x,y:u.y,s:u.s});return true}u.fleeX=o.x;u.fleeY=o.y;u.fleeK=1;onFoot(b,u,dt);return true}};
 ACT.love={n:{secs:7,sad:4},want(b,u){return closest(b,u,170,o=>!o.boss&&!(o.adoreT>b.t))},hit(b,a,o){if(o.kind!='unit'||!(o.hp>0)||o.boss)return;const K=this.n,t=(a.breaks?K.sad:K.secs)*(C[o.type]?.rarity=='champion'?.5:1);if(a.breaks){chase_(b,o,inX(W-o.x),o.y,2,t);b.fx.push({t:'love',x:o.x,y:o.y})}else{if(firm(o)||o.bulk)return;o.adoreT=b.t+t;b.fx.push({t:'love',x:o.x,y:o.y});shout(b,o,'Smitten!','#ff8fb5')}}};
 EVERY.push(b=>{for(const o of b.ents)if(o.adoreT>b.t&&o.hp>0&&!o.sunk){const m=b.ents.filter(m=>m.s!=o.s&&trooper(m)&&!m.suicide).sort((x,y)=>hyp(x.x-o.x,x.y-o.y)-hyp(y.x-o.x,y.y-o.y)||x.id-y.id)[0];o.fleeT=b.t+.1;o.tgt=null;o.lock=o.run=o.jw=0;if(m&&hyp(m.x-o.x,m.y-o.y)>m.r+o.r+6){o.fleeX=m.x;o.fleeY=m.y;o.fleeK=1.3}else{o.fleeX=o.x;o.fleeY=o.y;o.fleeK=1}}});
-ACT.vial={n:{burn:40,secs:3,slow:2,sting:.5},land(b,u){const L=b.ents.filter(o=>o.grp==u.grp&&o.act=='vial'&&o.s==u.s);if(u.mixes){if(u.mixes!=1)return;for(const o of L){o.mixes=2;o.hp=0}const id=['flacid','flgas','flgrowth','fllove'][rand()*4|0];bring(b,u.s,id,u.x,u.y,1,u.q);b.fx.push({t:'poof',x:u.x,y:u.y,s:u.s,big:1});cry(b,u.x,u.y-20,`${C[id].name}!`,'#c9a4ff');return}L.forEach((o,i)=>{o.vial??=i%3})},
+ACT.vial={n:{burn:40,secs:3,slow:2,sting:.5},land(b,u){const L=b.ents.filter(o=>o.grp==u.grp&&o.act=='vial'&&o.s==u.s);if(u.mixes){if(u.mixes!=1)return;for(const o of L){o.mixes=2;o.hp=0}const id='flgas';bring(b,u.s,id,u.x,u.y,1,u.q);b.fx.push({t:'poof',x:u.x,y:u.y,s:u.s,big:1});cry(b,u.x,u.y-20,`${C[id].name}!`,'#c9a4ff');return}L.forEach((o,i)=>{o.vial??=i%3})},
  hit(b,a,o){if(!(o.hp>0)||o.kind=='tower')return;const K=this.n;if(a.vial==0)venom(o,K.burn*(a.q||1),K.secs);else if(a.vial==1)slowed(o,{slow:K.slow,slowk:.6,chill:1});else stun(o,K.sting)}};
 ACT.launcher={n:{every:7,vend:10},tick(b,u,dt){const K=this.n,S=b.sides[u.s],F=['firespirit','icespirit','electrospirit','healspirit'];if(u.vends&&(u.et=(u.et??3)-dt)<=0){if(S.q.some(e=>e.gratis)||S.hand.some(e=>e.gratis))u.et=.5;else{u.et=K.vend;slip(b,u.s,F[rand()*4|0]);cry(b,u.x,u.y-30,'Free Flask!','#c9a4ff')}}
  if((u.ft=(u.ft??1.5)-dt)>0)return;const o=b.ents.filter(o=>o.s!=u.s&&o.hp>0&&!o.sunk&&!o.keep&&!(o.hide>0)&&!o.decoy&&!(o.wait>0)&&gap(u,o)<u.range+30).sort((x,y)=>(x.kind=='tower'?1:0)-(y.kind=='tower'?1:0)||gap(u,x)-gap(u,y)||x.id-y.id)[0]||sideTower(b,1-u.s,u.x);if(!o){u.ft=.5;return}u.ft=K.every;u.swing=.25;const id=F[rand()*4|0],y=o.y+(u.s?-1:1)*(o.r+14);b.pend.push({c:{id:'lob_',run:(b,p)=>{bring(b,p.s,p.c.what,p.x,p.y,1,p.c.q,k=>{k.deploy=.1})},what:id,q:u.q||1,token:1,rad:18},s:u.s,x:inX(o.x),y:inY(y),t:.9,x0:u.x,y0:u.y-24})}};
@@ -2612,7 +2611,7 @@ ACT.keg={n:{secs:3,dmg:600,twr:200,wide:45},die(b,e){if(!e.done&&!e.potato)bring
  fire(b,u,e,d){if(!u.potato||e.kind!='unit')return false;if(!chase_(b,e,W/2,e.s?70:H-70,1.8,this.n.secs))return false;const i=e.id,s=u.s,q=u.q||1;e.kegT=b.t+this.n.secs;shout(b,e,'Hot Potato!','#ff8a5a');u.done=1;later(b,s,e.x,e.y,this.n.secs,(b,p)=>{const o=b.ents.find(o=>o.id==i&&o.hp>0);const x=o?o.x:p.x,y=o?o.y:p.y;if(o)o.kegT=0;boom(b,s,x,y,ACT.keg.n.wide,ACT.keg.n.dmg*q,ACT.keg.n.twr*q)});return true}};
 // if the one with the keg falls first, it goes off where it fell
 EVERY.push(b=>{});
-ACT.harpoon={n:{pin:1,every:10,most:3},hit(b,a,o){if(o.hp>0&&aloft(o)&&!o.boss){pep(b,o,'pace',.01,this.n.pin);o.pinned=b.t+this.n.pin}},tick(b,u,dt){if(!u.fishing)return;const Y=u.s?RIV[0]-16:RIV[1]+16;if(!u.seat){const x=Math.max(20,Math.min(W-20,Math.abs(u.x-BR[0])<Math.abs(u.x-BR[1])?BR[0]+40:BR[1]-40));if(drift(u,x,Y,u.sp*1.5*dt)){u.seat=1;u.ft=2;u.sp=1e-6}return true}if((u.ft-=dt)<=0){u.ft=this.n.every;const L=POOL.filter(k=>C[k].k=='unit'&&C[k].cost<=this.n.most&&C[k].cost>0&&!C[k].realm&&C[k].rarity!='champion'&&k!='pismuggler'&&!C[k].tunnel),id=L[rand()*L.length|0];bring(b,u.s,id,u.x+(u.x<180?-22:22),Y+(u.s?-6:6),C[id].n,u.q);b.fx.push({t:'splash',x:u.x,y:MID});cry(b,u.x,u.y-22,`${C[id].name}!`,'#7fe4ff')}}};
+ACT.harpoon={n:{pin:1,every:10},hit(b,a,o){if(o.hp>0&&aloft(o)&&!o.boss){pep(b,o,'pace',.01,this.n.pin);o.pinned=b.t+this.n.pin}},tick(b,u,dt){if(!u.fishing)return;const Y=u.s?RIV[0]-16:RIV[1]+16;if(!u.seat){const x=Math.max(20,Math.min(W-20,Math.abs(u.x-BR[0])<Math.abs(u.x-BR[1])?BR[0]+40:BR[1]-40));if(drift(u,x,Y,u.sp*1.5*dt)){u.seat=1;u.ft=2;u.sp=1e-6}return true}if((u.ft-=dt)<=0){u.ft=this.n.every;const id='piswab';bring(b,u.s,id,u.x+(u.x<180?-22:22),Y+(u.s?-6:6),C[id].n,u.q);b.fx.push({t:'splash',x:u.x,y:MID});cry(b,u.x,u.y-22,`${C[id].name}!`,'#7fe4ff')}}};
 const smuggled=(b,s,x,y)=>b.ents.some(u=>u.act=='smuggler'&&u.s==s&&u.smug!=2&&u.hp>0&&!(u.wait>0)&&!u.sunk&&hyp(u.x-x,u.y-y)<ACT.smuggler.n.reach);
 ACT.smuggler={n:{reach:46,most:4},land(b,u){if(u.market!=1)return;u.market=2;const A=b.sides[u.s],B=b.sides[1-u.s],by=q=>(x,y)=>q*((C[x[0].id].cost||0)-(C[y[0].id].cost||0))||x[1]-y[1],ok=e=>e&&!C[e.id].boss&&!C[e.id].mirror&&!C[e.id].dark&&!e.once&&!e.of,a=A.hand.map((e,i)=>[e,i]).filter(q=>ok(q[0])).sort(by(1))[0],o=B.hand.map((e,i)=>[e,i]).filter(q=>ok(q[0])&&!A.hand.some(e=>e.id==q[0].id)&&!A.q.some(e=>e.id==q[0].id)).sort(by(-1))[0];if(!a||!o||B.hand.some(e=>e.id==a[0].id)||B.q.some(e=>e.id==a[0].id))return;A.hand=A.hand.map((e,i)=>i==a[1]?o[0]:e);B.hand=B.hand.map((e,i)=>i==o[1]?a[0]:e);cry(b,u.x,u.y-22,`${C[a[0].id].name} for ${C[o[0].id].name}!`,'#ffd84a')}};
 LANDED.push((b,s,c,x,y)=>{if(c.k!='unit'||c.cost>ACT.smuggler.n.most||c.act=='smuggler')return;const u=b.ents.find(u=>u.act=='smuggler'&&u.s==s&&u.smug!=2&&u.hp>0&&!(u.wait>0)&&hyp(u.x-x,u.y-y)<ACT.smuggler.n.reach+2);if(u&&(s?y>RIV[0]:y<RIV[1])){u.smug=2;shout(b,u,'Never Saw Me!','#ffd84a')}});
@@ -2631,14 +2630,14 @@ ACT.snowling={n:{melt:14},tick(b,u,dt){if(!u.camp)return;const T=sideTower(b,u.s
 ACT.penguin={n:{push:30,slide:1.7},tick(b,u,dt){if(!u.slid)pep(b,u,'pace',this.n.slide,.1);if(u.huddle){const o=biggest(buds(b,u,900,o=>!o.huddle&&lane(o.x)==lane(u.x)));if(o){o.frozen=o.slow=o.chill=o.vine=0;o.snowed=b.t+.2;if(!u.lock&&hyp(o.x-u.x,o.y-u.y)>o.r+u.r+10){u.slid=1;if(Math.abs(o.y-u.y)<500){drift(u,o.x+(u.id%2?-1:1)*(o.r+8),o.y+4,u.sp*1.5*dt);return true}}}}},
  hit(b,a,o){if(a.slid)return;a.slid=1;if(o.kind=='unit'&&o.hp>0)shove(o,a.x,a.y,this.n.push);b.fx.push({t:'icy',x:o.x,y:o.y,r:18})}};
 ACT.snowman={n:{hp:2200,life:25},land(b,u){if(!u.castle)return;Object.assign(u,{kind:'bld',sp:0,dmg:0,leave:null,life:this.n.life,r:20,cost:u.cost,castle:2});const q=u.q||1;u.hp=u.max=this.n.hp*q;tempt(b,u,1e6,u.s);b.fx.push({t:'icy',x:u.x,y:u.y,r:34});shout(b,u,'Snow Castle!','#bdf0ff')}};
-ACT.owl={n:{fly:.4,walk:.8,secs:2},hit(b,a,o){if(o.kind!='tower'&&o.hp>0)slowed(o,{slow:this.n.secs,slowk:aloft(o)?this.n.fly:this.n.walk})},land(b,u){if(u.mail!=1)return;u.mail=2;const L=POOL.filter(k=>C[k].k=='spell'&&!C[k].mirror&&!C[k].dark&&C[k].cost<=4),id=L[rand()*L.length|0];slip(b,u.s,id);cry(b,u.x,u.y-22,`${C[id].name}!`,'#bdf0ff')}};
+ACT.owl={n:{fly:.4,walk:.8,secs:2},hit(b,a,o){if(o.kind!='tower'&&o.hp>0)slowed(o,{slow:this.n.secs,slowk:aloft(o)?this.n.fly:this.n.walk})},land(b,u){if(u.mail!=1)return;u.mail=2;const id='freeze';slip(b,u.s,id);cry(b,u.x,u.y-22,`${C[id].name}!`,'#bdf0ff')}};
 // ice on the ground: where, whose, until when
 EVERY.push(b=>{if(!b.ice?.length)return;const L=b.ice.filter(p=>p.t>b.t);if(L.length!=b.ice.length)b.ice=L;for(const o of b.ents)if(o.kind=='unit'&&o.hp>0&&!aloft(o)&&!o.sunk&&!firm(o)&&L.some(p=>p.s!=o.s&&hyp(o.x-p.x,o.y-p.y)<p.r+o.r*.5)){pep(b,o,'pace',ACT.skater.n.slow,.15);o.icy=b.t+.15}});
 ACT.skater={n:{slow:.5,secs:4,every:.3,wide:12,ring:30,freeze:1.2},tick(b,u,dt){const K=this.n;if((u.et=(u.et||0)-dt)<=0){u.et=K.every;b.ice=[...(b.ice||[]).slice(-60),{x:u.x,y:u.y,r:K.wide,s:u.s,t:b.t+K.secs}]}const e=u.tgt;if(!e||!(e.hp>0)||e.kind!='unit'||e.sunk||gap(u,e)>K.ring+12){u.turn=null;return}
  const R=e.r+u.r+8,a=at2(u.y-e.y,u.x-e.x)+u.sp*1.9/R*dt*(u.slow>0?u.slowk||.6:1);drift(u,inX(e.x+cs(a)*R),inY(e.y+sn(a)*R),u.sp*2.4*dt+.3);if(u.figure){u.turn=(u.turn||0)+u.sp*1.9/R*dt;if(u.turn>=6.283){u.turn-=6.283;b.fx.push({t:'icy',x:e.x,y:e.y,r:R});for(const o of foesIn(b,u.s,e.x,e.y,R-6,o=>o.kind=='unit')){if(!firm(o)){o.frozen=Math.max(o.frozen||0,K.freeze*(o.boss?.4:1));o.lock=o.run=o.jw=0}}}}
  u.atk-=dt;if(u.atk<=0&&canAim(u,e)){u.atk=u.cd;u.swing=.25;fire(b,u,e,u.dmg)}return true}};
 ACT.sled={n:{more:1,secs:5,every:3,hp:1.35,dmg:1.35,pace:1.4},tick(b,u,dt){if(!u.lock)u.glide=Math.min(1,(u.glide||0)+dt/this.n.secs);else u.glide=0;pep(b,u,'pace',1+this.n.more*(u.glide||0),.1);
- if(!u.gifts||(u.ft=(u.ft??.5)-dt)>0)return;const o=biggest(b.ents.filter(o=>o.s==u.s&&o!=u&&trooper(o)&&!o.gifted));if(!o){u.ft=.4;return}u.ft=this.n.every;const k=rand()*3|0;o.gifted=k+1;b.fx.push({t:'present',x:u.x,y:u.y,tx:o.x,ty:o.y,k});if(k==0){o.max*=this.n.hp;o.hp*=this.n.hp;shout(b,o,'More Health!','#8df09a')}else if(k==1){o.dmg*=this.n.dmg;shout(b,o,'More Damage!','#ff8a5a')}else{o.sp*=this.n.pace;shout(b,o,'More Speed!','#7fe4ff')}}};
+ if(!u.gifts||(u.ft=(u.ft??.5)-dt)>0)return;const o=biggest(b.ents.filter(o=>o.s==u.s&&o!=u&&trooper(o)&&!o.gifted));if(!o){u.ft=.4;return}u.ft=this.n.every;o.gifted=1;b.fx.push({t:'present',x:u.x,y:u.y,tx:o.x,ty:o.y,k:0});o.max*=this.n.hp;o.hp*=this.n.hp;shout(b,o,'More Health!','#8df09a')}};
 ACT.krampus={n:{big:2000,secs:20},hit(b,a,o){if(a.sack||o.kind!='unit'||!(o.hp>0)||o.hp>=this.n.big||o.boss||o.bulk||o.decoy||!(a.hp>0))return;a.sack=o.id;o.sacked=a.id;stow(b,o,1e6);b.fx.push({t:'icy',x:o.x,y:o.y,r:20});shout(b,a,'In You Go!','#ff8a5a')},
  die(b,e){const o=b.ents.find(o=>o.id==e.sack&&o.sacked==e.id);if(o){o.sacked=0;popOut(b,o,e.x,e.y);b.fx.push({t:'raise',x:e.x,y:e.y})}},
  land(b,u){if(u.list!=1)return;u.list=2;const S=b.sides[1-u.s],k=Object.keys(S.used).filter(k=>!C[k]?.boss).sort((x,y)=>S.used[y]-S.used[x]||(C[y]?.cost||0)-(C[x]?.cost||0)||(x<y?-1:1))[0]||S.hand[0]?.of||S.hand[0]?.id;if(k){S.ban={id:k,t:b.t+this.n.secs};b.fx.push({t:'banned',k,x:u.x,y:u.y,s:1-u.s});cry(b,u.x,u.y-24,`No ${C[k].name}!`,'#ff8a5a')}}};
@@ -2681,7 +2680,7 @@ ACT.wasp={n:{burn:20,secs:3},hit(b,a,o){if(o.hp>0&&!o.boss)venom(o,this.n.burn*(
  tick(b,u,dt){if(!u.picnic)return;for(const o of b.ents)if(o.kind=='tower'&&o.s!=u.s&&o.hp>0&&!(o.nap>0)&&gap(o,u)<34&&!(o.tgt?.picnic&&o.tgt.hp>0)){o.tgt=u;o.lock=1;o.look=1}}};
 ACT.worker={n:{heal:200,reach:120,fix:45,shift:20},die(b,e){const o=buds(b,e,this.n.reach,o=>o.hp<o.max).sort((x,y)=>x.hp/x.max-y.hp/y.max||x.id-y.id)[0];if(o){b.fx.push({t:'honey',x:e.x,y:e.y,tx:o.x,ty:o.y});mendOne(b,o,this.n.heal*(e.q||1))}},
  tick(b,u,dt){if(!u.builder)return;const K=this.n;u.wt=(u.wt??K.shift)-dt;if(u.wt<=0){u.hp=0;b.fx.push({t:'poof',x:u.x,y:u.y,s:u.s});return true}const T=weakTower(b,u.s);if(!T)return true;const a=b.t*1.4+u.id*2.1,there=drift(u,inX(T.x+cs(a)*30),inY(T.y+sn(a)*20),u.sp*1.2*dt+.6);if(hyp(u.x-T.x,u.y-T.y)<60){T.hp=Math.min(T.max,T.hp+K.fix*(u.q||1)*dt);if((u.rt-=dt)<=0){u.rt=1;u.swing=.25;b.fx.push({t:'heal',x:T.x+cs(a)*16,y:T.y,r:10})}}return true}};
-ACT.bumble={n:{push:20,cloud:34,secs:2.5},hit(b,a,o){if(o.kind=='unit'&&o.hp>0)shove(o,a.x,a.y,this.n.push)},tick(b,u){if(u.pollen)for(const o of foesIn(b,u.s,u.x,u.y,this.n.cloud))o.sneeze=b.t+this.n.secs}};
+ACT.bumble={n:{push:20,cloud:34,secs:2.5},hit(b,a,o){if(o.kind=='unit'&&o.hp>0)shove(o,a.x,a.y,this.n.push)},tick(b,u){if(u.pollen)for(const o of foesIn(b,u.s,u.x,u.y,this.n.cloud)){o.sneeze=b.t+this.n.secs;pep(b,o,'hast',.5,this.n.secs)}}};
 ACT.dragonfly={n:{share:.5},want(b,u){let best=null,bd=u.see;for(const o of b.ents)if(aloft(o)&&canAim(u,o)){const d=gap(u,o);if(d<bd){bd=d;best=o}}return best},
  ward(b,e,n,by){return e.escort&&by?.shot?n*this.n.share:n},
  tick(b,u,dt){if(!u.escort)return;const o=biggest(b.ents.filter(o=>o.s==u.s&&o!=u&&trooper(o)&&!o.escort));if(!o)return;const a=b.t*5+u.id;drift(u,inX(o.x+cs(a)*(o.r+16)),inY(o.y+sn(a)*(o.r+10)),u.sp*2.4*dt);for(const p of b.shots)if(p.e==o&&!p.feed)p.e=u;u.atk-=dt;if(u.atk<=0){const e=b.ents.filter(e=>canAim(u,e)&&gap(u,e)<=u.range).sort((x,y)=>gap(u,x)-gap(u,y)||x.id-y.id)[0];if(e){u.atk=u.cd;u.swing=.25;fire(b,u,e,u.dmg)}}return true}};
@@ -2718,7 +2717,7 @@ function spookTick(b,u,dt){const K=SPOOK,q=u.q||1;
  if(u.spook=='wisps'){for(const o of b.ents)if(o.s!=u.s&&o.sp>0&&trooper(o)&&!o.boss&&o.tgt!=u&&o.tgt?.spook!='wisps'&&canAim(o,u)&&gap(o,u)<K.lure){o.tgt=u;o.lock=0;o.look=.4}
   if(u.astray&&!u.led){const o=closest(b,u,42,o=>!o.boss&&!o.bulk&&!o.jp&&!(o.ledt>b.t));if(o){u.led=1;o.ledt=b.t+4;o.tgt=null;haul(o,W-o.x,o.y,190);cry(b,o.x,o.y-14,'Wrong Way!','#9fe4ff')}}return}
  if(u.spook=='hand'){if(!u.grabbed){const o=closest(b,u,u.felt?6:K.grab,o=>!aloft(o)&&!o.jp);u.felt=1;if(o){u.grabbed=1;b.fx.push({t:'poof',x:u.x,y:u.y,s:u.s});if(gap(u,o)>4){u.x=Math.max(10,Math.min(W-10,o.x));u.y=Math.max(12,Math.min(H-12,o.y+(u.s?-1:1)*(o.r+u.r)*.8))}b.fx.push({t:'raise',x:u.x,y:u.y});if(!firm(o)){const t=K.hold*(o.boss?.4:1);o.frozen=Math.max(o.frozen||0,t);o.held=b.t+t;o.lock=o.run=o.jw=0}}}
-  if(u.fives)for(const o of b.ents)if(o.s==u.s&&o!=u&&trooper(o)&&o.dmg&&!o.five&&!(o.fivet>b.t)&&gap(u,o)<12){o.five=1;o.fivet=b.t+4;b.fx.push({t:'fed',x:o.x,y:o.y})}return}
+  if(u.fives)for(const o of b.ents)if(o.s==u.s&&o!=u&&trooper(o)&&!o.fivet&&gap(u,o)<12){o.fivet=1;o.shield=Math.max(o.shield||0,250*(u.q||1));b.fx.push({t:'fed',x:o.x,y:o.y})}return}
  if(u.spook=='mourner'){for(const o of b.ents)if(o.s!=u.s&&o.hp>0&&hyp(o.x-u.x,o.y-u.y)<K.weep+o.r){if(o.grief>b.t){if(o.hp>o.woe)o.hp=o.woe;if((o.shield||0)>(o.woes||0))o.shield=o.woes}o.grief=b.t+Math.max(.15,dt*1.5);o.woe=o.hp;o.woes=o.shield||0}return}
  if(u.spook=='banshee'){if(u.choir&&(u.ft=(u.ft??3)-dt)<=0){u.ft+=K.choir;const L=b.ents.filter(o=>o.s==u.s&&trooper(o));for(const o of L)b.fx.push({t:'nova',x:o.x,y:o.y,r:40});for(const o of b.ents){if(o.s==u.s||!(o.hp>0)||o.sunk||o.wait>0)continue;const f=L.find(f=>hyp(f.x-o.x,f.y-o.y)<40+o.r);if(f){hurt(b,o,u.choir*(o.kind=='tower'?.35:1),u);shove(o,f.x,f.y,30)}}cry(b,u.x,u.y-20,'Choir!','#e6d9ff')}return}
  if(u.spook=='polter'){if(u.moving&&(u.ft=(u.ft??3)-dt)<=0){const k=b.ents.find(e=>e.keep&&e.s!=u.s&&e.hp>0),T=b.ents.filter(o=>o.s!=u.s&&trooper(o)).sort((x,y)=>y.hp-x.hp||x.id-y.id)[0]||towers(b,1-u.s).filter(t=>!t.keep).sort((x,y)=>x.hp-y.hp||x.id-y.id)[0];if(!k||!T){u.ft=.5;return}u.ft=K.moving;b.pend.push({c:{id:'wardrobe',token:1,k:'spell',who:u.who,dmg:220*u.moving,twr:80*u.moving,rad:26},s:u.s,x:T.x,y:T.y,t:.8,x0:k.x,y0:k.y})}return}
@@ -2736,11 +2735,11 @@ function sheetOff(b,e){b.fx.push({t:'sheet',x:e.x,y:e.y});if(!e.laundry)return;c
 function creak(b,e,n){if(e.aged)return;e.lost=(e.lost||0)+n;while(e.lost>=e.max/SPOOK.fifths&&(e.out_||0)<SPOOK.fifths){e.lost-=e.max/SPOOK.fifths;e.out_=(e.out_||0)+1;const k=kid(e,'gghost');k.grp=e.grp;b.born.push(...bodies(e.s,k,e.x+(e.out_%2?-14:14),e.y+(e.s?20:-20),1));b.fx.push({t:'raise',x:e.x,y:e.y})}}
 function spookSpell(b,p,c){const K=SPOOK,near=o=>hyp(offX(o,p.x),o.y-p.y)<c.rad+o.r;
  if(c.spook=='fog'){for(const o of b.ents){if(o.kind!='unit'||!(o.hp>0)||o.sunk||o.decoy||o.wait>0||!near(o))continue;const f=c.grp+'.'+p.s;if(o.s==p.s){if(o.fogid!=f){o.fogid=f;o.misty=1;if(o.dmg)o.five=1}if(o.misty)o.hide=Math.max(o.hide||0,.4)}
-   else if(c.maze&&!o.boss&&!o.bulk&&!o.jp&&o.mazed!=f){o.mazed=f;b.fx.push({t:'poof',x:o.x,y:o.y,s:o.s});o.x=BR[rand()<.5?0:1];o.y=o.s?172:H-172;o.tgt=null;o.lock=o.run=o.jw=0;b.fx.push({t:'poof',x:o.x,y:o.y,s:o.s});cry(b,o.x,o.y-14,'Lost!','#c9d6e6')}}return}
+   else if(c.maze&&!o.boss&&!o.bulk&&!o.jp&&o.mazed!=f){o.mazed=f;b.fx.push({t:'poof',x:o.x,y:o.y,s:o.s});o.x=BR[o.x<180?0:1];o.y=o.s?172:H-172;o.tgt=null;o.lock=o.run=o.jw=0;b.fx.push({t:'poof',x:o.x,y:o.y,s:o.s});cry(b,o.x,o.y-14,'Lost!','#c9d6e6')}}return}
  b.fx.push({t:'spell',k:c.id,x:p.x,y:p.y,r:c.rad});
  if(c.spook=='hush'){if(c.library){b.library=b.t+K.library;cry(b,180,320,'Silence!','#ffe9a8')}for(const o of b.ents)if(o.s!=p.s&&o.hp>0&&near(o))o.hushed=Math.max(o.hushed||0,b.t+K.hush);return}
  const L=(b.tomb||[]).filter(o=>b.t-o.t<K.recent&&near({...o,r:6})).sort((x,y)=>costOf(y.id)-costOf(x.id)||y.t-x.t).slice(0,K.chairs),q=b.sides[p.s].mul;b.tomb=(b.tomb||[]).filter(o=>!L.includes(o));while(L.length<K.least)L.push({id:'gghost',q});L.forEach((o,i)=>haunt(b,p.s,o.id,o.q,p.x,p.y,K.sit,i,L.length));
- if(c.guest){const G=Object.keys(BOSS).filter(k=>C[k]&&k!='kengreat'),id=G[rand()*G.length|0],k=stat(entry(id),q);k.deploy=.6;for(const o of bodies(p.s,k,p.x,p.y,1)){o.fade=K.guest;o.spirit=o.raised=1;o.grp=0;b.born.push(o)}cry(b,p.x,p.y-26,`${C[id].name}!`,'#ffd45e')}}
+ if(c.guest){const id='bonewarden',k=stat(entry(id),q);k.deploy=.6;for(const o of bodies(p.s,k,p.x,p.y,1)){o.fade=K.guest;o.spirit=o.raised=1;o.grp=0;b.born.push(o)}cry(b,p.x,p.y-26,`${C[id].name}!`,'#ffd45e')}}
 function clanKill(b,by){if(by.clan=='trollblood'&&by.hp>0&&by.max){by.hp=Math.min(by.max,by.hp+by.max*KIT_.trollblood.heal);b.fx.push({t:'heal',x:by.x,y:by.y,r:14})}if(by.clan=='fineprint')toll(b,by.s,KIT_.fineprint.back)}
 // Compost: the first body leaves a mark for a few seconds, the second one turns it into a new Sporeling
 function sprout(b,e){const K=KIT_.compost,L=(b.mulch||[]).filter(m=>b.t-m.t<K.secs),i=L.findIndex(m=>m.s==e.s&&hyp(m.x-e.x,m.y-e.y)<K.near);
@@ -3000,7 +2999,7 @@ function strike(b,a,e,dmg,x,y){if(a.clan)dmg=clanHit(b,a,e,dmg);
   hurt(b,o,dmg*m*(o.kind=='tower'&&a.tw||1),a);if(a.slow)slowed(o,a);if(a.freeze)stun(o,a.freeze);if(a.stun)stun(o,a.stun);if(a.hexes)o.hex=a.hexes;a.onhit?.(b,a,o,dmg*m);if(a.clan=='frostbite')frost(b,o);if(a.clan=='jollyroger'&&o.kind=='tower')plunder(b,a,o);if(a.act)ACT[a.act].hit?.(b,a,o,dmg*m);
   if(o.thorns&&!a.shot&&a.hp>0)hurt(b,a,o.thorns)};
  if(a.selfc){x=a.x;y=a.y}
- if(a.chain){const H=[e];let c=e;if(e.hp>0)hitOne(e);while(H.length<a.chain.n){let o=null,bd=a.chain.r;for(const q of b.ents)if(canHit(a,q)&&!q.sunk&&!H.includes(q)){const d=hyp(q.x-c.x,q.y-c.y)-q.r;if(d<bd){bd=d;o=q}}if(!o)break;b.fx.push({t:'zap',x:c.x,y:c.y-8,tx:o.x,ty:o.y-8});hitOne(o,a.surge?1+a.surge*H.length:1);H.push(o);c=o}if(a.circuit&&H.length>=5)for(const o of H)if(o.hp>0)hitOne(o)}
+ if(a.chain){const H=[e];let c=e;if(e.hp>0)hitOne(e);while(H.length<a.chain.n){let o=null,bd=a.chain.r;for(const q of b.ents)if(canHit(a,q)&&!q.sunk&&!H.includes(q)){const d=hyp(q.x-c.x,q.y-c.y)-q.r;if(d<bd){bd=d;o=q}}if(!o)break;b.fx.push({t:'zap',x:c.x,y:c.y-8,tx:o.x,ty:o.y-8});hitOne(o,a.surge?1+a.surge*H.length:1);H.push(o);c=o}if(a.circuit)for(const o of H)if(o.hp>0)hitOne(o,.5)}
  else if(a.splash){b.fx.push({t:'puff',x,y,r:a.splash,k:a.shot});for(const o of b.ents)if((canHit(a,o)||a.only&&o.s!=a.s&&o.hp>0&&!aloft(o))&&hyp(offX(o,x),o.y-y)<a.splash+o.r)hitOne(o)}
  // the Sinner's shell sends a shot straight back
  else if(e.shell>0&&a.shot&&a.hp>0&&a.id){b.shots.push({a:{s:e.s,air:1,hp:1,r:0,type:e.type,shot:a.shot},e:a,x:e.x,y:e.y,d:dmg,k:a.shot,v:a.ps||270})}
@@ -3025,7 +3024,7 @@ function fire(b,u,e,d){unveil(u);if(u.act&&ACT[u.act].fire?.(b,u,e,d))return;if(
 const foesNear=(b,u,r)=>b.ents.filter(o=>o.s!=u.s&&o.hp>0&&!o.sunk&&!(o.hide>0)&&gap(u,o)<=r);
 const ABIL={
  agony(b,u){const o=biggest(b.ents.filter(o=>o.s!=u.s&&trooper(o)&&!(o.hide>0)));if(!o)return false;o.agonyT=b.t+ACT.witch.n.secs;b.fx.push({t:'soul',x:u.x,y:u.y-10,tx:o.x,ty:o.y});shout(b,o,'Share the Pain!','#a5f07a');return true},
- recast(b,u){const S=b.sides[u.s],K=ACT.wizard_.n;let id=u.book?null:S.last_?.id;if(!id){if(u.book){const L=POOL.filter(k=>spellOk(k));id=L[rand()*L.length|0]}else id='zap'}const c=boost(stat(entry(id),1),b.sides[u.s].mul*K.half);c.grp=uid++;const p=aimAt(b,u.s,c);if(!p)return false;b.fx.push({t:'cast',x:u.x,y:u.y-20,s:u.s});cry(b,u.x,u.y-26,`${C[id].name}!`,'#c9a4ff');hurl(b,u.s,c,p.x,p.y);return true},
+ recast(b,u){const S=b.sides[u.s],K=ACT.wizard_.n;let id=u.book?null:S.last_?.id;if(!id){if(u.book){id=['fireball','zap','lightning'][(u.page||0)%3];u.page=(u.page||0)+1}else id='zap'}const c=boost(stat(entry(id),1),b.sides[u.s].mul*K.half);c.grp=uid++;const p=aimAt(b,u.s,c);if(!p)return false;b.fx.push({t:'cast',x:u.x,y:u.y-20,s:u.s});cry(b,u.x,u.y-26,`${C[id].name}!`,'#c9a4ff');hurl(b,u.s,c,p.x,p.y);return true},
  volley(b,u){const K=ACT.captain.n,L=foesIn(b,u.s,u.x,u.y,K.reach,o=>!(o.hide>0)&&!o.decoy).sort((x,y)=>hyp(x.x-u.x,x.y-u.y)-hyp(y.x-u.x,y.y-u.y)||x.id-y.id);if(!L.length)return false;for(let i=0;i<K.shots;i++){const o=L[i%L.length],k=i>=L.length?1:0;b.pend.push({c:{id:'cannonball',token:1,k:'spell',who:u.who,dmg:K.dmg*(u.q||1),twr:K.twr*(u.q||1),rad:K.wide},s:u.s,x:o.x+k*(i-1)*8,y:o.y,t:.6+i*.25})}return true},
  icewall(b,u){const y=u.y+(u.s?46:-46),n=ACT.snowq.n;if(y>260&&y<380&&!(y>RIV[0]-10&&y<RIV[1]+10)===false)return false;for(const d of [-26,0,26])bring(b,u.s,'sfwall',u.x+d,y,1,u.q);b.fx.push({t:'icy',x:u.x,y,r:40});return true},
  swarm(b,u){const o=foesIn(b,u.s,u.x,u.y,ACT.count.n.reach,o=>o.kind=='unit'&&!o.decoy&&!o.jp).sort((x,y)=>x.hp-y.hp||x.id-y.id)[0];if(!o)return false;b.fx.push({t:'poof',x:u.x,y:u.y,s:u.s});lunge(u,o,190,u.dmg*1.5);return true},
@@ -3126,7 +3125,7 @@ function step(b,dt){if(b.over)return;for(const S of b.sides)if(S.guild)S.hat=b.e
   if(u.mine&&(u.mt-=dt*steamy(b,u))<=0){u.mt+=u.mine;if(!u.s)paydirt(b,u,u.rich2?2:1)}
   if(u.pump&&(u.pu=(u.pu??u.pump)-dt*steamy(b,u))<=0){u.pu+=u.pump;const O=b.sides[u.s];O.nectar=Math.min(10,O.nectar+1);b.fx.push({t:'gift',x:u.x,y:u.y,n:1})}
   // Colossus in the air, a dash, or being dragged
-  if(u.jp){const j=u.jp;j.t+=dt;const q=Math.min(1,j.t/j.T);u.x=j.x+(j.tx-j.x)*q;u.y=j.y+(j.ty-j.y)*q;if(q>=1){u.jp=null;if(j.drag){u.lock=0;if(u.hooked){const big=u.hooked>1;u.hooked=0;stun(u,big?1.5:REEL.stun);slowed(u,REEL);if(big)u.mark=b.t+4;b.fx.push({t:'reel',x:u.x,y:u.y,r:u.r+12})}}else{u.lock=0;u.tgt=null;u.atk=Math.max(u.atk,.5);if(j.dash){if(j.e?.hp>0){hurt(b,j.e,j.dmg,u);u.ondash?.(b,u,j.e);if(u.act)ACT[u.act].dash?.(b,u,j.e);b.fx.push({t:'boom',x:j.e.x,y:j.e.y,r:18})}}else slam(b,u,u.leap)}}continue}
+  if(u.jp){const j=u.jp;j.t+=dt;const q=Math.min(1,j.t/j.T);u.x=j.x+(j.tx-j.x)*q;u.y=j.y+(j.ty-j.y)*q;if(q>=1){u.jp=null;if(j.drag){u.lock=0;if(u.hooked){const big=u.hooked>1;u.hooked=0;stun(u,big?2.5:REEL.stun);slowed(u,REEL);b.fx.push({t:'reel',x:u.x,y:u.y,r:u.r+12})}}else{u.lock=0;u.tgt=null;u.atk=Math.max(u.atk,.5);if(j.dash){if(j.e?.hp>0){hurt(b,j.e,j.dmg,u);u.ondash?.(b,u,j.e);if(u.act)ACT[u.act].dash?.(b,u,j.e);b.fx.push({t:'boom',x:j.e.x,y:j.e.y,r:18})}}else slam(b,u,u.leap)}}continue}
   // Champions use their ability 3 seconds after landing (On Deploy) or as soon as something hurts them (Retaliate), then again whenever its timer runs out
   if(u.auto&&!mute&&(u.auto.hit&&u.ab==null?u.struck&&!(u.wait>0):(u.ab=(u.ab??3)-dt)<=0)&&ABIL[u.auto.k](b,u,u.ab==null)){u.ab=u.auto.every-(u.wait>0?u.wait:0);b.fx.push({t:'cast',x:u.x,y:u.y,s:u.s});if(u.wait>0)continue}
   if(u.gk>0){const o=foesNear(b,u,110).filter(o=>!aloft(o)&&!u.gkd.includes(o.id)).sort((x,y)=>gap(u,x)-gap(u,y))[0];if(o){u.gkd=[...u.gkd,o.id];u.gk--;if(Math.abs(o.x-u.x)>3)u.face=o.x>u.x?1:-1;lunge(u,o,220,335*(u.q||1));continue}u.gk=0}
@@ -3147,7 +3146,7 @@ function step(b,dt){if(b.over)return;for(const S of b.sides)if(S.guild)S.hat=b.e
   // a rider's own weapon, aimed at troops while the mount goes for buildings
   if(u.gun){const G=u.gun;u.ga=(u.ga??G.first)-dt*k*ice;if(u.ga<=0){let o=null,bd=G.range;for(const q of b.ents)if(q.s!=u.s&&(q.kind=='unit'||!G.slow)&&q.hp>0&&!(q.hide>0)&&!q.sunk&&!(q.wait>0)){const d=gap(u,q);if(d<bd&&d>=(G.min||0)){bd=d;o=q}}
    if(o){u.ga=G.cd;unveil(u);const T=G.spread?b.ents.filter(q=>q.s!=u.s&&q.hp>0&&!(q.hide>0)&&!q.sunk&&!(q.wait>0)&&gap(u,q)<G.range&&gap(u,q)>=(G.min||0)).sort((x,y)=>gap(u,x)-gap(u,y)).slice(0,G.n):null;for(let i=0;i<(G.n||1);i++){if(T)o=T[i%T.length];b.shots.push({a:{onhit:G.onhit,clan:u.clan,mum:u.id,s:u.s,air:1,type:u.type,hp:1,r:0,slow:G.slow,slowk:G.slowk,splash:G.splash,tw:G.twr?G.twr/G.dmg:0,shot:G.shot||'bola'},e:G.splash?{x:o.x,y:o.y,r:0,hp:0,s:o.s}:o,x:u.x+(i?8:-8)*(G.n>1),y:u.y-u.r,d:G.dmg,k:G.shot||'bola',v:G.v||240})}}}}
-  if(u.raise&&!mute&&(u.rt-=dt*k*ice*(u.stoked&&u.lock?2:1))<=0){u.rt=u.every;if(u.brood)spawn(b,u.s,brood(b,u),u.x,Math.max(12,Math.min(H-12,u.y+(u.s?u.r+9:-u.r-9))),u.raise);else for(let i=0;i<u.raise;i++){const a=i/u.raise*6.283+.785;spawn(b,u.s,brood(b,u),u.x+cs(a)*26,u.y+sn(a)*22,1)}b.fx.push({t:'raise',x:u.x,y:u.y})}
+  if(u.raise&&!mute&&(u.rt-=dt*k*ice)<=0){u.rt=u.every;if(u.brood)spawn(b,u.s,brood(b,u),u.x,Math.max(12,Math.min(H-12,u.y+(u.s?u.r+9:-u.r-9))),u.raise);else for(let i=0;i<u.raise;i++){const a=i/u.raise*6.283+.785;spawn(b,u.s,brood(b,u),u.x+cs(a)*26,u.y+sn(a)*22,1)}b.fx.push({t:'raise',x:u.x,y:u.y})}
   if(!u.dmg&&!u.spawns&&!u.pop)continue;
   if(u.spawns){if(mute){u.atk=Math.max(u.atk,.3);continue}if(u.wakeup&&!b.ents.some(o=>o.s!=u.s&&o.kind!='tower'&&o.hp>0&&!(o.hide>0)&&gap(u,o)<=u.wakeup)){u.atk=Math.max(u.atk,.3);continue}if(u.atk<=0){u.atk=u.cd;spawn(b,u.s,brood(b,u),u.x,Math.max(12,Math.min(H-12,u.y+(u.s?u.r+10:-u.r-10))),u.sn||1)}continue}
   // Commitment. A walking troop turns to whatever is nearest in sight, so it can be lured. Once it starts
@@ -3166,7 +3165,7 @@ function step(b,dt){if(b.over)return;for(const S of b.sides)if(S.guild)S.hat=b.e
     if(u.ramp)d=u.dmg*u.ramp[Math.min(2,Math.floor(u.heat/2))];
     if(u.combo&&(u.cn=(u.cn||0)+1)>=3){u.cn=0;d=u.combo.dmg;if(e.kind=='unit'&&!e.boss&&!e.bulk){const D=hyp(e.x-u.x,e.y-u.y)||1;e.x+=(e.x-u.x)/D*u.combo.knock;e.y+=(e.y-u.y)/D*u.combo.knock;e.run=0}b.fx.push({t:'boom',x:e.x,y:e.y,r:18})}
     if(u.spool){u.sc++;u.atk=u.spool[Math.min(2,Math.floor(u.sc/3))]*u.cd/1.2}
-    if(u.road){d*=1+KIT_.throttle.hit*u.road/KIT_.throttle.road;if(u.road>=KIT_.throttle.road)cry(b,e.x,e.y-14,'Crash!','#ffb347');u.road=0}if(u.dm)d=u.dm(b,u,e,d);if(u.forged>b.t)d*=REALM.hard;if(u.hardT>b.t)d*=u.hardK;if(u.act&&ACT[u.act].dm)d=ACT[u.act].dm(b,u,e,d);if(u.five){u.five=0;d*=SPOOK.five}if(u.fate)d*=fateDamage(u);if(u.bold>b.t)d*=1+FATE.more;if(u.meek>b.t)d*=1-FATE.more;u.done=1;if(!(u.sneeze>b.t&&sneezed(b,u)))fire(b,u,e,d);if(u.suicide)hurt(b,u,u.max*9);if(u.recoil){const L=hyp(e.x-u.x,e.y-u.y)||1;u.x-=(e.x-u.x)/L*u.recoil;u.y-=(e.y-u.y)/L*u.recoil}}}
+    if(u.road){d*=1+KIT_.throttle.hit*u.road/KIT_.throttle.road;if(u.road>=KIT_.throttle.road)cry(b,e.x,e.y-14,'Crash!','#ffb347');u.road=0}if(u.dm)d=u.dm(b,u,e,d);if(u.forged>b.t)d*=REALM.hard;if(u.hardT>b.t)d*=u.hardK;if(u.act&&ACT[u.act].dm)d=ACT[u.act].dm(b,u,e,d);if(u.five){u.five=0;d*=SPOOK.five}if(u.fate)d*=fateDamage(u);if(u.bold>b.t)d*=1+FATE.more;if(u.meek>b.t)d*=1-FATE.more;u.done=1;fire(b,u,e,d);if(u.suicide)hurt(b,u,u.max*9);if(u.recoil){const L=hyp(e.x-u.x,e.y-u.y)||1;u.x-=(e.x-u.x)/L*u.recoil;u.y-=(e.y-u.y)/L*u.recoil}}}
   else if(u.sp){
    const J=u.leap||u.dash||(e.boss||e.bulk?0:u.hook);if(J){const d=gap(u,e);if(d>=(u.hot?20:J.min)&&d<=J.max){u.jw=(u.jw||0)+dt*k;if(Math.abs(e.x-u.x)>3)u.face=e.x>u.x?1:-1;if(u.jw>=J.wind||u.hot){u.jw=0;
      if(u.dash){u.hot=0;lunge(u,e,J.v,J.dmg);continue}
@@ -3196,7 +3195,7 @@ function step(b,dt){if(b.over)return;for(const S of b.sides)if(S.guild)S.hat=b.e
     if(p.k=='dragonfire'){b.fx.push({t:'boom',x:p.bar?o.x:p.x,y:p.y,r:18});if(p.forks>0)for(const z of [-.5,.5]){const a=at2(p.dy,p.dx)+z;forked.push({...p,bar:0,w:9,x:p.bar?Math.max(p.x-p.w,Math.min(p.x+p.w,o.x)):p.x,dx:cs(a),dy:sn(a),left:Math.max(p.left,120),dmg:p.full?p.dmg:p.dmg/2,twr:p.full?p.twr:p.twr/2,forks:p.forks-1,hit:[...p.hit]})}p.left=0;break}
     if(p.stun&&o.hp>0)stun(o,p.stun);
     if(p.knock)p.bar?shove(o,o.x,o.y-p.dy*9,p.knock,1):shove(o,p.x-p.dx*9,p.y-p.dy*9,p.knock,1);if(p.stop){p.left=0;break}}}
-  if(p.left<=0&&!(p.hold>0)){if(p.a?.hover&&!p.hv){p.hv=1;p.hold=1;p.hit=[]}else if(p.boom&&!p.ret){p.ret=1;p.hit=[];p.dy=-p.dy;p.left=p.len}else if((p.back||p.a?.strikeback&&p.hit.length>=p.a.strikeback)&&!p.ret&&p.a){p.ret=1;p.hit=[];const L=hyp(p.a.x-p.x,p.a.y-p.y)||1;p.dx=(p.a.x-p.x)/L;p.dy=(p.a.y-p.y)/L;p.left=L}else{p.done=1;if(p.end)for(const [id,n] of p.end)b.born.push(...bodies(p.s,boost(stat(entry(id)),p.q||1),p.x,p.y,n))}}}
+  if(p.left<=0&&!(p.hold>0)){if(p.a?.hover&&!p.hv){p.hv=1;p.hold=1;p.hit=[]}else if(p.boom&&!p.ret){p.ret=1;p.hit=[];p.dy=-p.dy;p.left=p.len}else if((p.back||p.a?.strikeback)&&!p.ret&&p.a){p.ret=1;p.hit=[];const L=hyp(p.a.x-p.x,p.a.y-p.y)||1;p.dx=(p.a.x-p.x)/L;p.dy=(p.a.y-p.y)/L;p.left=L;if(p.a.strikeback){p.dmg/=2;p.twr=(p.twr??p.dmg*2)/2}}else{p.done=1;if(p.end)for(const [id,n] of p.end)b.born.push(...bodies(p.s,boost(stat(entry(id)),p.q||1),p.x,p.y,n))}}}
  b.rolls.push(...forked);b.magic=false;b.rolls=b.rolls.filter(p=>!p.done&&p.x>-30&&p.x<W+30&&p.y>-30&&p.y<H+30);
  for(const p of b.pend)if(p.go){const T=towers(b,1-p.s).sort((x,y)=>hyp(x.x-p.x,x.y-p.y)-hyp(y.x-p.x,y.y-p.y))[0];if(T){const L=hyp(T.x-p.x,T.y-p.y)||1,v=Math.min(L,42*dt);p.x+=(T.x-p.x)/L*v;p.y+=(T.y-p.y)/L*v}}
  for(const p of b.pend)if((p.t-=dt)<=0){WHO=p.s?'':p.c.who||'';b.magic=!p.c.token;if(p.c.run){p.c.run(b,p);continue}if(p.c.zone){if(!p.w||p.c.creep)b.fx.push({t:'cloud',k:p.c.id,x:p.x,y:p.y,r:p.c.rad,life:p.c.creep?p.c.gap+.3:(p.c.waves-1)*p.c.gap+.4})}else b.fx.push({t:'spell',k:p.c.id,x:p.x,y:p.y,r:p.c.rad,n:p.c.dmg});const c=p.c;c.before?.(b,p,c);if(special(b,p,c)){c.after?.(b,p,c);continue}for(const o of b.ents){if(!(o.hp>0)||hyp(offX(o,p.x),o.y-p.y)>=c.rad+o.r)continue;
@@ -3360,7 +3359,7 @@ function start(run,ai=false,smart=false){let [mul,flow,th,slip]=DIFF[run.at];con
  return battle({gear:G,rules:late?[]:R,held:late?R:null,lateLock:late?locked:[],arena:f.boss||'',crew:f.boss?crewOf(run):[],enter:f.boss?enterAt(levelOf(run)):0,num:rulesFor(run),locked:late?[]:locked,limit:limitOf(run),strict:run.greedy,me:{guild:classOf(run).spells||0,deck:outfit(run,true).filter(e=>late||!locked.includes(e.id)).map(e=>e.inv?{...e,inv:0,locked:0}:e),cmd:run.cmd,cmdEvo:evolved(run)?1:0,coins:run.coins||0,lord:run.lord,lord2:pow(run,'twinthrones')&&run.lord2!=run.lord?run.lord2:null,boost:boostOf(run,run.cmd),hp:run.hp,wall:castle(run).hp,hit:castle(run).hit,eff:manaUp(run),extra:HEADSTART*(run.headstart||0)+2*pow(run,'breath'),pump:run.pump,pendant:pow(run,'pendant'),counter:isBoss(run.at)?counterOf(run):0,ai,smart,think:.8},foe:{eff,coins:20,extra:head?HEADSTART:0,deck:gone.length?d.filter(e=>!gone.includes(e.id)):d,cmd:f.c,cmdEvo:BOSS[f.boss]?.cmd?1:0,mul,flow:flow*gait,hpx:foeHp(run.prestige,isBoss(run.at),modeOf(run)),hit:foeHit(run),think:th,slip,boss:f.boss,bossk:1+.12*(levelOf(run)-1),smart:true}})}
 const layoutFoe=(c,x,y)=>bodies(1,c,x,y);
 const layout=(c,x,y)=>{if(!c.squad)return bodies(0,c,x,y);const o=[];for(const [id,n,dx,dy] of c.squad){const k=stat(entry(id));if(c.wing&&!k.fly)k.fly=k.wing=1;o.push(...bodies(0,k,x+dx,y+dy,n))}return o};
-return{KEEPER,REALM,DRAGONS,FATE,OTHER,SPOOK,ACT,mealFor,smuggled,inClan,banned,nesting,levy,raceOn,castoff,toppled,nextChest,scout,shuf,duel,duelStep,duelPlay,keepsake,tellOf,duelKit,fair,DUEL_ARTS,perms,PERMS,poolOf,WIZARDS,saleOf,MYSTIC,slotsOf,seatsOf,grounded,galoreOk,schoolOf:c=>c.morph?'Troop, Spell and Building':SCHOOLS[c.school],winged,wingOf,wingable,duals,ONLY,REVIVE,layoutFoe,HEAT,REROLL,nextRoll,pts,signed,whole,amt,draftGobs,kenDraft,tallyShut,INTRUDE,echoOf,bound,isGoblin,freeGobs,kenDeck,ESCORT,HIRE,PLAIN,KEN,WAVE1,WAVEGAP,shown:shown_,many,CMDEVO,evolved,CAP,BIND,STUCKART,glued,SIG,heldFast,GRASP,KENEVO,SIGS,DROP,packed,fitsIn,claim,struck,askFor,COMMANDER,MYSTERY,mysticOdds,castle,KEEPUP,mysteries,PRIZE,chestFor,inside,fromBoss,MIGHT,mightAt,mightOf,foeCmd,kenOdds,EXTRA,MARKS,MARKOF,marksOf,LAYER,brand,takes,suits,mirrorOf,DARK,shapes,rars,isRar,isKing,scrapOf,filled,effOf,surge,ENCHANT,FAMILY,famOf,CLAN,CLANOF,KIT_,CLANMIN,MIXES,MOST,fits,CHARMED,charm,dealt,LORD,lordAt,BUFF,bossPack,levelOf,arenaText,crewOf,crewText,enterAt,wavesOf,buried,numbers,NPCS,DISCARD,binCost,canBin,bin,ABIL,layout,kid,hurl,MODES,modeOf,rulesFor,ruleText,CLASSES,classOf,sizeOf,BOSS,rulesOf,doomed,puppet,fury,fit,rush,SURGE,WAKE,ROUNDS,isBoss,loadout,arm,FOE_ARMS,pickDeck,STARTERS,starterName,draftDeck,rollDeck,rollFoes,hintFor,PACE,parOf,pace,tilt,lootOdds,CHEST,SHOP,TIERS,ITEM,canPick,useful,rollPick,room,canDrop,shows,RUNES,GRIMS,ARTS,RARE,RANK,EVOS,evoText,hand4,room4,counterOf,ROUND,PUMP,speed,DEAL,WINS,worn,isChamp,champs,crowned,SLOTS,PRICE,ORBS,GEMS,gemOf,pow,trips,sync,capOf,gainArt,sellArt,resale,triple,outfit,fates,fateText,gemNow,manaUp,average,interest,INTEREST,BENCH,benchCost,mendT,raiseT,hurtT,downT,RELICS,RELIC,ONE,SCRAP,stock,rollGem,rollRelic,kindOf,full_,tag,blocked,hold,sellable,sellCard,loot,rescue,harvest,VANE,ENAMES,preview,rerollCost,reroll,RICH,pct,deckOf,cardOf,rollPack,winRound,openChest,emptyChest,extras,choose,buy,usable,tidy,CMD,SCHOOLS,limitOf,foeDeck,foeHp,CMD_PRICE,HIRE,BOOST,boostOf,unowned,hireRoll,buyCmd,cmdPrice,GREEDY,SIDE,KEEP,pulls,cfg,TILE,COLS,ROWS,snap,W,H,RIV,BR,BW,C,DIFF,START,POOL,newRun,foeOf,stat,battle,start,step,play,canPlace,entry,sideTower,rnd}})();
+return{KEEPER,REALM,DRAGONS,FATE,OTHER,SPOOK,ACT,mealFor,smuggled,inClan,banned,nesting,levy,raceOn,castoff,toppled,nextChest,scout,shuf,duel,duelStep,duelPlay,keepsake,tellOf,duelKit,fair,DUEL_ARTS,perms,PERMS,poolOf,WIZARDS,saleOf,MYSTIC,slotsOf,seatsOf,grounded,galoreOk,schoolOf:c=>c.morph?'Troop, Spell and Building':SCHOOLS[c.school],winged,wingOf,wingable,duals,ONLY,layoutFoe,HEAT,REROLL,nextRoll,pts,signed,whole,amt,draftGobs,kenDraft,tallyShut,INTRUDE,echoOf,bound,isGoblin,freeGobs,kenDeck,ESCORT,HIRE,PLAIN,KEN,WAVE1,WAVEGAP,shown:shown_,many,CMDEVO,evolved,CAP,BIND,STUCKART,glued,SIG,heldFast,GRASP,KENEVO,SIGS,DROP,packed,fitsIn,claim,struck,askFor,COMMANDER,MYSTERY,mysticOdds,castle,KEEPUP,mysteries,PRIZE,chestFor,inside,fromBoss,MIGHT,mightAt,mightOf,foeCmd,kenOdds,EXTRA,MARKS,MARKOF,marksOf,LAYER,brand,takes,suits,mirrorOf,DARK,shapes,rars,isRar,isKing,scrapOf,filled,effOf,surge,ENCHANT,FAMILY,famOf,CLAN,CLANOF,KIT_,CLANMIN,MIXES,MOST,fits,CHARMED,charm,dealt,LORD,lordAt,BUFF,bossPack,levelOf,arenaText,crewOf,crewText,enterAt,wavesOf,buried,numbers,NPCS,DISCARD,binCost,canBin,bin,ABIL,layout,kid,hurl,MODES,modeOf,rulesFor,ruleText,CLASSES,classOf,sizeOf,BOSS,rulesOf,doomed,puppet,fury,fit,rush,SURGE,WAKE,ROUNDS,isBoss,loadout,arm,FOE_ARMS,pickDeck,STARTERS,starterName,draftDeck,rollDeck,rollFoes,hintFor,PACE,parOf,pace,tilt,lootOdds,CHEST,SHOP,TIERS,ITEM,canPick,useful,rollPick,room,canDrop,shows,RUNES,GRIMS,ARTS,RARE,RANK,EVOS,evoText,hand4,room4,counterOf,ROUND,PUMP,speed,DEAL,WINS,worn,isChamp,champs,crowned,SLOTS,PRICE,ORBS,GEMS,gemOf,pow,trips,sync,capOf,gainArt,sellArt,resale,triple,outfit,fates,fateText,gemNow,manaUp,average,interest,INTEREST,BENCH,benchCost,mendT,raiseT,hurtT,downT,RELICS,RELIC,ONE,SCRAP,stock,rollGem,rollRelic,kindOf,full_,tag,blocked,hold,sellable,sellCard,loot,rescue,harvest,VANE,ENAMES,preview,rerollCost,reroll,RICH,pct,deckOf,cardOf,rollPack,winRound,openChest,emptyChest,extras,choose,buy,usable,tidy,CMD,SCHOOLS,limitOf,foeDeck,foeHp,CMD_PRICE,HIRE,BOOST,boostOf,unowned,hireRoll,buyCmd,cmdPrice,GREEDY,SIDE,KEEP,pulls,cfg,TILE,COLS,ROWS,snap,W,H,RIV,BR,BW,C,DIFF,START,POOL,newRun,foeOf,stat,battle,start,step,play,canPlace,entry,sideTower,rnd}})();
 </script>
 <script>
 // ---------- Drawing. Every creature is drawn in a box about 40 units wide, centred on 0,0, facing right. ----------

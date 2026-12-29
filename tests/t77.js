@@ -5,7 +5,7 @@ const give=(r,id,o={})=>{const e={...E.entry(id),...o};r.own.push(e);return e};
 // dragons
 {let ups=0,tot=0,first=1e9,most=0;for(let i=0;i<300;i++){const r=mk(),b=E.start(r);b.ents.filter(e=>e.kind!='tower').forEach(e=>e.hp=0);
  const c=E.stat({...E.entry('skeledragons'),evo:1});E.step(b,1/30);b.fx.length=0;c.ondie(b,{s:0,x:150,y:300,q:1});const fx=b.fx.find(x=>x.t=='bones');tot++;if(fx.up){ups++;const h=b.ents.length;let t=0,seen=0;while(t<3.4&&!seen){E.step(b,1/30);t+=1/30;seen=b.ents.some(e=>e.type=='skeledragons'&&e.s==0&&e.evo)}if(seen){first=Math.min(first,t);most=Math.max(most,t)}else ok('came back',0,t)}}
- ok('half come back',Math.abs(ups/tot-.5)<.09,ups/tot);ok('3 s after death',first>2.9&&most<3.2,[first,most]);console.log('    rate',(ups/tot).toFixed(2),'times',first.toFixed(2),most.toFixed(2))}
+ ok('all come back, once',ups==tot,ups/tot);ok('3 s after death',first>2.9&&most<3.2,[first,most]);console.log('    rate',(ups/tot).toFixed(2),'times',first.toFixed(2),most.toFixed(2))}
 // duchess
 {const h=e=>{const r=mk();r.cmd='daggerduchess';r.evoCmds=e?['daggerduchess']:[];const b=E.start(r);return b.ents.filter(x=>x.kind=='tower'&&x.s==0&&!x.keep).map(x=>[x.dmg,x.recharge])};console.log('    duchess',JSON.stringify(h(0)),JSON.stringify(h(1)));const a=h(0),b=h(1);ok('duchess +30%',a.length&&Math.abs(b[0][0]/a[0][0]-1.3)<.01,[a,b])}
 // wings

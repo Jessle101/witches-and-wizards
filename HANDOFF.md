@@ -166,6 +166,8 @@ All names: `reference/IDS.md`. Card strength is stored in percent (`buff`) and s
 
 **The first cards** (`tests/t107.js`): the ones that began with Clash Royale's numbers. `C` still holds the old line, and `REMAKE`, right after the cards, overwrites it with our own numbers, text and `way`. The owner's rule: learn a card once and you are always right, so nothing may count hits, build up or change what other cards do. Prefer plain numbers (range, area, count, speed). Where that is not enough, one key in `way` is one fixed rule, played out in `ACT.way`, and shown on the card screen by `WAYROWS`. Never copy numbers back from another game. `KENKIT` keeps Ken's own Leprosy and Brew as they were. The older family tests switch `way` off, because those cards are only targets there.
 
+**Unbound forms** follow the same rule (`tests/t109.js`): no `every(u,'nX',N)`, no `rand()`, nothing that builds up. The test reads every `EV(` line and fails on a hit counter or a die.
+
 **Ghosts** (`tests/t99.js`): the same pattern with `spook`, `SPOOK`, `spookTick`, `spookSpell`. `b.tomb` is who died where in the last 10 seconds, for Seance.
 
 **Every other new card** (`tests/t100.js` to `t106.js`, shared helpers in `tests/help.js`): the card has `act`, and `ACT[act]` says what it does. `n` holds every number, and the card screens read the same `n`. Hooks, all optional: `land`, `tick` (true = nothing else this step), `want` (whom to go for), `dm` (how hard), `fire`, `hit`, `ward` (how much of a hit gets through), `hurt`, `die`, `kill`, `spell`. They are called from `step`, `hurt`, `strike`, `fire` and `special`. Unbound forms only set a flag that the same entry reads. New body properties must be added to the long string in `BLANK`.

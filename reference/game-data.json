@@ -10300,7 +10300,7 @@
   },
   "archers": {
    "n": "Split Spark",
-   "d": "Every third shot also hits a second enemy."
+   "d": "Each shot also hits a second enemy for half damage."
   },
   "goblins": {
    "n": "Pickpocket",
@@ -10312,15 +10312,15 @@
   },
   "minions": {
    "n": "Dive Bomb",
-   "d": "Their first hit does triple damage."
+   "d": "When one dies, it crashes down and does 300 damage."
   },
   "skeledragons": {
    "n": "Reborn",
-   "d": "When one dies, it has a 50% chance to come back 2 seconds later. This can repeat."
+   "d": "The first time each one dies, it comes back 3 seconds later."
   },
   "speargoblins": {
    "n": "Heavy Shoes",
-   "d": "Each hit slows by 15%, up to 45%."
+   "d": "Each hit slows by 45%."
   },
   "arrows": {
    "n": "Last Wave",
@@ -10344,11 +10344,11 @@
   },
   "berserker": {
    "n": "Tantrum",
-   "d": "Each hit makes the next 6% faster, up to 60%. Ends after 3 seconds without a hit."
+   "d": "Attacks 40% faster."
   },
   "electrospirit": {
    "n": "Round Two",
-   "d": "If it hits 5 or more, the chain goes round again."
+   "d": "The chain goes round again for half damage."
   },
   "skeletons": {
    "n": "Regrow",
@@ -10356,7 +10356,7 @@
   },
   "bats": {
    "n": "Bloodsuckers",
-   "d": "Each kill heals them all and adds one more, up to 7."
+   "d": "Each bite heals it by half the damage."
   },
   "giantsnowball": {
    "n": "Avalanche",
@@ -10372,7 +10372,7 @@
   },
   "goblingang": {
    "n": "Lucky Nine",
-   "d": "If all survive 5 seconds, two more Leprechauns join."
+   "d": "Two more Leprechauns join 5 seconds later."
   },
   "royaldelivery": {
    "n": "Two for One",
@@ -10384,11 +10384,11 @@
   },
   "mortar": {
    "n": "Stowaway",
-   "d": "Every second shell leaves a Leprechaun."
+   "d": "Every shell leaves a Sporeling."
   },
   "barbarians": {
    "n": "Mob Rule",
-   "d": "30% faster while 3 or more are alive."
+   "d": "Move and attack 30% faster."
   },
   "minionhorde": {
    "n": "Spread Out",
@@ -10412,7 +10412,7 @@
   },
   "giant": {
    "n": "Shade",
-   "d": "Your troops behind it take 30% less damage."
+   "d": "Heals your troops behind it by 40 a second."
   },
   "wizard": {
    "n": "Hot Coat",
@@ -10424,7 +10424,7 @@
   },
   "musketeer": {
    "n": "Long Shot",
-   "d": "Her first 3 shots have double range and do 50% more damage."
+   "d": "Shoots 2 tiles further."
   },
   "bombtower": {
    "n": "Spore Mines",
@@ -10444,7 +10444,7 @@
   },
   "furnace": {
    "n": "Stoked",
-   "d": "Sends Fire Flasks twice as fast when enemies are near."
+   "d": "Sends Fire Flasks 60% faster."
   },
   "healspirit": {
    "n": "Top Up",
@@ -10456,7 +10456,7 @@
   },
   "dartgoblin": {
    "n": "Earworm",
-   "d": "Each shot adds poison that builds up."
+   "d": "Each shot poisons its target for 3 seconds."
   },
   "elixirgolem": {
    "n": "Sweet Deal",
@@ -10464,7 +10464,7 @@
   },
   "megaminion": {
    "n": "Thick Iron",
-   "d": "Ignores the first hit from each enemy."
+   "d": "Starts with a 400 shield."
   },
   "battlehealer": {
    "n": "Last Light",
@@ -10476,7 +10476,7 @@
   },
   "flyingmachine": {
    "n": "Barrel Roll",
-   "d": "Dodges one shot every 5 seconds."
+   "d": "Dodges the first two hits."
   },
   "goblincage": {
    "n": "Backup",
@@ -10488,11 +10488,11 @@
   },
   "goblinhut": {
    "n": "Live Music",
-   "d": "Every fourth troop out is a Fiddler."
+   "d": "A Fiddler comes out when it breaks, not a Slinger."
   },
   "minipekka": {
-   "n": "Win Streak",
-   "d": "Each kill gives it +4, up to 5 times."
+   "n": "Haymaker",
+   "d": "Every punch hits everyone close to it."
   },
   "miniongiant": {
    "n": "Crumble",
@@ -10500,11 +10500,11 @@
   },
   "valkyrie": {
    "n": "Whirlwind",
-   "d": "Every third spin pulls enemies in and hits again."
+   "d": "Every spin pulls enemies in."
   },
   "zappies": {
    "n": "Linked Up",
-   "d": "While close together, their shots jump to a second target."
+   "d": "Each shot jumps to a second enemy."
   },
   "infernotower": {
    "n": "Stay Hot",
@@ -10528,7 +10528,7 @@
   },
   "rocket": {
    "n": "Crater",
-   "d": "Leaves a crater for 6 seconds. Enemies in it take 25% more damage."
+   "d": "Leaves a crater for 6 seconds. Enemies in it walk half as fast."
   },
   "threemusketeers": {
    "n": "Team Up",
@@ -10584,7 +10584,7 @@
   },
   "wallbreakers": {
    "n": "Big Stink",
-   "d": "If one dies, the others hit for double."
+   "d": "Each one leaves a cloud that burns for 3 seconds."
   },
   "clone": {
    "n": "Thick Paper",
@@ -10603,8 +10603,8 @@
    "d": "Pulls for 1 second longer, then throws enemies out for 200 damage."
   },
   "vines": {
-   "n": "Thorns",
-   "d": "Held enemies share 30% of the damage they take with others nearby."
+   "n": "Long Vines",
+   "d": "Holds 3 more enemies."
   },
   "darkprince": {
    "n": "Trample",
@@ -10620,7 +10620,7 @@
   },
   "hunter": {
    "n": "Tangle Hex",
-   "d": "Every fourth shot holds its target for 2 seconds."
+   "d": "Every shot holds its target for half a second."
   },
   "runegiant": {
    "n": "Third Rune",
@@ -10632,7 +10632,7 @@
   },
   "bowler": {
    "n": "Strike",
-   "d": "If the boulder hits 5 or more, it rolls back and hits again."
+   "d": "The boulder rolls back for half damage."
   },
   "cannoncart": {
    "n": "Repair Kit",
@@ -10640,7 +10640,7 @@
   },
   "electrodragon": {
    "n": "Storm Front",
-   "d": "Each jump does 20% more damage."
+   "d": "Its lightning does 30% more damage."
   },
   "axeman": {
    "n": "Hang Time",
@@ -10664,7 +10664,7 @@
   },
   "electrogiant": {
    "n": "Overload",
-   "d": "Every 5 bolts, it blasts everything within 4 tiles."
+   "d": "Each bolt jumps on to 1 more enemy for half damage."
   },
   "golem": {
    "n": "Big Family",
@@ -10680,7 +10680,7 @@
   },
   "megaknight": {
    "n": "Punt",
-   "d": "Every third hit kicks small and medium troops back 4 tiles."
+   "d": "Every hit kicks small and medium troops back 2 tiles."
   },
   "sparky": {
    "n": "Preloaded",
@@ -10696,11 +10696,11 @@
   },
   "fisherman": {
    "n": "Tight Chains",
-   "d": "Hooked enemies are stunned for 1.5 seconds and take 25% more damage for 4."
+   "d": "Hooked enemies are stunned for 2.5 seconds."
   },
   "icewizard": {
    "n": "Cold Snap",
-   "d": "His fifth hit on an enemy freezes it for 1.5 seconds."
+   "d": "Freezes enemies near him for 1.5 seconds when he lands, and again when he dies."
   },
   "miner": {
    "n": "Tower Tax",
@@ -10712,7 +10712,7 @@
   },
   "electrowizard": {
    "n": "Short Circuit",
-   "d": "Every tenth hit drains 1 enemy Mana."
+   "d": "Drains 1 enemy Mana when he lands."
   },
   "infernodragon": {
    "n": "Glare",
@@ -10748,7 +10748,7 @@
   },
   "ronin": {
    "n": "Riposte",
-   "d": "Also blocks a close hit every 4 seconds. After a block, his next hit does triple damage and heals him."
+   "d": "Anyone who hits him up close takes 300 damage back instead of 185."
   },
   "spiritempress": {
    "n": "Dive",
@@ -10776,7 +10776,7 @@
   },
   "skeletonking": {
    "n": "Head Start",
-   "d": "Starts with 6 souls. Every tenth soul raises a Shelfcap."
+   "d": "Starts with 6 souls and brings 2 Shelfcaps."
   },
   "archerqueen": {
    "n": "Star Pierce",
@@ -10864,7 +10864,7 @@
   },
   "cowizard": {
    "n": "Open Book",
-   "d": "Casts a random spell every 5 seconds instead."
+   "d": "Casts Comet, Snap and Thunder in turn instead, one every 5 seconds."
   },
   "behedge": {
    "n": "Acupuncture",
@@ -10924,7 +10924,7 @@
   },
   "flmagnum": {
    "n": "Pop the Cork",
-   "d": "Every hit shakes it. After every 15th, the cork flies across the arena at the nearest tower for 450 damage."
+   "d": "When it breaks, the cork flies across the arena at the nearest tower for 900 damage."
   },
   "flgas": {
    "n": "Laughing Gas",
@@ -10944,7 +10944,7 @@
   },
   "flvials": {
    "n": "Chemistry Set",
-   "d": "They pour into each other and make a big Flask: Acid, Gas, Growth or Love."
+   "d": "They pour into each other and make a Gas Flask."
   },
   "fllauncher": {
    "n": "Vending Machine",
@@ -11000,7 +11000,7 @@
   },
   "piharpoon": {
    "n": "Gone Fishing",
-   "d": "Sits down by the river and pulls out a random troop of 3 Mana or less every 10 seconds."
+   "d": "Sits down by the river and pulls out four Swabbies every 10 seconds."
   },
   "pismuggler": {
    "n": "Black Market",
@@ -11040,7 +11040,7 @@
   },
   "sfowl": {
    "n": "Special Delivery",
-   "d": "Your next card is a free random spell."
+   "d": "Your next card is a free Winter."
   },
   "sfskater": {
    "n": "Figure Eight",
@@ -11048,7 +11048,7 @@
   },
   "sfsled": {
    "n": "Presents",
-   "d": "Every 3 seconds one of your troops gets a present: more health, more damage or more speed. One each."
+   "d": "Every 3 seconds one of your troops gets a present: more health. One each."
   },
   "sfkrampus": {
    "n": "Naughty List",
@@ -11132,7 +11132,7 @@
   },
   "hvbumble": {
    "n": "Pollen Cloud",
-   "d": "Enemies it flies over sneeze, and miss every other attack."
+   "d": "Enemies it flies over sneeze, and attack half as fast."
   },
   "hvdragonfly": {
    "n": "Wingman",
@@ -11168,7 +11168,7 @@
   },
   "gcoldhand": {
    "n": "High Five",
-   "d": "Every friend it touches does double damage with its next hit."
+   "d": "Every friend it touches gets a shield of 250, once."
   },
   "gsheets": {
    "n": "Laundry Day",
@@ -11208,7 +11208,7 @@
   },
   "gseance": {
    "n": "Special Guest",
-   "d": "A random boss sits down with them and fights for you for 8 seconds."
+   "d": "The Bone Warden sits down with them and fights for you for 8 seconds."
   },
   "arfool": {
    "n": "Leap of Faith",
@@ -11235,8 +11235,8 @@
    "d": "Whoever beats him hangs in his place for 6 seconds and takes 600 damage, or 200 if it is a tower."
   },
   "arwheel": {
-   "n": "Spin Again",
-   "d": "When it breaks, it spins once more. It comes back whole, explodes for 800 damage or pays you 3 Mana."
+   "n": "Last Spin",
+   "d": "When it breaks, it explodes for 800 damage."
   },
   "arworld": {
    "n": "World's End",
@@ -11284,7 +11284,7 @@
   },
   "dragonegg": {
    "n": "Mother Is Coming",
-   "d": "If anyone breaks the egg, a random Unbound Elder Dragon comes looking for them."
+   "d": "If anyone breaks the egg, an Unbound Storm Dragon comes looking for them."
   },
   "dragonfire": {
    "n": "Forge",
@@ -11295,8 +11295,8 @@
    "d": "While Banker lives, Vault comes back once at half health."
   },
   "monk": {
-   "n": "Shared Pain",
-   "d": "While protected, nearby friends take 30% less damage."
+   "n": "Good Deed",
+   "d": "While protected, he heals nearby friends by 100 a second."
   },
   "bossbandit": {
    "n": "Getaway",
@@ -11841,6 +11841,5 @@
  "ROUNDS": 9,
  "ROUND": 180,
  "REROLL": 2,
- "REVIVE": 50,
  "ONLY": 0.5
 }

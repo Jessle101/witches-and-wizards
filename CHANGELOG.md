@@ -1,3 +1,57 @@
+# Change log: Unbound forms (30 December 2026, on top of 1.50, not released)
+
+**Unbound forms now follow the same rule as the cards: learn one once and you are always right.** None counts hits, builds up or rolls dice any more. Tested in `tests/t109.js`.
+
+| Card | Unbound form | What it does now | Before |
+|---|---|---|---|
+| Students | Split Spark | Each shot also hits a second enemy for half damage. | Every third shot also hits a second enemy. |
+| Gargoyles | Dive Bomb | When one dies, it crashes down and does 300 damage. | Their first hit does triple damage. |
+| Demon Dragons | Reborn | The first time each one dies, it comes back 3 seconds later. | When one dies, it has a 50% chance to come back 2 seconds later. This can repeat. |
+| Slingers | Heavy Shoes | Each hit slows by 45%. | Each hit slows by 15%, up to 45%. |
+| Whelp | Tantrum | Attacks 40% faster. | Each hit makes the next 6% faster, up to 60%. Ends after 3 seconds without a hit. |
+| Spark Flask | Round Two | The chain goes round again for half damage. | If it hits 5 or more, the chain goes round again. |
+| Flintwings | Bloodsuckers | Each bite heals it by half the damage. | Each kill heals them all and adds one more, up to 7. |
+| Lucky Seven | Lucky Nine | Two more Leprechauns join 5 seconds later. | If all survive 5 seconds, two more Leprechauns join. |
+| Kettle | Stowaway | Every shell leaves a Sporeling. | Every second shell leaves a Leprechaun. |
+| Trolls | Mob Rule | Move and attack 30% faster. | 30% faster while 3 or more are alive. |
+| Oak | Shade | Heals your troops behind it by 40 a second. | Your troops behind it take 30% less damage. |
+| Duellist | Long Shot | Shoots 2 tiles further. | Her first 3 shots have double range and do 50% more damage. |
+| Stove | Stoked | Sends Fire Flasks 60% faster. | Sends Fire Flasks twice as fast when enemies are near. |
+| Fiddler | Earworm | Each shot poisons its target for 3 seconds. | Each shot adds poison that builds up. |
+| Ironwing | Thick Iron | Starts with a 400 shield. | Ignores the first hit from each enemy. |
+| Pilot | Barrel Roll | Dodges the first two hits. | Dodges one shot every 5 seconds. |
+| Boot House | Live Music | A Fiddler comes out when it breaks, not a Slinger. | Every fourth troop out is a Fiddler. |
+| Piston | Haymaker (was Win Streak) | Every punch hits everyone close to it. | Each kill gives it +4, up to 5 times. |
+| Whirler | Whirlwind | Every spin pulls enemies in. | Every third spin pulls enemies in and hits again. |
+| Tin Mice | Linked Up | Each shot jumps to a second enemy. | While close together, their shots jump to a second target. |
+| Starfall | Crater | Leaves a crater for 6 seconds. Enemies in it walk half as fast. | Leaves a crater for 6 seconds. Enemies in it take 25% more damage. |
+| Stinkhorns | Big Stink | Each one leaves a cloud that burns for 3 seconds. | If one dies, the others hit for double. |
+| Brambles | Long Vines (was Thorns) | Holds 3 more enemies. | Held enemies share 30% of the damage they take with others nearby. |
+| Scatter Mage | Tangle Hex | Every shot holds its target for half a second. | Every fourth shot holds its target for 2 seconds. |
+| Skittler | Strike | The boulder rolls back for half damage. | If the boulder hits 5 or more, it rolls back and hits again. |
+| Roc | Storm Front | Its lightning does 30% more damage. | Each jump does 20% more damage. |
+| Stormpine | Overload | Each bolt jumps on to 1 more enemy for half damage. | Every 5 bolts, it blasts everything within 4 tiles. |
+| Colossus | Punt | Every hit kicks small and medium troops back 2 tiles. | Every third hit kicks small and medium troops back 4 tiles. |
+| Jailer | Tight Chains | Hooked enemies are stunned for 2.5 seconds. | Hooked enemies are stunned for 1.5 seconds and take 25% more damage for 4. |
+| Frost Wizard | Cold Snap | Freezes enemies near him for 1.5 seconds when he lands, and again when he dies. | His fifth hit on an enemy freezes it for 1.5 seconds. |
+| Storm Wizard | Short Circuit | Drains 1 enemy Mana when he lands. | Every tenth hit drains 1 enemy Mana. |
+| Fencer | Riposte | Anyone who hits him up close takes 300 damage back instead of 185. | Also blocks a close hit every 4 seconds. After a block, his next hit does triple damage and heals him. |
+| Spore King | Head Start | Starts with 6 souls and brings 2 Shelfcaps. | Starts with 6 souls. Every tenth soul raises a Shelfcap. |
+| Wizard | Open Book | Casts Comet, Snap and Thunder in turn instead, one every 5 seconds. | Casts a random spell every 5 seconds instead. |
+| Magnum | Pop the Cork | When it breaks, the cork flies across the arena at the nearest tower for 900 damage. | Every hit shakes it. After every 15th, the cork flies across the arena at the nearest tower for 450 damage. |
+| Vials | Chemistry Set | They pour into each other and make a Gas Flask. | They pour into each other and make a big Flask: Acid, Gas, Growth or Love. |
+| Harpooner | Gone Fishing | Sits down by the river and pulls out four Swabbies every 10 seconds. | Sits down by the river and pulls out a random troop of 3 Mana or less every 10 seconds. |
+| Snow Owl | Special Delivery | Your next card is a free Winter. | Your next card is a free random spell. |
+| Sled | Presents | Every 3 seconds one of your troops gets a present: more health. One each. | Every 3 seconds one of your troops gets a present: more health, more damage or more speed. One each. |
+| Bumble | Pollen Cloud | Enemies it flies over sneeze, and attack half as fast. | Enemies it flies over sneeze, and miss every other attack. |
+| Cold Hand | High Five | Every friend it touches gets a shield of 250, once. | Every friend it touches does double damage with its next hit. |
+| Seance | Special Guest | The Bone Warden sits down with them and fights for you for 8 seconds. | A random boss sits down with them and fights for you for 8 seconds. |
+| Wheel of Fortune | Last Spin (was Spin Again) | When it breaks, it explodes for 800 damage. | When it breaks, it spins once more. It comes back whole, explodes for 800 damage or pays you 3 Mana. |
+| Dragon Egg | Mother Is Coming | If anyone breaks the egg, an Unbound Storm Dragon comes looking for them. | If anyone breaks the egg, a random Unbound Elder Dragon comes looking for them. |
+| Sinner | Good Deed (was Shared Pain) | While protected, he heals nearby friends by 100 a second. | While protected, nearby friends take 30% less damage. |
+
+Broom's Clean Sweep now always throws enemies the same way.
+
 # Change log: card and Commander balance (29 December 2026, on top of 1.50, not released)
 
 **Every card that started with Clash Royale's numbers now has its own numbers and its own way of working, and it works the same way every time.** Learn a card once and you are always right: no hit is different from the one before, nothing builds up during a fight, and no card changes how much damage the others do or take. Bigger, situational effects belong to artifacts. Mana, names, art, rarity and IDs are unchanged, and old saves keep working.
@@ -8,7 +62,7 @@ This replaces the first version of the card balance (commit 72cd60d), whose rule
 - **Runewood** adds the same damage to every hit of two troops, not to every third.
 - **Fairy Ring** no longer picks random spots: its Sporelings rise in the same order every time.
 - **Ken is exactly as he was**, his own Leprosy and Brew included (`KENKIT`).
-- Changed Unbound forms: Hot Trail, Last Swing, Overload (every 5 bolts), Riposte, Big Stink. Fourth Wave is now Last Wave.
+- Changed Unbound forms: Hot Trail, Last Swing, Riposte, Big Stink. Fourth Wave is now Last Wave. The Unbound forms were then reworked, see above.
 
 ## Commanders and the Main Castle
 

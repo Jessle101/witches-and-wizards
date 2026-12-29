@@ -69,7 +69,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `goblincage` | Gold Pot | rare | 4 | bld | Backup |
 | `goblindemolisher` | Tinker | rare | 4 | unit | Hot Trail |
 | `goblinhut` | Boot House | rare | 4 | bld | Live Music |
-| `minipekka` | Piston | rare | 4 | unit | Win Streak |
+| `minipekka` | Piston | rare | 4 | unit | Haymaker |
 | `miniongiant` | Grotesque | rare | 4 | unit | Crumble |
 | `valkyrie` | Whirler | rare | 4 | unit | Whirlwind |
 | `zappies` | Tin Mice | rare | 4 | unit | Linked Up |
@@ -88,7 +88,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `goblinbarrel` | Rainbow | epic | 3 | spell | Double Rainbow |
 | `guards` | Shelfcaps | epic | 3 | unit | New Caps |
 | `tornado` | Broom | epic | 3 | spell | Clean Sweep |
-| `vines` | Brambles | epic | 3 | spell | Thorns |
+| `vines` | Brambles | epic | 3 | spell | Long Vines |
 | `darkprince` | Lancer | epic | 4 | unit | Trample |
 | `freeze` | Winter | epic | 4 | spell | Shatter |
 | `goblindrill` | Burrow | epic | 4 | bld | Back Door |
@@ -237,7 +237,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `arjudge` | Judgement | epic | 4 | unit | Last Trumpet |
 | `arstrength` | Strength | epic | 5 | unit | Lionheart |
 | `arhanged` | The Hanged Man | legendary | 4 | unit | Trading Places |
-| `arwheel` | Wheel of Fortune | epic | 5 | unit | Spin Again |
+| `arwheel` | Wheel of Fortune | epic | 5 | unit | Last Spin |
 | `arworld` | The World | legendary | 6 | unit | World's End |
 | `artower` | The Tower | legendary | 4 | bld | Lightning Strikes Twice |
 | `arsun` | The Sun | legendary | 6 | bld | High Noon |
@@ -256,7 +256,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `nccount` | Count | champion | 5 | unit | Never Dies |
 | `hvqueen` | Queen Bee | champion | 5 | unit | Royal Jelly |
 | `greaper` | Reaper | champion | 5 | unit | Day Off |
-| `monk` | Sinner | champion | 6 | unit | Shared Pain |
+| `monk` | Sinner | champion | 6 | unit | Good Deed |
 | `bossbandit` | Broker | champion | 7 | unit | Getaway |
 | `shapeshifter` | Shapeshifter | champion | 0 | unit | Perfect Disguise |
 | `barbarianking` | Troll King | champion | 8 | unit | Family Reunion |
