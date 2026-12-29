@@ -1,4 +1,6 @@
-# Change log: Version 1.35, part 2 (29 December 2026, not released yet)
+# Change log: v100, Version 1.35 (30 December 2026)
+
+Made from Version 1.34. Old saves keep working. The first half of 1.35: the profile editor and name colors are in the section below.
 
 - **Casual lobbies are Public or Private.** Public ones are in a scrolling list on the Casual screen with their code. One tap joins.
 - **Lobby mode:** Custom (the lobby as it was) or Endless (the rules of Casual Endless).
@@ -8,20 +10,18 @@
 - **Mail** in the top right corner of the main menu, with a letter for every numbered update. Add one to `MAIL` with each release.
 - Fixed: a host who tapped a player's name in the lobby caused an error.
 
-**Still to do before release, all of it needs the database:** date of birth at sign-up, friends (list, requests, friendly battles, their private lobbies), direct messages, Global Chat in the game, the 1000-message limit, mutes and bans. The live chat's rules (chat.sql, reviews.sql) are not in either repository. **At release:** version 1.35, build 100, `app.json`, and v1.50 becomes build 101.
+**Not in this release, all of it needs the database:** name colors on the website (run names.sql of the website), date of birth at sign-up, friends (list, requests, friendly battles, their private lobbies), direct messages, Global Chat in the game, the 1000-message limit, mutes and bans. The live chat's rules (chat.sql, reviews.sql) are not in either repository. **The unreleased v1.50 branch also says build 100: it has to become 101, and 1.35 has to be merged into it.**
 
 For developers: `world`, `note_`, `tally`, `lobbies`, `ph`, `extra_`, `kind_`, `comp` in `MP`; `MAIL`, `mail`. Every open game now holds one Supabase Realtime connection. Test: tests/browser/lobbies35.py. tests/browser/lobby.py works again with the login screen.
 
-# Change log: profile editor and name colors (29 December 2026, not released yet)
-
-Made from Version 1.34. The version number is unchanged: set it at release. Old saves keep working.
+# Change log: profile editor and name colors (part of Version 1.35)
 
 - **Your Profile.** Tap your name on the main menu. Change your profile picture, flair and name color, and everything else from the website's profile: public page, achievements to show, multiplayer bots, and the team's own picture. Email and password stay on the website. Guests can only change their name color.
 - **Name colors you own moved to the profile.** The Prestige Shop only shows the ones you don't own.
 - **Free name colors:** Black, White, Red, Dark Blue and Yellow. Parchment stays free too.
 - **New players** start with a black or white name at random, and the New! flair as before. Existing players keep their color.
 - **14 static colors for 1 Prestige Point each,** in a drop-down in the shop: Orange, Teal, Purple, Light Blue, Light Red, Cyan, Pink, Green, Lime, Magenta, Peach, Lavender, Brown, Gray.
-- **On mystix.games** names show their color in the chat, reviews, leaderboard, search and profiles, and the profile page can change it.
+- **On mystix.games**, once names.sql has been run, names show their color in the chat, reviews, leaderboard, search and profiles, and the profile page can change it.
 
 For developers: `ACC.profile`, `ink_`, `setInk`, `STATIC`. New save fields `ui.inkNew` (a random color not chosen yet) and `ui.inkSeen` (the last website choice taken over). Run `names.sql` of the website on the server **first**. Without it the game works, but colors are not shared with the website. Tests: tests/browser/profile.py, tests/accounts/names.py.
 
