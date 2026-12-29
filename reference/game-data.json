@@ -8117,135 +8117,175 @@
   "towerprincess": {
    "name": "Sentry",
    "rarity": "common",
-   "d": "One steady shot at a time. Hits air and ground.",
+   "d": "Steady arrows at air and ground. Every fourth one hits twice as hard.",
    "k": "tower",
    "n": 1,
    "sp": 0,
    "r": 18,
    "air": 1,
-   "hp": 3052,
-   "dmg": 109,
-   "cd": 0.8,
-   "first": 0.8,
-   "range": 150,
+   "hp": 2960,
+   "dmg": 110,
+   "cd": 1,
+   "first": 0.7,
+   "range": 146,
    "shot": "arrow",
-   "ps": 267
+   "ps": 267,
+   "way": {
+    "nth": {
+     "n": 4,
+     "k": 2
+    }
+   }
   },
   "wizardcmd": {
    "name": "Pyro",
    "rarity": "rare",
-   "d": "Slow fireballs that burn groups.",
+   "d": "Slow fireballs that hit groups and set them on fire for 2 seconds.",
    "k": "tower",
    "n": 1,
    "sp": 0,
    "r": 18,
    "air": 1,
-   "hp": 2747,
-   "dmg": 304,
-   "cd": 3.3,
-   "first": 0.8,
-   "range": 150,
-   "splash": 30,
+   "hp": 2680,
+   "dmg": 262,
+   "cd": 2.95,
+   "first": 0.7,
+   "range": 146,
+   "splash": 32,
    "shot": "fire",
-   "ps": 200
+   "ps": 200,
+   "way": {
+    "burn": {
+     "dps": 22,
+     "secs": 2
+    }
+   }
   },
   "witchcmd": {
    "name": "Gardener",
    "rarity": "epic",
-   "d": "Hits groups. Grows a Sporeling behind each tower every 10 seconds.",
+   "d": "Waters groups, and the mud slows them. Grows a Sporeling behind each tower every 11 seconds.",
    "k": "tower",
    "n": 1,
    "sp": 0,
    "r": 18,
    "air": 1,
-   "hp": 3205,
-   "dmg": 87,
-   "cd": 0.96,
-   "first": 0.8,
-   "range": 150,
-   "splash": 30,
+   "hp": 3090,
+   "dmg": 83,
+   "cd": 0.94,
+   "first": 0.7,
+   "range": 146,
+   "splash": 32,
    "shot": "hex",
    "ps": 200,
-   "guard": 10
+   "guard": 11,
+   "way": {
+    "peps": {
+     "L": [
+      [
+       "pace",
+       0.85
+      ]
+     ],
+     "secs": 1.2
+    }
+   }
   },
   "royalchef": {
    "name": "Cook",
    "rarity": "epic",
-   "d": "Feeds your healthiest troop stew, giving it +2. Slower while attacking or after losing a tower. Stops if both fall.",
+   "d": "Feeds your most hurt troop stew. It heals 30% and gets +2. Slower while attacking or after losing a tower. Stops if both fall.",
    "k": "tower",
    "n": 1,
    "sp": 0,
    "r": 18,
    "air": 1,
-   "hp": 2703,
-   "dmg": 109,
-   "cd": 1,
-   "first": 0.8,
-   "range": 150,
+   "hp": 2760,
+   "dmg": 104,
+   "cd": 0.95,
+   "first": 0.7,
+   "range": 146,
    "shot": "tomato",
    "ps": 267,
    "chef": {
-    "idle": 20,
-    "busy": 76,
-    "start": 13,
-    "least": 0.33,
+    "idle": 22,
+    "busy": 70,
+    "start": 14,
+    "cure": 0.3,
     "by": 0.1
    }
   },
   "cannoneer": {
    "name": "Gunner",
    "rarity": "epic",
-   "d": "Slow, heavy shots with a short stun. Weak against crowds.",
+   "d": "Slow, heavy shots with a short stun. Hits 35% harder against troops at full health.",
    "k": "tower",
    "n": 1,
    "sp": 0,
    "r": 18,
    "air": 1,
-   "hp": 2616,
-   "dmg": 320,
-   "cd": 2.2,
-   "first": 0.8,
-   "range": 150,
-   "stun": 0.25,
+   "hp": 2700,
+   "dmg": 276,
+   "cd": 2,
+   "first": 0.7,
+   "range": 146,
+   "stun": 0.3,
    "shot": "ball",
-   "ps": 333
+   "ps": 333,
+   "way": {
+    "fresh": 1.35
+   }
   },
   "motherwitch": {
    "name": "Hag",
    "rarity": "legendary",
-   "d": "Enemy troops her towers beat become your Toads.",
+   "d": "Enemies she hits do 15% less damage. Those her towers beat become your Toads.",
    "k": "tower",
    "n": 1,
    "sp": 0,
    "r": 18,
    "air": 1,
-   "hp": 2899,
-   "dmg": 109,
-   "cd": 0.8,
-   "first": 0.8,
-   "range": 150,
+   "hp": 2840,
+   "dmg": 114,
+   "cd": 0.9,
+   "first": 0.7,
+   "range": 146,
    "shot": "curse",
    "ps": 200,
-   "hogs": 1
+   "hogs": 1,
+   "way": {
+    "peps": {
+     "L": [
+      [
+       "hard",
+       0.85
+      ]
+     ],
+     "secs": 2
+    }
+   }
   },
   "daggerduchess": {
    "name": "Juggler",
    "rarity": "legendary",
-   "d": "Throws 8 knives fast, then picks them up one by one.",
+   "d": "Throws 6 knives fast, then picks them up one by one. The last of a full set hits three times as hard.",
    "k": "tower",
    "n": 1,
    "sp": 0,
    "r": 18,
    "air": 1,
-   "hp": 2768,
-   "dmg": 107,
-   "cd": 0.5,
-   "first": 0.5,
-   "range": 150,
+   "hp": 2700,
+   "dmg": 103,
+   "cd": 0.45,
+   "first": 0.55,
+   "range": 146,
    "shot": "dagger",
    "ps": 333,
-   "daggers": 8,
-   "charge": 0.9
+   "daggers": 6,
+   "charge": 0.86,
+   "way": {
+    "finale": 3
+   }
   },
   "ken": {
    "name": "Ken",

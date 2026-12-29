@@ -1,3 +1,22 @@
+# Change log: Commanders and Main Castle (29 December 2026, on top of the card balance, not released)
+
+**Every Commander except Ken now has its own numbers and its own rule, and so does the Main Castle.** Ken is exactly as he was. Unbound forms and prices are unchanged.
+
+| Commander | Rule | Health | Damage | Hit speed |
+|---|---|---|---|---|
+| Sentry | Every fourth arrow hits twice as hard | 3052 -> 2960 | 109 -> 110 | 0.8 -> 1 |
+| Pyro | Sets groups on fire for 2 seconds (22 a second) | 2747 -> 2680 | 304 -> 262 | 3.3 -> 2.95 |
+| Gardener | Mud slows walking by 15%. Sporelings every 11 seconds, not 10 | 3205 -> 3090 | 87 -> 83 | 0.96 -> 0.94 |
+| Cook | Feeds the most hurt troop, not the healthiest. Heals 30%, still +2 | 2703 -> 2760 | 109 -> 104 | 1 -> 0.95 |
+| Gunner | 35% harder against troops at full health. Stun 0.3 s, not 0.25 | 2616 -> 2700 | 320 -> 276 | 2.2 -> 2 |
+| Hag | Enemies she hits do 15% less damage | 2899 -> 2840 | 109 -> 114 | 0.8 -> 0.9 |
+| Juggler | 6 knives, not 8. The last of a full set hits three times as hard | 2768 -> 2700 | 107 -> 103 | 0.5 -> 0.45 |
+| Main Castle | Every fifth shot hits an area | 4824 -> 4760 | 109 -> 124 | 1 -> 1.15 |
+
+Side towers of normal opponents have 2960 health too, not 3052.
+
+---
+
 # Change log: card balance (29 December 2026, on top of 1.50, not released)
 
 **Every card that started with Clash Royale's numbers now has its own numbers and its own rule.** 123 cards you can own (plus Echo) and the pieces they leave behind. Mana, names, art, rarity and IDs are unchanged, and old saves keep working.
@@ -6,7 +25,6 @@
 - Colossus no longer leaps, Stormpine no longer reflects, Chopper drops a Brew only when Unbound, Trenchcoat no longer throws horseshoes, and Tinker no longer runs at buildings.
 - Changed Unbound forms: Hot Trail, Last Swing and Overload (every 5 bolts). Fourth Wave is now Last Wave.
 - Card screens show the new rules. Speed words follow the new in-between speeds.
-- Not changed: the Commanders and the Main Castle, which still have their old numbers.
 
 | Card | Mana | What it does now | Health | Damage | Hit speed |
 |---|---|---|---|---|---|

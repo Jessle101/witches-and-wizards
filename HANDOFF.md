@@ -278,7 +278,7 @@ Inside `run`:
 ### Design decisions by the owner
 
 - Keep it simple. Every number a player sees must be true.
-- Card stats and rules are our own since the card balance update (`REMAKE`). Commanders and the Main Castle still have the old numbers.
+- Card stats and rules are our own since the card balance update (`REMAKE`). Commanders use the same `way` rules, and the Main Castle's numbers are in `KEEP` and `KEEPER` (`tests/t108.js`). Ken's numbers are written out in full and must not change.
 - Prestige is cosmetic only. All 15 classes are free.
 - Every rune, grimoire, artifact and relic works in every class, unless its text says otherwise (Runesmith's shop has no grimoires).
 - Boss Cards and boss artifacts are red. Grimoires have no rarity, except The One and Only: **Mystic**, glowing purple.
