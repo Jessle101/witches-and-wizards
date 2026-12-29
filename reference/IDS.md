@@ -494,11 +494,11 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `fullsteam` | Full Steam | rare | Each Steamworks machine in play makes all of them 8% faster, up to 40%. |  |
 | `fineprint` | Fine Print | rare | Demons cost 1 less Mana, but each one takes 3% of your weakest tower's health. Each kill gives 0.5% back. |  |
 | `witching` | Witching Hour | rare | After you play a spell, your Coven troops are 50% faster for 5 seconds. |  |
-| `jollyroger` | Jolly Roger | rare | The first hit each Pirate card lands on a tower steals 1 Mana from your opponent. At most once every 3 seconds. |  |
+| `jollyroger` | Jolly Roger | rare | When a Pirate hits a tower, it steals 1 Mana from your opponent. At most once every 3 seconds. |  |
 | `frostbite` | Frostbite | rare | Snowfolk hits add frost. 3 of them freeze an enemy for 2 seconds. Then it is safe from frost for 2.5 seconds. |  |
 | `feeding` | Feeding Time | epic | Play a Night Court troop on top of one of your troops to eat it. It gains all of its health and half of its damage. Its health stops at double its own. |  |
 | `honeycomb` | Honeycomb | rare | Each Hive card that survives 10 seconds pays back 1 Mana. |  |
-| `haunting` | Haunting | epic | An enemy troop that beats one of your Ghosts fights for you for 2 seconds. At most once every 7 seconds. |  |
+| `haunting` | Haunting | epic | An enemy troop that beats one of your Ghosts fights for you for 2 seconds. At most once every 10 seconds. |  |
 | `cutdeck` | Full Spread | epic | Your Arcana cards show their other side as well. Each gains a second effect, shown on the card. |  |
 | `dragoncrown` | Dragon Crown | legendary | When an Elder Dragon dies, its power over the arena stays for the rest of the battle. |  |
 | `encore` | Encore | rare | Every 3rd spell you play is cast twice. |  |

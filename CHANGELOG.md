@@ -27,7 +27,7 @@ An Arcana card now has one job, whoever plays it and wherever. Nothing depends o
 
 ### Ghosts
 
-**Haunting** (Epic artifact): An enemy troop that beats one of your Ghosts fights for you for 2 seconds. At most once every 7 seconds.
+**Haunting** (Epic artifact): An enemy troop that beats one of your Ghosts fights for you for 2 seconds. At most once every 10 seconds.
 
 | Card | Mana | What it does | Unbound |
 |---|---|---|---|
@@ -101,7 +101,7 @@ An Arcana card now has one job, whoever plays it and wherever. Nothing depends o
 
 ### Pirates
 
-**Jolly Roger** (Rare artifact): The first hit each Pirate card lands on a tower steals 1 Mana from your opponent. At most once every 3 seconds.
+**Jolly Roger** (Rare artifact): When a Pirate hits a tower, it steals 1 Mana from your opponent. At most once every 3 seconds.
 
 | Card | Mana | What it does | Unbound |
 |---|---|---|---|
@@ -153,7 +153,7 @@ An Arcana card now has one job, whoever plays it and wherever. Nothing depends o
 | Armadillo (Rare) | 4 | Rolls at buildings. Curls up when hurt and takes half damage. | **Cannonball:** Your Main Castle fires it at an enemy tower for 300 damage. Then it runs home and goes again. |
 | Crab (Legendary) | 4 | Walks sideways to whichever enemy tower is weaker, crossing lanes on the way. | **Hermit:** Rips a new shell out of every enemy building or tower it reaches: 700 damage, and a shield just as big for the Crab. Once each. |
 | Sloth (Epic) | 4 | Hugs the first enemy it reaches. Neither can do anything until the hug ends. | **Nap Time:** Falls asleep for 30 seconds. Its snoring makes every enemy in the lane attack 40% slower, towers too. |
-| Snail (Legendary) | 7 | Has a stone tower on its shell, which shoots while the Snail crawls to a building. | **Moving House:** Picks up your side tower in its lane and carries it along. Nothing can hurt the tower while it rides, and it goes home when the Snail dies. |
+| Snail (Legendary) | 7 | Has a stone tower on its shell, which shoots while the Snail crawls to a building. | **Moving House:** Picks up your side tower in its lane and carries it along. Nothing can hurt the tower while it rides, and it goes home when the Snail dies. The Snail has half the health. |
 | Worm (Legendary) | 7 | Travels underground, safe from everything. Comes up to swallow one troop whole. | **Guard Worm:** Circles under your castle and eats the first three enemy troops to come near it, whatever their size. |
 | Tar Pit (Rare) | 3 | Ground troops inside move much slower, and small ones sink. | **Fossil:** Also digs up a Bone Beast, stronger for every troop that has died this battle. |
 

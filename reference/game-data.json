@@ -8885,7 +8885,7 @@
   "jollyroger": [
    "rare",
    "Jolly Roger",
-   "The first hit each Pirate card lands on a tower steals 1 Mana from your opponent. At most once every 3 seconds."
+   "When a Pirate hits a tower, it steals 1 Mana from your opponent. At most once every 3 seconds."
   ],
   "frostbite": [
    "rare",
@@ -8905,7 +8905,7 @@
   "haunting": [
    "epic",
    "Haunting",
-   "An enemy troop that beats one of your Ghosts fights for you for 2 seconds. At most once every 7 seconds."
+   "An enemy troop that beats one of your Ghosts fights for you for 2 seconds. At most once every 10 seconds."
   ],
   "cutdeck": [
    "epic",
@@ -9578,7 +9578,7 @@
   ],
   "jollyroger": [
    "Jolly Roger",
-   "The first hit each Pirate card lands on a tower steals 1 Mana from your opponent. At most once every 3 seconds."
+   "When a Pirate hits a tower, it steals 1 Mana from your opponent. At most once every 3 seconds."
   ],
   "frostbite": [
    "Frostbite",
@@ -9594,7 +9594,7 @@
   ],
   "haunting": [
    "Haunting",
-   "An enemy troop that beats one of your Ghosts fights for you for 2 seconds. At most once every 7 seconds."
+   "An enemy troop that beats one of your Ghosts fights for you for 2 seconds. At most once every 10 seconds."
   ],
   "cutdeck": [
    "Full Spread",
@@ -10555,7 +10555,7 @@
   },
   "besnail": {
    "n": "Moving House",
-   "d": "Picks up your side tower in its lane and carries it along. Nothing can hurt the tower while it rides, and it goes home when the Snail dies."
+   "d": "Picks up your side tower in its lane and carries it along. Nothing can hurt the tower while it rides, and it goes home when the Snail dies. The Snail has half the health."
   },
   "beworm": {
    "n": "Guard Worm",
