@@ -461,3 +461,6 @@ Wide PC screens: one CSS block, "PC: use the whole width", at the end of the las
 
 ### v1.27 (94)
 Live on `main`. Version 1.26 plus only the `magistra` class and the random starting decks from this branch. Version 1.30 is therefore build 95.
+
+### v1.31 (96) and v1.50 (97)
+Live on `main`: Version 1.31, which is 1.30 plus three bug fixes (branch `v1.31-bugfix`, test `tests/t96.js`). Branch `v1.50` is the next major update, not released: it has 1.31 plus everything from branch `v1.31` (Arcana, Elder Dragons, family artifacts).

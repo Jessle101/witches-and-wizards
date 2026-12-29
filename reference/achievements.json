@@ -154,7 +154,7 @@
  {
   "id": "tooclose",
   "name": "Too Close",
-  "how": "Win with your King Tower below 5% health.",
+  "how": "Win with your Main Castle below 5% health.",
   "icon": "laststand",
   "level": "moderate",
   "reward": ""

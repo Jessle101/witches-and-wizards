@@ -1,4 +1,16 @@
-# Change log: v96, Version 1.31 (29 December 2026)
+# Change log: v98, Version 1.33 (29 December 2026)
+
+- **Enchanter:** "You always keep at least 4" is gone. The exile can take your last cards.
+- **Empty deck rule, for every class and mode:** with 0 cards in your deck you can't start the next round. The game says "You can't continue without any cards in your deck!" with Go Back and Forfeit Run, and Forfeit Run asks again if you are sure.
+- In a multiplayer match, forfeiting leaves the match. If your deck is still empty when the time for a duel runs out, you are out of the match and the others play on.
+
+# Change log: v97, Version 1.32 (29 December 2026)
+
+Made from Version 1.31. Old saves and runs keep working.
+- **20 new cards:** the Arcana and Elder Dragons families. **16 new artifacts** and the Invisible enchantment. Details are in the sections below.
+- **Strength on cards:** a card with a change shows it at the bottom, +2 in lime green or -1 in red, in place of the enchantment's name or the rarity. It is never in the top right corner any more. Cards without a strip at the bottom, such as your hand in a battle, show it in the bottom right corner. The enchantment's icon and color stay.
+
+# Change log: Arcana and Elder Dragons (29 December 2026)
 
 Two new families, 20 new cards and 2 new artifacts. The game now has 147 cards. Also in this version: the 14 family artifacts, Invisible and Main Castle, which were finished after 1.30 went live.
 
@@ -56,6 +68,14 @@ Two new families, 20 new cards and 2 new artifacts. The game now has 147 cards. 
 - Ken's two jokes about fool's gold now say Leprosy.
 
 ---
+
+# Change log: v96, Version 1.31 (29 December 2026, live)
+
+A bug fix patch on Version 1.30. Old saves and runs keep working.
+
+- **Coil:** when its time ran out while it was hidden underground, it stayed in the arena, invisible, and nothing could be placed on its space. Now it leaves and the space is free. The same fix covers Coil dying underground from poison-like damage over time.
+- **Lucky Seven:** a 4th thrower, so it is really 7 troops (3 hammers and 4 throwers). Its picture shows all 7. The Mana cost is still 3. Unbound, it now becomes 9, as its name Lucky Nine says, and all 7 have to survive the 5 seconds.
+- **The Unbind grimoire is now called Unbound.** What it does did not change.
 
 # Change log: v95, Version 1.30, release (29 December 2026)
 

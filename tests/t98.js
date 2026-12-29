@@ -10,8 +10,8 @@ const beat=(b,u,by='minions')=>{u.hp=1;const k=put(b,1-u.s,by,u.x,u.y-24*(u.s?-1
 // ---- the cards ----
 ok('twelve cards',K.every(k=>C[k]&&E.POOL.includes(k)&&E.famOf(k)=='Arcana'&&C[k].fate));ok('rarities',K.map(k=>C[k].rarity[0]).sort().join('')=='ceeeeelllllr');
 ok('nothing depends on left or right',K.every(k=>!/\b(left|right|lane it is played)\b/i.test(C[k].d+E.EVOS[k].d+E.OTHER[C[k].fate])));ok('each can be Unbound, with a name of its own',K.every(k=>E.EVOS[k]&&Object.keys(E.EVOS).filter(q=>E.EVOS[q].n==E.EVOS[k].n).length==1));ok('Pages are not cards',['arpage','arpyre'].every(k=>C[k].token&&!E.POOL.includes(k)));
-const both=()=>fresh({fullspread:1}),same=f=>JSON.stringify(f(90))==JSON.stringify(f(270));
-{ok('an Epic artifact for the family',E.GEMS.fullspread?.[0]=='epic'&&!E.GEMS.cutdeck);ok('it gives the second side',play(both(),0,'arstrength',90,450).both==1&&!play(fresh(),0,'arstrength',90,450).both)}
+const both=()=>fresh({cutdeck:1}),same=f=>JSON.stringify(f(90))==JSON.stringify(f(270));
+{ok('an Epic artifact for the family',E.GEMS.cutdeck?.[0]=='epic');ok('it gives the second side',play(both(),0,'arstrength',90,450).both==1&&!play(fresh(),0,'arstrength',90,450).both)}
 // ---- Fool ----
 for(const x of [90,270]){const b=fresh(),f=play(b,0,'arfool',x,420),k=put(b,1,'giant',x,360);k.only=0;still(k);still(f);run(b,2);ok('nobody sees the Fool',k.tgt!=f&&f.hide>0);f.dmg=100;f.atk=0;f.sp=20;k.hp=k.max=1e6;let L=[],h=k.hp;run(b,6,()=>{if(k.hp<h){L.push(Math.round(h-k.hp));h=k.hp}});ok('until he attacks',!(f.hide>0));ok('and that hit is triple',L[0]==300&&L[1]==100,L.join())}
 {const chased=two=>{const b=two?both():fresh(),a=still(put(b,0,'giant',270,420)),k=put(b,1,'knight',270,380);run(b,2.5);const f=still(play(b,0,'arfool',310,420));f.hp=f.max=1e5;run(b,1.2);f.veil=0;f.hide=0;run(b,2);return k.tgt==f};ok('other side: then he is chased',chased(1));ok('not without the artifact',!chased(0))}

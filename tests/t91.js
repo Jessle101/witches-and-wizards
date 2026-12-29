@@ -13,7 +13,7 @@ for(const c in E.CLASSES){const r=E.newRun(c),K=E.CLASSES[c];ok(c+' decks',r.dra
  const q=mk('merchant');q.queue=[{t:'aim',k:'grimoire',x:'lucky',from:[q.own[0].id]}];E.choose(q,q.own[0].id);ok('only the Enchanter',q.own.filter(e=>E.worn(e).length).length==1);
  const add=r=>{for(const k of E.POOL.filter(k=>!r.own.some(e=>e.id==k)).slice(0,4))give(r,k)};
  let r=mk('enchanter');add(r);E.levy(r);ok('no price before the first battle',r.own.length==12);win(r);r.chest=null;r.queue=[];E.levy(r);ok('4 exiled',r.own.length==8&&r.gone.length==4&&r.deck.length==8,r.own.length);E.levy(r);ok('once',r.own.length==8);
- r=mk('enchanter');win(r);r.queue=[];r.chest=null;E.levy(r);ok('keeps 4',r.own.length==4&&r.deck.length==4);E.start(r);win(r);r.queue=[];r.chest=null;E.levy(r);ok('never below 4',r.own.length==4&&!r.queue.length);
+ r=mk('enchanter');win(r);r.queue=[];r.chest=null;E.levy(r);ok('4 left',r.own.length==4&&r.deck.length==4);E.start(r);win(r);r.queue=[];r.chest=null;E.levy(r);ok('down to none',r.own.length==0&&r.deck.length==0);
  r=mk('enchanter');add(r);win(r);r.chest=null;r.queue=[{t:'aim',k:'grimoire',x:'lucky',from:[r.own[0].id]}];E.choose(r,r.own[0].id);r.queue=[];E.levy(r);ok('no price after enchanting',r.own.length==12);
  r=mk('enchanter');add(r);for(const e of r.own)e.inv=1;win(r);r.queue=[];r.chest=null;E.levy(r);ok('Indestructible parries',r.own.length==12&&!(r.gone||[]).length&&r.queue[0].parry.length==4)}
 { // The Depths
