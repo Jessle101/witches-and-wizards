@@ -7,7 +7,7 @@ S=http.server.ThreadingHTTPServer(('127.0.0.1',0),H);threading.Thread(target=S.s
 KEY='witches-and-wizards-2'
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');er=[];g=b.new_context(viewport={'width':390,'height':760},has_touch=True,is_mobile=True).new_page()
-    g.on('pageerror',lambda x:er.append(str(x)));g.on('console',lambda m:m.type=='error' and er.append(m.text));fonts(g);g.goto(U);g.wait_for_timeout(900)
+    g.on('pageerror',lambda x:er.append(str(x)));g.on('console',lambda m:m.type=='error' and er.append(m.text));fonts(g);g.add_init_script("sessionStorage.setItem('ww-in',1)");g.goto(U);g.wait_for_timeout(900)
     g.get_by_text('Start a Run').tap();g.wait_for_timeout(300);g.locator('[data-no]').tap();g.wait_for_timeout(300);g.locator('[data-yes]').tap();g.wait_for_timeout(900)
     for _ in range(9):
         if 'Round 1 of' in g.evaluate("scr.innerText"):break

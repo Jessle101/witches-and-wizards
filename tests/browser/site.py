@@ -30,9 +30,9 @@ with sync_playwright() as p:
         g.evaluate("w=>play(w)",w);g.wait_for_timeout(ms);return [f for f in g.frames if f.url.startswith(GAME)][-1]
     log=lambda i,n=0,s=3600:{'t':'mystix-login','name':{A:'Ann',B:'Ben'}[i],'token':tok(i,n),'exp':now(s)}
     coins=lambda f:f.evaluate("__t.run?.coins??null");put=lambda f,n:f.evaluate("n=>{const r=__t.run=E.newRun('squire','apprentice');E.pickDeck(r,0);r.queue=[];r.stage='map';r.coins=n;__t.save()}",n)
-    f=play({'t':'mystix-guest'});ok('guest starts at the menu',f.locator('#set').count()==1);ok('guest sees no login buttons',f.locator('#reg,#lin,#lout').count()==0 and 'Guest' in f.locator('.corner').inner_text());
-    for q in ['#rnd','#new','#jn']:
-        f.evaluate("__t.MP.hub()");f.locator('#cas').click();f.locator(q).click();f.wait_for_selector('#ask.need');ok('guest is stopped at '+q,f.locator('#ask.need p').inner_text()=='You need to be logged in to play Multiplayer.' and f.evaluate("!__t.MP.R"));f.locator('#ask .sup' if q=='#rnd' else '#ask [data-yes]' if q=='#new' else '#ask [data-no]').click();g.wait_for_timeout(150)
+    f=play({'t':'mystix-guest'});ok('guest starts at the menu',f.locator('#set').count()==1);ok('guest can register',f.locator('#reg,#lin').count()==2 and 'Guest' in f.locator('.corner').inner_text());
+    for q in ['#std','#bos','#end']:
+        f.evaluate("__t.MP.hub()");f.locator('#com').click();f.locator(q).click();f.wait_for_selector('#ask.need');ok('guest is stopped at '+q,f.locator('#ask.need p').inner_text()=='You need to be logged in to play Competitive Multiplayer. Guests can play Casual.' and f.evaluate("!__t.MP.R"));f.locator('#ask .sup' if q=='#std' else '#ask [data-yes]' if q=='#bos' else '#ask [data-no]').click();g.wait_for_timeout(150)
     ok('the site is asked to log in',[x for x in g.evaluate('log') if 'sign' in x]==['mystix-signup','mystix-signin'],g.evaluate('log'));put(f,11);g.wait_for_timeout(4600);ok('guest never reaches the server',not calls,calls)
     f=play(log(A));ok('account starts without the guest run',coins(f) is None,coins(f));ok('shows the name, no log out',f.locator('#lout,#lin,#reg').count()==0 and 'Ann' in f.locator('.corner').inner_text());put(f,22);g.wait_for_timeout(4800);ok('account saves online',DB[A]['data'] and json.loads(DB[A]['data'])['run']['coins']==22)
     f=play({'t':'mystix-guest'});ok('guest run is untouched',coins(f)==11,coins(f));f=play(log(B));ok('another account is separate',coins(f) is None);put(f,33);g.wait_for_timeout(4800)
@@ -47,7 +47,7 @@ with sync_playwright() as p:
     st=f.evaluate("JSON.stringify(localStorage)");ok('no token is stored',tok(A,1) not in st and tok(A) not in st);ok('never refreshes or logs out',not any('auth' in x for x in calls),calls)
     f=play(None,6200);ok('no answer: guest',coins(f)==11,coins(f))
     # outside the site nothing changes
-    g.goto(GAME+'?site=1');g.wait_for_timeout(1000);ok('not in a frame: as always',g.locator('#lin').count()==1)
-    g.evaluate("__t.MP.hub()");g.locator('#cas').click();g.locator('#rnd').click();g.wait_for_timeout(300);g.screenshot(path='/tmp/need.png');g.locator('#ask .sup').click();g.wait_for_timeout(300);ok('sign up opens',g.locator('#nm').count()==1)
-    g.evaluate("__t.MP.hub()");g.locator('#cas').click();g.locator('#rnd').click();g.locator('#ask [data-yes]').click();g.wait_for_timeout(300);ok('login opens',g.locator('#em').count()==1 and g.locator('#p2').count()==0)
+    g.goto(GAME+'?site=1');g.evaluate('sessionStorage.clear()');g.reload();g.wait_for_timeout(1000);ok('not in a frame: login screen',g.locator('#gp').count()==1)
+    g.evaluate("__t.MP.hub()");g.locator('#com').click();g.locator('#std').click();g.wait_for_timeout(300);g.screenshot(path='/tmp/need.png');g.locator('#ask .sup').click();g.wait_for_timeout(300);ok('sign up opens',g.locator('#nm').count()==1)
+    g.evaluate("__t.MP.hub()");g.locator('#com').click();g.locator('#std').click();g.locator('#ask [data-yes]').click();g.wait_for_timeout(300);ok('login opens',g.locator('#em').count()==1 and g.locator('#p2').count()==0)
     print(er,len(bad),'failed');sys.exit(bool(bad or er))
