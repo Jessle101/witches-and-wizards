@@ -20,11 +20,11 @@ with sync_playwright() as p:
     name=g.evaluate("sessionStorage['ww-guest']");tap(g,'#multi',500);tap(g,'#com',500);tap(g,'#std',900);assert 'Guests can play Casual' in txt(g),txt(g);g.locator('#ask [data-no]').click();tap(g,'#bk',400);tap(g,'#cas',400);assert name in txt(g),txt(g);tap(g,'#new',1200);assert 'logged in' not in txt(g) and not g.locator('#ask').count(),txt(g);shot(g,'casual.png')
     # update on the main menu, guest
     def outdate(g):g.evaluate("sessionStorage.removeItem('ww-tried')");req[0]=100
-    g=dev();tap(g,'#gp');outdate(g);g.clock.install() if 0 else None;g.evaluate("__t.ACC.look(-1)");g.wait_for_timeout(2500);t=txt(g);assert not menu(g) and 'Play as "Guest_' in t and 'register on the main menu' in t and not g.locator('#gp').count(),t;shot(g,'guestgate.png');tap(g,'#asme');assert menu(g);req[0]=99
+    g=dev();tap(g,'#gp');outdate(g);g.clock.install() if 0 else None;g.evaluate("__t.ACC.look(-1)");g.wait_for_timeout(4200);assert 'Installing' in txt(g) and '100%' in txt(g);shot(g,'bar.png');g.wait_for_timeout(7000);t=txt(g);assert not menu(g) and 'Play as "Guest_' in t and 'register on the main menu' in t and not g.locator('#gp').count(),t;shot(g,'guestgate.png');tap(g,'#asme');assert menu(g);req[0]=99
     # logged in, website and app: both buttons, no new login; guest progress never touches the account's save
     for url in (U,'https://appassets.androidplatform.net/index.html'):
         g=dev(me,save,url);assert 'Play as "Jess"' in txt(g) and 'CAUTION' in txt(g),txt(g);shot(g,'gate.png');tap(g,'#asme');assert menu(g) and g.locator('#cont').count()
-        outdate(g);g.evaluate("__t.ACC.look(-1)");g.wait_for_timeout(2500);assert 'Play as "Jess"' in txt(g);req[0]=99
+        outdate(g);g.evaluate("__t.ACC.look(-1)");g.wait_for_timeout(4200);assert 'Installing' in txt(g) and '100%' in txt(g);shot(g,'bar.png');g.wait_for_timeout(7000);assert 'Play as "Jess"' in txt(g);req[0]=99
         was=g.evaluate(f"localStorage['{K}']");tap(g,'#gp',4500);assert menu(g) and 'Guest_' in txt(g) and not g.locator('#cont').count(),txt(g);g.evaluate("__t.save?.()")
         strip=lambda x:json.loads(x)['run'];assert strip(g.evaluate(f"localStorage['{K}']"))==strip(was) and 'Jess' in g.evaluate(f"localStorage['{AK}']");tap(g,'#lin',2000);assert 'Play as "Jess"' in txt(g);tap(g,'#asme');assert g.locator('#cont').count()
     # a won battle: same chest after the update, for guest and account
@@ -32,7 +32,7 @@ with sync_playwright() as p:
         d=json.loads(json.dumps(save));d['run'].update(stage='map',queue=[],at=0);g=dev(u,d);tap(g,'#asme' if u else '#gp');tap(g,'#cont',1200)
         assert g.locator('#fight').count(),txt(g);tap(g,'#fight',2500);outdate(g);g.evaluate("__t.ACC.look(-1)");g.wait_for_timeout(1500);assert g.evaluate("__t.live"),'no update during the battle'
         g.evaluate("()=>{window.old=1;__t.B.over={win:true,how:'Their Main Castle fell'}}")
-        for _ in range(40):
+        for _ in range(60):
             g.wait_for_timeout(300)
             if not g.evaluate("window.old"):break
         g.wait_for_timeout(2500);assert not g.evaluate("window.old"),'updated';assert g.locator('#hit').count() and g.evaluate("sessionStorage['ww-run']")is None,txt(g);k=(K+'-tab',) if not u else (K,)

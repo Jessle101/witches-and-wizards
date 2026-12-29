@@ -1,3 +1,16 @@
+# Change log: v99, Version 1.34 (29 December 2026)
+
+Made from Version 1.33. Old saves keep working: no ID was renamed or removed.
+
+- **Login screen.** The game now opens on the login screen everywhere. Logged in: Play as "your name" or Play as Guest. New here: log in, create an account, or Or Play as Guest.
+- **Guests.** A guest gets a made-up name (Guest_1234). Their progress lasts until the tab or app is closed, and moves into a new account if they register. They can play Casual Multiplayer. Competitive needs an account. Dark red CAUTION notes say so. Progress saved on a device before this version is kept, and a guest starts from a copy of it.
+- **Updates happen by themselves,** on the main menu or login screen, or right after a won battle. After a battle the run carries on with its unopened chest or satchel. Otherwise you return to the login screen, still logged in. After a lost battle it updates on the main menu.
+- **Update screen.** A green bar takes at least 3 seconds to reach 100%, then Installing takes at least 5.
+- **Apps.** The play time, achievement and review goals are gone. Everyone can play, logged in or not, and updates no longer log you out.
+- The notes about bots are gone from Create Account and the Library.
+
+For developers: `gate`, `beGuest`, `update` and `bar_` in `ACC`. Session keys `ww-guest`, `ww-guest-on`, `ww-in`, `ww-gate`, `ww-run`, `ww-over`, `ww-tried`; a guest's save is `witches-and-wizards-2-tab` in sessionStorage. Test: tests/browser/login34.py. tests/browser/lock.py is out of date: the lock is gone. **The unreleased v1.50 branch also says build 99: it has to become 100.**
+
 # Change log: v98, Version 1.33 (29 December 2026)
 
 - **Enchanter:** "You always keep at least 4" is gone. The exile can take your last cards.
