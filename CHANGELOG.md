@@ -1,3 +1,9 @@
+# Change log: v98, Version 1.33 (29 December 2026)
+
+- **Enchanter:** "You always keep at least 4" is gone. The exile can take your last cards.
+- **Empty deck rule, for every class and mode:** with 0 cards in your deck you can't start the next round. The game says "You can't continue without any cards in your deck!" with Go Back and Forfeit Run, and Forfeit Run asks again if you are sure.
+- In a multiplayer match, forfeiting leaves the match. If your deck is still empty when the time for a duel runs out, you are out of the match and the others play on.
+
 # Change log: v97, Version 1.32 (29 December 2026)
 
 Made from Version 1.31. Old saves and runs keep working.

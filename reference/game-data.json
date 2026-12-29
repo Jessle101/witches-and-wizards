@@ -5331,7 +5331,7 @@
   "enchanter": {
    "name": "Enchanter",
    "up": "Each time you enchant a card, another random card gets a random enchantment for free. Free enchantments never set off more.",
-   "down": "If you enchant nothing between two battles, 4 random cards from your deck or collection are exiled as the next battle begins. You always keep at least 4.",
+   "down": "If you enchant nothing between two battles, 4 random cards from your deck or collection are exiled as the next battle begins.",
    "price": 0,
    "weave": 1
   },
