@@ -1,3 +1,16 @@
+# Change log: profile editor and name colors (29 December 2026, not released yet)
+
+Made from Version 1.34. The version number is unchanged: set it at release. Old saves keep working.
+
+- **Your Profile.** Tap your name on the main menu. Change your profile picture, flair and name color, and everything else from the website's profile: public page, achievements to show, multiplayer bots, and the team's own picture. Email and password stay on the website. Guests can only change their name color.
+- **Name colors you own moved to the profile.** The Prestige Shop only shows the ones you don't own.
+- **Free name colors:** Black, White, Red, Dark Blue and Yellow. Parchment stays free too.
+- **New players** start with a black or white name at random, and the New! flair as before. Existing players keep their color.
+- **14 static colors for 1 Prestige Point each,** in a drop-down in the shop: Orange, Teal, Purple, Light Blue, Light Red, Cyan, Pink, Green, Lime, Magenta, Peach, Lavender, Brown, Gray.
+- **On mystix.games** names show their color in the chat, reviews, leaderboard, search and profiles, and the profile page can change it.
+
+For developers: `ACC.profile`, `ink_`, `setInk`, `STATIC`. New save fields `ui.inkNew` (a random color not chosen yet) and `ui.inkSeen` (the last website choice taken over). Run `names.sql` of the website on the server **first**. Without it the game works, but colors are not shared with the website. Tests: tests/browser/profile.py, tests/accounts/names.py.
+
 # Change log: v99, Version 1.34 (29 December 2026)
 
 Made from Version 1.33. Old saves keep working: no ID was renamed or removed.
