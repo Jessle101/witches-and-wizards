@@ -499,6 +499,10 @@ Live on `main`. Version 1.26 plus only the `magistra` class and the random start
 ### v1.31 (96) and v1.50 (97)
 (As of 1.31; `main` is at 1.33 now.) Live on `main`: Version 1.31, which is 1.30 plus three bug fixes (branch `v1.31-bugfix`, test `tests/t96.js`). Branch `v1.50` is the next major update, not released: it has 1.31 plus everything from branch `v1.31` (Arcana, Elder Dragons, family artifacts).
 
+### v113, the gear rework, released
+
+Released on `main` on 30 December 2026, source on branch `gear-rework`. New IDs: runes `ru_`, grimoires `gr_`, relic drawings `re_`. Second copies of a card end in `_2`. Every rule and name is in CHANGELOG.md, tests `t110` to `t113`. To go back: the last build without it is commit `e4e2d54` on `main`. It needs a build number above 113, or installed apps will not take it. Still open: the profile's favorite runes (`EN20`) need the server to accept the new runes first, and multiplayer packs still use the old grimoires.
+
 ### v1.50 (106), released
 
 Released on `main` on 30 December 2026 as build **106**, merged with 1.36 (build 105). All 254 cards are live. To go back: the last build without the new cards is commit `fa164c3` on `main`. It needs a build number above 106, or installed apps will not take it.

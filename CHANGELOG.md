@@ -1,4 +1,13 @@
-# Change log: relics and unlocking (30 December 2026, on top of the grimoires, NOT released)
+# Change log: v113, the gear rework (30 December 2026)
+
+Runes, grimoires, relics and artifacts each have a job of their own now. Merged with the live build 112. The four parts are below.
+
+- **Runes** change how one card works. **Grimoires** change which cards you have. **Relics** change the rules of the run, at a price. **Artifacts** reward how you build and play. Plus points come from **Training** in the shop.
+- **Bosses unlock gear:** each one you beat adds 5 more things to every run.
+- **Update required** (`required` is 113): online matches only work between identical engines.
+- Runs saved by build 112 play on. Tested with 400 of them (`node tests/oldsave.js index.html old.html`).
+
+# Change log: relics and unlocking (30 December 2026, on top of the grimoires, released in v113)
 
 Last part of the gear rework. **A relic changes the rules of the run, and always has a price.** Merged with the live build 112. Tested in `tests/t113.js`.
 
@@ -59,7 +68,7 @@ Last part of the gear rework. **A relic changes the rules of the run, and always
 ## For the team
 `RELICT` has the texts, `PRICES` the numbers, `CLASH` the pairs that never go together. `holds_(run,k)` says if a run has a relic, and `takeRelic` gives one. `LATER` is the unlock order and `OPENS` how many a boss adds. `isBoss` takes the run as well now, because Boss Rush moves the bosses.
 
-# Change log: grimoires (30 December 2026, on top of the runes, NOT released)
+# Change log: grimoires (30 December 2026, on top of the runes, released in v113)
 
 Third part of the gear rework. **A grimoire is read once and changes which cards you have.** There are 18, and none of them has a button in battle. Tested in `tests/t112.js`.
 
@@ -91,7 +100,7 @@ Third part of the gear rework. **A grimoire is read once and changes which cards
 - **Gone from packs:** every other old grimoire. Runs that still hold one can use it. Multiplayer packs still use the old ones.
 - For the team: IDs start with `gr_`. `RITE` has the numbers, `canRead` says when one is offered, `read_` opens it, `rite` answers it, and `rites` draws the screens. A second copy has the card's ID plus `_2`. `run.ever` lists every card a run has owned, and `run.thin` marks a thin deck.
 
-# Change log: runes (30 December 2026, on top of the artifact rework, NOT released)
+# Change log: runes (30 December 2026, on top of the artifact rework, released in v113)
 
 Second part of the gear rework. **A rune changes how one card works.** Enchantments are called runes everywhere now, and rune packs hold them. Merged with the live build 111. Tested in `tests/t111.js`.
 
@@ -105,7 +114,7 @@ Second part of the gear rework. **A rune changes how one card works.** Enchantme
 - "Permanent enchantment" is "permanent effect" now.
 - For the team: `RUNEN` has the numbers, `RUNE20` the list, and `rx` on a body says which runes it carries. Opponents still get plus points from the old rune list. The profile's favorite runes (`EN20`) are unchanged, because the server has to accept new ones first.
 
-# Change log: artifact rework and Training (30 December 2026, on top of 1.50, NOT released)
+# Change log: artifact rework and Training (30 December 2026, on top of 1.50, released in v113)
 
 Runes, grimoires, relics and artifacts each get their own job. This is the first part: artifacts reward how you build and play, and plain plus points come from Training. Runes, grimoires and relics are unchanged for now. The full plan is in the owner's card sheet, tabs Gear plan, Gear list and Gear removed. Tested in `tests/t110.js`.
 
