@@ -1,0 +1,7 @@
+create or replace function public.mx_team(p_player uuid) returns boolean language sql stable security definer set search_path = '' as $$ select exists (select 1 from auth.users u where u.id = p_player and u.email_confirmed_at is not null and right(lower(u.email), 13) = '@mystix.games') $$;
+revoke execute on function public.mx_team(uuid) from public, anon, authenticated;
+create table if not exists public.pictures(player uuid primary key references public.players(id) on delete cascade, pic text not null check(char_length(pic)<=80000)); alter table public.pictures enable row level security;
+create table if not exists public.reviews(game text, player uuid, stars int2, body text, at timestamptz default now(), primary key(game,player));create table if not exists public.apps_open(player uuid primary key);create table if not exists public.downloads(game text, system text, url text);
+create or replace function public.mx_found(p uuid) returns integer language sql as 'select 0';
+create or replace function public.mx_me(p_game text) returns json language sql stable security definer set search_path = '' as $$ select json_build_object('name', p.name, 'pic', coalesce((select pic from public.pictures where player = p.id), ''), 'played', public.mx_played(p.id), 'need', 7200, 'team', public.mx_team(p.id), 'stars', r.stars, 'body', r.body) from public.players p left join public.reviews r on r.player = p.id and r.game = p_game where p.id = auth.uid() $$;
+grant execute on function public.mx_me(text) to authenticated;

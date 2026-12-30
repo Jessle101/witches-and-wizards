@@ -53,7 +53,7 @@ final class Game: UIViewController, WKNavigationDelegate {
   func webView(_ web: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
     let url = action.request.url
     if let url, url.absoluteString.hasPrefix(downloads) || url.absoluteString == site || url.absoluteString.hasPrefix(site + "/") { UIApplication.shared.open(url) }
-    decisionHandler(url?.scheme == "waw" || url?.scheme == "about" ? .allow : .cancel)
+    decisionHandler(url?.scheme == "waw" || url?.scheme == "about" || (action.targetFrame?.isMainFrame == false && ["mystix.games", "challenges.cloudflare.com"].contains(url?.host ?? "")) ? .allow : .cancel)
   }
   // iOS can stop the page when memory runs out
   func webViewWebContentProcessDidTerminate(_ web: WKWebView) { web.load(URLRequest(url: home)) }

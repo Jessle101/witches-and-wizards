@@ -1,9 +1,19 @@
-# Change log: merged with 1.35 (30 December 2026, on top of 1.50, not released)
+# Change log: v105, Version 1.50 (30 December 2026)
+
+**Every card is in the game: 254, of which 107 are new.** Everything below down to "first beta" is part of this release.
+
+- 5 new families (Ghosts, Hive, Night Court, Snowfolk, Pirates) with an artifact each, and new cards for 9 older families.
+- The first cards, the Commanders, the Main Castle and 45 Unbound forms have their new numbers and rules. Ken is unchanged.
+- Arcana cards do one thing each, the same in both lanes.
+- Everything from Version 1.36 (build 104) is kept: friends, messages, Global Chat, status circles, player counts.
+- A news post about 1.50 in the mail.
+
+# Change log: merged with 1.35 (30 December 2026, on top of 1.50, released in v105)
 
 - Everything from Version 1.35 is in: profiles, name colors, mail and lobbies. 1.35 took build 100, so 1.50 is build **101**.
 - Gargoyles' Dive Bomb now always finds the nearest enemy within 6 tiles.
 
-# Change log: Unbound forms (30 December 2026, on top of 1.50, not released)
+# Change log: Unbound forms (30 December 2026, on top of 1.50, released in v105)
 
 **Unbound forms now follow the same rule as the cards: learn one once and you are always right.** None counts hits, builds up or rolls dice any more. Tested in `tests/t109.js`.
 
@@ -57,7 +67,7 @@
 
 Broom's Clean Sweep now always throws enemies the same way.
 
-# Change log: card and Commander balance (29 December 2026, on top of 1.50, not released)
+# Change log: card and Commander balance (29 December 2026, on top of 1.50, released in v105)
 
 **Every card that started with Clash Royale's numbers now has its own numbers and its own way of working, and it works the same way every time.** Learn a card once and you are always right: no hit is different from the one before, nothing builds up during a fight, and no card changes how much damage the others do or take. Bigger, situational effects belong to artifacts. Mana, names, art, rarity and IDs are unchanged, and old saves keep working.
 
@@ -214,7 +224,7 @@ This replaces the first version of the card balance (commit 72cd60d), whose rule
 
 ---
 
-# Change log: v99, Version 1.50 (29 December 2026, not released)
+# Change log: v99, Version 1.50 (29 December 2026, first beta)
 
 Made from Version 1.33. Old saves and runs keep working: no ID was renamed or removed.
 
@@ -443,6 +453,78 @@ An Arcana card now has one job, whoever plays it and wherever. Nothing depends o
 - *Choices: the new family artifacts do not work in multiplayer, like the other family artifacts. The cards do, and both players see the same battle.*
 
 ---
+# Change log: v104, Version 1.36 (30 December 2026)
+
+Added to Version 1.36. The rules are in `presence.sql` of the website.
+
+- **Status circles** on profile pictures: online, idle (an active session, nothing touched for an hour) and invisible (no active session). Your Profile > Online Status: always appear invisible.
+- **One game log-in and one website log-in** for each account. `mx_sit` is called every 30 seconds, a new log-in takes the place, and `ww_save` refuses the older one.
+- **Friends** sort by online first unless the player picked another order.
+- **Google, Discord and GitHub** log-in on the web, once they are on in Supabase (`oauth.sql` of the website). Not in the apps.
+- **Player counts** are on Casual and Competitive.
+- **VIP** shows by itself, like Mystix Developer, next to the chosen flair.
+
+# Change log: v102, Version 1.36 (30 December 2026)
+
+Made from Version 1.35. Old saves keep working. The website and the server changed with it.
+
+- **Friends,** above Casual and Competitive: add players by name, accept or decline requests, favorites at the top, remove and block. Sort by medals (then achievements), achievements, name, online first or newest.
+- **Friendly battles:** Battle opens a private lobby and invites that friend. One invite a minute, and it lasts 5 minutes. The invite waits until they are on the main menu or in Multiplayer.
+- **Private lobbies of your friends** are at the top of the lobby list, with their code.
+- **Direct messages** between friends who are both 18 or over. A mute or a temporary ban doesn't stop them, a permanent ban does, in both directions.
+- **Global Chat** in the game: the same chat as on mystix.games. The newest 1000 messages are kept, however old they are.
+- **Moderation:** team accounts and the moderators they choose can mute and ban for any time in days, hours, minutes and seconds, or ban permanently. Every button asks first. A banned player sees a countdown on the gray button and where to appeal.
+- **Date of birth** at sign-up, in the game and on the website. 3 or younger and 100 or older are asked again, and 126 or older is refused. An account without one has to give it before the main menu shows. Guests are not asked: they can still play, without friends, chat or messages.
+- **Under 18:** no Global Chat button and no messages. Friends and friendly battles work.
+- **Emails that can't be sent:** sign-up and Forgot Password say so clearly, nothing is lost, and trying again works.
+- **Security:** limits on how often someone can chat, message, ask or report, and a captcha for sign-up, login and password emails that is off until the server has a key.
+- **Website:** Friends page with messages, name colors, "Live chat" is now Global Chat, and an Admin page for the team (players, totals, reports, a log and a private chat).
+
+*Choices: blocking works for chat, messages and friends together. A friend you can't message shows no Message button, without a reason, so nobody's age is given away. Friends show whether they have the game open.*
+
+For developers: `SOC` (friends, chat, messages) and `yn` in index.html; `age`, `BORN`, `bornSure`, `auth` in `ACC`; `friendly`, `pals`, `hosting` in `MP`. The engine did not change. Server: names.sql, then social.sql of the website, **before** the website and the game. chat.sql there is the chat as it was, to go back. Tests: tests/accounts/social.sql, tests/browser/v136 (node). **The unreleased v1.50 branch says build 101: it has to become 103, and 1.36 has to be merged into it.**
+
+**The captcha:** put the public Turnstile site key in `public.settings` (key `captcha`), and only then switch the captcha on in Supabase. The check is mystix.games/check.html, so the widget needs the host name mystix.games. The Android and desktop apps show the same page and need no new app file. Installed iPhone apps can't show it until they get a new app file (`apps/ios/main.swift` is ready): without that, log-in and sign-up fail there while the switch is on.
+
+# Change log: v100, Version 1.35 (30 December 2026)
+
+Made from Version 1.34. Old saves keep working. The first half of 1.35: the profile editor and name colors are in the section below.
+
+- **Casual lobbies are Public or Private.** Public ones are in a scrolling list on the Casual screen with their code. One tap joins.
+- **Lobby mode:** Custom (the lobby as it was) or Endless (the rules of Casual Endless).
+- **Players Online** on the Multiplayer screen: red for 0 or 1, green from 2. Below it, how many are in multiplayer: a match, a lobby or a search.
+- **The extra player:** while one person is in multiplayer, a bot turns up with a 1% chance every second. It joins their public lobby or random search as a player, without the word Bot. 20% chance to leave every minute, never during a match, and 30 seconds until it may return.
+- **Cancel** on a Competitive search goes back to Competitive.
+- **Mail** in the top right corner of the main menu, with a letter for every numbered update. Add one to `MAIL` with each release.
+- Fixed: a host who tapped a player's name in the lobby caused an error.
+
+**Not in this release, all of it needs the database:** name colors on the website (run names.sql of the website), date of birth at sign-up, friends (list, requests, friendly battles, their private lobbies), direct messages, Global Chat in the game, the 1000-message limit, mutes and bans. The live chat's rules (chat.sql, reviews.sql) are not in either repository. **The unreleased v1.50 branch also says build 100: it has to become 101, and 1.35 has to be merged into it.**
+
+For developers: `world`, `note_`, `tally`, `lobbies`, `ph`, `extra_`, `kind_`, `comp` in `MP`; `MAIL`, `mail`. Every open game now holds one Supabase Realtime connection. Test: tests/browser/lobbies35.py. tests/browser/lobby.py works again with the login screen.
+
+# Change log: profile editor and name colors (part of Version 1.35)
+
+- **Your Profile.** Tap your name on the main menu. Change your profile picture, flair and name color, and everything else from the website's profile: public page, achievements to show, multiplayer bots, and the team's own picture. Email and password stay on the website. Guests can only change their name color.
+- **Name colors you own moved to the profile.** The Prestige Shop only shows the ones you don't own.
+- **Free name colors:** Black, White, Red, Dark Blue and Yellow. Parchment stays free too.
+- **New players** start with a black or white name at random, and the New! flair as before. Existing players keep their color.
+- **14 static colors for 1 Prestige Point each,** in a drop-down in the shop: Orange, Teal, Purple, Light Blue, Light Red, Cyan, Pink, Green, Lime, Magenta, Peach, Lavender, Brown, Gray.
+- **On mystix.games**, once names.sql has been run, names show their color in the chat, reviews, leaderboard, search and profiles, and the profile page can change it.
+
+For developers: `ACC.profile`, `ink_`, `setInk`, `STATIC`. New save fields `ui.inkNew` (a random color not chosen yet) and `ui.inkSeen` (the last website choice taken over). Run `names.sql` of the website on the server **first**. Without it the game works, but colors are not shared with the website. Tests: tests/browser/profile.py, tests/accounts/names.py.
+
+# Change log: v99, Version 1.34 (29 December 2026)
+
+Made from Version 1.33. Old saves keep working: no ID was renamed or removed.
+
+- **Login screen.** The game now opens on the login screen everywhere. Logged in: Play as "your name" or Play as Guest. New here: log in, create an account, or Or Play as Guest.
+- **Guests.** A guest gets a made-up name (Guest_1234). Their progress lasts until the tab or app is closed, and moves into a new account if they register. They can play Casual Multiplayer. Competitive needs an account. Dark red CAUTION notes say so. Progress saved on a device before this version is kept, and a guest starts from a copy of it.
+- **Updates happen by themselves,** on the main menu or login screen, or right after a won battle. After a battle the run carries on with its unopened chest or satchel. Otherwise you return to the login screen, still logged in. After a lost battle it updates on the main menu.
+- **Update screen.** A green bar takes at least 3 seconds to reach 100%, then Installing takes at least 5.
+- **Apps.** The play time, achievement and review goals are gone. Everyone can play, logged in or not, and updates no longer log you out.
+- The notes about bots are gone from Create Account and the Library.
+
+For developers: `gate`, `beGuest`, `update` and `bar_` in `ACC`. Session keys `ww-guest`, `ww-guest-on`, `ww-in`, `ww-gate`, `ww-run`, `ww-over`, `ww-tried`; a guest's save is `witches-and-wizards-2-tab` in sessionStorage. Test: tests/browser/login34.py. tests/browser/lock.py is out of date: the lock is gone. **The unreleased v1.50 branch also says build 99: it has to become 100.**
 
 # Change log: v98, Version 1.33 (29 December 2026)
 

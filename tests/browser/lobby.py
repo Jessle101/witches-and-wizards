@@ -38,7 +38,7 @@ BOT="""setInterval(()=>{const M=__t.MP,scr=document.getElementById('scr');if(M.o
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--disable-background-timer-throttling','--disable-renderer-backgrounding']);er=[];P=[]
     for i in range(N):
-        g=b.new_context(viewport={'width':390,'height':760}).new_page();g.on('pageerror',lambda x,i=i:er.append(f'{i} '+str(x)[:200]));g.on('console',lambda m,i=i:'multiplayer' in m.text and er.append(m.text[:200]));fonts(g);g.route_web_socket(lambda u:'realtime' in u,serve);g.add_init_script(FAST);g.route('**/rest/v1/**',(lambda i:lambda r:rest(r,f'Player {i}'))(i));g.add_init_script("localStorage.setItem('witches-and-wizards-account',JSON.stringify({user:{id:'x%d',name:'Player %d',at:'t',rt:'r',exp:9e12,rev:0,sum:''}}))"%(i,i));g.goto((R/'test.html').as_uri());P.append(g)
+        g=b.new_context(viewport={'width':390,'height':760}).new_page();g.on('pageerror',lambda x,i=i:er.append(f'{i} '+str(x)[:200]));g.on('console',lambda m,i=i:'multiplayer' in m.text and er.append(m.text[:200]));fonts(g);g.route_web_socket(lambda u:'realtime' in u,serve);g.add_init_script(FAST);g.add_init_script("sessionStorage.setItem('ww-in','1')");g.route('**/rest/v1/**',(lambda i:lambda r:rest(r,f'Player {i}'))(i));g.add_init_script("localStorage.setItem('witches-and-wizards-account',JSON.stringify({user:{id:'x%d',name:'Player %d',at:'t',rt:'r',exp:9e12,rev:0,sum:''}}))"%(i,i));g.goto((R/'test.html').as_uri());P.append(g)
     P[0].wait_for_timeout(800);P[0].screenshot(path='/tmp/t0.png');h=P[0].locator('.corner').inner_html();ok('own picture and both flairs in the menu','pfp' in h and '[Mystix Developer]' in h and '[Winner]' in h,h[:300])
     LOOK['Player 0']=('3','dev winner');P[0].locator('#multi').click();P[0].wait_for_timeout(300)
     for g in P:g.evaluate("__t.MP.hub()");g.locator('#cas').click()
@@ -52,7 +52,7 @@ with sync_playwright() as p:
     if QUICK:
         for g in P:g.locator('#rnd').click()
     else:
-        P[0].locator('#new').click();ok('lobby opens',until(lambda:J(P[0],'return !!R'),10));code=J(P[0],'return R.code')
+        P[0].locator('#new').click();P[0].locator('#pri').click();ok('lobby opens',until(lambda:J(P[0],'return !!R'),10));code=J(P[0],'return R.code')
         # rules, by the host's own buttons
         P[0].locator('#more').click();P[0].wait_for_timeout(400)
         P[0].evaluate(f"""()=>{{const t=(k,v)=>{{for(let i=0;i<9&&__t.MP.R.rules[k]!=v;i++)document.querySelector(`[data-r="${{k}}"][data-d="1"]`).click()}};t('max',{N});if('{DECK}'!='build')t('deck','{DECK}')}}""")

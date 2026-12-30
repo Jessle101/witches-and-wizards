@@ -241,7 +241,7 @@ Inside `run`:
 
 **Accounts (v84).** All of it is in `ACC` in `index.html` (search `const ACC=`), with the address and public key in `NET` just above it. Supabase does passwords, codes and emails. `accounts/setup.sql` holds the tables and rules, and is the only way in: the tables themselves are closed. The online save is the exact text under the save key. `rev` counts up with each online save, so an older device can never silently overwrite a newer one. `ACC.frozen` stops `save()` while the page is about to reload. The username rule exists twice, in `NAME` and in `ww_name_ok`: change both. Never put a secret key or a mail password in the game or in GitHub. Tests: `tests/accounts/rules.py` and `tests/browser/accounts.py`, both need a local Postgres.
 
-**The lock of the apps (v85).** `pass()` in `ACC` decides if `title()` may show the menu. It only acts at the addresses of the apps (`APP`), never on the website. It asks `mx_downloads` in the database, whose rules are in `reviews.sql` in the website's repository and shared with the website: goals, and `mx_team` for team accounts. `user.pass` remembers the last yes for offline play. Test: `tests/browser/lock.py`.
+**Removed in v99, see the top of CHANGELOG.md (login screen, guests, updates).** Before that: **The lock of the apps (v85).** `pass()` in `ACC` decides if `title()` may show the menu. It only acts at the addresses of the apps (`APP`), never on the website. It asks `mx_downloads` in the database, whose rules are in `reviews.sql` in the website's repository and shared with the website: goals, and `mx_team` for team accounts. `user.pass` remembers the last yes for offline play. Test: `tests/browser/lock.py`.
 
 **If you change the shape of `run`:** raise `v` in `newRun`, add a step in `load()` for version 11, and leave the older steps alone. New *optional* fields need no new version if missing means "off". That is how Wings and The One and Only were added.
 
@@ -412,6 +412,12 @@ Quick Battle, Standard, Boss Mode and Endless (`R.rules.fmt`: battle, std, boss,
 
 **Limits.** Players are not checked by a server, so a modified copy of the game could cheat. When two players disagree about a result it counts as a draw. In Competitive the server only counts results that agree. Supabase's free plan limits how many people can be connected at once and how many messages are sent a month: check their pricing page before promoting it.
 
+## 9c. Friends, chat and messages (v1.36)
+
+`SOC` in index.html shows them, and every rule is in `social.sql` of the website. `mx_ping` runs about four times a minute in every open game with an account: it says the game is open, carries the private lobby it hosts, and answers with everything new. The same limits for a date of birth are in `mx_born_ok`, `bornOf` and the website's `login.js`: change all three. **The owner's rule for every screen: use the extra space on a PC, and keep phones compact.** Release order: server, website, game, then `ww_min`.
+
+---
+
 ## 10. Known problems, debts and risks
 
 **No known crashes or broken features in v77.** 36 rounds by the computer player and 4 on the real screens ran without errors.
@@ -493,7 +499,9 @@ Live on `main`. Version 1.26 plus only the `magistra` class and the random start
 ### v1.31 (96) and v1.50 (97)
 (As of 1.31; `main` is at 1.33 now.) Live on `main`: Version 1.31, which is 1.30 plus three bug fixes (branch `v1.31-bugfix`, test `tests/t96.js`). Branch `v1.50` is the next major update, not released: it has 1.31 plus everything from branch `v1.31` (Arcana, Elder Dragons, family artifacts).
 
-### v1.50 (101)
+### v1.50 (105), released
+
+Released on `main` on 30 December 2026 as build **105**, merged with 1.36 (build 104). All 254 cards are live. To go back: the last build without the new cards is commit `9ea3492` on `main`. It needs a build number above 105, or installed apps will not take it.
 
 Merged again with 1.35 on 30 December 2026. 1.35 took build 100, so 1.50 is now build **101** in the same three places.
 

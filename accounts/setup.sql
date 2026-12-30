@@ -92,6 +92,7 @@ declare me uuid := auth.uid(); r bigint;
 begin
   if me is null then raise exception 'not logged in'; end if;
   perform public.ww_fresh();
+  if not public.mx_seated() then raise sqlstate 'PT409' using message = 'logged in elsewhere'; end if;   -- presence.sql of the website
   if octet_length(p_data) > 1000000 or json_typeof(p_data::json) <> 'object' then raise exception 'bad save'; end if;
   if p_rev = 0 then
     insert into public.saves(id, data) values (me, p_data) on conflict (id) do nothing returning rev into r;
