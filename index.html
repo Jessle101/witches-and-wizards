@@ -2264,7 +2264,7 @@ function step1(run,x){const q=run.queue[0],more=e=>pct(e)?`It is now at ${signed
  if(q.t=='cleanse'){const vig=q.x=='vigilance',L=(Array.isArray(x)?x:[]).filter(id=>q.from.includes(id)).map(own).filter(e=>e&&(vig||worn(e).length||perms(run,e).length)).slice(0,q.max||1);if(vig&&!L.length)return;run.queue.shift();if(!L.length)return;
   if(vig){for(const e of L){scare(run,e);e.buff+=30}tidy(run);note(L.length>1?'2 cards are Afraid':`${name(L[0].id)} is Afraid`,`${L.map(e=>name(e.id)).join(' and ')} ${L.length>1?'gain':'gains'} +${amt(30)}, but can never have another permanent enchantment.`,L.map(e=>e.id));return}
   const e=L[0];bare(run,e,ENCHANT);unperm(run,e);tidy(run);crowd(run);run.coins=0;note(`${name(e.id)} is basic`,"Every enchantment on it is gone, and so are your coins. Now you're basic and broke, a true basic white girl.",[e.id]);return}
- if(q.t=='fates'){const a=gemOf(run,'twinfates'),L=[...new Set(Array.isArray(x)?x:[])].filter(k=>run.deck.includes(k));if(a&&L.length!=2)return;run.queue.shift();if(a){a.pair=L;if(run.fate)delete run.fate.twinfates}return}
+ if(q.t=='fates'){const a=gemOf(run,'twinfates'),L=[...new Set(Array.isArray(x)?x:[])].filter(k=>run.deck.includes(k));if(a&&L.length!=2&&Array.isArray(x)&&x.length)return;run.queue.shift();if(a&&L.length==2){a.pair=L;if(run.fate)delete run.fate.twinfates}return}
  if(q.t=='hired'){run.queue.shift();if(x&&!heldFast(run))run.cmd=q.k;return}
  if(q.t=='lord'){run.queue.shift();const first=!run.lords?.length;run.lords=[...(run.lords||[]),q.k];if(first)run.queue.unshift({t:'throne'});else if(x)run.lord=q.k;return}
  if(q.t=='crown'){if(!q.from.includes(x))return;run.queue.shift();run.evoCmds.push(x);note(`${CMD[x].name} is now Unbound`,`${CMDEVO[x].n}: ${CMDEVO[x].d}`);return}
