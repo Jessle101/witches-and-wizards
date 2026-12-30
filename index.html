@@ -558,6 +558,9 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 @media(max-width:560px){.sums{gap:7px}.sums b{font-size:21px}.sums small{font-size:12.5px}}
 #scr.over{background:radial-gradient(110% 52% at 50% 0,#6b2239,#2b1628 52%,#140c1b)}#scr.over>div{margin-top:8px}#scr.over .verdict{display:grid;justify-items:center;gap:9px;text-align:center}#scr.over .verdict h2{font-size:clamp(46px,12vw,68px);text-shadow:0 4px 0 #0c0712}#scr.over .verdict p{font-size:18px;text-wrap:balance}#scr.over .verdict .row{gap:10px}#scr.over h3{text-align:center}
 #scr.over.won_{background:radial-gradient(110% 52% at 50% 0,#8a5a1e,#3a2440 52%,#140c1b)}
+/* the names of packs and relics stand on the shelf, not behind it */
+.ware .see>b.nm{padding-bottom:19px}
+#scr.over .dock{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
 #scr.title .logo h1{text-shadow:0 4px 0 #0c0712,0 0 34px #17101f,0 0 14px #17101f}
 #scr.title{background:radial-gradient(75% 42% at 50% 26%,#17101fa6,#17101f00),linear-gradient(#17101f66,#17101f96 45%,#17101f 88%)}
 #scr.title .mt{align-content:center}#scr.title .mt .ppc{display:grid;margin:0;padding:0;line-height:0}
@@ -568,7 +571,8 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
  #scr .hd{padding-block:16px 18px}#scr .hd>h2{font-size:42px}#scr .hd>.back{min-height:50px;font-size:18px;padding:10px 21px 12px 14px;border-radius:16px}
  #scr:has(>.hd)>div{margin-top:20px;gap:20px}
  #scr:has(>.hd)>div>:is(.board,.pcl){top:92px}#scr:has(>.hd)>div:has(>.board)>.board{grid-row:1/span 4}
- #scr.over>div{max-width:860px;gap:20px}.sums{gap:14px}.sums>div{padding:16px 10px 14px}.sums b{font-size:32px}.sums small{font-size:15px}
+ #scr.shop .bub{right:auto;min-width:340px;max-width:min(620px,60%);padding:12px 18px;font-size:18px}#scr.shop .pcr>.shelf{border-radius:0 0 12px 12px}
+ #scr.over>div{max-width:860px;gap:20px}#scr.over .dock{padding-inline:calc(50% - 280px)}.sums{gap:14px}.sums>div{padding:16px 10px 14px}.sums b{font-size:32px}.sums small{font-size:15px}
 }
 </style>
 <section id="scr"></section>
