@@ -1,3 +1,64 @@
+# Change log: relics and unlocking (30 December 2026, on top of the grimoires, NOT released)
+
+Last part of the gear rework. **A relic changes the rules of the run, and always has a price.** Merged with the live build 112. Tested in `tests/t113.js`.
+
+## Relics
+- **After every boss you choose 1 of 3, for free,** or leave them all. A relic lasts the whole run and takes no slot.
+- The shop does not sell relics any more. The 9 old ones are gone. Runs that already have one keep it.
+- Relics that would cancel each other out are never offered together, or while you hold the other.
+
+| Relic | What it does | The price |
+|---|---|---|
+| Closed Market | Every chest is at least Pristine. | No more shops. |
+| Greedy | Chests hold double coins. | Running out of time ends your run. Bosses get a 4:00 limit too. |
+| Blindfold | Every chest holds a bonus item. | You cannot see enemy decks before a fight. |
+| Rune Storm | Every chest holds a rune. | Shops never sell runes. |
+| Library Card | Read a free grimoire after every boss. Choose from 3. | Shops never sell grimoires. |
+| Blood Money | Gain 20 coins after every win. | Your towers lose 5% health after every win. |
+| Noble Blood | No new common cards ever appear. | Card packs cost 5 more coins. |
+| Double Crown | Your deck can hold 2 champions. | Your towers have 10% less health. |
+| Big Binder | Your collection has no limit. | You cannot sell cards. |
+| Open Shelf | You have 8 artifact slots instead of 5. | Artifacts cost double. |
+| Headstart | Start every battle with 3 more Mana. | New cards from packs arrive banned. |
+| Mana Collection | Once 2X Mana starts, yours fills at 2.5X. | Start every battle with 4 less Mana. |
+| Glass Castle | Your towers deal double damage. | Your towers never heal. |
+| Crossroads | Choose 1 of 2 opponents before every normal round. | You earn no interest. |
+| Boss Rush | Every boss leaves a Supernova Chest. | A boss waits every 2nd round. |
+| Second Chance | Lose a battle and you can fight it again. | It then breaks and takes all your coins. |
+
+- Headstart, Greedy, Blindfold, Blood Money, Mana Collection and Second Chance were artifacts. Now they are relics. Runs that already hold one as an artifact keep it.
+- Closed Market: the shop, the repair bench and Training are all gone. You can still change your deck, and take a free Boss Card.
+- Boss Rush: bosses wait in rounds 2, 4, 6, 8 and 9. No boss comes twice.
+- Glass Castle: a boss does not restore your towers either, and a fallen one stays down.
+
+## Unlocking
+- **New players start with 8 runes, 6 grimoires, 12 artifacts and 6 relics.** Each boss they beat adds 5 more things to every run, so 16 bosses unlock everything. Family and boss artifacts work as before.
+- Bosses you have already beaten count, and anything you have already had stays unlocked.
+- After a boss, a screen shows what is new. The Library says how many bosses are left for each thing.
+- Multiplayer is not affected.
+
+| Bosses | Unlocks |
+|---|---|
+| 1 | Doubled, Mender, Long Quiver, Coupon Book, Bare Bones |
+| 2 | Peasant Purge, The Flock, Chain Reaction, Second Chance, Rich |
+| 3 | Stamp Collection, Echo Chamber, Heavy, Trading Post, Boss Reveal |
+| 4 | Return, Peasant Uprising, Command Tower, Royal Summons, Rune Storm |
+| 5 | Simple Chaos Orb, Monk's Purse, Chill, Purple Reign, Ban Hammer |
+| 6 | Taunt, Giant Slayer, Hoarder, Library Card, Bone Collector |
+| 7 | New Story, Buy 1 Get 1 Free, Trophy Rack, Middle Class, Rare Chaos Orb |
+| 8 | Mana Drain, Speed Demon, Head Hunter, Noble Blood, Soul Trade |
+| 9 | King's Guard, Living Legend, Cursed, Spellbinder, Open Shelf |
+| 10 | Grand Finale, Feast or Famine, Time Loop, Invisible, Epic Chaos Orb |
+| 11 | Double Crown, Lone Wolf, Dark Pendant, Twin Pages, Overdressed |
+| 12 | Wild, Twin Fates, Black Book, Crossroads, Melting Crown |
+| 13 | Wings, Last Chance, Mana Collection, Twin Thrones, Legendary Chaos Orb |
+| 14 | Cursed Throne, Loaded Dice, Glass Castle, The One and Only, Feast for Kings |
+| 15 | Looking Glass, Jester's Mask, Boss Rush, Artifact Galore, Flight School |
+| 16 | The Wish |
+
+## For the team
+`RELICT` has the texts, `PRICES` the numbers, `CLASH` the pairs that never go together. `holds_(run,k)` says if a run has a relic, and `takeRelic` gives one. `LATER` is the unlock order and `OPENS` how many a boss adds. `isBoss` takes the run as well now, because Boss Rush moves the bosses.
+
 # Change log: grimoires (30 December 2026, on top of the runes, NOT released)
 
 Third part of the gear rework. **A grimoire is read once and changes which cards you have.** There are 18, and none of them has a button in battle. Tested in `tests/t112.js`.

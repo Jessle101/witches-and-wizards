@@ -9722,15 +9722,22 @@
   ]
  },
  "RELICS": [
-  "efficiency",
-  "heroic",
-  "noble",
-  "regal",
-  "sorcery",
-  "combo",
-  "small",
-  "medium",
-  "large"
+  "closedmarket",
+  "greedy",
+  "blindfold",
+  "runestorm",
+  "librarycard",
+  "bloodmoney",
+  "nobleblood",
+  "doublecrown",
+  "bigbinder",
+  "openshelf",
+  "headstart",
+  "pump",
+  "glasscastle",
+  "crossroads",
+  "bossrush",
+  "chance"
  ],
  "ARTS": {
   "efficiency": [

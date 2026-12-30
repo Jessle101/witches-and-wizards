@@ -566,15 +566,22 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 
 | ID | Name | Text |
 |---|---|---|
-| `efficiency` | Efficiency | Your Mana fills 5% faster. Stacks. |
-| `heroic` | Double Crown | Your battle deck can hold 2 champions instead of 1. |
-| `noble` | Noble Blood | Card Packs, Special Card Packs and Enhanced Card Packs no longer hold common cards. |
-| `regal` | Royal Connections | Legendary and champion cards are twice as likely in card packs. |
-| `sorcery` | Sorcery | Each card can hold 3 runes instead of 2. |
-| `combo` | Combo Starter | Removes the limit on runes. One card can hold every one of them. |
-| `small` | Small Binder | Your collection holds 8 more cards. |
-| `medium` | Medium Binder | Your collection holds 16 more cards. |
-| `large` | Large Binder | Your collection has no limit. |
+| `closedmarket` | Closed Market | Every chest is at least Pristine. Price: No more shops. |
+| `greedy` | Greedy | Chests hold double coins. Price: Running out of time ends your run. Bosses get a 4:00 limit too. |
+| `blindfold` | Blindfold | Every chest holds a bonus item. Price: You cannot see enemy decks before a fight. |
+| `runestorm` | Rune Storm | Every chest holds a rune. Price: Shops never sell runes. |
+| `librarycard` | Library Card | Read a free grimoire after every boss. Choose from 3. Price: Shops never sell grimoires. |
+| `bloodmoney` | Blood Money | Gain 20 coins after every win. Price: Your towers lose 5% health after every win. |
+| `nobleblood` | Noble Blood | No new common cards ever appear. Price: Card packs cost 5 more coins. |
+| `doublecrown` | Double Crown | Your deck can hold 2 champions. Price: Your towers have 10% less health. |
+| `bigbinder` | Big Binder | Your collection has no limit. Price: You cannot sell cards. |
+| `openshelf` | Open Shelf | You have 8 artifact slots instead of 5. Price: Artifacts cost double. |
+| `headstart` | Headstart | Start every battle with 3 more Mana. Price: New cards from packs arrive banned. |
+| `pump` | Mana Collection | Once 2X Mana starts, yours fills at 2.5X. Price: Start every battle with 4 less Mana. |
+| `glasscastle` | Glass Castle | Your towers deal double damage. Price: Your towers never heal. |
+| `crossroads` | Crossroads | Choose 1 of 2 opponents before every normal round. Price: You earn no interest. |
+| `bossrush` | Boss Rush | Every boss leaves a Supernova Chest. Price: A boss waits every 2nd round. |
+| `chance` | Second Chance | Lose a battle and you can fight it again. Price: It then breaks and takes all your coins. |
 
 ## Runes
 
