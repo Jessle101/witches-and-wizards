@@ -1,3 +1,24 @@
+# Change log: the Training spin (31 December 2026, on top of v114, NOT released)
+
+Training no longer lets you pick any card. **You pay for a spin, see how many levels it is, and then choose which of a few random cards gets it.** Tested in `tests/t115.js`.
+
+| Roll | Chance | Levels |
+|---|---|---|
+| Common | 44.9% | +1 |
+| Rare | 30% | +2 |
+| Epic | 18% | +3 |
+| Legendary | 7% | +5 |
+| Mystic | 0.1% | +20 |
+
+- **Cards to choose from:** 3 random cards you own, from your deck and collection. The first 2 bosses each add 1, then every round 9 boss adds 1, up to 10. They stay the same until the next round, and a reroll of the shop does not change them.
+- **Each card can train once per shop.**
+- **The price is unchanged:** 8 coins, then 4 more each time in the same shop. A spin is worth +1.96 on average, where Training always gave +2.
+- **Loaded Dice** doubles the chance of Epic, Legendary and Mystic. Common makes room.
+- The result is saved before the window starts to roll, so leaving or reloading never changes it. If you try to leave the shop with levels still to give, the Training screen opens first.
+- A tap stops the window early. With reduced motion on, it does not roll.
+- New picture for Training: a dummy. The old one said +2.
+- For the team: `TRAIN` has every number. `run.drill` holds the cards of this shop, who has trained, and a spin that is waiting.
+
 # Change log: v114, 36 opponents (30 December 2026, on top of the gear rework)
 
 - **24 new opponents**, 8 for each part of a run, each with a portrait, a color, a title and lines of their own. With the first 12 that makes 36: 12 for rounds 1 and 2, 12 for rounds 4 and 5, 12 for rounds 7 and 8.
