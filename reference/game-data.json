@@ -10148,7 +10148,7 @@
   "pendant": [
    "epic",
    "Dark Pendant",
-   "Boss Cards cost 5 Mana instead of 10."
+   "Your Boss Card walks out every 45 seconds instead of 60. Played from your hand, Boss Cards cost 5 Mana instead of 10."
   ],
   "middleclass": [
    "rare",
@@ -10259,7 +10259,7 @@
   "blackbook": [
    "epic",
    "Black Book",
-   "Start each battle with 1 more Mana for each of your banned cards, up to 5.",
+   "After every win, you may ban 1 of 4 cards. Start each battle with 1 more Mana for each of your banned cards, up to 5.",
    1
   ],
   "slayer": [
@@ -10606,7 +10606,7 @@
   "bossreveal": [
    "rare",
    "Boss Reveal",
-   "Round 3 and 6 bosses are now always visible."
+   "You always see the bosses of rounds 3 and 6. The restriction of every boss starts 45 seconds late."
   ],
   "headhunt": [
    "epic",
@@ -10656,7 +10656,7 @@
   "dice": [
    "legendary",
    "Loaded Dice",
-   "Doubles every chance you have: Lucky, Doubled, Rich, Insurance, chest prizes, cards that come with runes, Boss Cards and more. Lucky and Doubled go off twice as often."
+   "Doubles every chance you have: chest prizes, cards that come with runes, Commanders, Boss Cards, boss artifacts and Mystic items. Lucky and Doubled go off twice as often."
   ],
   "mask": [
    "legendary",
@@ -10687,7 +10687,7 @@
   "orbc": [
    "common",
    "Simple Chaos Orb",
-   "Becomes a random common artifact, and changes after every round."
+   "Becomes a random artifact, and changes after every round. Usually common or rare, sometimes better."
   ],
   "orbr": [
    "rare",
@@ -10938,7 +10938,7 @@
   ],
   "pendant": [
    "Dark Pendant",
-   "Boss Cards cost 5 Mana instead of 10."
+   "Your Boss Card walks out every 45 seconds instead of 60. Played from your hand, Boss Cards cost 5 Mana instead of 10."
   ],
   "middleclass": [
    "Middle Class",
@@ -11014,7 +11014,7 @@
   ],
   "blackbook": [
    "Black Book",
-   "Start each battle with 1 more Mana for each of your banned cards, up to 5."
+   "After every win, you may ban 1 of 4 cards. Start each battle with 1 more Mana for each of your banned cards, up to 5."
   ],
   "slayer": [
    "Giant Slayer",
@@ -11250,7 +11250,7 @@
   ],
   "bossreveal": [
    "Boss Reveal",
-   "Round 3 and 6 bosses are now always visible."
+   "You always see the bosses of rounds 3 and 6. The restriction of every boss starts 45 seconds late."
   ],
   "headhunt": [
    "Head Hunter",
@@ -11266,7 +11266,7 @@
   ],
   "dice": [
    "Loaded Dice",
-   "Doubles every chance you have: Lucky, Doubled, Rich, Insurance, chest prizes, cards that come with runes, Boss Cards and more. Lucky and Doubled go off twice as often."
+   "Doubles every chance you have: chest prizes, cards that come with runes, Commanders, Boss Cards, boss artifacts and Mystic items. Lucky and Doubled go off twice as often."
   ],
   "mask": [
    "Jester's Mask",
@@ -11290,7 +11290,7 @@
   ],
   "orbc": [
    "Simple Chaos Orb",
-   "Becomes a random common artifact, and changes after every round."
+   "Becomes a random artifact, and changes after every round. Usually common or rare, sometimes better."
   ],
   "orbr": [
    "Rare Chaos Orb",
@@ -12979,33 +12979,33 @@
   "usual": [
    [
     "common",
-    42
+    24
    ],
    [
     "rare",
-    40
+    54
    ],
    [
     "epic",
-    15
+    18
    ],
    [
     "legendary",
-    3
+    4
    ]
   ],
   "boss": [
    [
     "common",
-    20
+    12
    ],
    [
     "rare",
-    42
+    46
    ],
    [
     "epic",
-    28
+    32
    ],
    [
     "legendary",
@@ -13065,7 +13065,8 @@
  "LORD": {
   "chance": 20,
   "prestige": 50,
-  "every": 60
+  "every": 60,
+  "quick": 45
  },
  "CHARMED": {
   "one": 5,

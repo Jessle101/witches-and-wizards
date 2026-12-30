@@ -517,3 +517,7 @@ Before that:
 ### v114, 36 opponents
 
 Released on `main` on 31 December 2026 as build **114**, source on branch `new-enemies`, on top of `gear-rework`. To go back: the last build without it is commit `bd954cd` on `main`. It needs a build number above 114, or installed apps will not take it. `NPCS` has `core`, `pick` and `up` now (`deck` and `alt` are gone). `npcDeck(N,p)` deals a deck, `company(w,met)` picks who comes, `RECALL.of()` returns everyone fought so far (from `ui.faced`). `refine` takes a third argument, the cards it must leave alone. A new opponent needs: an entry in `NPCS`, a portrait in `SP`, a size in `icon()` and a color in `HUE`. `tests/t114.js` checks all of it.
+
+### v115, the tidy-up (not released)
+
+On local branch `tidy-up`, on top of `new-enemies`. `DUELBOOKS` lists the grimoires in multiplayer packs. `idle_(run,k)` says when an artifact could do nothing in this run, so the shop, chests and orbs skip it: add a line there for a new artifact that needs something first. `sells(run,k)` says if a class has a kind of thing in its shop, for relics whose price is losing it. `GONE_` holds Library entries nobody can find any more. The favorite runes on profiles (`EN20`) still list old runes and miss the new ones, because the server has to accept the new ones first. Tests: `tests/t115.js`, `tests/browser/v115.py`.

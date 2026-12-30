@@ -1,3 +1,27 @@
+# Change log: v115, the tidy-up (31 December 2026, on top of 36 opponents, not released yet)
+
+Parts that no longer did anything useful after the gear rework are gone or have a new job. Tested in `tests/t115.js`.
+
+| Part | What was wrong | Now |
+|---|---|---|
+| Multiplayer grimoires | 10 of the 12 only gave 1 rune, the same as a cheaper rune pack | Promotion, Family Tree, Peasant Purge, Trading Post, New Story, Soul Trade and Thin Book, with Spectrum and Vigilance kept. They never bring a champion. Bots use them too |
+| Dark Pendant | Only worked with Dark Echo or Shapeshifter | Your Boss Card walks out every 45 seconds instead of 60. Boss Cards from your hand still cost 5. Only turns up if you have a Boss Card or one of those two cards |
+| Black Book | Almost nothing bans cards any more | After every win, you may ban 1 of 4 cards. Still 1 more starting Mana for each banned card, up to 5. It stops asking at 5, or when a ban would leave your deck short |
+| Boss Reveal | Only showed the bosses of rounds 3 and 6 | Also starts every boss restriction 45 seconds late |
+| Simple Chaos Orb | Only 5 artifacts to turn into | Any rarity: common 50%, rare 40%, epic 9%, legendary 1% |
+| Artifact odds in the shop | 42% common, with only 6 common artifacts left. New players saw Tripwire in 4 of 5 shops | Usual: 24, 54, 18, 4 (was 42, 40, 15, 3). After a boss: 12, 46, 32, 10 (was 20, 42, 28, 10) |
+| First artifacts | Tripwire was the only common one for new players | Long Quiver, Coupon Book, Stamp Collection and Command Tower are open from the start. Spellslinger and Vow of Silence (1 boss), Full Court (3) and Clean Streak (4) take their places |
+| Artifacts with nothing to do | Could still be offered | No Coupon Book or Monk's Purse with Closed Market, no Are You Interested? with Crossroads, no Command Tower when all your Commanders are Unbound |
+| Relics without a price | Runesmith has no grimoires in the shop, Archivist no cards | Library Card is not offered to Runesmith, nor Noble Blood to Archivist |
+| Library | Insurance and Afraid could not be found any more, so nobody new could finish it or earn Enlightened | Only shown to players who had them |
+| Help pages | Named old relics that are gone | List what raises your odds today. Loaded Dice names what it really doubles |
+
+- Fixed two rare screens you could not get past: Twin Fates listing a card that had just left your deck, and a free rune for a card with no space left.
+- "Enchanted" cards from packs are "with a rune" now, as everywhere else.
+- Artifacts, runes and grimoires that were retired before still work in runs that hold them. Their code has to stay.
+- **Update required** (`required` is 115): multiplayer kits and battles changed.
+- For the team: `DUELBOOKS` lists the multiplayer grimoires, `idle_` says when an artifact can do nothing, `sells` what a class has in its shop, and `ANYORB` the odds of the Simple Chaos Orb.
+
 # Change log: v114, 36 opponents (30 December 2026, on top of the gear rework)
 
 - **24 new opponents**, 8 for each part of a run, each with a portrait, a color, a title and lines of their own. With the first 12 that makes 36: 12 for rounds 1 and 2, 12 for rounds 4 and 5, 12 for rounds 7 and 8.
