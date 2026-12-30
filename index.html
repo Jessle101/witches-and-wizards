@@ -540,7 +540,7 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 #hand .card>span:not(.cost,.fx,.pips){z-index:1}
 #hand .card:not(.poor,.wait,.sel){box-shadow:inset 0 0 0 2px #ffffff73,inset 0 14px 18px -8px #ffffff55,0 4px 0 #0c0712}
 @media(hover:hover){#hand .card:not(.sel,.held):hover{transform:translateY(-5px)}}
-@media(max-height:559px){#app.keys #hand .card>kbd{display:none}#app.pc #top,#app.pc #tray{padding-top:0}}
+@media(max-height:559px){#app.keys #hand .card>kbd{display:none}#app.pc #top,#app.pc #tray{padding-top:0}#app.pc:not(.below) #hand .card{font-size:11.5px;letter-spacing:-.03em}#app.pc #hand .card>span:not(.cost,.fx,.pips){min-height:26px;padding-bottom:5px}}
 #juice b{text-shadow:0 1px 2px #000,0 0 4px #000}
 
 /* ----- battle: the edges glow while your own castle is close to falling ----- */
