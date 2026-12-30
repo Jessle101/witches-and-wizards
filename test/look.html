@@ -38,4 +38,4 @@ const parse=h=>{const L=[],old=q.get('old');for(const g of h.split(' ')){let [z,
 (async()=>{let L;const H=decodeURIComponent(location.hash.slice(1));try{L=H[0]=='['?JSON.parse(H):parse(H)}catch(e){L=[{w:390,h:844}]}
  const cache={},get=r=>cache[r]??=fetch(r?`https://raw.githubusercontent.com/Jessle101/witches-and-wizards/${r}/index.html`:'../index.html').then(r=>r.text()).then(h=>{const i=h.lastIndexOf('}\n<\/script>');return h.slice(0,i)+'window.__ev=s=>eval(s);window.__E=E;\n'+h.slice(i)});
  await Promise.all(L.map(async(o,i)=>{const h=await get(o.ref??ref);await add(o,h)}));document.getElementById('o').textContent='ready';await Promise.all(L.map((o,i)=>o.code?run(i,o.code):0));out('done')})();
-</script></body></html>
+if(q.get('audit')){document.body.style.cssText='display:flex;flex-direction:column';document.getElementById('f').style.order=2}</script></body></html>

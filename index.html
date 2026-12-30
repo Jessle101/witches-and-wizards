@@ -6218,7 +6218,7 @@ function show(html,on={},cls=''){revealed=false;untip();busy=false;CS=null;flush
 function away(){scr.style.pointerEvents='none';const done=()=>{leave=null;scr.hidden=true;scr.style.pointerEvents=''};leave=ani(scr,[{clipPath:'circle(110% at 50% 50%)'},{clipPath:'circle(0% at 50% 50%)'}],{duration:420,easing:'cubic-bezier(.6,0,.6,1)'});if(leave)leave.onfinish=done;else done()}
 const bars=v=>{$('top').hidden=$('tray').hidden=!v;$('rule').hidden=!v||!B?.rules.length;suit()};
 // On a PC the panels stay in the space left or right of the arena. s = side, x and y = how far along that space, 0 to 1.
-const pcw=matchMedia('(min-width:860px) and (min-height:560px) and (min-aspect-ratio:11/10)'),HOME={top:{s:'l',x:0,y:0},tray:{s:'r',x:0,y:.55}};let ui={};
+const pcw=matchMedia('(min-width:860px) and (min-height:560px) and (min-aspect-ratio:11/10),(min-width:620px) and (max-height:559px) and (min-aspect-ratio:3/2)'),HOME={top:{s:'l',x:0,y:0},tray:{s:'r',x:0,y:.55}};let ui={};
 const spots=()=>{const f=V.k*11,L=V.x-f,W=cv.clientWidth;return{l:[12,L-10],r:[W-L+10,W-12]}};
 const below=()=>pcw.matches&&opt('lay')==2,homeOf=k=>opt('lay')==1?{top:{s:'r',x:0,y:0},tray:{s:'l',x:1,y:.55}}[k]:HOME[k];
 function suit(){const A=$('app').classList;A.toggle('pc',pcw.matches);A.toggle('below',below());A.toggle('keys',pcw.matches&&!!opt('caps'));document.documentElement.classList.toggle('still',!!opt('still'));document.documentElement.classList.toggle('cb',!!opt('cb'));calm=CALM||!!opt('still');SEE.nums=+opt('nums');SEE.shake=+opt('shake');scr.style.setProperty('--zoom',opt('text')/100);$('fps').hidden=!opt('fps');dress();size();dress()}
