@@ -1,3 +1,46 @@
+# Change log: artifact rework and Training (30 December 2026, on top of 1.50, NOT released)
+
+Runes, grimoires, relics and artifacts each get their own job. This is the first part: artifacts reward how you build and play, and plain plus points come from Training. Runes, grimoires and relics are unchanged for now. The full plan is in the owner's card sheet, tabs Gear plan, Gear list and Gear removed. Tested in `tests/t110.js`.
+
+## New
+- **Training** in the shop: choose a card, it gains +2. 8 coins, then 4 more each time in the same shop.
+
+## Reworked artifacts
+| Artifact | Now |
+|---|---|
+| Full Court | Play a common, a rare, an epic and a legendary in a row, any order: the next card is free |
+| Rule of Three | Every 3rd 3-Mana card is free |
+| Purple Reign | 2 epics in a row: the next card costs 2 less |
+| Bare Bones | Cards with no runes and no enchantments cost 1 less the first time in a battle |
+| The Flock | When one of your flyers dies, the next flyer costs 1 less |
+| Clean Streak | Win without losing a tower: the first card of the next battle is free |
+| Grand Finale | At 2:00 the hand is free for 5 seconds |
+| Cursed Throne | All cards cost 1 less. Towers still have half health |
+| Twin Fates | You choose the 2 cards, and can choose again in the shop |
+| Hoarder | 5 cards in hand |
+| Peasant Uprising | Commons come back 2 cards sooner |
+| Overdressed | 1 more enchantment on each card |
+| Middle Class | With 4 rares the Mana bar holds 15, and you start with 3 more |
+| Speed Demon | Beat par: the next battle starts with 2X Mana for 20 seconds |
+| Black Book | 1 more starting Mana for each banned card, up to 5 |
+| Vow of Silence | With no spells, troops stun enemies where they land |
+| Spellslinger | The ground burns where spells land |
+| Living Legend | A lone legendary comes back once a battle |
+| King's Guard | Troops near a champion cannot be stunned, slowed or pushed |
+| Lone Wolf | A lone win condition is safe for 3 seconds after the river |
+| Giant Slayer | A boss at half health is stunned for 5 seconds, once a battle |
+| Bone Collector | +1 for every 50 enemies (was 100), up to +10 |
+| Trophy Rack | Every 6 towers: choose a card and any enchantment |
+| Stamp Collection | 1 coin a rarity (was 2) |
+
+## No longer turn up
+33 artifacts, listed in `RETIRED`. Runs that already hold one keep it and it still works. They are out of the Library, Chaos Orbs and multiplayer too.
+
+## For the team
+- `KNACKS` lists the artifacts that work for both sides of a duel. A side reads its own from `S.art`. `discount()` and `counted()` change what a card costs, `NEWS` holds the numbers.
+- The Mana bar is `S.brim` now, not always 10. The hand can hold 5.
+- Headstart, Greedy, Mana Collection, Blindfold, Blood Money and Second Chance stay artifacts until the relics are built.
+
 # Change log: v110, Version 1.50 (30 December 2026)
 
 - Fixed: when logged in, the icons with a card's numbers (packs, shop, collection) showed "0m NaNs". The countdown for a Global Chat ban, new in 1.36, wrote into every element with `data-t`, which the stat icons and Library filters also use. It now has its own `data-until`. Test: `tests/browser/marks.py`.

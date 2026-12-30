@@ -8876,8 +8876,7 @@
   "ruleof3": [
    "rare",
    "Rule of Three",
-   "Cards that cost 3 Mana gain +3.",
-   1
+   "Every 3rd card you play that costs 3 Mana is free."
   ],
   "featherweight": [
    "rare",
@@ -8894,13 +8893,12 @@
   "peasant": [
    "rare",
    "Peasant Uprising",
-   "Common cards gain +1 for each common card in your deck.",
-   1
+   "Common cards come back to your hand 2 cards sooner."
   ],
   "fullcourt": [
    "rare",
    "Full Court",
-   "With a common, a rare, an epic and a legendary card in your deck, all your cards gain +3.",
+   "Play a common, a rare, an epic and a legendary card in a row, in any order, and your next card is free.",
    1
   ],
   "pendant": [
@@ -8911,26 +8909,25 @@
   "middleclass": [
    "rare",
    "Middle Class",
-   "With 4 or more rare cards in your deck, your Mana fills 12% faster.",
+   "With 4 or more rare cards in your deck, your Mana bar holds 15 instead of 10, and you start with 3 more.",
    1
   ],
   "purplereign": [
    "epic",
    "Purple Reign",
-   "Epic cards gain +2 for each epic card in your deck.",
+   "Play 2 epic cards in a row, and your next card costs 2 less.",
    1
   ],
   "livinglegend": [
    "epic",
    "Living Legend",
-   "If your deck has only one legendary card, it gains +8.",
+   "If your deck has only one legendary card, it comes back at full health the first time it dies in a battle.",
    1
   ],
   "kingsguard": [
    "epic",
    "King's Guard",
-   "With a champion card in your deck, all your other cards gain +2.",
-   1
+   "Troops within 3 tiles of your champion cannot be stunned, slowed or pushed."
   ],
   "humble": [
    "rare",
@@ -8947,31 +8944,31 @@
   "stamps": [
    "common",
    "Stamp Collection",
-   "After every win, 2 coins for each different rarity in your deck.",
+   "After every win, 1 coin for each different rarity in your deck.",
    1
   ],
   "silence": [
    "rare",
    "Vow of Silence",
-   "With no spells in your deck, your troops gain +4.",
+   "With no spells in your deck, your troops stun the enemies they land next to for 1 second.",
    1
   ],
   "spellslinger": [
    "rare",
    "Spellslinger",
-   "Spells gain +2 for each spell in your deck.",
+   "The ground burns for 3 seconds where your spells land, for 70 damage a second.",
    1
   ],
   "flock": [
    "rare",
    "The Flock",
-   "Flyers gain +1 for each flyer in your deck.",
+   "When one of your flyers dies, your next flyer costs 1 less.",
    1
   ],
   "lonewolf": [
    "epic",
    "Lone Wolf",
-   "If your deck has only one win condition, it gains +7.",
+   "If your deck has only one win condition, nothing can hurt it for 3 seconds after it crosses the river.",
    1
   ],
   "shelf": [
@@ -8983,25 +8980,24 @@
   "hoarder": [
    "epic",
    "Hoarder",
-   "All your cards gain +1 for each card you own.",
-   1
+   "You hold 5 cards in your hand instead of 4."
   ],
   "bare": [
    "rare",
    "Bare Bones",
-   "Cards with no runes and no enchantments gain +5.",
+   "Cards with no runes and no enchantments cost 1 less the first time you play them in a battle.",
    1
   ],
   "overdressed": [
    "rare",
    "Overdressed",
-   "Cards gain +2 for each enchantment on them.",
+   "Each of your cards can hold 1 more enchantment.",
    1
   ],
   "trophy": [
    "rare",
    "Trophy Rack",
-   "Your cards deal 1% more damage for every tower you have destroyed this run.",
+   "Every 6 towers you destroy, choose a card and give it any enchantment.",
    1
   ],
   "bookworm": [
@@ -9013,25 +9009,25 @@
   "streak": [
    "rare",
    "Clean Streak",
-   "All your cards gain +1 for each round in a row won without losing a tower.",
+   "Win a round without losing a tower, and your first card in the next battle is free.",
    1
   ],
   "blackbook": [
    "epic",
    "Black Book",
-   "All your cards gain +1 for each of your banned cards.",
+   "Start each battle with 1 more Mana for each of your banned cards, up to 5.",
    1
   ],
   "slayer": [
    "rare",
    "Giant Slayer",
-   "In boss rounds, all your cards gain +2 for each boss you have beaten this run.",
+   "The first time a boss drops to half its health, it is stunned for 5 seconds.",
    1
   ],
   "demon": [
    "epic",
    "Speed Demon",
-   "Beat a round before par and your Mana fills 2% faster for good. A slower win takes 2% back.",
+   "Beat a round before par, and your next battle starts with 2X Mana for 20 seconds.",
    1
   ],
   "melting": [
@@ -9048,7 +9044,7 @@
   "bones": [
    "rare",
    "Bone Collector",
-   "All your cards gain +1 for every 100 enemies you have beaten this run.",
+   "All your cards gain +1 for every 50 enemies you have beaten this run, up to +10.",
    1
   ],
   "vault": [
@@ -9108,7 +9104,7 @@
   "finale": [
    "rare",
    "Grand Finale",
-   "After 2:00, your troops gain +4.",
+   "At 2:00, every card in your hand is free for 5 seconds.",
    1
   ],
   "insurance": [
@@ -9281,7 +9277,7 @@
   "cthrone": [
    "legendary",
    "Cursed Throne",
-   "All your cards gain +10, but your towers have half as much health."
+   "All your cards cost 1 less Mana, but your towers have half as much health."
   ],
   "headstart": [
    "rare",
@@ -9321,7 +9317,7 @@
   "twinfates": [
    "rare",
    "Twin Fates",
-   "In each battle, two cards in your deck swap Mana costs."
+   "Choose 2 cards in your deck. They swap Mana costs."
   ],
   "feast": [
    "rare",
@@ -9671,7 +9667,7 @@
   ],
   "ruleof3": [
    "Rule of Three",
-   "Cards that cost 3 Mana gain +3."
+   "Every 3rd card you play that costs 3 Mana is free."
   ],
   "featherweight": [
    "Featherweight",
@@ -9683,11 +9679,11 @@
   ],
   "peasant": [
    "Peasant Uprising",
-   "Common cards gain +1 for each common card in your deck."
+   "Common cards come back to your hand 2 cards sooner."
   ],
   "fullcourt": [
    "Full Court",
-   "With a common, a rare, an epic and a legendary card in your deck, all your cards gain +3."
+   "Play a common, a rare, an epic and a legendary card in a row, in any order, and your next card is free."
   ],
   "pendant": [
    "Dark Pendant",
@@ -9695,19 +9691,19 @@
   ],
   "middleclass": [
    "Middle Class",
-   "With 4 or more rare cards in your deck, your Mana fills 12% faster."
+   "With 4 or more rare cards in your deck, your Mana bar holds 15 instead of 10, and you start with 3 more."
   ],
   "purplereign": [
    "Purple Reign",
-   "Epic cards gain +2 for each epic card in your deck."
+   "Play 2 epic cards in a row, and your next card costs 2 less."
   ],
   "livinglegend": [
    "Living Legend",
-   "If your deck has only one legendary card, it gains +8."
+   "If your deck has only one legendary card, it comes back at full health the first time it dies in a battle."
   ],
   "kingsguard": [
    "King's Guard",
-   "With a champion card in your deck, all your other cards gain +2."
+   "Troops within 3 tiles of your champion cannot be stunned, slowed or pushed."
   ],
   "humble": [
    "Humble Beginnings",
@@ -9719,23 +9715,23 @@
   ],
   "stamps": [
    "Stamp Collection",
-   "After every win, 2 coins for each different rarity in your deck."
+   "After every win, 1 coin for each different rarity in your deck."
   ],
   "silence": [
    "Vow of Silence",
-   "With no spells in your deck, your troops gain +4."
+   "With no spells in your deck, your troops stun the enemies they land next to for 1 second."
   ],
   "spellslinger": [
    "Spellslinger",
-   "Spells gain +2 for each spell in your deck."
+   "The ground burns for 3 seconds where your spells land, for 70 damage a second."
   ],
   "flock": [
    "The Flock",
-   "Flyers gain +1 for each flyer in your deck."
+   "When one of your flyers dies, your next flyer costs 1 less."
   ],
   "lonewolf": [
    "Lone Wolf",
-   "If your deck has only one win condition, it gains +7."
+   "If your deck has only one win condition, nothing can hurt it for 3 seconds after it crosses the river."
   ],
   "shelf": [
    "Empty Shelf",
@@ -9743,19 +9739,19 @@
   ],
   "hoarder": [
    "Hoarder",
-   "All your cards gain +1 for each card you own."
+   "You hold 5 cards in your hand instead of 4."
   ],
   "bare": [
    "Bare Bones",
-   "Cards with no runes and no enchantments gain +5."
+   "Cards with no runes and no enchantments cost 1 less the first time you play them in a battle."
   ],
   "overdressed": [
    "Overdressed",
-   "Cards gain +2 for each enchantment on them."
+   "Each of your cards can hold 1 more enchantment."
   ],
   "trophy": [
    "Trophy Rack",
-   "Your cards deal 1% more damage for every tower you have destroyed this run."
+   "Every 6 towers you destroy, choose a card and give it any enchantment."
   ],
   "bookworm": [
    "Bookworm",
@@ -9763,19 +9759,19 @@
   ],
   "streak": [
    "Clean Streak",
-   "All your cards gain +1 for each round in a row won without losing a tower."
+   "Win a round without losing a tower, and your first card in the next battle is free."
   ],
   "blackbook": [
    "Black Book",
-   "All your cards gain +1 for each of your banned cards."
+   "Start each battle with 1 more Mana for each of your banned cards, up to 5."
   ],
   "slayer": [
    "Giant Slayer",
-   "In boss rounds, all your cards gain +2 for each boss you have beaten this run."
+   "The first time a boss drops to half its health, it is stunned for 5 seconds."
   ],
   "demon": [
    "Speed Demon",
-   "Beat a round before par and your Mana fills 2% faster for good. A slower win takes 2% back."
+   "Beat a round before par, and your next battle starts with 2X Mana for 20 seconds."
   ],
   "melting": [
    "Melting Crown",
@@ -9787,7 +9783,7 @@
   ],
   "bones": [
    "Bone Collector",
-   "All your cards gain +1 for every 100 enemies you have beaten this run."
+   "All your cards gain +1 for every 50 enemies you have beaten this run, up to +10."
   ],
   "vault": [
    "Are You Interested?",
@@ -9827,7 +9823,7 @@
   ],
   "finale": [
    "Grand Finale",
-   "After 2:00, your troops gain +4."
+   "At 2:00, every card in your hand is free for 5 seconds."
   ],
   "insurance": [
    "Insurance",
@@ -9959,7 +9955,7 @@
   ],
   "cthrone": [
    "Cursed Throne",
-   "All your cards gain +10, but your towers have half as much health."
+   "All your cards cost 1 less Mana, but your towers have half as much health."
   ],
   "seesaw": [
    "Seesaw",
@@ -9971,7 +9967,7 @@
   ],
   "twinfates": [
    "Twin Fates",
-   "In each battle, two cards in your deck swap Mana costs."
+   "Choose 2 cards in your deck. They swap Mana costs."
   ],
   "feast": [
    "Feast or Famine",

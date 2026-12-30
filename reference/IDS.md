@@ -435,36 +435,36 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `underdog` | Underdog | legendary | All of your cards, in your deck and your collection, are set to -10. Nothing can change that, and this artifact cannot be sold, swapped or lost. |  |
 | `cmdtower` | Command Tower | epic | Your Commander is Unbound while this artifact is in play. |  |
 | `oak` | Oak Shield | rare | Your troops that cost 5 Mana or more ignore the first hit they take. | yes |
-| `ruleof3` | Rule of Three | rare | Cards that cost 3 Mana gain +3. | yes |
+| `ruleof3` | Rule of Three | rare | Every 3rd card you play that costs 3 Mana is free. |  |
 | `featherweight` | Featherweight | rare | While your deck averages 3 Mana or less, your Mana fills 15% faster. | yes |
 | `heavycrown` | Heavy Crown | epic | Cards that cost 6 Mana or more cost 1 less. | yes |
-| `peasant` | Peasant Uprising | rare | Common cards gain +1 for each common card in your deck. | yes |
-| `fullcourt` | Full Court | rare | With a common, a rare, an epic and a legendary card in your deck, all your cards gain +3. | yes |
+| `peasant` | Peasant Uprising | rare | Common cards come back to your hand 2 cards sooner. |  |
+| `fullcourt` | Full Court | rare | Play a common, a rare, an epic and a legendary card in a row, in any order, and your next card is free. | yes |
 | `pendant` | Dark Pendant | epic | Boss Cards cost 5 Mana instead of 10. |  |
-| `middleclass` | Middle Class | rare | With 4 or more rare cards in your deck, your Mana fills 12% faster. | yes |
-| `purplereign` | Purple Reign | epic | Epic cards gain +2 for each epic card in your deck. | yes |
-| `livinglegend` | Living Legend | epic | If your deck has only one legendary card, it gains +8. | yes |
-| `kingsguard` | King's Guard | epic | With a champion card in your deck, all your other cards gain +2. | yes |
+| `middleclass` | Middle Class | rare | With 4 or more rare cards in your deck, your Mana bar holds 15 instead of 10, and you start with 3 more. | yes |
+| `purplereign` | Purple Reign | epic | Play 2 epic cards in a row, and your next card costs 2 less. | yes |
+| `livinglegend` | Living Legend | epic | If your deck has only one legendary card, it comes back at full health the first time it dies in a battle. | yes |
+| `kingsguard` | King's Guard | epic | Troops within 3 tiles of your champion cannot be stunned, slowed or pushed. |  |
 | `humble` | Humble Beginnings | rare | With no legendary or champion cards in your deck, all your cards gain +3. | yes |
 | `split` | Split Personality | rare | Cards with more than one rarity gain +4. | yes |
-| `stamps` | Stamp Collection | common | After every win, 2 coins for each different rarity in your deck. | yes |
-| `silence` | Vow of Silence | rare | With no spells in your deck, your troops gain +4. | yes |
-| `spellslinger` | Spellslinger | rare | Spells gain +2 for each spell in your deck. | yes |
-| `flock` | The Flock | rare | Flyers gain +1 for each flyer in your deck. | yes |
-| `lonewolf` | Lone Wolf | epic | If your deck has only one win condition, it gains +7. | yes |
+| `stamps` | Stamp Collection | common | After every win, 1 coin for each different rarity in your deck. | yes |
+| `silence` | Vow of Silence | rare | With no spells in your deck, your troops stun the enemies they land next to for 1 second. | yes |
+| `spellslinger` | Spellslinger | rare | The ground burns for 3 seconds where your spells land, for 70 damage a second. | yes |
+| `flock` | The Flock | rare | When one of your flyers dies, your next flyer costs 1 less. | yes |
+| `lonewolf` | Lone Wolf | epic | If your deck has only one win condition, nothing can hurt it for 3 seconds after it crosses the river. | yes |
 | `shelf` | Empty Shelf | rare | All your cards gain +1 for each empty space in your collection, up to 10 spaces. | yes |
-| `hoarder` | Hoarder | epic | All your cards gain +1 for each card you own. | yes |
-| `bare` | Bare Bones | rare | Cards with no runes and no enchantments gain +5. | yes |
-| `overdressed` | Overdressed | rare | Cards gain +2 for each enchantment on them. | yes |
-| `trophy` | Trophy Rack | rare | Your cards deal 1% more damage for every tower you have destroyed this run. | yes |
+| `hoarder` | Hoarder | epic | You hold 5 cards in your hand instead of 4. |  |
+| `bare` | Bare Bones | rare | Cards with no runes and no enchantments cost 1 less the first time you play them in a battle. | yes |
+| `overdressed` | Overdressed | rare | Each of your cards can hold 1 more enchantment. | yes |
+| `trophy` | Trophy Rack | rare | Every 6 towers you destroy, choose a card and give it any enchantment. | yes |
 | `bookworm` | Bookworm | rare | Your spells gain +1 each time you use a grimoire. | yes |
-| `streak` | Clean Streak | rare | All your cards gain +1 for each round in a row won without losing a tower. | yes |
-| `blackbook` | Black Book | epic | All your cards gain +1 for each of your banned cards. | yes |
-| `slayer` | Giant Slayer | rare | In boss rounds, all your cards gain +2 for each boss you have beaten this run. | yes |
-| `demon` | Speed Demon | epic | Beat a round before par and your Mana fills 2% faster for good. A slower win takes 2% back. | yes |
+| `streak` | Clean Streak | rare | Win a round without losing a tower, and your first card in the next battle is free. | yes |
+| `blackbook` | Black Book | epic | Start each battle with 1 more Mana for each of your banned cards, up to 5. | yes |
+| `slayer` | Giant Slayer | rare | The first time a boss drops to half its health, it is stunned for 5 seconds. | yes |
+| `demon` | Speed Demon | epic | Beat a round before par, and your next battle starts with 2X Mana for 20 seconds. | yes |
 | `melting` | Melting Crown | epic | All your cards gain +6, but it loses 1 every round until it is gone. | yes |
 | `egg` | Griffin Egg | epic | Does nothing for 6 rounds. Then it hatches into a Griffin with 5 enchantments. |  |
-| `bones` | Bone Collector | rare | All your cards gain +1 for every 100 enemies you have beaten this run. | yes |
+| `bones` | Bone Collector | rare | All your cards gain +1 for every 50 enemies you have beaten this run, up to +10. | yes |
 | `vault` | Are You Interested? | rare | Interest pays 2 coins for every 5 you have, up to 20 a round. | yes |
 | `tipjar` | Tip Jar | common | After every win, 3 coins for each side tower still standing. | yes |
 | `windowshop` | Window Shopper | common | The first reroll in every shop is free. | yes |
@@ -474,7 +474,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `echo` | Echo Chamber | epic | Every 8th card you play is played twice. Champions do not count. | yes |
 | `secondwind` | Second Wind | rare | Your first troop to die in each battle comes back with half its health. Groups do not count. | yes |
 | `laststand` | Last Stand | rare | Losing a side tower gives you 4 Mana, and your other towers attack 30% faster. | yes |
-| `finale` | Grand Finale | rare | After 2:00, your troops gain +4. | yes |
+| `finale` | Grand Finale | rare | At 2:00, every card in your hand is free for 5 seconds. | yes |
 | `insurance` | Insurance | common | When a troop that costs 5 Mana or more dies, 10% chance to get 2 Mana back. | yes |
 | `alarm` | Alarm Bell | common | Your Main Castle starts every battle awake. |  |
 | `tripwire` | Tripwire | common | Every 30 seconds, the next enemy on a bridge is stunned for 2 seconds. | yes |
@@ -507,14 +507,14 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `blindfold` | Blindfold | epic | Every chest holds a bonus item, but you cannot see enemy decks before a fight. |  |
 | `wings` | Wings | legendary | All your troops of one rarity can fly. It picks a different rarity after every round, out of the ones you own a troop of. That can even be your Boss Card. |  |
 | `flightschool` | Flight School | mystic | <b>When Bought:</b> Exile all your other artifacts. Then random cards join your collection until it is full or there are no more cards in the game. <b>Passive Ability:</b> Every troop card in your deck and collection has the Flying enchantment. |  |
-| `cthrone` | Cursed Throne | legendary | All your cards gain +10, but your towers have half as much health. |  |
+| `cthrone` | Cursed Throne | legendary | All your cards cost 1 less Mana, but your towers have half as much health. |  |
 | `headstart` | Headstart | rare | Start every round with 3 extra Mana, but new cards from packs arrive banned. | yes |
 | `greedy` | Greedy | rare | Chests hold double coins, but running out of time ends your run. Bosses get a time limit too: 4:00. | yes |
 | `smart` | Money Smart | rare | Doubles all coins that do not come from chests or sales, but your collection holds 8 fewer cards. | yes |
 | `pump` | Mana Collection | rare | Once 2X Mana starts, yours fills at 2.5X instead. But you start every battle with 4 less Mana. |  |
 | `seesaw` | Seesaw | common | At the start of each battle, one card in your deck gains +5 and another loses 3. | yes |
 | `tug` | Tug of War | rare | In each battle, one card in your deck costs 1 less Mana and another costs 1 more. | yes |
-| `twinfates` | Twin Fates | rare | In each battle, two cards in your deck swap Mana costs. |  |
+| `twinfates` | Twin Fates | rare | Choose 2 cards in your deck. They swap Mana costs. |  |
 | `feast` | Feast or Famine | rare | The card that costs the most in your deck gains +6. The one that costs the least loses 3. | yes |
 | `soulswap` | Soul Swap | epic | After every win, one of your cards gains an enchantment and another loses one, or loses 2 if it has none. |  |
 | `devil` | Devil's Deck | epic | After every win, one of your cards gains +5 for good and another is banned. | yes |
