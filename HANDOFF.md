@@ -513,3 +513,7 @@ Merged with 1.34 (accounts, guests, updates) on 29 December 2026. 1.34 took buil
 
 Before that:
 1.33 plus the Arcana rework, five new families and new cards for nine older ones: 107 new cards, 5 new artifacts, 254 cards in all. On branch `v1.50` since 29 December 2026, not released: `main` is still Version 1.33 (98). Tests `t98` to `t106`. Known: `tests/browser/lobby.py` stops at its last step (leaving a match) with a KeyError, on 1.33 too, so leaving is not covered.
+
+### v114, 36 opponents
+
+Released on `main` on 31 December 2026 as build **114**, source on branch `new-enemies`, on top of `gear-rework`. To go back: the last build without it is commit `bd954cd` on `main`. It needs a build number above 114, or installed apps will not take it. `NPCS` has `core`, `pick` and `up` now (`deck` and `alt` are gone). `npcDeck(N,p)` deals a deck, `company(w,met)` picks who comes, `RECALL.of()` returns everyone fought so far (from `ui.faced`). `refine` takes a third argument, the cards it must leave alone. A new opponent needs: an entry in `NPCS`, a portrait in `SP`, a size in `icon()` and a color in `HUE`. `tests/t114.js` checks all of it.

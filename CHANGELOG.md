@@ -1,3 +1,17 @@
+# Change log: v114, 36 opponents (30 December 2026, on top of the gear rework)
+
+- **24 new opponents**, 8 for each part of a run, each with a portrait, a color, a title and lines of their own. With the first 12 that makes 36: 12 for rounds 1 and 2, 12 for rounds 4 and 5, 12 for rounds 7 and 8.
+- **Decks change every time.** Everyone has 4 cards they always bring (`core`) and 4 places that each take 1 of 3 cards of the same rarity (`pick`): 81 decks each, instead of 2. Always 5 commons, 2 rares and 1 epic, and always at least 2 cards besides spells that can hit flyers.
+- **No repeats.** New faces come first, across all runs. Once you have fought everyone in a group, it picks 2 of the 6 you fought longest ago. Saved as `ui.faced`.
+- From Prestige 1, better cards take the 4 changing places only. Their own 4 cards never change. That means at most 4 legendaries and champions in a deck, where it could be 5 from Prestige 6.
+- Opponents now play Arcana, Ghosts, Hive, Night Court, Snowfolk and Pirates.
+- Old Marrow moved from rounds 1 and 2 to rounds 4 and 5, because he was much stronger than the others there.
+- The plan and answer of the first 12 were shortened, so they fit every deck they can bring.
+- Runs in progress keep the opponents they already have.
+- **Update required** (`required` is 114): the engine changed, and online matches need identical engines.
+
+Tested in `tests/t114.js`.
+
 # Change log: v113, the gear rework (30 December 2026)
 
 Runes, grimoires, relics and artifacts each have a job of their own now. Merged with the live build 112. The four parts are below.

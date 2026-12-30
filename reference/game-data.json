@@ -8013,26 +8013,37 @@
    "n": "Pip Nettlefoot",
    "t": "Leprechaun Ringleader",
    "when": "early",
-   "deck": [
+   "core": [
     "goblins",
     "speargoblins",
     "goblingang",
-    "berserker",
-    "zap",
-    "dartgoblin",
-    "goblinhut",
     "goblinbarrel"
    ],
-   "alt": [
-    "goblinhut",
-    "suspiciousbush"
+   "pick": [
+    [
+     "berserker",
+     "skeletons",
+     "bats"
+    ],
+    [
+     "zap",
+     "arrows",
+     "giantsnowball"
+    ],
+    [
+     "dartgoblin",
+     "suspiciousbush",
+     "goblindemolisher"
+    ],
+    [
+     "goblinhut",
+     "goblincage",
+     "hogrider"
+    ]
    ],
-   "up": [
-    "berserker",
-    "goblinmachine"
-   ],
+   "up": "goblinmachine",
    "plan": "Cheap leprechauns, all at once, all the time.",
-   "tip": "Needles or any splash clears the gang for less Mana than it cost him. Keep one ready for the Rainbow.",
+   "tip": "Needles or any splash clears the gang.",
    "hi": "Forty cousins, one plan. The plan is run at you.",
    "bye": "Scatter! Same time tomorrow!",
    "gloat": "We are keeping your shoes."
@@ -8040,27 +8051,38 @@
   "marrow": {
    "n": "Old Marrow",
    "t": "Gravedigger",
-   "when": "early",
-   "deck": [
+   "when": "mid",
+   "core": [
     "tombstone",
     "skeletons",
     "skeletonbarrel",
-    "skeledragons",
-    "bomber",
-    "bombtower",
-    "valkyrie",
     "giantskeleton"
    ],
-   "alt": [
-    "bombtower",
-    "megaminion"
+   "pick": [
+    [
+     "skeledragons",
+     "minions",
+     "archers"
+    ],
+    [
+     "bomber",
+     "knight",
+     "firecracker"
+    ],
+    [
+     "megaminion",
+     "furnace",
+     "musketeer"
+    ],
+    [
+     "bombtower",
+     "valkyrie",
+     "minipekka"
+    ]
    ],
-   "up": [
-    "skeletons",
-    "graveyard"
-   ],
+   "up": "graveyard",
    "plan": "Shrooms that will not stay buried, and a very large bomb.",
-   "tip": "Step away when his Rotcap falls. The bomb hits harder than he does.",
+   "tip": "Step away when his Rotcap falls.",
    "hi": "I dug yours this morning. Nice view, plenty of shade.",
    "bye": "Ah well. The hole will keep.",
    "gloat": "Mind your head on the way down."
@@ -8069,25 +8091,36 @@
    "n": "Sister Neve",
    "t": "Frostbinder",
    "when": "early",
-   "deck": [
+   "core": [
     "icespirit",
     "giantsnowball",
     "archers",
-    "skeledragons",
-    "knight",
-    "icegolem",
-    "musketeer",
-    "freeze"
+    "icegolem"
    ],
-   "alt": [
-    "musketeer",
-    "flyingmachine"
+   "pick": [
+    [
+     "skeledragons",
+     "minions",
+     "sfsnowlings"
+    ],
+    [
+     "knight",
+     "sfsnowman",
+     "sfpenguins"
+    ],
+    [
+     "musketeer",
+     "flyingmachine",
+     "sfblizzard"
+    ],
+    [
+     "freeze",
+     "sfskater",
+     "tornado"
+    ]
    ],
-   "up": [
-    "archers",
-    "icewizard"
-   ],
-   "plan": "Slow you down, freeze you still, then shoot from a distance.",
+   "up": "icewizard",
+   "plan": "Slow you down, then shoot from a distance.",
    "tip": "Spread your troops out, so one freeze never catches them all.",
    "hi": "Hush now. The cold does most of the work.",
    "bye": "A thaw. How rude.",
@@ -8097,26 +8130,37 @@
    "n": "Tobb",
    "t": "Oak's Best Friend",
    "when": "early",
-   "deck": [
+   "core": [
     "archers",
-    "minions",
     "knight",
-    "bomber",
-    "arrows",
     "giant",
-    "musketeer",
-    "babydragon"
+    "arrows"
    ],
-   "alt": [
-    "babydragon",
-    "runegiant"
+   "pick": [
+    [
+     "minions",
+     "skeledragons",
+     "hvworkers"
+    ],
+    [
+     "bomber",
+     "firecracker",
+     "speargoblins"
+    ],
+    [
+     "musketeer",
+     "wizard",
+     "megaminion"
+    ],
+    [
+     "babydragon",
+     "runegiant",
+     "witch"
+    ]
    ],
-   "up": [
-    "bomber",
-    "electrowizard"
-   ],
+   "up": "electrowizard",
    "plan": "An Oak in front, everyone else hiding behind it.",
-   "tip": "Ignore the Oak at first. Beat the friends behind it, then pull it with a building.",
+   "tip": "Beat the friends behind the Oak, then pull it with a building.",
    "hi": "This is Gerald. Gerald, say hello. Gerald says hello.",
    "bye": "Gerald is not crying. You are crying.",
    "gloat": "Good boy, Gerald!"
@@ -8125,26 +8169,37 @@
    "n": "Captain Skree",
    "t": "Skymaster",
    "when": "mid",
-   "deck": [
+   "core": [
     "bats",
     "minions",
-    "minionhorde",
     "skeledragons",
-    "zap",
-    "megaminion",
-    "flyingmachine",
     "balloon"
    ],
-   "alt": [
-    "megaminion",
-    "miniongiant"
+   "pick": [
+    [
+     "minionhorde",
+     "sksylph",
+     "hvwasps"
+    ],
+    [
+     "zap",
+     "arrows",
+     "giantsnowball"
+    ],
+    [
+     "megaminion",
+     "miniongiant",
+     "sfowl"
+    ],
+    [
+     "flyingmachine",
+     "hvbumble",
+     "flgas"
+    ]
    ],
-   "up": [
-    "skeledragons",
-    "lavahound"
-   ],
-   "plan": "Not one of her troops touches the ground, so your Husks and Oaks cannot reach them.",
-   "tip": "Bring at least 3 cards that can hit the air, and save them for her flyers.",
+   "up": "lavahound",
+   "plan": "Nothing of hers touches the ground.",
+   "tip": "Bring at least 3 cards that can hit the air.",
    "hi": "Look up. No, further up.",
    "bye": "Clipped! By a ground walker!",
    "gloat": "The view of your ruins is lovely from here."
@@ -8153,26 +8208,37 @@
    "n": "Ember Quill",
    "t": "Pyromancer",
    "when": "mid",
-   "deck": [
+   "core": [
     "firespirit",
-    "firecracker",
     "bomber",
     "skeledragons",
-    "knight",
-    "wizard",
-    "furnace",
-    "babydragon"
+    "wizard"
    ],
-   "alt": [
-    "furnace",
-    "fireball"
+   "pick": [
+    [
+     "firecracker",
+     "archers",
+     "flvials"
+    ],
+    [
+     "knight",
+     "barbarians",
+     "trpalm"
+    ],
+    [
+     "furnace",
+     "fireball",
+     "flacid"
+    ],
+    [
+     "babydragon",
+     "axeman",
+     "bowler"
+    ]
    ],
-   "up": [
-    "skeledragons",
-    "phoenix"
-   ],
-   "plan": "Everything she owns burns whole groups at once.",
-   "tip": "Swarms melt here. Lead with single, sturdy troops.",
+   "up": "phoenix",
+   "plan": "Everything she owns hits whole groups at once.",
+   "tip": "Lead with single, sturdy troops.",
    "hi": "I only came to read. Then I found the matches.",
    "bye": "Fine. I was running out of eyebrows.",
    "gloat": "Oh, that was your good cloak?"
@@ -8181,26 +8247,37 @@
    "n": "Dagna Rockfist",
    "t": "Wrecker",
    "when": "mid",
-   "deck": [
+   "core": [
     "goblins",
-    "icespirit",
-    "barbarians",
-    "cannon",
     "giantsnowball",
     "hogrider",
-    "earthquake",
-    "wallbreakers"
+    "earthquake"
    ],
-   "alt": [
-    "goblins",
-    "skeletons"
+   "pick": [
+    [
+     "icespirit",
+     "firespirit",
+     "electrospirit"
+    ],
+    [
+     "barbarians",
+     "knight",
+     "riuni"
+    ],
+    [
+     "tesla",
+     "archers",
+     "minions"
+    ],
+    [
+     "wallbreakers",
+     "barbarianbarrel",
+     "toclub"
+    ]
    ],
-   "up": [
-    "icespirit",
-    "miner"
-   ],
-   "plan": "Wheeler and Stinkhorns at your towers, and a Stomp for any building in the way.",
-   "tip": "Do not lean on one building. Meet the Wheeler with troops.",
+   "up": "miner",
+   "plan": "A Wheeler at your towers, and a Stomp for any building in the way.",
+   "tip": "Meet the Wheeler with troops, not one building.",
    "hi": "Lovely castle. Load-bearing walls, are they?",
    "bye": "Solid work. I respect it. I hate it.",
    "gloat": "Timber! Well. Masonry!"
@@ -8209,26 +8286,37 @@
    "n": "Doctor Bile",
    "t": "Plague Doctor",
    "when": "mid",
-   "deck": [
+   "core": [
     "tombstone",
-    "minions",
-    "knight",
-    "bomber",
     "skeletons",
     "giant",
-    "valkyrie",
     "poison"
    ],
-   "alt": [
-    "valkyrie",
-    "megaminion"
+   "pick": [
+    [
+     "minions",
+     "skeledragons",
+     "bats"
+    ],
+    [
+     "knight",
+     "ncleeches",
+     "barbarians"
+    ],
+    [
+     "archers",
+     "flvials",
+     "firecracker"
+    ],
+    [
+     "valkyrie",
+     "flgas",
+     "flacid"
+    ]
    ],
-   "up": [
-    "skeletons",
-    "motherwitch"
-   ],
-   "plan": "An Oak to hold you in place while the Nightshade does its work.",
-   "tip": "Do not bunch up around the Oak. That is exactly where the Nightshade lands.",
+   "up": "motherwitch",
+   "plan": "An Oak to hold you in place while the poison does its work.",
+   "tip": "Do not bunch up around the Oak.",
    "hi": "Say aah. Longer. Longer.",
    "bye": "A full recovery? Disgusting.",
    "gloat": "The treatment was a success. The patient, less so."
@@ -8237,26 +8325,37 @@
    "n": "Ironwright Odd",
    "t": "Siege Engineer",
    "when": "late",
-   "deck": [
+   "core": [
     "tesla",
     "mortar",
-    "knight",
     "archers",
-    "icespirit",
-    "icegolem",
-    "infernotower",
     "xbow"
    ],
-   "alt": [
-    "infernotower",
-    "fireball"
+   "pick": [
+    [
+     "knight",
+     "barbarians",
+     "skeledragons"
+    ],
+    [
+     "icespirit",
+     "arrows",
+     "zap"
+    ],
+    [
+     "icegolem",
+     "valkyrie",
+     "bearmor"
+    ],
+    [
+     "infernotower",
+     "fireball",
+     "bombtower"
+    ]
    ],
-   "up": [
-    "archers",
-    "sparky"
-   ],
-   "plan": "A Riveter and a Kettle aimed at your towers, and machines to guard them.",
-   "tip": "Rush the Riveter while it sets up, or send an Oak to soak the rivets.",
+   "up": "sparky",
+   "plan": "Machines that hit your towers from across the river.",
+   "tip": "Rush the Riveter while it sets up.",
    "hi": "Stand there. No, left. Perfect. Do not move.",
    "bye": "Back to the drawing board. Literally, you broke the desk.",
    "gloat": "Within tolerance."
@@ -8265,26 +8364,37 @@
    "n": "Sir Aldous",
    "t": "The Iron Vow",
    "when": "late",
-   "deck": [
+   "core": [
     "knight",
-    "archers",
-    "minions",
     "elitebarbarians",
     "arrows",
-    "minipekka",
-    "battlehealer",
     "pekka"
    ],
-   "alt": [
-    "battlehealer",
-    "valkyrie"
+   "pick": [
+    [
+     "archers",
+     "firecracker",
+     "speargoblins"
+    ],
+    [
+     "minions",
+     "skeledragons",
+     "gaspout"
+    ],
+    [
+     "minipekka",
+     "valkyrie",
+     "battleram"
+    ],
+    [
+     "battlehealer",
+     "musketeer",
+     "megaminion"
+    ]
    ],
-   "up": [
-    "minions",
-    "megaknight"
-   ],
-   "plan": "An order of heavy armor, led by a Boiler that wins every duel.",
-   "tip": "Never duel the Boiler. Distract it with cheap troops and attack the other lane.",
+   "up": "megaknight",
+   "plan": "Heavy armor, led by a Boiler that wins every duel.",
+   "tip": "Distract the Boiler with cheap troops and attack the other lane.",
    "hi": "I swore an oath to lose to no one. Nothing personal.",
    "bye": "Then I am free of it. Thank you.",
    "gloat": "The vow holds."
@@ -8293,26 +8403,37 @@
    "n": "Echo and Ilse",
    "t": "The Mirror Twins",
    "when": "late",
-   "deck": [
+   "core": [
     "archers",
-    "skeledragons",
     "elitebarbarians",
-    "knight",
     "zap",
-    "wizard",
-    "hogrider",
-    "mirror"
+    "hogrider"
    ],
-   "alt": [
-    "mirror",
-    "clone"
+   "pick": [
+    [
+     "skeledragons",
+     "minions",
+     "goblingang"
+    ],
+    [
+     "knight",
+     "barbarians",
+     "riuni"
+    ],
+    [
+     "wizard",
+     "musketeer",
+     "royalhogs"
+    ],
+    [
+     "mirror",
+     "clone",
+     "prince"
+    ]
    ],
-   "up": [
-    "zap",
-    "princess"
-   ],
-   "plan": "They fight in pairs, and use magic to double whatever is left.",
-   "tip": "Expect their best troops again straight away. Keep an answer in hand.",
+   "up": "princess",
+   "plan": "Fight in pairs, and double whatever is left.",
+   "tip": "Keep an answer in hand for the second one.",
    "hi": "We have been expecting you. We have been expecting you.",
    "bye": "That was your fault. No, that was your fault.",
    "gloat": "Again? Again!"
@@ -8321,29 +8442,976 @@
    "n": "Madam Hollow",
    "t": "Coven Mother",
    "when": "late",
-   "deck": [
+   "core": [
     "tombstone",
-    "bats",
     "skeletons",
-    "bomber",
-    "arrows",
-    "furnace",
-    "goblinhut",
+    "bats",
     "witch"
    ],
-   "alt": [
-    "goblinhut",
-    "barbarianhut"
+   "pick": [
+    [
+     "bomber",
+     "firecracker",
+     "archers"
+    ],
+    [
+     "arrows",
+     "zap",
+     "giantsnowball"
+    ],
+    [
+     "furnace",
+     "hvhive",
+     "goblincage"
+    ],
+    [
+     "goblinhut",
+     "barbarianhut",
+     "suspiciousbush"
+    ]
    ],
-   "up": [
-    "skeletons",
-    "nightwitch"
-   ],
+   "up": "nightwitch",
    "plan": "Everything she plays makes more of something else.",
-   "tip": "Kill the makers, not the children. Go for the Spore Witch and her buildings first.",
+   "tip": "Beat the makers, not the children.",
    "hi": "Come in, dear. Mind the little ones.",
    "bye": "Out past their bedtime anyway.",
    "gloat": "More for the pot, my darlings."
+  },
+  "thistle": {
+   "n": "Granny Thistle",
+   "t": "Hedge Keeper",
+   "when": "early",
+   "core": [
+    "trpalm",
+    "trthorn",
+    "archers",
+    "giant"
+   ],
+   "pick": [
+    [
+     "tracorns",
+     "skeledragons",
+     "minions"
+    ],
+    [
+     "zap",
+     "giantsnowball",
+     "arrows"
+    ],
+    [
+     "trtumble",
+     "musketeer",
+     "valkyrie"
+    ],
+    [
+     "trmaple",
+     "trmistle",
+     "runegiant"
+    ]
+   ],
+   "up": "trredwood",
+   "plan": "Slow, thick trees behind a wall of thorns.",
+   "tip": "Fast troops in the other lane. Trees are slow to turn.",
+   "hi": "You are standing on my seedlings.",
+   "bye": "Hmph. I will grow back.",
+   "gloat": "Good compost, you are."
+  },
+  "bo": {
+   "n": "Beekeeper Bo",
+   "t": "Honey Seller",
+   "when": "early",
+   "core": [
+    "hvwasps",
+    "hvworkers",
+    "barbarians",
+    "hvbumble"
+   ],
+   "pick": [
+    [
+     "hvlarva",
+     "knight",
+     "archers"
+    ],
+    [
+     "zap",
+     "giantsnowball",
+     "arrows"
+    ],
+    [
+     "hvhive",
+     "valkyrie",
+     "gabuttress"
+    ],
+    [
+     "hvdragonfly",
+     "hvwax",
+     "hvbear"
+    ]
+   ],
+   "up": "hvhornet",
+   "plan": "Lots of small bees that get worse the longer they live.",
+   "tip": "Splash early. Do not let bees gather.",
+   "hi": "They only sting if I ask. I am asking.",
+   "bye": "No honey for you, then.",
+   "gloat": "Sweet, was it not?"
+  },
+  "flurry": {
+   "n": "Mayor Flurry",
+   "t": "Mayor of Snowfall",
+   "when": "early",
+   "core": [
+    "sfsnowlings",
+    "sfpenguins",
+    "sfsnowman",
+    "sfsled"
+   ],
+   "pick": [
+    [
+     "archers",
+     "firecracker",
+     "skeledragons"
+    ],
+    [
+     "giantsnowball",
+     "icespirit",
+     "skgust"
+    ],
+    [
+     "sfowl",
+     "sficicle",
+     "musketeer"
+    ],
+    [
+     "sfskater",
+     "sfyeti",
+     "sfavalanche"
+    ]
+   ],
+   "up": "sfkrampus",
+   "plan": "Snowfolk that walk slowly and make you walk slower.",
+   "tip": "Swarms. Their slow only hits a few at a time.",
+   "hi": "Welcome to Snowfall! Please leave.",
+   "bye": "You have lost my vote.",
+   "gloat": "Another win for the snow party!"
+  },
+  "moll": {
+   "n": "First Mate Moll",
+   "t": "Pirate",
+   "when": "early",
+   "core": [
+    "piswab",
+    "pipeg",
+    "archers",
+    "piharpoon"
+   ],
+   "pick": [
+    [
+     "picrow",
+     "minions",
+     "skeledragons"
+    ],
+    [
+     "piplank",
+     "arrows",
+     "zap"
+    ],
+    [
+     "piparrot",
+     "minipekka",
+     "hogrider"
+    ],
+    [
+     "cannoncart",
+     "prince",
+     "goblinbarrel"
+    ]
+   ],
+   "up": "piairship",
+   "plan": "Small raids on your towers, one after another.",
+   "tip": "Defend cheaply, then push back. Her crew loses fair fights.",
+   "hi": "Nice towers. Shame if someone took them.",
+   "bye": "Back to the boat! Quick!",
+   "gloat": "I will have the curtains too."
+  },
+  "skid": {
+   "n": "Skid Marlow",
+   "t": "Racer",
+   "when": "early",
+   "core": [
+    "riuni",
+    "goblins",
+    "zap",
+    "hogrider"
+   ],
+   "pick": [
+    [
+     "bats",
+     "minions",
+     "sksylph"
+    ],
+    [
+     "tesla",
+     "picrow",
+     "speargoblins"
+    ],
+    [
+     "ripogo",
+     "royalhogs",
+     "rioil"
+    ],
+    [
+     "cannoncart",
+     "riglide",
+     "barbarianbarrel"
+    ]
+   ],
+   "up": "ritow",
+   "plan": "Speed. Something is always racing at a tower.",
+   "tip": "Keep a cheap building or troop ready at all times.",
+   "hi": "Brakes? Never fitted them.",
+   "bye": "Flat tire. Does not count.",
+   "gloat": "And that is the finish line!"
+  },
+  "fizz": {
+   "n": "Fizz",
+   "t": "Lab Helper",
+   "when": "early",
+   "core": [
+    "icespirit",
+    "firespirit",
+    "electrospirit",
+    "flacid"
+   ],
+   "pick": [
+    [
+     "flvials",
+     "skeletons",
+     "goblins"
+    ],
+    [
+     "knight",
+     "barbarians",
+     "sfsnowman"
+    ],
+    [
+     "flgas",
+     "wizard",
+     "valkyrie"
+    ],
+    [
+     "flgrowth",
+     "flmagnum",
+     "fllauncher"
+    ]
+   ],
+   "up": "fllove",
+   "plan": "Flasks that run in and burst, with a splash for every problem.",
+   "tip": "Send one cheap troop first, so the flasks burst on it.",
+   "hi": "Do not touch anything. Too late.",
+   "bye": "That one was not labelled.",
+   "gloat": "It worked! Write that down!"
+  },
+  "burr": {
+   "n": "Burr",
+   "t": "Shepherd",
+   "when": "early",
+   "core": [
+    "behedge",
+    "archers",
+    "zap",
+    "icegolem"
+   ],
+   "pick": [
+    [
+     "minions",
+     "hvworkers",
+     "skeledragons"
+    ],
+    [
+     "goblins",
+     "skeletons",
+     "sfsnowlings"
+    ],
+    [
+     "bearmor",
+     "elixirgolem",
+     "betar"
+    ],
+    [
+     "besloth",
+     "runegiant",
+     "hunter"
+    ]
+   ],
+   "up": "becrab",
+   "plan": "Tough little beasts that soak up everything.",
+   "tip": "Strong single hits beat many small ones.",
+   "hi": "Stay back. They bite. I bite too.",
+   "bye": "Come along, home we go.",
+   "gloat": "Good beasts. Dinner time."
+  },
+  "cobble": {
+   "n": "Cobble",
+   "t": "Roof Guard",
+   "when": "mid",
+   "core": [
+    "gapebbles",
+    "gaspout",
+    "minions",
+    "gabuttress"
+   ],
+   "pick": [
+    [
+     "knight",
+     "pipeg",
+     "trpalm"
+    ],
+    [
+     "arrows",
+     "zap",
+     "giantsnowball"
+    ],
+    [
+     "miniongiant",
+     "gadown",
+     "goblincage"
+    ],
+    [
+     "galookout",
+     "gasteeple",
+     "bowler"
+    ]
+   ],
+   "up": "gaking",
+   "plan": "Stone flyers above, stone walls below.",
+   "tip": "Save anti-air for the flyers and ignore the wall.",
+   "hi": "I have not moved in ninety years.",
+   "bye": "Crumbs.",
+   "gloat": "Back to sitting still."
+  },
+  "wane": {
+   "n": "Widow Wane",
+   "t": "Ghost Caller",
+   "when": "mid",
+   "core": [
+    "gwisps",
+    "gsheets",
+    "ghush",
+    "gmourner"
+   ],
+   "pick": [
+    [
+     "knight",
+     "barbarians",
+     "bomber"
+    ],
+    [
+     "archers",
+     "tombstone",
+     "skeletonbarrel"
+    ],
+    [
+     "gcoldhand",
+     "megaminion",
+     "valkyrie"
+    ],
+    [
+     "gbanshee",
+     "ghouse",
+     "gfog"
+    ]
+   ],
+   "up": "gferry",
+   "plan": "Ghosts that hurt you for beating them.",
+   "tip": "Let your towers and spells finish the ghosts.",
+   "hi": "My husband says hello. He is behind you.",
+   "bye": "He says you were lucky.",
+   "gloat": "Now you can meet him."
+  },
+  "sup": {
+   "n": "Baron Sup",
+   "t": "Dinner Host",
+   "when": "mid",
+   "core": [
+    "ncleeches",
+    "minions",
+    "archers",
+    "ncfledge"
+   ],
+   "pick": [
+    [
+     "ncthralls",
+     "skeletons",
+     "goblins"
+    ],
+    [
+     "arrows",
+     "zap",
+     "ghush"
+    ],
+    [
+     "valkyrie",
+     "minipekka",
+     "gmourner"
+    ],
+    [
+     "nccoffin",
+     "ncbutler",
+     "ncbat"
+    ]
+   ],
+   "up": "nccountess",
+   "plan": "Vampires that eat their own troops to grow.",
+   "tip": "Beat the small ones first, so there is nothing to eat.",
+   "hi": "You are just in time for dinner.",
+   "bye": "I have lost my appetite.",
+   "gloat": "A little salty."
+  },
+  "seer": {
+   "n": "Madame Veil",
+   "t": "Fortune Teller",
+   "when": "mid",
+   "core": [
+    "arfool",
+    "archers",
+    "knight",
+    "archariot"
+   ],
+   "pick": [
+    [
+     "skeledragons",
+     "minions",
+     "firecracker"
+    ],
+    [
+     "zap",
+     "arrows",
+     "tesla"
+    ],
+    [
+     "wizard",
+     "healspirit",
+     "fireball"
+    ],
+    [
+     "arstar",
+     "arstrength",
+     "arwheel"
+    ]
+   ],
+   "up": "arworld",
+   "plan": "One big card of fate, and a deck built to protect it.",
+   "tip": "Watch for her fate card and keep your best answer for it.",
+   "hi": "I already know how this ends.",
+   "bye": "I did not see that coming.",
+   "gloat": "As I foresaw."
+  },
+  "mint": {
+   "n": "Baroness Mint",
+   "t": "Investor",
+   "when": "mid",
+   "core": [
+    "elixircollector",
+    "tesla",
+    "skeletons",
+    "arrows"
+   ],
+   "pick": [
+    [
+     "barbarians",
+     "elitebarbarians",
+     "royalgiant"
+    ],
+    [
+     "minions",
+     "archers",
+     "hvworkers"
+    ],
+    [
+     "goldmine",
+     "fireball",
+     "infernotower"
+    ],
+    [
+     "golem",
+     "pekka",
+     "giantskeleton"
+    ]
+   ],
+   "up": "megaknight",
+   "plan": "Saves up behind defences, then plays something huge.",
+   "tip": "Attack early, before her savings pay off.",
+   "hi": "I can wait. Can you?",
+   "bye": "A poor return.",
+   "gloat": "Compound interest, dear."
+  },
+  "snare": {
+   "n": "Snare",
+   "t": "Trapper",
+   "when": "early",
+   "core": [
+    "trthorn",
+    "tesla",
+    "archers",
+    "totraps"
+   ],
+   "pick": [
+    [
+     "skeledragons",
+     "minions",
+     "firecracker"
+    ],
+    [
+     "knight",
+     "barbarians",
+     "royalgiant"
+    ],
+    [
+     "goblincage",
+     "minipekka",
+     "valkyrie"
+    ],
+    [
+     "axeman",
+     "bowler",
+     "vines"
+    ]
+   ],
+   "up": "depit",
+   "plan": "Walls and traps in the middle, long shots over the top.",
+   "tip": "Fly over the traps, or bait them with something cheap.",
+   "hi": "Mind your step. Actually, do not.",
+   "bye": "Fair catch.",
+   "gloat": "Got one!"
+  },
+  "cole": {
+   "n": "Warden Cole",
+   "t": "Jailer of Demons",
+   "when": "late",
+   "core": [
+    "skeledragons",
+    "firespirit",
+    "knight",
+    "dehound"
+   ],
+   "pick": [
+    [
+     "minions",
+     "bats",
+     "archers"
+    ],
+    [
+     "zap",
+     "arrows",
+     "barbarians"
+    ],
+    [
+     "battleram",
+     "minipekka",
+     "hogrider"
+    ],
+    [
+     "deleash",
+     "prince",
+     "axeman"
+    ]
+   ],
+   "up": "decerb",
+   "plan": "Demons that chase down whatever is alone.",
+   "tip": "Never send a troop out by itself.",
+   "hi": "Your cell is ready.",
+   "bye": "Released. For now.",
+   "gloat": "Lock the door on your way in."
+  },
+  "grub": {
+   "n": "Grub",
+   "t": "Troll Boss",
+   "when": "late",
+   "core": [
+    "barbarians",
+    "berserker",
+    "elitebarbarians",
+    "archers"
+   ],
+   "pick": [
+    [
+     "zap",
+     "giantsnowball",
+     "arrows"
+    ],
+    [
+     "battleram",
+     "barbarianhut",
+     "totraps"
+    ],
+    [
+     "musketeer",
+     "flyingmachine",
+     "megaminion"
+    ],
+    [
+     "rage",
+     "bowler",
+     "toclub"
+    ]
+   ],
+   "up": "lumberjack",
+   "plan": "Big groups of trolls that hit hard up close.",
+   "tip": "Splash damage, and keep them away from your towers.",
+   "hi": "Grub smash. Then lunch.",
+   "bye": "Grub sad.",
+   "gloat": "Grub win! Lunch now!"
+  },
+  "balm": {
+   "n": "Brother Balm",
+   "t": "Healer",
+   "when": "mid",
+   "core": [
+    "knight",
+    "archers",
+    "barbarians",
+    "battlehealer"
+   ],
+   "pick": [
+    [
+     "minions",
+     "hvworkers",
+     "skeledragons"
+    ],
+    [
+     "zap",
+     "arrows",
+     "electrospirit"
+    ],
+    [
+     "healspirit",
+     "hvhoney",
+     "giant"
+    ],
+    [
+     "hvwax",
+     "flgrowth",
+     "runegiant"
+    ]
+   ],
+   "up": "phoenix",
+   "plan": "Troops that keep healing until you run out of ideas.",
+   "tip": "Focus one troop at a time and finish it.",
+   "hi": "I will patch you up afterwards.",
+   "bye": "Even I need a rest.",
+   "gloat": "Hold still. Now for the stitches."
+  },
+  "dunmore": {
+   "n": "Big Dunmore",
+   "t": "Beast Tamer",
+   "when": "late",
+   "core": [
+    "archers",
+    "minions",
+    "zap",
+    "golem"
+   ],
+   "pick": [
+    [
+     "knight",
+     "barbarians",
+     "tombstone"
+    ],
+    [
+     "skeledragons",
+     "hvworkers",
+     "firecracker"
+    ],
+    [
+     "elixircollector",
+     "bearmor",
+     "megaminion"
+    ],
+    [
+     "wizard",
+     "musketeer",
+     "flyingmachine"
+    ]
+   ],
+   "up": "beworm",
+   "plan": "A Behemoth at the back, and a crowd growing behind it.",
+   "tip": "Rush the other lane the moment the Behemoth lands.",
+   "hi": "He is only a baby.",
+   "bye": "He needs a nap.",
+   "gloat": "Who is a good boy?"
+  },
+  "wick": {
+   "n": "Professor Wick",
+   "t": "Spell Teacher",
+   "when": "late",
+   "core": [
+    "arrows",
+    "tesla",
+    "mortar",
+    "fireball"
+   ],
+   "pick": [
+    [
+     "icespirit",
+     "firespirit",
+     "electrospirit"
+    ],
+    [
+     "knight",
+     "archers",
+     "tombstone"
+    ],
+    [
+     "rocket",
+     "earthquake",
+     "sfblizzard"
+    ],
+    [
+     "lightning",
+     "void",
+     "poison"
+    ]
+   ],
+   "up": "thelog",
+   "plan": "A spell for everything, and a Kettle to finish the job.",
+   "tip": "Never group up. Make him waste big spells on cheap troops.",
+   "hi": "Take notes. This will hurt.",
+   "bye": "See me after class.",
+   "gloat": "Lesson over."
+  },
+  "mags": {
+   "n": "Mags Underfoot",
+   "t": "Tunneller",
+   "when": "early",
+   "core": [
+    "goblins",
+    "speargoblins",
+    "skeletons",
+    "suspiciousbush"
+   ],
+   "pick": [
+    [
+     "archers",
+     "tesla",
+     "bats"
+    ],
+    [
+     "zap",
+     "arrows",
+     "ghush"
+    ],
+    [
+     "dartgoblin",
+     "hogrider",
+     "gcoldhand"
+    ],
+    [
+     "goblindrill",
+     "goblinbarrel",
+     "wallbreakers"
+    ]
+   ],
+   "up": "miner",
+   "plan": "Attacks from anywhere, right next to your towers.",
+   "tip": "Always keep one cheap troop back for your towers.",
+   "hi": "Look down.",
+   "bye": "Back in the hole!",
+   "gloat": "Never saw me, did you?"
+  },
+  "rust": {
+   "n": "Marshal Rust",
+   "t": "Commander of the Line",
+   "when": "late",
+   "core": [
+    "royalrecruits",
+    "royaldelivery",
+    "knight",
+    "royalhogs"
+   ],
+   "pick": [
+    [
+     "archers",
+     "firecracker",
+     "minions"
+    ],
+    [
+     "zap",
+     "arrows",
+     "giantsnowball"
+    ],
+    [
+     "musketeer",
+     "flyingmachine",
+     "zappies"
+    ],
+    [
+     "darkprince",
+     "prince",
+     "guards"
+    ]
+   ],
+   "up": "princess",
+   "plan": "Attacks both lanes at the same time.",
+   "tip": "Pick one lane to hold with little, and win the other.",
+   "hi": "Left flank, right flank, forward!",
+   "bye": "Fall back! In a straight line!",
+   "gloat": "Dismissed."
+  },
+  "gale": {
+   "n": "Gale",
+   "t": "Storm Chaser",
+   "when": "late",
+   "core": [
+    "electrospirit",
+    "tesla",
+    "zap",
+    "zappies"
+   ],
+   "pick": [
+    [
+     "knight",
+     "barbarians",
+     "royalgiant"
+    ],
+    [
+     "minions",
+     "archers",
+     "skeledragons"
+    ],
+    [
+     "flyingmachine",
+     "minipekka",
+     "musketeer"
+    ],
+    [
+     "electrogiant",
+     "electrodragon",
+     "lightning"
+    ]
+   ],
+   "up": "electrowizard",
+   "plan": "Stuns that stop your troops again and again.",
+   "tip": "Swarms. Each spark only stuns a few.",
+   "hi": "Feel that? Your hair is up.",
+   "bye": "Lost my spark.",
+   "gloat": "Shocking result."
+  },
+  "dean": {
+   "n": "Dean Arkwright",
+   "t": "Head of the Academy",
+   "when": "late",
+   "core": [
+    "archers",
+    "firecracker",
+    "rascals",
+    "wizard"
+   ],
+   "pick": [
+    [
+     "knight",
+     "cannon",
+     "tombstone"
+    ],
+    [
+     "zap",
+     "arrows",
+     "giantsnowball"
+    ],
+    [
+     "musketeer",
+     "valkyrie",
+     "fireball"
+    ],
+    [
+     "witch",
+     "hunter",
+     "galookout"
+    ]
+   ],
+   "up": "magicarcher",
+   "plan": "A line of casters that destroy anything in range.",
+   "tip": "Get in close fast. They fall quickly.",
+   "hi": "Class, watch closely.",
+   "bye": "Class dismissed. Quickly.",
+   "gloat": "A clear fail."
+  },
+  "nobody": {
+   "n": "Nobody",
+   "t": "Who Said That?",
+   "when": "mid",
+   "core": [
+    "gwisps",
+    "ghush",
+    "skeletonbarrel",
+    "suspiciousbush"
+   ],
+   "pick": [
+    [
+     "elitebarbarians",
+     "barbarians",
+     "knight"
+    ],
+    [
+     "archers",
+     "minions",
+     "firecracker"
+    ],
+    [
+     "hogrider",
+     "gcoldhand",
+     "battleram"
+    ],
+    [
+     "gfog",
+     "gpolter",
+     "clone"
+    ]
+   ],
+   "up": "royalghost",
+   "plan": "Troops you cannot see until they hit.",
+   "tip": "Area damage hits hidden troops. Guard your towers.",
+   "hi": "...",
+   "bye": "You were not supposed to see that.",
+   "gloat": "Who beat you? Nobody."
+  },
+  "wren": {
+   "n": "Falconer Wren",
+   "t": "Sky Rider",
+   "when": "late",
+   "core": [
+    "sksylph",
+    "skeledragons",
+    "skgust",
+    "skpeg"
+   ],
+   "pick": [
+    [
+     "knight",
+     "cannon",
+     "barbarians"
+    ],
+    [
+     "arrows",
+     "zap",
+     "minions"
+    ],
+    [
+     "megaminion",
+     "flyingmachine",
+     "sfowl"
+    ],
+    [
+     "babydragon",
+     "skmant",
+     "electrodragon"
+    ]
+   ],
+   "up": "sksphinx",
+   "plan": "Large flying beasts with a strong ground guard.",
+   "tip": "Mix ground and anti-air. Beat the beast first.",
+   "hi": "They have not eaten today.",
+   "bye": "Up! Up! Up!",
+   "gloat": "They like you. Raw."
   }
  },
  "CLASSES": {

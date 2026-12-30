@@ -358,7 +358,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | ID | Name | Title | Appears |
 |---|---|---|---|
 | `pip` | Pip Nettlefoot | Leprechaun Ringleader | early |
-| `marrow` | Old Marrow | Gravedigger | early |
+| `marrow` | Old Marrow | Gravedigger | mid |
 | `neve` | Sister Neve | Frostbinder | early |
 | `tobb` | Tobb | Oak's Best Friend | early |
 | `skree` | Captain Skree | Skymaster | mid |
@@ -369,6 +369,30 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `aldous` | Sir Aldous | The Iron Vow | late |
 | `twins` | Echo and Ilse | The Mirror Twins | late |
 | `hollow` | Madam Hollow | Coven Mother | late |
+| `thistle` | Granny Thistle | Hedge Keeper | early |
+| `bo` | Beekeeper Bo | Honey Seller | early |
+| `flurry` | Mayor Flurry | Mayor of Snowfall | early |
+| `moll` | First Mate Moll | Pirate | early |
+| `skid` | Skid Marlow | Racer | early |
+| `fizz` | Fizz | Lab Helper | early |
+| `burr` | Burr | Shepherd | early |
+| `cobble` | Cobble | Roof Guard | mid |
+| `wane` | Widow Wane | Ghost Caller | mid |
+| `sup` | Baron Sup | Dinner Host | mid |
+| `seer` | Madame Veil | Fortune Teller | mid |
+| `mint` | Baroness Mint | Investor | mid |
+| `snare` | Snare | Trapper | early |
+| `cole` | Warden Cole | Jailer of Demons | late |
+| `grub` | Grub | Troll Boss | late |
+| `balm` | Brother Balm | Healer | mid |
+| `dunmore` | Big Dunmore | Beast Tamer | late |
+| `wick` | Professor Wick | Spell Teacher | late |
+| `mags` | Mags Underfoot | Tunneller | early |
+| `rust` | Marshal Rust | Commander of the Line | late |
+| `gale` | Gale | Storm Chaser | late |
+| `dean` | Dean Arkwright | Head of the Academy | late |
+| `nobody` | Nobody | Who Said That? | mid |
+| `wren` | Falconer Wren | Sky Rider | late |
 
 ## Classes
 
