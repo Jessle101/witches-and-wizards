@@ -552,7 +552,7 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 .tabs,.chips{flex:none}
 #cheer{top:calc(8px + env(safe-area-inset-top,0px))}
 @media(max-width:560px){#cheer{grid-template-columns:34px auto;gap:9px;padding:6px 14px 7px 9px}#cheer canvas{width:34px;height:32px}#cheer b{font-size:16px}#cheer small{font-size:12px}
- .chips,.tabs.lib,.tabs.stabs{flex:none;flex-wrap:nowrap;overflow-x:auto;padding-block:3px;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);-webkit-mask:linear-gradient(90deg,#0000,#000 14px calc(100% - 22px),#0000);mask:linear-gradient(90deg,#0000,#000 14px calc(100% - 22px),#0000)}
+ .chips,.tabs.lib,.tabs.stabs{flex:none;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding-block:3px;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);-webkit-mask:linear-gradient(90deg,#0000,#000 14px calc(100% - 22px),#0000);mask:linear-gradient(90deg,#0000,#000 14px calc(100% - 22px),#0000)}
  .tabs.lib>button,.tabs.stabs>button,.chips>button{flex:none}.tabs.lib::-webkit-scrollbar,.tabs.stabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}}
 .sums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.sums>div{display:grid;gap:2px;justify-items:center;text-align:center;background:#33264499;border-radius:14px;padding:11px 5px 10px;box-shadow:inset 0 0 0 1.5px var(--glass)}.sums b{font-size:25px;line-height:1;color:#ffe07a}.sums small{font-size:13.5px;line-height:1.1;color:var(--soft);font-weight:700}
 @media(max-width:560px){.sums{gap:7px}.sums b{font-size:21px}.sums small{font-size:12.5px}}
@@ -560,7 +560,9 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 #scr.over.won_{background:radial-gradient(110% 52% at 50% 0,#8a5a1e,#3a2440 52%,#140c1b)}
 /* the names of packs and relics stand on the shelf, not behind it */
 .ware .see>b.nm{padding-bottom:19px}
-#scr.over .dock{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+#scr.over .dock{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}#scr.over .dock button{padding-inline:8px;white-space:nowrap}
+#scr>div>h2:first-child{text-align:center}
+@media(max-width:400px){#scr.shop .dock.three #col small{display:none}.stall{height:198px}}
 #scr.title .logo h1{text-shadow:0 4px 0 #0c0712,0 0 34px #17101f,0 0 14px #17101f}
 #scr.title{background:radial-gradient(75% 42% at 50% 26%,#17101fa6,#17101f00),linear-gradient(#17101f66,#17101f96 45%,#17101f 88%)}
 #scr.title .mt{align-content:center}#scr.title .mt .ppc{display:grid;margin:0;padding:0;line-height:0}
