@@ -1,4 +1,4 @@
-# Change log: v104, Version 1.36 (30 December 2026)
+# Change log: v105, Version 1.36 (30 December 2026)
 
 Added to Version 1.36. The rules are in `presence.sql` of the website.
 
@@ -6,6 +6,7 @@ Added to Version 1.36. The rules are in `presence.sql` of the website.
 - **One game log-in and one website log-in** for each account. `mx_sit` is called every 30 seconds, a new log-in takes the place, and `ww_save` refuses the older one.
 - **Friends** sort by online first unless the player picked another order.
 - **Google, Discord and GitHub** log-in on the web, once they are on in Supabase (`oauth.sql` of the website). Not in the apps.
+- **Public profiles** open when a name is pressed, with a line about being online (`mx_line`). A log-in nobody touched for a day ends.
 - **Player counts** are on Casual and Competitive.
 - **VIP** shows by itself, like Mystix Developer, next to the chosen flair.
 
