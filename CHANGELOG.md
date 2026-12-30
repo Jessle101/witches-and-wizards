@@ -1,3 +1,35 @@
+# Change log: grimoires (30 December 2026, on top of the runes, NOT released)
+
+Third part of the gear rework. **A grimoire is read once and changes which cards you have.** There are 18, and none of them has a button in battle. Tested in `tests/t112.js`.
+
+| Grimoire | What it does |
+|---|---|
+| Promotion | Trade a card for one that is a rarity higher, up to legendary. Choose from 3 |
+| Family Tree | Choose a family and 3 of its cards. Give up 3 of yours |
+| Peasant Purge | Every common you own turns into a rare. You see the new cards first |
+| New Story | Choose 1 of 3 full decks. It takes the place of yours |
+| Trading Post | Trade any number of your cards for others of the same rarity. You see the new ones first |
+| Ban Hammer | Unchanged |
+| Blessed | Choose 1 of 3 new cards. It arrives with 2 runes |
+| Steal a Page | Copy 1 card from your next opponent's deck |
+| Royal Summons | Choose 1 of 3 champions. Give up 2 of your cards |
+| Twin Pages | You own two of a card, runes and all. Not for champions |
+| Pardon | Unban up to 3 cards of your choice |
+| Time Loop | Every card you have lost this run can come back, exiled or not |
+| Thin Book | Your deck holds 1 card less for the rest of the run. Once per run |
+| Soul Trade | Move every rune from one card to another, past the limit. You lose the first card |
+| Last Chance | Your deck becomes Lucky. You lose every other card, and can never hold any besides your deck |
+| The Wish (Mystic) | Choose any card in the game. Give up 2 cards from your deck |
+| The One and Only (Mystic) | Unchanged |
+| Artifact Galore (Mystic) | Unchanged |
+
+- **Boosts and runes carry over** in Promotion, Peasant Purge, Trading Post and New Story, if they suit the new card.
+- **The Wish is 4 times rarer** than the other Mystic items (`WISHED`): about 1 in 56 Enhanced Grimoire Packs, and it never appears in the other two packs.
+- **Every grimoire except Last Chance and Ban Hammer can be put away** on its own screen. Nothing changes, but it is used up.
+- A grimoire that could do nothing for you cannot be chosen.
+- **Gone from packs:** every other old grimoire. Runs that still hold one can use it. Multiplayer packs still use the old ones.
+- For the team: IDs start with `gr_`. `RITE` has the numbers, `canRead` says when one is offered, `read_` opens it, `rite` answers it, and `rites` draws the screens. A second copy has the card's ID plus `_2`. `run.ever` lists every card a run has owned, and `run.thin` marks a thin deck.
+
 # Change log: runes (30 December 2026, on top of the artifact rework, NOT released)
 
 Second part of the gear rework. **A rune changes how one card works.** Enchantments are called runes everywhere now, and rune packs hold them. Merged with the live build 111. Tested in `tests/t111.js`.

@@ -1,0 +1,2 @@
+// A random but legal answer to any grimoire screen. Gives undefined for every other step
+module.exports=(E,r,q)=>{const S=(L,k)=>E.shuf([...L]).slice(0,k),own=q.from?.filter(k=>r.own.some(e=>e.id==k));return q.t=='give'?S(own,q.min):q.t=='offer'?S(q.opts.map((_,i)=>i),q.min):q.t=='turn'?S(q.pairs.map(p=>p[0]),1+Math.random()*q.pairs.length|0):q.t=='kin'?S(q.opts,1)[0]:q.t=='story'?Math.random()*3|0:q.t=='wish'?S(E.fresh_(r),1)[0]:undefined};

@@ -661,6 +661,21 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `lastchance` | Last Chance | Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and become Lucky: 50% chance of 1 Mana each time you play one. Your collection limit becomes 0. |
 | `unlocked` | Pardon | Choose 1 of 4 banned cards and unban it. |
 | `banwave` | Banwave | 1% chance to ban all of your cards, or 50% if 3 or more are banned already. If it happens, 8 Card Packs become your new deck. |
+| `gr_promote` | Promotion | Trade a card for one that is a rarity higher, up to legendary. Choose from 3. Its boosts and runes carry over. |
+| `gr_tree` | Family Tree | Choose a family and 3 of its cards. Then give up 3 of yours for them. |
+| `gr_purge` | Peasant Purge | Every common you own turns into a rare. You see the new cards first. Boosts and runes carry over. |
+| `gr_story` | New Story | Choose 1 of 3 full decks. It takes the place of yours, and your boosts and runes move across. |
+| `gr_post` | Trading Post | Trade any number of your cards for others of the same rarity. You see the new ones first. Boosts and runes carry over. |
+| `gr_bless` | Blessed | Choose 1 of 3 new cards. It arrives with 2 runes. |
+| `gr_page` | Steal a Page | Look at your next opponent's deck and copy 1 of their cards. |
+| `gr_summon` | Royal Summons | Choose 1 of 3 champions. Then give up 2 of your cards. |
+| `gr_twin` | Twin Pages | Choose a card. You now own two of it, runes and all. |
+| `gr_pardon` | Pardon | Unban up to 3 cards of your choice. |
+| `gr_loop` | Time Loop | Every card you have lost this run comes back. Choose which ones to keep. |
+| `gr_thin` | Thin Book | Your deck holds 1 card less for the rest of the run, so your best ones come back sooner. |
+| `gr_soul` | Soul Trade | Move every rune from one card to another, past the usual limit. You lose the first card. |
+| `gr_last` | Last Chance | Every card in your deck becomes Lucky. You lose all of your other cards, and can never hold any besides your deck again. |
+| `gr_wish` | The Wish | Choose any card in the game. Then give up 2 cards from your deck. |
 
 ## Packs and shop goods (ITEM)
 
