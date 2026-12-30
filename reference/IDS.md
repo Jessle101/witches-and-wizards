@@ -383,7 +383,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `archivist` | Archivist | Start with 2 random artifacts. | The shop never sells cards. You can only find them in chests. |
 | `packrat` | Packrat | Start with an Enhanced Card Pack: choose 2 of 7 cards. Your collection holds 24 cards instead of 8. | Your towers have 10% less health. |
 | `necromancer` | Necromancer | Start with an army of the dead: Spore Witch, Bloom, Rotcap and more. | The deck is always the same, and your towers have 15% less health. |
-| `gambler` | Gambler | 8 random cards of any rarity, and all of them are Lucky: every 2nd time you play one, gain 1 Mana. | You choose from 6 decks, but they are completely random, with no promise of a spell or a win condition. |
+| `gambler` | Gambler | 8 random cards of any rarity, and all of them are Lucky: 50% chance of 1 Mana each time you play one. | You choose from 6 decks, but they are completely random, with no promise of a spell or a win condition. |
 | `enchanter` | Enchanter | Each time you put a rune on a card, another random card gets a random rune for free. Free runes never set off more. | If you use no rune between two battles, 4 random cards from your deck or collection are exiled as the next battle begins. |
 | `rogue` | Rogue | Your deck is 7 cards, so your best ones come back sooner. | One less answer in battle, and your collection holds 2 cards instead of 8. |
 | `underdog` | Underdog | Nothing at all. This one is meant to be hard. | You start with Underdog, an artifact you can never sell or lose. All of your cards are set to -10, for good. |
@@ -595,7 +595,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `enchant` | Enchant | Choose 1 of 4 cards, then choose any rune to give it. |
 | `unenchant` | UnEnchant | Choose 1 of 4 enchanted cards and remove one of its runes. |
 | `insure` | Insure | A random card gets Insurance: 1 extra coin when you sell or discard it, or 10 coins if it is exiled. It also becomes Afraid, which removes every other permanent effect and keeps new ones away. |
-| `lastchance` | Last Chance | Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and become Lucky: every 2nd time you play one, gain 1 Mana. Your collection limit becomes 0. |
+| `lastchance` | Last Chance | Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and become Lucky: 50% chance of 1 Mana each time you play one. Your collection limit becomes 0. |
 | `ru_evo` | Unbound | It becomes its Unbound form for good, with an ability of its own. |
 | `ru_wings` | Flying | It can fly. Only things that can hit the air can reach it. |
 | `ru_veil` | Invisible | Enemies cannot target it until it attacks. Area damage can still hit it. |
@@ -608,7 +608,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `ru_chill` | Chill | Enemies it hits walk and attack 35% slower for 1 second. |
 | `ru_burst` | Burst | It explodes when it dies, for 40 damage for each Mana it costs. A group shares that damage. |
 | `ru_comeback` | Return | When it dies, it is the next card to come back to your hand. |
-| `ru_lucky` | Lucky | Every 2nd time you play it in a battle, gain 1 Mana. |
+| `ru_lucky` | Lucky | Each time you play it, there is a 50% chance to gain 1 Mana. |
 | `ru_doubled` | Doubled | Every 3rd time you play it in a battle, a second one follows for free. |
 | `ru_free` | Buy 1 Get 1 Free | In each battle its first play costs 1 more Mana, but its second play is free. |
 | `ru_opener` | Opener | It is always in your starting hand, and its first play of each battle costs 1 less Mana. |
@@ -628,8 +628,8 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `rich` | Rich | Choose 1 of 4 cards to become Rich. It pays 3 coins after every win. |
 | `millionaire` | Millionaire | All of your cards with room for a rune become Rich. Each one in your deck pays 3 coins after every win. |
 | `hammer` | Ban Hammer | Bans every card in the deck you used last round, then opens 2 Enhanced Card Packs. |
-| `lucky` | Lucky | Choose 1 of 4 cards to become Lucky: every 2nd time you play it, gain 1 Mana. |
-| `lucky2` | Lucky 2x | 2 random cards in your deck become Lucky: every 2nd time you play one, gain 1 Mana. Then choose 1 of 4 cards to ban. |
+| `lucky` | Lucky | Choose 1 of 4 cards to become Lucky: 50% chance of 1 Mana each time you play it. |
+| `lucky2` | Lucky 2x | 2 random cards in your deck become Lucky: 50% chance of 1 Mana each time you play one. Then choose 1 of 4 cards to ban. |
 | `blessed` | Blessed | A random card you do not own joins you with 5 random runes, past the usual limit. They can be any except Cursed, Wild and Heroic. |
 | `ethereal` | Ethereal | Choose 1 of 4 cards to become Ethereal. It takes no space in your deck or collection, so you can hold one more card. |
 | `hungry` | Hungry | Choose 1 of 4 cards to become Hungry. Every enemy it beats heals it by 20% of its health. |
@@ -658,7 +658,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `oneonly` | The One and Only | After the next round, a random single card in the shop has every rune there is. Until then, you can't hold single cards. If you buy it, this grimoire is exiled for the rest of the run. |
 | `galore` | Artifact Galore | Exile all of your cards and set your coins to -100. Then receive 4 blessed cards at random, with 5 runes each. You now have 10 artifact slots instead of 5, and 2 boss artifact slots instead of 1. This grimoire is then exiled for the rest of the run. |
 | `promotion` | Promotion | Choose 1 of 4 cards. It becomes a random card you do not own that is one rarity higher, up to legendary. Stat changes and runes carry over. |
-| `lastchance` | Last Chance | Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and become Lucky: every 2nd time you play one, gain 1 Mana. Your collection limit becomes 0. |
+| `lastchance` | Last Chance | Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and become Lucky: 50% chance of 1 Mana each time you play one. Your collection limit becomes 0. |
 | `unlocked` | Pardon | Choose 1 of 4 banned cards and unban it. |
 | `banwave` | Banwave | 1% chance to ban all of your cards, or 50% if 3 or more are banned already. If it happens, 8 Card Packs become your new deck. |
 

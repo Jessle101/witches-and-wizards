@@ -8444,7 +8444,7 @@
   },
   "gambler": {
    "name": "Gambler",
-   "up": "8 random cards of any rarity, and all of them are Lucky: every 2nd time you play one, gain 1 Mana.",
+   "up": "8 random cards of any rarity, and all of them are Lucky: 50% chance of 1 Mana each time you play one.",
    "down": "You choose from 6 decks, but they are completely random, with no promise of a spell or a win condition.",
    "price": 0,
    "wild": 1,
@@ -8691,7 +8691,7 @@
   ],
   "lastchance": [
    "Last Chance",
-   "Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and become Lucky: every 2nd time you play one, gain 1 Mana. Your collection limit becomes 0."
+   "Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and become Lucky: 50% chance of 1 Mana each time you play one. Your collection limit becomes 0."
   ],
   "ru_evo": [
    "Unbound",
@@ -8743,7 +8743,7 @@
   ],
   "ru_lucky": [
    "Lucky",
-   "Every 2nd time you play it in a battle, gain 1 Mana."
+   "Each time you play it, there is a 50% chance to gain 1 Mana."
   ],
   "ru_doubled": [
    "Doubled",
@@ -8805,11 +8805,11 @@
   ],
   "lucky": [
    "Lucky",
-   "Choose 1 of 4 cards to become Lucky: every 2nd time you play it, gain 1 Mana."
+   "Choose 1 of 4 cards to become Lucky: 50% chance of 1 Mana each time you play it."
   ],
   "lucky2": [
    "Lucky 2x",
-   "2 random cards in your deck become Lucky: every 2nd time you play one, gain 1 Mana. Then choose 1 of 4 cards to ban."
+   "2 random cards in your deck become Lucky: 50% chance of 1 Mana each time you play one. Then choose 1 of 4 cards to ban."
   ],
   "blessed": [
    "Blessed",
@@ -8925,7 +8925,7 @@
   ],
   "lastchance": [
    "Last Chance",
-   "Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and become Lucky: every 2nd time you play one, gain 1 Mana. Your collection limit becomes 0."
+   "Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and become Lucky: 50% chance of 1 Mana each time you play one. Your collection limit becomes 0."
   ],
   "unlocked": [
    "Pardon",

@@ -1313,7 +1313,7 @@ const CLASSES={
  archivist:{name:'Archivist',up:'Start with 2 random artifacts.',down:'The shop never sells cards. You can only find them in chests.',price:0,start:['artifact1','artifact1'],shop:['rune','grimoire']},
  packrat:{name:'Packrat',up:'Start with an Enhanced Card Pack: choose 2 of 7 cards. Your collection holds 24 cards instead of 8.',down:'Your towers have 10% less health.',price:0,start:['enhanced'],cap:24,wall:.9},
  necromancer:{name:'Necromancer',up:'Start with an army of the dead: Spore Witch, Bloom, Rotcap and more.',down:'The deck is always the same, and your towers have 15% less health.',deck:['skeletonarmy','witch','giantskeleton','tombstone','skeledragons','bomber','skeletonbarrel','arrows'],price:0,wall:.85},
- gambler:{name:'Gambler',up:'8 random cards of any rarity, and all of them are Lucky: every 2nd time you play one, gain 1 Mana.',down:'You choose from 6 decks, but they are completely random, with no promise of a spell or a win condition.',price:0,wild:1,lucky:1},
+ gambler:{name:'Gambler',up:'8 random cards of any rarity, and all of them are Lucky: 50% chance of 1 Mana each time you play one.',down:'You choose from 6 decks, but they are completely random, with no promise of a spell or a win condition.',price:0,wild:1,lucky:1},
  enchanter:{name:'Enchanter',up:'Each time you put a rune on a card, another random card gets a random rune for free. Free runes never set off more.',down:'If you use no rune between two battles, 4 random cards from your deck or collection are exiled as the next battle begins.',price:0,weave:1},
  rogue:{name:'Rogue',up:'Your deck is 7 cards, so your best ones come back sooner.',down:'One less answer in battle, and your collection holds 2 cards instead of 8.',price:0,size:7,cap:2},
  underdog:{name:'Underdog',up:'Nothing at all. This one is meant to be hard.',down:'You start with Underdog, an artifact you can never sell or lose. All of your cards are set to -10, for good.',price:0,gems:['underdog']},
@@ -1749,12 +1749,12 @@ const RUNES={
  enchant:['Enchant','Choose 1 of 4 cards, then choose any rune to give it.'],
  unenchant:['UnEnchant','Choose 1 of 4 enchanted cards and remove one of its runes.'],
  insure:['Insure','A random card gets Insurance: 1 extra coin when you sell or discard it, or 10 coins if it is exiled. It also becomes Afraid, which removes every other permanent effect and keeps new ones away.'],
- lastchance:['Last Chance','Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and become Lucky: every 2nd time you play one, gain 1 Mana. Your collection limit becomes 0.']};
+ lastchance:['Last Chance','Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and become Lucky: 50% chance of 1 Mana each time you play one. Your collection limit becomes 0.']};
 const UNBAN=['unlocked','unlocked3','bonanza'],BONANZA=5;
 // The newer ones: name, and what a card's own screen and its grimoire say
 // ---------- Runes. A rune changes how one card works. A card holds 2, and a new one can take the place of an old one.
-// RUNEN: the numbers. every = which play sets it off, counted in each battle, so nothing is left to chance
-const RUNEN={lucky:2,doubled:3,rich:3,hungry:.2,swift:1.4,taunt:80,tough:1.1,chill:[1,.65],burst:[40,40]};
+// RUNEN: the numbers. lucky is a chance in percent. doubled is which play sets it off, counted in each battle
+const RUNEN={lucky:50,doubled:3,rich:3,hungry:.2,swift:1.4,taunt:80,tough:1.1,chill:[1,.65],burst:[40,40]};
 const every_=(n,k,luck=1)=>Math.floor(n*luck/RUNEN[k])>Math.floor((n-1)*luck/RUNEN[k]);
 const EXTRA={
  ethereal:['Ethereal','It takes no space in your deck or collection, so you can hold one more card.'],
@@ -1774,7 +1774,7 @@ const EXTRA={
  burst:['Burst',`It explodes when it dies, for ${RUNEN.burst[0]} damage for each Mana it costs. A group shares that damage.`],
  comeback:['Return','When it dies, it is the next card to come back to your hand.']};
 const RTEXT={evo:['Unbound','It becomes its Unbound form for good, with an ability of its own.'],wings:['Flying','It can fly. Only things that can hit the air can reach it.'],drain:['Mana Drain','Your opponent loses 1 Mana when it dies.'],
- lucky:['Lucky',`Every ${RUNEN.lucky}nd time you play it in a battle, gain 1 Mana.`],rich:['Rich',`It pays ${RUNEN.rich} coins after every win with it in your deck, or 1 if time ran out.`],free:['Buy 1 Get 1 Free','In each battle its first play costs 1 more Mana, but its second play is free.'],...EXTRA};
+ lucky:['Lucky',`Each time you play it, there is a ${RUNEN.lucky}% chance to gain 1 Mana.`],rich:['Rich',`It pays ${RUNEN.rich} coins after every win with it in your deck, or 1 if time ran out.`],free:['Buy 1 Get 1 Free','In each battle its first play costs 1 more Mana, but its second play is free.'],...EXTRA};
 const OLDRUNE=new Set(['ethereal','hero']),CARVED=['hungry','swift','heavy','taunt','chill','burst','comeback'];
 // the 20, in the order the Library shows them. In RUNES each has an ID that starts with ru_, because the grimoires of old use the plain ones
 const RUNE20=['evo','wings','veil','glass','drain','hungry','swift','heavy','taunt','chill','burst','comeback','lucky','doubled','free','opener','mender','cursed','rich','wild'];
@@ -1789,8 +1789,8 @@ const GRIMS={
  rich:['Rich','Choose 1 of 4 cards to become Rich. It pays 3 coins after every win.'],
  millionaire:['Millionaire','All of your cards with room for a rune become Rich. Each one in your deck pays 3 coins after every win.'],
  hammer:['Ban Hammer','Bans every card in the deck you used last round, then opens 2 Enhanced Card Packs.'],
- lucky:['Lucky','Choose 1 of 4 cards to become Lucky: every 2nd time you play it, gain 1 Mana.'],
- lucky2:['Lucky 2x','2 random cards in your deck become Lucky: every 2nd time you play one, gain 1 Mana. Then choose 1 of 4 cards to ban.'],
+ lucky:['Lucky','Choose 1 of 4 cards to become Lucky: 50% chance of 1 Mana each time you play it.'],
+ lucky2:['Lucky 2x','2 random cards in your deck become Lucky: 50% chance of 1 Mana each time you play one. Then choose 1 of 4 cards to ban.'],
  blessed:['Blessed','A random card you do not own joins you with 5 random runes, past the usual limit. They can be any except Cursed, Wild and Heroic.'],
  ...Object.fromEntries(Object.entries(EXTRA).map(([k,[n,d]])=>[k,[n,`Choose 1 of 4 cards to become ${n}. ${d}`]])),
  spectrum:['Spectrum','For each rarity you own, a random card of that rarity gains a random rune.'],
@@ -3021,7 +3021,7 @@ function play(b,s,i,x,y){const S=b.sides[s],e=S.hand[i],c=cardOf(S,e),D=C[e.id].
  x=fit(c,x);y=fit(c,y);if(b.over||S.nectar<c.cost||S.wait[i]>0||!canPlace(b,s,c,x,y)||s==0&&buried(b,e.id)||nesting(b,s,own))return false;
  if(s==1&&b.gear.knots&&!b.sim&&rand()*100<SIGS.knots*b.gear.knots*(b.gear.luck||1)){const z=fit(c,W-x);if(Math.abs(z-x)>30&&canPlace(b,s,c,z,y)){x=z;cry(b,x,y,'Wrong Lane!','#ff9fc0')}}
  if(c.blood>0){const u=b.ents.find(u=>u.id==S.blood&&u.hp>0);if(u){const n=c.blood*ACT.ancient.n.price;b.fx.push({t:'tie',x:u.x,y:u.y,tx:x,ty:y});u.hp>n?u.hp-=n:hurt(b,u,u.max*9)}}
- S.nectar-=c.cost;if(!e.gratis)S.tax=S.sale=0;S.played++;S.used={...S.used,[own]:(S.used[own]||0)+1};if((K.lucky||e.evo&&C[e.id].mirror&&!D&&S.prev?.lucky)&&every_(S.used[own],'lucky',s?1:b.gear.luck||1)){S.nectar=Math.min(S.brim||10,S.nectar+1);b.fx.push({t:'lucky',x,y})}c.grp=uid++;if(C[own].realm)S.den={...S.den,[own]:c.grp};if(!b.sim){WHO=s?'':own;c.who=WHO;if(!s&&b.log){b.log.mana+=c.cost;b.log.dear=Math.max(b.log.dear,c.cost)}}if(gearFor(b,s)?.oak&&c.k=='unit'&&c.base>=5)c.oak=gearFor(b,s).oak;if(!b.sim&&!S.shown.some(o=>o.id==e.id))S.shown=[...S.shown,e];if(!C[e.id].mirror)S.prev=e;S.wait[i]=b.t<SURGE[0]?2:1;const back=turned(S,e),soon=!s||b.pvp?S.art?.peasant&&(S.art.mask||rars(e).has('common')):0;S.hand[i]=S.q.shift()||back;if(S.hand[i]!==back){if(C[own].rarity=='champion'||C[own].realm)S.out=[...S.out,{e:back,g:c.grp}];else if(!e.once)soon?S.q=[...S.q.slice(0,Math.max(0,S.q.length-2)),back,...S.q.slice(Math.max(0,S.q.length-2))]:S.q.push(back)}else if(e.once)S.hand[i]={...back,gratis:0,once:0};
+ S.nectar-=c.cost;if(!e.gratis)S.tax=S.sale=0;S.played++;S.used={...S.used,[own]:(S.used[own]||0)+1};if((K.lucky||e.evo&&C[e.id].mirror&&!D&&S.prev?.lucky)&&rand()*100<RUNEN.lucky*(s?1:b.gear.luck||1)){S.nectar=Math.min(S.brim||10,S.nectar+1);b.fx.push({t:'lucky',x,y})}c.grp=uid++;if(C[own].realm)S.den={...S.den,[own]:c.grp};if(!b.sim){WHO=s?'':own;c.who=WHO;if(!s&&b.log){b.log.mana+=c.cost;b.log.dear=Math.max(b.log.dear,c.cost)}}if(gearFor(b,s)?.oak&&c.k=='unit'&&c.base>=5)c.oak=gearFor(b,s).oak;if(!b.sim&&!S.shown.some(o=>o.id==e.id))S.shown=[...S.shown,e];if(!C[e.id].mirror)S.prev=e;S.wait[i]=b.t<SURGE[0]?2:1;const back=turned(S,e),soon=!s||b.pvp?S.art?.peasant&&(S.art.mask||rars(e).has('common')):0;S.hand[i]=S.q.shift()||back;if(S.hand[i]!==back){if(C[own].rarity=='champion'||C[own].realm)S.out=[...S.out,{e:back,g:c.grp}];else if(!e.once)soon?S.q=[...S.q.slice(0,Math.max(0,S.q.length-2)),back,...S.q.slice(Math.max(0,S.q.length-2))]:S.q.push(back)}else if(e.once)S.hand[i]={...back,gratis:0,once:0};
  for(const o of b.ents)if(o.fury&&o.s!=s&&o.hp>0&&!(o.wait>0)&&!o.mad){o.fn=(o.fn||0)+1;if(o.fn>=o.fury){o.mad=1;b.fx.push({t:'mad',x:o.x,y:o.y})}}
  if(S.legend==own&&!S.lgrp)S.lgrp=c.grp;counted(b,S,e,c,i,x,y);
  shown(b,s,c,D?D.e:C[e.id].mirror?S.prev:K,D?D.mul:S.mul);b.sides[1-s].spy=e;if(K.mender)toll(b,s,MEND*c.base);if(K.cursed)toll(b,s,-CURSE.cost);if(!D&&gearFor(b,s)?.fineprint&&inClan('fineprint',c.id))toll(b,s,-KIT_.fineprint.pay,'Fine Print');
