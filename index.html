@@ -6075,7 +6075,7 @@ addEventListener('keydown',e=>{if(!catching)return;if(!catching.x.isConnected){c
 const NET={url:'https://swqddtrgnvhjjuehucfh.supabase.co',key:'sb_publishable_HVFoKe3kvL4MPWFCxslU6Q_RAn8czWN'};
 // The game itself still reads and writes the save under KEY. An account only copies it up and down: everything about that is in here.
 const ACC=(()=>{
-const BUILD=109; // the same number as `game` in apps/version.json: raise both with every release
+const BUILD=110; // the same number as `game` in apps/version.json: raise both with every release
 const AK='witches-and-wizards-account',MAXN=15,GAP=60,MINN=3,NAME=/^[A-Za-z0-9 \u3005\u3041-\u3096\u309D\u309E\u30A1-\u30FA\u30FC-\u30FE\u3131-\u3163\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7A3]+$/,OURS=/^(admin|administrator|moderator|mod|support|staff|official|system|developer|owner|guest|yourname)[0-9]*$/;
 // user: {id,name,at,exp,rt = the login, rev and sum = the online save this device last matched, sent, out = must log in again}. wait: a sign-up that still needs its code
 const read=()=>{try{const a=JSON.parse(localStorage.getItem(AK));return{user:a?.user||null,wait:a?.wait||null}}catch{return{user:null,wait:null}}};
@@ -8125,11 +8125,11 @@ function buttons(){const b=(id,n,t,off,dot)=>`<button class="alt${off?' off':''}
  if(!on()){const t='Create an account to use this';return b('frs_','Friends',t,1)+b('gch_','Global Chat',t,1)}
  const c=chat_(),n=news(),f=b('frs_','Friends',N?[N.asks&&`${N.asks} request${N.asks>1?'s':''}`,N.unread&&`${N.unread} new message${N.unread>1?'s':''}`].filter(Boolean).join(', ')||'Your friends and battles':'Your friends and battles',0,n);
  if(!c.state||c.state=='minor')return f;
- return f+(c.state=='banned'?b('gch_','Global Chat',c.until?`Banned: <span data-t="${safe(c.until)}">${left(until_(c.until))}</span>`:'Banned permanently',1):b('gch_','Global Chat',c.state=='age'?'Add your date of birth first':'Talk to everyone'))}
+ return f+(c.state=='banned'?b('gch_','Global Chat',c.until?`Banned: <span data-until="${safe(c.until)}">${left(until_(c.until))}</span>`:'Banned permanently',1):b('gch_','Global Chat',c.state=='age'?'Add your date of birth first':'Talk to everyone'))}
 const appeal=()=>chat_().state=='banned'?'<p class="soft appeal">You can appeal your ban at <b>www.mystix.games</b>.</p>':'';
 // the counters run every second, the buttons are drawn again only when something changed
 let drawn='';
-function marks(){document.querySelectorAll('[data-t]').forEach(e=>{const ms=until_(e.dataset.t);e.textContent=left(ms);if(ms<0&&Date.now()-last>2e3)ping()});
+function marks(){document.querySelectorAll('[data-until]').forEach(e=>{const ms=until_(e.dataset.until);e.textContent=left(ms);if(ms<0&&Date.now()-last>2e3)ping()});
  const s=$('soc_');if(s){const h=buttons();if(h.replace(/>[^<]*<\/span>/g,'')!=drawn||!s.childNodes.length){drawn=h.replace(/>[^<]*<\/span>/g,'');s.innerHTML=h;const a=$('app_');if(a)a.innerHTML=appeal();tie($('frs_'),()=>on()?friends():join_());const g=$('gch_');if(g)tie(g,()=>!on()?join_():chat_().state=='banned'?snd('no'):chat_().state=='age'?ACC.age(chat):chat())}}
  const m=$('multi');if(m){const i=m.querySelector('.alert');if(!!i!=news()>0)i?i.remove():m.insertAdjacentHTML('beforeend',NEWS)}}
 const join_=()=>{snd('no');ask('Create an Account','You need to create an account to use Friends, Global Chat and messages. Guests can play Casual Multiplayer.','Create Account',ACC.register,'','Not Now')};
