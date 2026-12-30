@@ -1,4 +1,4 @@
-# v1.2: the 55 achievements, their button, screen and banner, credit for old saves, and the list for the website
+# v1.2: the 66 achievements, their button, screen and banner, credit for old saves, and the list for the website
 import sys,os,json,re;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from playwright.sync_api import sync_playwright
 from look import fonts,R
@@ -19,8 +19,8 @@ with sync_playwright() as p:
     ach=lambda g:g.evaluate(f"()=>JSON.parse(localStorage.getItem('{KEY}')||'{{}}').ui?.ach||null")
     # a new player
     g=page();g.screenshot(path='/tmp/a1.png');ok('nothing for a new player',ach(g)=={},ach(g));ok('menu fits',g.evaluate("()=>{const s=document.getElementById('scr');return s.scrollHeight<=s.clientHeight+1}"));ok('no banner',g.locator('#cheer').count()==0)
-    g.locator('#achs').click();g.wait_for_timeout(400);t=g.locator('#scr').inner_text();ok('55 on the screen',g.locator('.ach').count()==55 and '0 of 55' in t);ok('every one is listed for the website',all(a['name'] in t and a['how'] in t for a in LIST) and len(LIST)==55 and [a['name'] for a in LIST]==g.locator('.ach>div>b').all_inner_texts());g.screenshot(path='/tmp/a2.png')
-    ok('ids',all(re.fullmatch('[a-z0-9]{2,24}',a['id']) for a in LIST) and len({a['id'] for a in LIST})==55)
+    g.locator('#achs').click();g.wait_for_timeout(400);t=g.locator('#scr').inner_text();ok('66 on the screen',g.locator('.ach').count()==66 and '0 of 66' in t);ok('every one is listed for the website',all(a['name'] in t and a['how'] in t for a in LIST) and len(LIST)==66 and [a['name'] for a in LIST]==g.locator('.ach>div>b').all_inner_texts());g.screenshot(path='/tmp/a2.png')
+    ok('ids',all(re.fullmatch('[a-z0-9]{2,24}',a['id']) for a in LIST) and len({a['id'] for a in LIST})==66)
     ok('icons',g.evaluate("()=>[...document.querySelectorAll('.ach canvas')].every(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;return d.some((v,i)=>i%4==3&&v>99)})"))
     g.locator('[data-a=done]').click();ok('empty list says so','Nothing yet' in g.locator('#scr').inner_text());g.locator('#bk').click();g.wait_for_timeout(300);ok('back to the menu',g.locator('#achs').count()==1)
     # an old save gets what its records prove, once and with one banner
@@ -43,8 +43,8 @@ with sync_playwright() as p:
     g=page(n[1]);ok('Enlightened needs everything','enlightened' in ach(g));n[1]['seen'].pop();n[1]['ui'].pop('ach',0);n[1]['ui']['got']=n[1]['seen'];g=page(n[1]);ok('one short is not enough','enlightened' not in ach(g) and 'scholar' in ach(g))
     # what a run can show covers the whole Library
     print('   not reachable by a run:',g.evaluate("""()=>{const f=(o)=>o,all={stage:'map',cmds:Object.keys(E.CMD),evoCmds:Object.keys(E.CMD),own:E.POOL.map(k=>{const e={id:k,evo:1};for(const q of [...E.ENCHANT,...E.PERMS])e[q]=1;return e}),arts:Object.keys(E.ARTS).map(k=>({k})),lords:Object.keys(E.BOSS),tried:[...Object.keys(E.RUNES).map(k=>'r:'+k),...Object.keys(E.GRIMS).map(k=>'g:'+k),...E.RELICS.map(k=>'t:'+k)]};const h=new Set(__t.holds(all));return __t.every().filter(k=>!h.has(k))}"""))
-    # rewards: 10 flairs, 10 pictures, 10 cosmetics, 20 without
-    ok('10, 10, 10 and 20',sorted(sum(a['reward']==k for a in LIST) for k in('flair','picture','cosmetic',''))==[10,10,10,20])
+    # rewards: 10 flairs, 10 pictures, 10 cosmetics, 31 without
+    ok('10, 10, 10 and 31',sorted(sum(a['reward']==k for a in LIST) for k in('flair','picture','cosmetic',''))==[10,10,10,31])
     ALL={a['id']:1798452000+i for i,a in enumerate(LIST)};sv=dict(old);sv['ui']={**old['ui'],'ach':ALL};sv['look']={'name':'mythic','back':'deep','team':'spirit','cheer':'embers'};sv['points']=500
     g=page(sv);ok('wearing survives a start',g.evaluate("()=>['mythic','deep','spirit','embers'].join()==[__t.look.name,__t.look.back,__t.look.team,__t.look.cheer].join()"));g.locator('#achs').click();g.wait_for_timeout(400);ok('50 rewards shown',g.locator('.gift').count()==50 and g.locator('.gift .flair').count()==15 and g.locator('.gift img.px').count()==15,g.locator('.gift').count())
     g.screenshot(path='/tmp/b1.png');g.locator('.ach').nth(35).scroll_into_view_if_needed();g.wait_for_timeout(300);g.screenshot(path='/tmp/b2.png');g.locator('.ach').nth(49).scroll_into_view_if_needed();g.wait_for_timeout(300);g.screenshot(path='/tmp/b3.png')

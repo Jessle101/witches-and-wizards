@@ -1,6 +1,6 @@
-# Change log: v116, the tidy-up (31 December 2026, on top of Smarter enemies, not released yet)
+# Change log: v117, the tidy-up (31 December 2026)
 
-Parts that no longer did anything useful after the gear rework are gone or have a new job. Tested in `tests/t116.js`. Merged with the live build 115, Smarter enemies (commit `398a181` on `main`).
+Parts that no longer did anything useful after the gear rework are gone or have a new job. Tested in `tests/t116.js` and `tests/browser/v116.py`.
 
 | Part | What was wrong | Now |
 |---|---|---|
@@ -16,11 +16,37 @@ Parts that no longer did anything useful after the gear rework are gone or have 
 | Library | Insurance and Afraid could not be found any more, so nobody new could finish it or earn Enlightened | Only shown to players who had them |
 | Help pages | Named old relics that are gone | List what raises your odds today. Loaded Dice names what it really doubles |
 
-- Fixed two rare screens you could not get past: Twin Fates listing a card that had just left your deck, and a free rune for a card with no space left.
+- Fixed: Twin Fates could list a card that had just left your deck, and get stuck.
 - "Enchanted" cards from packs are "with a rune" now, as everywhere else.
 - Artifacts, runes and grimoires that were retired before still work in runs that hold them. Their code has to stay.
-- **Update required** (`required` is 116): multiplayer kits and battles changed.
+- **Update required** (`required` is 117): multiplayer kits and battles changed.
 - For the team: `DUELBOOKS` lists the multiplayer grimoires, `idle_` says when an artifact can do nothing, `sells` what a class has in its shop, and `ANYORB` the odds of the Simple Chaos Orb.
+
+# Change log: v116, rare visitors (31 December 2026)
+
+**Now and then someone else is waiting.** 10% chance in each of rounds 4, 5, 7 and 8, at most once in every nine rounds, so about 1 set in 3 has one. Never in multiplayer.
+
+| Visitor | The rule | If you win |
+|---|---|---|
+| The Shadow | Plays your cards with your Commander, without your runes, boosts and artifacts. | A Special Card Pack as well. |
+| The Dragon Keeper | Brings one Elder Dragon, and trolls to guard it. | A Pristine Chest or better, with an Enhanced Card Pack. |
+| The Gambler | Any 8 cards in the game. | Double coins in the chest. |
+| Quick Nick | Cards of 3 Mana or less, and 25% faster Mana. | 15 more coins in the chest. |
+| The Duke of Four | Only 4 cards, each with +8 (40% stronger). | An Enhanced Card Pack in the chest. |
+| The Collector | Plays the cards you skipped, sold or banned in this run. He needs at least 3. | Take 1 of his cards. |
+
+- Visitors you have not fought come first, and never the same one twice in a row. Nothing extra if the time runs out.
+- The map says "Rare Visitor", their rule and what a win brings. The Opponents stats have a list of them.
+- A run now remembers the cards you skipped and sold (`run.nope`). Runs in progress start remembering from this version on.
+- **11 new achievements, 66 in all:** New Faces, Unexpected Guest, Speed Limit, Clean Bill of Health, My Own Worst Enemy, Let Sleeping Dragons Lie, Called Your Bluff, Second Thoughts, Four of a Kind, The Guest List and Who's Who. They give no reward. Wins since stats were counted already count. The website needs the new `reference/achievements.json`.
+- Fixed, from the gear rework: when two artifacts gave a rune after the same win and both went to one card, the second could open a choice with nothing in it, and the run was stuck. It now asks for another card. A run that is stuck there already goes on.
+- **Update required** (`required` is 116): the engine changed.
+
+Tested in `tests/t115.js` and `tests/browser/visitors.py`.
+
+# Change log: v115, smarter enemies (31 December 2026)
+
+Made in another chat and merged here: enemies defend their towers, kite and go for ranged troops first, save Mana for what comes next, and get sharper through the run. Enemy Mana in normal rounds is a little lower. See commit `398a181` on `main`.
 
 # Change log: v114, 36 opponents (30 December 2026, on top of the gear rework)
 
