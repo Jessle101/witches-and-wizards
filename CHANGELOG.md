@@ -18,7 +18,7 @@ Made from Version 1.35. Old saves keep working. The website and the server chang
 
 For developers: `SOC` (friends, chat, messages) and `yn` in index.html; `age`, `BORN`, `bornSure`, `auth` in `ACC`; `friendly`, `pals`, `hosting` in `MP`. The engine did not change. Server: names.sql, then social.sql of the website, **before** the website and the game. chat.sql there is the chat as it was, to go back. Tests: tests/accounts/social.sql, tests/browser/v136 (node). **The unreleased v1.50 branch says build 101: it has to become 103, and 1.36 has to be merged into it.**
 
-**The captcha:** put the public Turnstile site key in `public.settings` (key `captcha`), and only then switch the captcha on in Supabase. The check is mystix.games/check.html, so the widget needs the host name mystix.games. Installed iPhone apps can't show it until they get a new app file (`apps/ios/main.swift` is ready): without that, log-in and sign-up fail there while the switch is on.
+**The captcha:** put the public Turnstile site key in `public.settings` (key `captcha`), and only then switch the captcha on in Supabase. The check is mystix.games/check.html, so the widget needs the host name mystix.games. The Android and desktop apps show the same page and need no new app file. Installed iPhone apps can't show it until they get a new app file (`apps/ios/main.swift` is ready): without that, log-in and sign-up fail there while the switch is on.
 
 # Change log: v100, Version 1.35 (30 December 2026)
 
