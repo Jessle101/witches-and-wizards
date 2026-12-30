@@ -1,3 +1,7 @@
+# Change log: v110, Version 1.50 (30 December 2026)
+
+- Fixed: when logged in, the icons with a card's numbers (packs, shop, collection) showed "0m NaNs". The countdown for a Global Chat ban, new in 1.36, wrote into every element with `data-t`, which the stat icons and Library filters also use. It now has its own `data-until`. Test: `tests/browser/marks.py`.
+
 # Change log: v106, Version 1.50 (30 December 2026)
 
 **Every card is in the game: 254, of which 107 are new.** Everything below down to "first beta" is part of this release.
