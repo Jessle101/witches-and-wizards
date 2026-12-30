@@ -1,19 +1,19 @@
-# Change log: v105, Version 1.50 (30 December 2026)
+# Change log: v106, Version 1.50 (30 December 2026)
 
 **Every card is in the game: 254, of which 107 are new.** Everything below down to "first beta" is part of this release.
 
 - 5 new families (Ghosts, Hive, Night Court, Snowfolk, Pirates) with an artifact each, and new cards for 9 older families.
 - The first cards, the Commanders, the Main Castle and 45 Unbound forms have their new numbers and rules. Ken is unchanged.
 - Arcana cards do one thing each, the same in both lanes.
-- Everything from Version 1.36 (build 104) is kept: friends, messages, Global Chat, status circles, player counts.
+- Everything from Version 1.36 (up to build 105) is kept: public profiles, friends, messages, Global Chat, status circles, player counts.
 - A news post about 1.50 in the mail.
 
-# Change log: merged with 1.35 (30 December 2026, on top of 1.50, released in v105)
+# Change log: merged with 1.35 (30 December 2026, on top of 1.50, released in v106)
 
 - Everything from Version 1.35 is in: profiles, name colors, mail and lobbies. 1.35 took build 100, so 1.50 is build **101**.
 - Gargoyles' Dive Bomb now always finds the nearest enemy within 6 tiles.
 
-# Change log: Unbound forms (30 December 2026, on top of 1.50, released in v105)
+# Change log: Unbound forms (30 December 2026, on top of 1.50, released in v106)
 
 **Unbound forms now follow the same rule as the cards: learn one once and you are always right.** None counts hits, builds up or rolls dice any more. Tested in `tests/t109.js`.
 
@@ -67,7 +67,7 @@
 
 Broom's Clean Sweep now always throws enemies the same way.
 
-# Change log: card and Commander balance (29 December 2026, on top of 1.50, released in v105)
+# Change log: card and Commander balance (29 December 2026, on top of 1.50, released in v106)
 
 **Every card that started with Clash Royale's numbers now has its own numbers and its own way of working, and it works the same way every time.** Learn a card once and you are always right: no hit is different from the one before, nothing builds up during a fight, and no card changes how much damage the others do or take. Bigger, situational effects belong to artifacts. Mana, names, art, rarity and IDs are unchanged, and old saves keep working.
 

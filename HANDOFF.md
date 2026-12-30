@@ -499,9 +499,9 @@ Live on `main`. Version 1.26 plus only the `magistra` class and the random start
 ### v1.31 (96) and v1.50 (97)
 (As of 1.31; `main` is at 1.33 now.) Live on `main`: Version 1.31, which is 1.30 plus three bug fixes (branch `v1.31-bugfix`, test `tests/t96.js`). Branch `v1.50` is the next major update, not released: it has 1.31 plus everything from branch `v1.31` (Arcana, Elder Dragons, family artifacts).
 
-### v1.50 (105), released
+### v1.50 (106), released
 
-Released on `main` on 30 December 2026 as build **105**, merged with 1.36 (build 104). All 254 cards are live. To go back: the last build without the new cards is commit `9ea3492` on `main`. It needs a build number above 105, or installed apps will not take it.
+Released on `main` on 30 December 2026 as build **106**, merged with 1.36 (build 105). All 254 cards are live. To go back: the last build without the new cards is commit `fa164c3` on `main`. It needs a build number above 106, or installed apps will not take it.
 
 Merged again with 1.35 on 30 December 2026. 1.35 took build 100, so 1.50 is now build **101** in the same three places.
 
