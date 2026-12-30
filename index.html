@@ -506,6 +506,70 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 }
 #racebar{position:absolute;z-index:7;top:calc(env(safe-area-inset-top,0px) + 6px);left:50%;transform:translateX(-50%);background:#17101fee;border:2px solid #6b4f8f;border-radius:99px;padding:3px 14px;font-size:15px;white-space:nowrap;pointer-events:none}#racebar i{color:#ff6b7d;font-style:normal}#racebar.hot{border-color:#ff6b5a;color:#ffb0a4}#app.racing :is(#scr,#peek){padding-top:calc(46px + env(safe-area-inset-top,0px))}#app:has(#scr[hidden]) #racebar{display:none}.medal{display:flex;align-items:center;justify-content:center;gap:9px;font-size:19px}.medal b{color:#ffd45e;font-size:23px}.mpt.two2{grid-template-columns:1fr 1fr}
 #pvps{display:contents}#pvps>*{break-inside:avoid}</style>
+<style id="polish">
+/* ==================== The look of every screen, in one place ====================
+   Loaded last. Spacing, headers, cards in your hand, scrollbars, focus and the PC layout are decided here, so every screen follows the same few rules. */
+:root{--gut:16px;--wide:min(1320px,100%);--night:#0c0712;--glass:#ffffff24;--ease:cubic-bezier(.2,.9,.3,1)}
+*{scrollbar-color:#6d5684 #0000}
+::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-track{background:#0000}::-webkit-scrollbar-thumb{background:#6d5684;border-radius:9px;border:3px solid #0000;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background-color:#8f74a8}
+#scr{padding-inline:max(var(--gut),env(safe-area-inset-left,0px)) max(var(--gut),env(safe-area-inset-right,0px));scroll-padding-top:76px}
+:is(button,select,input,summary,[tabindex]):focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* ----- the header: way back, title, what you own ----- */
+#scr .hd{position:sticky;top:0;z-index:8;flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;zoom:var(--zoom,1);
+ margin:calc(-20px - env(safe-area-inset-top,0px)) calc(var(--gut)*-1) 0;padding:calc(9px + env(safe-area-inset-top,0px)) var(--gut) 13px;background:linear-gradient(#2f2044 62%,#2f204400)}
+#scr .hd>*{grid-row:1;margin:0;justify-self:end;grid-column:3}
+#scr .hd>h2{grid-column:2;justify-self:center;text-align:center;font-size:30px;line-height:1.05;text-shadow:0 2px 0 #0c0712}
+#scr .hd>.back{grid-column:1;justify-self:start;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 17px 10px 11px;font-size:17px;white-space:nowrap;border-radius:14px}
+#scr .hd>.back::before{content:'';flex:none;width:11px;height:11px;margin-left:4px;border:solid currentColor;border-width:0 0 3.5px 3.5px;border-radius:1px;transform:rotate(45deg)}
+#scr:has(>.hd)>div{margin-top:8px;min-height:0}
+#scr:has(>.hd)>div>div:empty{display:none}
+#scr.talk:has(>.hd)>div{flex:1;height:auto}
+#scr.mp:has(>.hd)>div{min-height:calc(100dvh - 124px)}
+#scr .hd:has(.hunt.on){grid-template-columns:auto minmax(0,1fr)}#scr .hd:has(.hunt.on)>h2{display:none}#scr .hd:has(.hunt.on)>.hunt{grid-column:2;justify-self:stretch}
+@media(max-width:560px){#scr .hd>.back{width:46px;padding:0;justify-content:center;font-size:0;gap:0}#scr .hd>.back::before{margin:0 0 2px 5px;width:12px;height:12px}#scr .hd>h2{font-size:27px}}
+
+/* ----- your hand: the picture is always clear, the name always readable, and the shade drains away as your Mana fills up ----- */
+#hand .card{padding:0;overflow:visible;justify-content:flex-end}
+#hand .card>canvas:not(.twin){transform:none;margin-top:4px;padding:0 2px}
+#hand .card>span:not(.cost,.fx,.pips){align-self:stretch;flex:none;min-height:31px;display:grid;place-items:center;padding:3px 3px 7px;border-radius:0 0 13px 13px;background:#170d21e6;color:#fff!important;text-shadow:none;letter-spacing:-.01em;line-height:1;text-wrap:balance}
+#hand .card.sel>span:not(.cost,.fx,.pips){background:#170d21}
+#hand .card.poor canvas{filter:none;opacity:1}
+#hand .card.poor::before,#hand .card.wait::before{content:'';position:absolute;inset:0 0 0 0;border-radius:13px;background:#130a1cb0;transform:none;clip-path:inset(0 0 calc(100% - var(--w,0)*100%) 0);z-index:1}
+#hand .card.poor:not(.sel){box-shadow:inset 0 0 0 2px #ffffff1c,0 4px 0 #0c0712}#hand .card.poor .cost{filter:saturate(.45) brightness(.9)}
+#hand .card>span:not(.cost,.fx,.pips){z-index:1}
+#hand .card:not(.poor,.wait,.sel){box-shadow:inset 0 0 0 2px #ffffff73,inset 0 14px 18px -8px #ffffff55,0 4px 0 #0c0712}
+@media(hover:hover){#hand .card:not(.sel,.held):hover{transform:translateY(-5px)}}
+#juice b{text-shadow:0 1px 2px #000,0 0 4px #000}
+
+/* ----- battle: the edges glow while your own castle is close to falling ----- */
+#field::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s;box-shadow:inset 0 0 70px 14px #ff2f55b0}
+#field.low::before{opacity:var(--low,.5);animation:low 1.1s ease-in-out infinite}@keyframes low{50%{opacity:calc(var(--low,.5)*.45)}}
+.still #field.low::before{animation:none}
+#foe small{white-space:nowrap}#app:not(.pc) #foe{max-width:44%}#app:not(.pc) #foe small{font-size:12.5px;letter-spacing:-.01em}
+
+/* ----- small things that every screen shares ----- */
+#cheer{top:calc(8px + env(safe-area-inset-top,0px))}
+@media(max-width:560px){#cheer{grid-template-columns:34px auto;gap:9px;padding:6px 14px 7px 9px}#cheer canvas{width:34px;height:32px}#cheer b{font-size:16px}#cheer small{font-size:12px}
+ .chips,.tabs.lib,.tabs.stabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scroll-snap-type:x proximity;-webkit-mask:linear-gradient(90deg,#0000,#000 14px calc(100% - 22px),#0000);mask:linear-gradient(90deg,#0000,#000 14px calc(100% - 22px),#0000)}
+ .tabs.lib>button,.tabs.stabs>button,.chips>button{flex:none;scroll-snap-align:center}.tabs.lib::-webkit-scrollbar,.tabs.stabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}}
+.sums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.sums>div{display:grid;gap:2px;justify-items:center;text-align:center;background:#33264499;border-radius:14px;padding:11px 5px 10px;box-shadow:inset 0 0 0 1.5px var(--glass)}.sums b{font-size:25px;line-height:1;color:#ffe07a}.sums small{font-size:13.5px;line-height:1.1;color:var(--soft);font-weight:700}
+@media(max-width:560px){.sums{gap:7px}.sums b{font-size:21px}.sums small{font-size:12.5px}}
+#scr.over{background:radial-gradient(110% 52% at 50% 0,#6b2239,#2b1628 52%,#140c1b)}#scr.over>div{margin-top:8px}#scr.over .verdict{display:grid;justify-items:center;gap:9px;text-align:center}#scr.over .verdict h2{font-size:clamp(46px,12vw,68px);text-shadow:0 4px 0 #0c0712}#scr.over .verdict p{font-size:18px;text-wrap:balance}#scr.over .verdict .row{gap:10px}#scr.over h3{text-align:center}
+#scr.over.won_{background:radial-gradient(110% 52% at 50% 0,#8a5a1e,#3a2440 52%,#140c1b)}
+#scr.title .logo h1{text-shadow:0 4px 0 #0c0712,0 0 34px #17101f,0 0 14px #17101f}
+#scr.title{background:radial-gradient(75% 42% at 50% 26%,#17101fa6,#17101f00),linear-gradient(#17101f66,#17101f96 45%,#17101f 88%)}
+#scr.title .mt{align-content:center}
+
+/* ----- PC: room to breathe ----- */
+@media(min-width:860px) and (min-height:520px){
+ :root{--gut:36px}
+ #scr .hd{padding-block:16px 18px}#scr .hd>h2{font-size:42px}#scr .hd>.back{min-height:50px;font-size:18px;padding:10px 21px 12px 14px;border-radius:16px}
+ #scr:has(>.hd)>div{margin-top:14px;gap:20px}
+ #scr:has(>.hd)>div>:is(.board,.pcl){top:92px}#scr:has(>.hd)>div:has(>.board)>.board{grid-row:1/span 4}
+ #scr.over>div{max-width:860px;gap:20px}.sums{gap:14px}.sums>div{padding:16px 10px 14px}.sums b{font-size:32px}.sums small{font-size:15px}
+}
+</style>
 <section id="scr"></section>
 <section id="stage" hidden><canvas id="stp" width="8" height="8"></canvas><h2 id="stn"></h2><canvas id="ste" width="8" height="8"></canvas><canvas id="stb" width="8" height="8"></canvas><button id="sts" class="ico">Skip</button></section><canvas id="shut" hidden aria-hidden="true"></canvas><canvas id="mag" aria-hidden="true"></canvas>
 </main>
@@ -6138,7 +6202,10 @@ const track=n=>`<div class="track" role="group" aria-label="Round ${n+1} of ${E.
 let busy=false,still=false,leave=null;
 // ties a click to a button. Big buttons spring back and throw a few sparks before anything moves on.
 function tie(x,f){x.onclick=()=>{if(busy)return;if(!x.matches('.buy'))snd(clickOf(x));if(calm||!x.matches('.go,.alt'))return f(x);busy=true;x.classList.add('dn');const r=x.getBoundingClientRect();if(x.matches('.go'))for(const q of [.08,.5,.92])burst(r.left+r.width*q,r.top+r.height/2,{n:7,v:170,up:60,r:4,m:.45});setTimeout(()=>x.classList.remove('dn'),50);setTimeout(()=>{busy=false;f(x)},120)}}
-function show(html,on={},cls=''){revealed=false;untip();busy=false;CS=null;flush=null;later.forEach(clearTimeout);later=[];leave?.cancel();leave=null;scr.style.pointerEvents='';scr.onclick=null;scr.className=cls+(still?'':' in');scr.innerHTML=`<div>${html}</div>`;scr.hidden=false;scr.scrollTop=0;icons(scr);if(tut?.s>=0)queueMicrotask(learn);for(const [k,f] of Object.entries(on))scr.querySelectorAll(k).forEach(x=>tie(x,f))}
+// One header for every screen: the way back on the left, the title in the middle, what you own on the right. It stays in view while the screen scrolls
+function header(){const c=scr.firstElementChild?.firstElementChild;if(!c?.matches('.colhead,.libtop'))return;const back=c.querySelector('#bk,#ptt'),n=c.nextElementSibling,H=document.createElement('header'),h=c.querySelector('h2')||(n?.matches('h2')?n:n?.matches('div:not([class])')&&n.firstElementChild?.matches('h2')?n.firstElementChild:null);
+ H.className='hd';if(c.id)H.id=c.id;if(back){back.classList.add('back');back.setAttribute('aria-label',back.textContent)}H.append(...c.childNodes);if(h&&h.parentNode!=H)back?back.after(h):H.prepend(h);c.remove();scr.prepend(H)}
+function show(html,on={},cls=''){revealed=false;untip();busy=false;CS=null;flush=null;later.forEach(clearTimeout);later=[];leave?.cancel();leave=null;scr.style.pointerEvents='';scr.onclick=null;scr.className=cls+(still?'':' in');scr.innerHTML=`<div>${html}</div>`;scr.hidden=false;scr.scrollTop=0;header();icons(scr);if(tut?.s>=0)queueMicrotask(learn);for(const [k,f] of Object.entries(on))scr.querySelectorAll(k).forEach(x=>tie(x,f))}
 // the screen closes into a point and the arena is behind it
 function away(){scr.style.pointerEvents='none';const done=()=>{leave=null;scr.hidden=true;scr.style.pointerEvents=''};leave=ani(scr,[{clipPath:'circle(110% at 50% 50%)'},{clipPath:'circle(0% at 50% 50%)'}],{duration:420,easing:'cubic-bezier(.6,0,.6,1)'});if(leave)leave.onfinish=done;else done()}
 const bars=v=>{$('top').hidden=$('tray').hidden=!v;$('rule').hidden=!v||!B?.rules.length;suit()};
@@ -7401,7 +7468,7 @@ const restSorted=()=>run.own.filter(e=>!run.deck.includes(e.id)).sort((a,b)=>{co
 const tileOf=(e,zone,sel)=>{e=E.shown(e);const id=e.gobOf||e.id,pick=trade&&sel&&partners(sel).includes(id),c=E.C[e.id],dm=doomNow().includes(id);return `<button class="tile${pick?' swapto':''}${dm?' doomed':''} ${kls(e.id)}${e.evo?' evo':''}${e.ban?' ban':''}${sel==id?' sel':''}" data-k="${id}" data-z="${zone}" aria-pressed="${sel==id}"><span class="cost">${c.mirror||c.morph?'?':E.stat(e).cost}</span>${marks(e)}${wingd(e,cvs(e.id,84,84))}<span class="nm">${c.name}</span>${!dm&&label(e)||`<span class="st">${e.ban?'Banned':dm?'Locked':RAR[c.rarity]}</span>`}</button>`};
 function collection(msg=''){bars(false);const G=new Map(E.outfit(run).map(e=>[e.gobOf||e.id,e])),real=e=>e&&G.get(e.id)||e,D=deckSorted().map(real),rest=restSorted(),tile=(e,zone)=>tileOf(e,zone,held);
  const avg=mean(D),h=real(held&&run.own.find(e=>e.id==held));
- show(`<div class="colhead"><button class="alt" id="bk">Back to Shop</button>${purse()}</div>
+ show(`<div class="colhead"><button class="alt" id="bk">Back to Shop</button><h2>Your Cards</h2>${purse()}</div>
  ${doomName()?`<div class="found"><p>The Executioner has locked your ${doomName()} for the next fight.</p></div>`:''}<div class="board"><h3>Battle Deck</h3>${leads()}<div class="tiles">${D.map(e=>tile(e,'deck')).join('')}</div>
  <details class="more crew"${cmdsOpen?' open':''}><summary>Your Commanders (${run.cmds.length} of ${Object.keys(E.CMD).length})</summary><div class="cmds">${Object.keys(E.CMD).map(k=>{const c=E.CMD[k],own=run.cmds.includes(k),on=k==run.cmd,p=E.cmdPrice(k);return `<button data-c="${k}" class="cmd ${c.rarity}${E.evolved(run,k)?' evo':''}${on?' on':''}${own?'':' locked'}${k==eyed?' sel':''}" aria-pressed="${on}" aria-label="${c.name}, ${on?'in use':own?'owned':'locked, costs '+p+' coins'}">${cvs(cmdPic(k),60,57)}${own?crewMarks([k,E.evolved(run,k),on&&E.heldFast(run),E.boostOf(run,k)>1?10:0]):cvs('lock',22,21).replace('class="','class="pin ')+(E.boostOf(run,k)>1?`<span class="plus">${sign(10)}</span>`:'')}<span class="nm">${c.name}</span><span class="st${!own&&run.coins<p?' no':''}">${on?(E.evolved(run,k)?'Unbound, ':'')+(E.heldFast(run)?'Locked':'In Use'):own?E.evolved(run,k)?'Unbound':'Owned':cvs('coin',15,14)+p}</span></button>`}).join('')}</div></details>
  ${run.lords?.length?`<h3>Castle Commander</h3>${throne(run.lord,duo()?run.lord2||null:undefined)}<h3>Boss Cards</h3>${lordCards(run.lord||'')}`:''}
@@ -7428,7 +7495,7 @@ function peek(){if(shut||busy)return;flush?.();const from=document.activeElement
  x.querySelectorAll('.tile[data-k]').forEach(t=>t.onclick=()=>{snd('tap');const k=t.dataset.k;on=on==k?null:k;x.querySelectorAll('.tile').forEach(o=>{o.classList.toggle('sel',o.dataset.k==on);o.setAttribute('aria-pressed',o.dataset.k==on)});const i=$('sheet');i.hidden=!on;if(on)i.innerHTML=about(run.own.find(e=>e.id==on))});
  ani(x,[{transform:'translateY(100%)'},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'})}
 // every screen that belongs to a pack gets the button in its top corner
-function peekable(){const b=document.createElement('div');b.className='peekbar';b.innerHTML='<button class="ico" id="look">View Collection</button>';scr.firstElementChild.prepend(b);$('look').onclick=()=>{snd('tap');peek()}}
+function peekable(){const b=document.createElement('div');b.className='peekbar';b.innerHTML='<button class="ico" id="look">View Collection</button>';scr.querySelector(':scope>div').prepend(b);$('look').onclick=()=>{snd('tap');peek()}}
 const keep=m=>{const y=scr.scrollTop;still=true;collection(m);still=false;scr.scrollTop=y};
 function swap(k,zone){eyed=null;trade=false;const e=id=>run.own.find(e=>e.id==id);if(held==k){held=null;return keep()}
  if(held&&run.deck.includes(held)!=(zone=='deck')){const out=zone=='deck'?k:held,inn=zone=='deck'?held:k;
@@ -7459,8 +7526,9 @@ function finish(){if(MP.on)return MP.finish();if(tut)return tutWon();live=false;
  const lost=()=>{if(E.rescue(run)){save();bars(false);snd('grand');return show(`<div style="margin-top:auto"><h2>Second Chance</h2><p>${o.how}. But the hourglass turns over, and the battle begins again.</p></div><div class="lordart">${cvs('chance',180,171)}</div><p class="soft">Your towers are as they were. Second Chance has shattered.</p><div class="dock one" style="margin-top:auto"><button class="go">Try Again</button></div>`,{'.go':()=>go()},'magic')}
  ended(false,o.how)};if(boss)return STAGE.take(boss,lost);lost()}
 function ended(win,how){if(bot)return botOver(win,how);if(MP.racing)return MP.fell(how);const S=run.stats,r=run,ends=crew(crewOf(run)),f=win?0:E.foeOf(run),n=bank();bars(false);
- const body=`<h2>${win?'The dungeon is yours':'Game Over'}</h2>${r.cls?`<div class="row">${crest(r.cls,60,57)}<h3>${E.CLASSES[r.cls].name}</h3></div>`:''}<p style="font-size:18px">${win?'The last boss has fallen.':`${how}. ${f.n} stopped you at ${place(r.prestige,r.at)} of ${E.ROUNDS}.`}</p>${f?.npc?`<div class="said">${foePic(f,64,61)}${quote(E.NPCS[f.npc].gloat)}</div>`:f?.boss?STAGE.epitaph(f.boss,r):''}${track(r.at)}<div class="gain${n?'':' none'}">${cvs('pp',46,44)}<span>${n?`<b>+${pts(n)}</b><br>For reaching prestige ${r.prestige}${E.modeOf(r).points>1?` on ${E.modeOf(r).name}`:''}`:'<b>+0 Prestige Points</b><br>Reach prestige 1 to earn some.'}</span></div>${nextUp()?`<p class="soft">${points>=priceOf(nextUp())?`You can unlock the ${E.CLASSES[nextUp()].name} class in the Prestige Shop.`:`${priceOf(nextUp())-points} more to unlock the ${E.CLASSES[nextUp()].name} class.`}</p>`:''}<p>${S.kills} enemies beaten, ${S.towers} towers toppled and ${S.cards} cards played in ${Math.floor(S.time/60)} min ${Math.floor(S.time%60)} s.</p><div class="row"><button class="go">Main Menu</button></div><h3>Final Deck</h3><div class="party">${ends}${deck(E.deckOf(r))}</div>`;
- show(body,{'.go':()=>title()});if(n)wait(500,()=>{const e=scr.querySelector('.gain');snd('grand');burst(...mid(e),{n:30,v:280,c:['#c77bff','#fff','#ffd45e']})})}
+ const time=`${Math.floor(S.time/60)}:${String(Math.floor(S.time%60)).padStart(2,'0')}`,sum=(n,t)=>`<div><b>${n}</b><small>${t}</small></div>`;
+ const body=`<div class="verdict"><h2>${win?'The Dungeon Is Yours':'Game Over'}</h2>${r.cls?`<div class="row">${crest(r.cls,60,57)}<h3>${E.CLASSES[r.cls].name}</h3></div>`:''}<p>${win?'The last boss has fallen.':`${how}. ${f.n} stopped you at ${place(r.prestige,r.at)} of ${E.ROUNDS}.`}</p></div>${f?.npc?`<div class="said">${foePic(f,64,61)}${quote(E.NPCS[f.npc].gloat)}</div>`:f?.boss?STAGE.epitaph(f.boss,r):''}${track(r.at)}<div class="sums">${sum(S.kills,'Enemies Beaten')}${sum(S.towers,'Towers Toppled')}${sum(S.cards,'Cards Played')}${sum(time,'Time in Battle')}</div><div class="gain${n?'':' none'}">${cvs('pp',46,44)}<span>${n?`<b>+${pts(n)}</b><br>For reaching prestige ${r.prestige}${E.modeOf(r).points>1?` on ${E.modeOf(r).name}`:''}`:'<b>+0 Prestige Points</b><br>Reach prestige 1 to earn some.'}</span></div>${nextUp()?`<p class="soft" style="text-align:center">${points>=priceOf(nextUp())?`You can unlock the ${E.CLASSES[nextUp()].name} class in the Prestige Shop.`:`${priceOf(nextUp())-points} more to unlock the ${E.CLASSES[nextUp()].name} class.`}</p>`:''}<h3>Final Deck</h3><div class="party">${ends}${deck(E.deckOf(r))}</div><div class="dock two_go"><button class="alt" id="home_">Main Menu</button><button class="go" id="again">New Run</button></div>`;
+ show(body,{'#home_':()=>title(),'#again':begin_},win?'over won_':'over');if(n)wait(500,()=>{const e=scr.querySelector('.gain');snd('grand');burst(...mid(e),{n:30,v:280,c:['#c77bff','#fff','#ffd45e']})})}
 
 function pause(){if(tut||bot||mp||!live||paused||B.over||STAGE.busy)return;paused=true;cancel();MUSIC.level(.3);halted()}
 let count3=0;
@@ -7618,10 +7686,10 @@ const hand=$('hand');let was=[],poor=[];
 function curse(id,x){const r=B.rule;let c='',t='';if(B.arena){const g=B.ents.find(o=>o.holds==id&&o.hp>0);if(g){c=' buried';t=`Buried ${Math.ceil(g.hp/g.max*g.life)}`}else if(r.doom==id){c=' doomed';t=`Dies in ${Math.ceil(r.doomL)}`}else if(r.fake==id)c=' fake'}if(x&&x.textContent!=t)x.textContent=t;return c}
 // a mirror holding a boss takes the red of a Boss Card
 const looks=(S,e)=>{const o=E.C[e.id].dark&&E.mirrorOf(S,e)?.id;return o&&E.C[o].boss?o:e.id};
-function hud(){ruleBar();if(sel>=0&&ghost&&ghost.id!=B.sides[0].hand[sel]?.id)cancel();const S=B.sides[0],s=S.hand.map(e=>e.id+E.cardOf(S,e).cost+(E.C[e.id].mirror?E.mirrorOf(S,e)?.id:'')).join()+S.q[0]?.id;tick();
+function hud(){ruleBar();{const f=$('field'),q=FEEL.low;f.classList.toggle('low',q>0);if(q>0)f.style.setProperty('--low',(.35+q*.6).toFixed(2))}if(sel>=0&&ghost&&ghost.id!=B.sides[0].hand[sel]?.id)cancel();const S=B.sides[0],s=S.hand.map(e=>e.id+E.cardOf(S,e).cost+(E.C[e.id].mirror?E.mirrorOf(S,e)?.id:'')).join()+S.q[0]?.id;tick();
  if(s!=sig){sig=s;if(sel>=0&&ghost&&E.C[ghost.id].mirror)ghost.c=E.cardOf(S,S.hand[sel]);hand.innerHTML=S.hand.map((e,i)=>`<button class="card" data-h="${i}" aria-label="${E.C[e.id].name}${E.C[e.id].mirror&&E.mirrorOf(S,e)?' of '+E.C[E.mirrorOf(S,e).id].name:''}, costs ${E.cardOf(S,e).cost==99?'nothing yet':E.cardOf(S,e).cost}${fxOf(e).map(f=>', '+f[1]).join('')}">${face(e,E.cardOf(S,e).cost,E.mirrorOf(S,e),110)}<b class="hx"></b><kbd>${keyName(keyOf('c'+(i+1)))}</kbd></button>`).join('');icons(hand);const x=$('next');x.className=S.q[0]?kls(looks(S,S.q[0])):'';x.innerHTML=(S.q[0]?(fxOf(S.q[0]).length?marks({...S.q[0],buff:0,streak:0}):'')+cvs(S.q[0].id,44,41):'')+'<span>Next</span>';icons(x);
   const ids=S.hand.map(e=>e.id);[...hand.children].forEach((c,i)=>{if(ids[i]!=was[i])ani(c,[{transform:'translate(-40px,70px) scale(.4) rotate(-12deg)',opacity:0},{transform:'translateY(-8px) scale(1.05)',opacity:1,offset:.65},{transform:'none'}],{duration:340,delay:was.length?0:200+i*70,easing:'ease-out',fill:'backwards'})});was=ids}
- [...hand.querySelectorAll('.card')].forEach((c,i)=>c.className='card '+kls(looks(S,S.hand[i]))+(E.cardOf(S,S.hand[i]).cost>S.nectar||E.nesting(B,0,S.hand[i].id)?' poor':'')+(i==sel?ghost?.x!=null&&drag?.moved?' held':' sel':'')+(S.wait[i]>0?' wait':'')+curse(S.hand[i].id,c.querySelector('.hx')));S.hand.forEach((e,i)=>{const p=E.cardOf(S,e).cost>S.nectar;if(poor[i]&&!p)ani(hand.children[i],[{filter:'brightness(1.9)'},{filter:'none'}],{duration:320});poor[i]=p});[...hand.querySelectorAll('.card')].forEach((c,i)=>c.style.setProperty('--w',Math.max(0,S.wait[i]/(B.t<E.SURGE[0]?2:1)).toFixed(3)));
+ [...hand.querySelectorAll('.card')].forEach((c,i)=>c.className='card '+kls(looks(S,S.hand[i]))+(E.cardOf(S,S.hand[i]).cost>S.nectar||E.nesting(B,0,S.hand[i].id)?' poor':'')+(i==sel?ghost?.x!=null&&drag?.moved?' held':' sel':'')+(S.wait[i]>0?' wait':'')+curse(S.hand[i].id,c.querySelector('.hx')));S.hand.forEach((e,i)=>{const p=E.cardOf(S,e).cost>S.nectar;if(poor[i]&&!p)ani(hand.children[i],[{filter:'brightness(1.75)',transform:'translateY(0) scale(1)'},{filter:'brightness(1.25)',transform:'translateY(-9px) scale(1.05)',offset:.35},{filter:'none',transform:'none'}],{duration:380,easing:'ease-out'});poor[i]=p});[...hand.querySelectorAll('.card')].forEach((c,i)=>{const e=S.hand[i],cost=e?E.cardOf(S,e).cost:0;c.style.setProperty('--w',Math.min(1,Math.max(0,S.wait[i]/(B.t<E.SURGE[0]?2:1),cost>S.nectar?cost>10?1:1-S.nectar/cost:0)).toFixed(3))});
  $('juice').firstElementChild.style.transform=`scaleX(${S.nectar/10})`;$('juice').children[1].textContent=`${opt('tenth')?(Math.floor(S.nectar*10)/10).toFixed(1):Math.floor(S.nectar)}${E.speed(B,S)>1?` (x${+E.speed(B,S).toFixed(2)} speed)`:''}`;$('juice').classList.toggle('full',S.nectar>=B.rule.cap);$('cap').style.width=(10-B.rule.cap)*10+'%';$('juice').classList.toggle('fast',E.rush(B.t)>1)}
 $('juice').insertAdjacentHTML('beforeend','<s id="cap"></s>');$('juice').insertAdjacentHTML('beforeend',[...Array(9)].map((_,i)=>`<u style="left:${i*10+10}%"></u>`).join(''));
 const cancel=()=>{sel=-1;ghost=null;drag=null};
