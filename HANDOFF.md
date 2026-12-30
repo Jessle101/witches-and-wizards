@@ -517,3 +517,9 @@ Before that:
 ### v114, 36 opponents
 
 Released on `main` on 31 December 2026 as build **114**, source on branch `new-enemies`, on top of `gear-rework`. To go back: the last build without it is commit `bd954cd` on `main`. It needs a build number above 114, or installed apps will not take it. `NPCS` has `core`, `pick` and `up` now (`deck` and `alt` are gone). `npcDeck(N,p)` deals a deck, `company(w,met)` picks who comes, `RECALL.of()` returns everyone fought so far (from `ui.faced`). `refine` takes a third argument, the cards it must leave alone. A new opponent needs: an entry in `NPCS`, a portrait in `SP`, a size in `icon()` and a color in `HUE`. `tests/t114.js` checks all of it.
+
+### v116, rare visitors
+
+Released on `main` on 31 December 2026 as build **116**. To go back: the last build without it is commit `398a181` on `main`. It needs a build number above 116, or installed apps will not take it. Known and not fixed: Twin Fates (`fates`) can offer cards that left the deck after the offer was made; picking them does nothing.
+
+On branch `visitors`, on top of `new-enemies` and build 115 (smarter enemies, commit `398a181` on `main`). `GUESTS` (texts), `GUEST` (percent), `FOURS` (the Duke's sets), `visit(run)` (called in `winRound`), `meetGuest(run,k)` (puts one in this round), `guestDeck(k,run)`, `thank` (prizes), `whoIs(id)` (an opponent or a visitor: use it instead of `NPCS[id]` for anyone in `run.foes`). A visitor's foe has `guest:1`. Their ids start with `v_`. The Shadow's deck is refreshed in `foeDeck`. Achievements: `beat_(id)` is a win before the time ran out.

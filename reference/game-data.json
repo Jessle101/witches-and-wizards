@@ -12657,6 +12657,14 @@
    "k": "lord",
    "d": "A Boss Card, free. Assign it to your Castle Commander and that boss walks out for you once every minute."
   },
+  "stash": {
+   "name": "The Collector's Cards",
+   "cost": 12,
+   "k": "card",
+   "n": 7,
+   "left": 1,
+   "d": "Choose 1 of the cards The Collector played."
+  },
   "special": {
    "name": "Special Card Pack",
    "cost": 12,

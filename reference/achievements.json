@@ -120,6 +120,30 @@
   "reward": ""
  },
  {
+  "id": "newfaces",
+  "name": "New Faces",
+  "how": "Beat 10 different opponents.",
+  "icon": "pip",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "unexpectedguest",
+  "name": "Unexpected Guest",
+  "how": "Beat a rare visitor.",
+  "icon": "v_keeper",
+  "level": "easy",
+  "reward": ""
+ },
+ {
+  "id": "speedlimit",
+  "name": "Speed Limit",
+  "how": "Beat Quick Nick in less than 90 seconds.",
+  "icon": "v_nick",
+  "level": "easy",
+  "reward": ""
+ },
+ {
   "id": "knighted",
   "name": "Knighted",
   "how": "Beat a final boss as a Squire.",
@@ -288,6 +312,54 @@
   "reward": "picture"
  },
  {
+  "id": "cleanbill",
+  "name": "Clean Bill of Health",
+  "how": "Beat Doctor Bile 3 times.",
+  "icon": "bile",
+  "level": "moderate",
+  "reward": ""
+ },
+ {
+  "id": "ownworstenemy",
+  "name": "My Own Worst Enemy",
+  "how": "Beat The Shadow.",
+  "icon": "v_shadow",
+  "level": "moderate",
+  "reward": ""
+ },
+ {
+  "id": "sleepingdragons",
+  "name": "Let Sleeping Dragons Lie",
+  "how": "Beat The Dragon Keeper.",
+  "icon": "golddragon",
+  "level": "moderate",
+  "reward": ""
+ },
+ {
+  "id": "calledbluff",
+  "name": "Called Your Bluff",
+  "how": "Beat The Gambler.",
+  "icon": "v_gambler",
+  "level": "moderate",
+  "reward": ""
+ },
+ {
+  "id": "secondthoughts",
+  "name": "Second Thoughts",
+  "how": "Beat The Collector.",
+  "icon": "v_collector",
+  "level": "moderate",
+  "reward": ""
+ },
+ {
+  "id": "fourofakind",
+  "name": "Four of a Kind",
+  "how": "Beat The Duke of Four without losing a tower.",
+  "icon": "v_duke",
+  "level": "moderate",
+  "reward": ""
+ },
+ {
   "id": "mythconfirmed",
   "name": "Myth Confirmed",
   "how": "Find a Mystic bonus in a chest.",
@@ -398,6 +470,22 @@
   "icon": "livinglegend",
   "level": "hard",
   "reward": "flair"
+ },
+ {
+  "id": "guestlist",
+  "name": "The Guest List",
+  "how": "Beat all 6 rare visitors.",
+  "icon": "v_shadow",
+  "level": "hard",
+  "reward": ""
+ },
+ {
+  "id": "whoswho",
+  "name": "Who's Who",
+  "how": "Beat all 36 opponents.",
+  "icon": "hollow",
+  "level": "hard",
+  "reward": ""
  },
  {
   "id": "medalist",

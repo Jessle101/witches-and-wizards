@@ -715,6 +715,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `basic` | Card Pack | 6 | 1 random card of any rarity. |
 | `common` | Common Card | 5 | 1 random common card. |
 | `lord` | Boss Card | 0 | A Boss Card, free. Assign it to your Castle Commander and that boss walks out for you once every minute. |
+| `stash` | The Collector's Cards | 12 | Choose 1 of the cards The Collector played. |
 | `special` | Special Card Pack | 12 | Choose 1 of 3 cards. At least one is rare or better. |
 | `enhanced` | Enhanced Card Pack | 20 | Choose 2 of 7 cards. At least one is epic or better. |
 | `rune` | Rune Pack | 12 | Choose 1 of 3 runes. |
