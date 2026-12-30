@@ -384,6 +384,12 @@ Quick Battle, Standard, Boss Mode and Endless (`R.rules.fmt`: battle, std, boss,
 
 **Limits.** Players are not checked by a server, so a modified copy of the game could cheat. When two players disagree about a result it counts as a draw. In Competitive the server only counts results that agree. Supabase's free plan limits how many people can be connected at once and how many messages are sent a month: check their pricing page before promoting it.
 
+## 9c. Friends, chat and messages (v1.36)
+
+`SOC` in index.html shows them, and every rule is in `social.sql` of the website. `mx_ping` runs about four times a minute in every open game with an account: it says the game is open, carries the private lobby it hosts, and answers with everything new. The same limits for a date of birth are in `mx_born_ok`, `bornOf` and the website's `login.js`: change all three. **The owner's rule for every screen: use the extra space on a PC, and keep phones compact.** Release order: server, website, game, then `ww_min`.
+
+---
+
 ## 10. Known problems, debts and risks
 
 **No known crashes or broken features in v77.** 36 rounds by the computer player and 4 on the real screens ran without errors.

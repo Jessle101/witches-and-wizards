@@ -1,0 +1,4 @@
+create schema auth; do $$begin create role anon;exception when duplicate_object then null;end$$; do $$begin create role authenticated;exception when duplicate_object then null;end$$;
+grant usage on schema public,auth to anon,authenticated;
+create table auth.users(id uuid primary key,email text unique,pw text,raw_user_meta_data jsonb,email_confirmed_at timestamptz,confirmation_sent_at timestamptz,created_at timestamptz default now());
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.uid',true),'')::uuid$$; grant execute on function auth.uid() to anon,authenticated;

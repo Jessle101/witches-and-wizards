@@ -1,3 +1,25 @@
+# Change log: v102, Version 1.36 (30 December 2026)
+
+Made from Version 1.35. Old saves keep working. The website and the server changed with it.
+
+- **Friends,** above Casual and Competitive: add players by name, accept or decline requests, favorites at the top, remove and block. Sort by medals (then achievements), achievements, name, online first or newest.
+- **Friendly battles:** Battle opens a private lobby and invites that friend. One invite a minute, and it lasts 5 minutes. The invite waits until they are on the main menu or in Multiplayer.
+- **Private lobbies of your friends** are at the top of the lobby list, with their code.
+- **Direct messages** between friends who are both 18 or over. A mute or a temporary ban doesn't stop them, a permanent ban does, in both directions.
+- **Global Chat** in the game: the same chat as on mystix.games. The newest 1000 messages are kept, however old they are.
+- **Moderation:** team accounts and the moderators they choose can mute and ban for any time in days, hours, minutes and seconds, or ban permanently. Every button asks first. A banned player sees a countdown on the gray button and where to appeal.
+- **Date of birth** at sign-up, in the game and on the website. 3 or younger and 100 or older are asked again, and 126 or older is refused. An account without one has to give it before the main menu shows. Guests are not asked: they can still play, without friends, chat or messages.
+- **Under 18:** no Global Chat button and no messages. Friends and friendly battles work.
+- **Emails that can't be sent:** sign-up and Forgot Password say so clearly, nothing is lost, and trying again works.
+- **Security:** limits on how often someone can chat, message, ask or report, and a captcha for sign-up, login and password emails that is off until the server has a key.
+- **Website:** Friends page with messages, name colors, "Live chat" is now Global Chat, and an Admin page for the team (players, totals, reports, a log and a private chat).
+
+*Choices: blocking works for chat, messages and friends together. A friend you can't message shows no Message button, without a reason, so nobody's age is given away. Friends show whether they have the game open.*
+
+For developers: `SOC` (friends, chat, messages) and `yn` in index.html; `age`, `BORN`, `bornSure`, `auth` in `ACC`; `friendly`, `pals`, `hosting` in `MP`. The engine did not change. Server: names.sql, then social.sql of the website, **before** the website and the game. chat.sql there is the chat as it was, to go back. Tests: tests/accounts/social.sql, tests/browser/v136 (node). **The unreleased v1.50 branch says build 101: it has to become 103, and 1.36 has to be merged into it.**
+
+**The captcha:** put the public Turnstile site key in `public.settings` (key `captcha`), and only then switch the captcha on in Supabase. The check is mystix.games/check.html, so the widget needs the host name mystix.games. Installed iPhone apps can't show it until they get a new app file (`apps/ios/main.swift` is ready): without that, log-in and sign-up fail there while the switch is on.
+
 # Change log: v100, Version 1.35 (30 December 2026)
 
 Made from Version 1.34. Old saves keep working. The first half of 1.35: the profile editor and name colors are in the section below.

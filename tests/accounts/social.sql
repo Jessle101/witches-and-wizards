@@ -50,13 +50,19 @@ begin
   perform pg_temp.eq('page', json_array_length(public.mx_chat(g,0)->'list')::text,'50'); perform pg_temp.eq('older', (public.mx_chat(g,0,(public.mx_chat(g,0)#>>'{list,0,id}')::bigint)#>>'{list,49,body}'),'n1151');
   -- block
   perform pg_temp.be('Bob'); perform pg_temp.eq('block', public.mx_friend('Ann','block'),'ok'); perform pg_temp.eq('gone', public.mx_friends()->>'list','[]'); perform pg_temp.be('Ann'); perform pg_temp.eq('looks the same', public.mx_friend('Bob','ask'),'ok'); perform pg_temp.be('Bob'); perform pg_temp.eq('but is not', public.mx_friends()->>'asks','[]');
+  -- the admin page: the team and nobody else
+  perform pg_temp.be('Modi'); perform pg_temp.no('mod admin','select public.mx_admin()'); perform pg_temp.no('mod log','select public.mx_admin_log()'); perform pg_temp.no('mod reports','select public.mx_admin_reports()'); perform pg_temp.no('mod admin chat','select public.mx_admin_chat()'); perform pg_temp.no('mod says','select public.mx_admin_say(''x'')'); perform pg_temp.no('mod done','select public.mx_admin_done(''dm'',1,true)');
+  perform pg_temp.be('Boss'); j := public.mx_admin('ann@x'); perform pg_temp.eq('found', j->>'found','1'); perform pg_temp.eq('email', j#>>'{list,0,email}','ann@x.xx'); perform pg_temp.eq('no dob in it', (public.mx_admin()::text ~ 'dob')::text,'false');
+  j := public.mx_admin_reports(); perform pg_temp.eq('dm report', j#>>'{0,body}','hello there'); perform pg_temp.eq('by', j#>>'{0,by_name}','Bob'); perform pg_temp.eq('handled', public.mx_admin_done('dm',(j#>>'{0,no}')::bigint,true),'ok'); perform pg_temp.eq('gone from the list', public.mx_admin_reports()::text,'[]'); perform pg_temp.eq('in the other', public.mx_admin_reports(true)#>>'{0,kind}','dm');
+  perform pg_temp.eq('team chat', public.mx_admin_say('hi team'),'ok'); perform pg_temp.eq('team reads', public.mx_admin_chat()#>>'{0,body}','hi team');
+  perform pg_temp.eq('log', (select string_agg(what||':'||name||':'||coalesce(by_name,''),' ' order by id) from public.admin_log where what <> 'new'),'report:Ann:Bob mod:Modi:Boss mute:Ann:Modi ban:Ann:Modi ban:Ann:Modi unban:Ann:Modi unmute:Ann:Modi'); perform pg_temp.eq('new accounts', (select count(*) from public.admin_log where what = 'new')::text,'9');
   perform pg_temp.no('guest', $q$ select set_config('request.uid','',true); select public.mx_friends() $q$);
 end $$;
 -- closed to everyone else
 do $$ declare t text; begin
-  if exists (select 1 from pg_class c where c.relnamespace='public'::regnamespace and c.relkind='r' and not c.relrowsecurity and c.relname in ('mods','friends','friend_asks','battles','around','dms','dm_reports')) then raise exception 'a table is open'; end if;
-  foreach t in array array['mods','friends','friend_asks','battles','around','dms','dm_reports','chat_people'] loop if has_table_privilege('authenticated','public.'||t,'select') or has_table_privilege('anon','public.'||t,'select') then raise exception 'readable: %', t; end if; end loop;
-  select string_agg(proname,', ') into t from pg_proc where pronamespace='public'::regnamespace and proname ~ '^(mx_(friends?|dms?|dm_.*|battle.*|ping|hush|set_mod|mod|chat.*|say|born_ok|age)|ww_claim)$' and has_function_privilege('anon',oid,'execute'); if t is not null then raise exception 'open to anyone: %', t; end if;
+  if exists (select 1 from pg_class c where c.relnamespace='public'::regnamespace and c.relkind='r' and not c.relrowsecurity and c.relname in ('mods','friends','friend_asks','battles','around','dms','dm_reports','admin_chat','admin_log')) then raise exception 'a table is open'; end if;
+  foreach t in array array['mods','friends','friend_asks','battles','around','dms','dm_reports','chat_people','admin_chat','admin_log'] loop if has_table_privilege('authenticated','public.'||t,'select') or has_table_privilege('anon','public.'||t,'select') then raise exception 'readable: %', t; end if; end loop;
+  select string_agg(proname,', ') into t from pg_proc where pronamespace='public'::regnamespace and proname ~ '^(mx_(friends?|dms?|dm_.*|admin.*|battle.*|ping|hush|set_mod|mod|chat.*|say|born_ok|age)|ww_claim)$' and has_function_privilege('anon',oid,'execute'); if t is not null then raise exception 'open to anyone: %', t; end if;
   select string_agg(proname,', ') into t from pg_proc where pronamespace='public'::regnamespace and proname in ('mx_mod','mx_dm_ok','mx_dm_pair','mx_chat_state','mx_adult') and has_function_privilege('authenticated',oid,'execute'); if t is not null then raise exception 'inside only: %', t; end if;
 end $$;
 rollback;
