@@ -1,3 +1,17 @@
+# Change log: runes (30 December 2026, on top of the artifact rework, NOT released)
+
+Second part of the gear rework. **A rune changes how one card works.** Enchantments are called runes everywhere now, and rune packs hold them. Merged with the live build 111. Tested in `tests/t111.js`.
+
+- **Rune packs:** choose 1 of 3 (12 coins), 1 of 5 (18) or 2 of 7 (25). You can put a rune on any card it suits, not only 1 of 4.
+- **2 runes on a card.** Buy 1 Get 1 Free counts like the others now. On a full card, the new rune takes the place of one you choose.
+- **6 new runes:** Swift (40% faster), Heavy (cannot be pushed, pulled, slowed, stunned or frozen), Taunt (enemy troops within 4 tiles attack it first, and 10% more health), Chill (enemies it hits walk and attack 35% slower for 1 second), Burst (explodes for 40 damage for each Mana it costs), Return (when it dies, it is the next card to come back to your hand).
+- **Changed:** Lucky gives 1 Mana every 2nd play (was a 20% chance). Doubled works every 3rd play (was 10%). Rich pays 3 coins after every win (was 1 in 32 for 20). Hungry heals 20% for each enemy it beats. Cursed costs 1 less Mana and takes 3% of your weakest tower.
+- **Gone from packs:** the 16 old runes. Plus points come from Training. Promotion, Last Chance and Unlocked (now Pardon) are grimoires. Ethereal and Heroic are not given out any more.
+- **Grimoires that only gave one enchantment** no longer turn up. The rest wait for their own rework.
+- **Old runs:** cards keep every rune they have, and the plus points of old Hungry and Cursed cards.
+- "Permanent enchantment" is "permanent effect" now.
+- For the team: `RUNEN` has the numbers, `RUNE20` the list, and `rx` on a body says which runes it carries. Opponents still get plus points from the old rune list. The profile's favorite runes (`EN20`) are unchanged, because the server has to accept new ones first.
+
 # Change log: artifact rework and Training (30 December 2026, on top of 1.50, NOT released)
 
 Runes, grimoires, relics and artifacts each get their own job. This is the first part: artifacts reward how you build and play, and plain plus points come from Training. Runes, grimoires and relics are unchanged for now. The full plan is in the owner's card sheet, tabs Gear plan, Gear list and Gear removed. Tested in `tests/t110.js`.
