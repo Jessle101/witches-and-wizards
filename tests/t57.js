@@ -1,6 +1,6 @@
 const fs=require('fs'),A=require('assert');const E=new Function(fs.readFileSync('index.html','utf8').split('<script id="engine">')[1].split('</script>')[0]+';return E')();
 let n=0,bad=0;const T=(t,f)=>{n++;try{f();console.log('ok  ',t)}catch(e){bad++;console.log('FAIL',t,'|',String(e.stack).slice(0,420))}},D=['archers','bats','cannon','giant','knight','minions','musketeer','zap'],X=['hogrider','witch','pekka','prince','bomber','tesla','sparky','miner'];
-const mk=(more=[])=>{const r=E.newRun('squire');E.pickDeck(r,0);r.queue=[];r.own=[...D,...more].map(E.entry);r.deck=[...D];E.tidy(r);o(r,'giant').hungry=1;return r},o=(r,k)=>r.own.find(e=>e.id==k),fed=r=>o(r,'giant')?.fed||0;
+const mk=(more=[])=>{const r=E.newRun('squire');E.pickDeck(r,0);r.queue=[];r.own=[...D,...more].map(E.entry);r.deck=[...D];E.tidy(r);E.gainArt(r,'kingsfeast');r.lords=['hydra'];r.lord='hydra';o(r,'giant').feasted=1;return r},o=(r,k)=>r.own.find(e=>e.id==k),fed=r=>o(r,'giant')?.fed||0;
 const use=(r,k,kind,x)=>{r.queue=[{t:'pick',k:kind,opts:[k],left:1}];E.choose(r,0);if(x){r.queue[0].from=[x];E.choose(r,x)}};
 T('full: discard the new card +1, or an old one +1, both can return',()=>{for(const x of [null,'witch']){const r=mk(X);r.queue=[{t:'replace',e:E.entry('icespirit')}];E.choose(r,x);A.equal(fed(r),5);A.ok(!r.gone?.length);A.equal(E.pct(o(r,'giant')),5)}});
 T('sell +1',()=>{const r=mk(X);E.sellCard(r,'witch');A.equal(fed(r),5);A.ok(!r.gone?.includes('witch'))});

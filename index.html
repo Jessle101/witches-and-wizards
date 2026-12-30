@@ -1356,16 +1356,16 @@ function grasp(run){for(const e of run.own)e.locked=e.inv=1;const m=run.mode||'a
 function pickDeck(run,i){const d=run.draft[i];const K=classOf(run);run.own=d.map(id=>({...entry(id),lucky:K.lucky||0}));run.deck=[...d];run.draft=null;run.stage='map';if(K.toss)run.queue.push({t:'toss'});if(K.made)for(const e of run.own)e.stuck=e.locked=e.inv=1;for(const k of K.gems||[])gainArt(run,k);if(K.grasp)grasp(run);for(const k of K.fixed||[]){gainArt(run,k);run.arts.at(-1).fix=1}if(K.picks||K.bound)for(const e of run.own)if(bound(K,e.id)){e.locked=e.inv=1;if(K.bound&&run.mode=='novice')e.evo=1}run.queue.push(...(K.start||[]).map(p=>({t:'open',p})))}
 
 // Everything on a card or a body that grows with a buff
-const HUNGER=5,MEND=.01, /* for each Mana the card costs */ GLASS={up:1.4,down:.75},CURSE={less:2,cost:.02},OPENER=1; // the newer runes: percent, or a share of a tower's full health
+const HUNGER=5,MEND=.01, /* for each Mana the card costs */ GLASS={up:1.4,down:.75},CURSE={less:1,cost:.03},OPENER=1; // the newer runes: percent, or a share of a tower's full health
 const NEST=['nova','drop','leap','gun','dash','rune','reflect','combo'];
 function boost(c,q){for(const k of ['hp','max','shield','dmg','bang','bangt','twr','bld'])if(c[k])c[k]*=q;
  for(const k of NEST)if(c[k]?.dmg)c[k]={...c[k],dmg:c[k].dmg*q,...(c[k].twr?{twr:c[k].twr*q}:{})};for(const k of ['mend','healdrop'])if(c[k])c[k]={...c[k],n:c[k].n*q};
  if(c.voids)c.voids=c.voids.map(v=>v.map(x=>x*q));return c}
 // Glass: hits harder, breaks sooner. Its helpers keep their normal strength.
-const swiften=c=>{c.sp*=RUNEN.swift[0];for(const k of ['hp','max','shield'])if(c[k])c[k]*=RUNEN.swift[1]};
+const swiften=c=>{c.sp*=RUNEN.swift};
 // the runes that a body carries into battle live in rx. It is never changed, only replaced, so copies can share it
 function rune_(c,e){if(!CARVED.some(k=>e[k])||!troopish(C[e.id]))return;const x={cost:c.cost,q:Math.max(.25,1+pct(e)/100),n:c.squad?c.squad.reduce((a,q)=>a+q[1],0):c.n||1,own:e.of||e.id};for(const k of CARVED)if(e[k]&&suits(e.id,k))x[k]=1;c.rx=x;if(!c.squad)wearRunes(c)}
-function wearRunes(c){if(c.rx.swift)swiften(c);if(c.rx.heavy)c.firm=c.bulk=1}
+function wearRunes(c){if(c.rx.swift)swiften(c);if(c.rx.heavy)c.firm=c.bulk=1;if(c.rx.taunt)for(const k of ['hp','max','shield'])if(c[k])c[k]*=RUNEN.tough}
 function glaze(c){for(const k of ['dmg','bang','bangt','twr','bld'])if(c[k])c[k]*=GLASS.up;for(const k of NEST)if(c[k]?.dmg)c[k]={...c[k],dmg:c[k].dmg*GLASS.up,...(c[k].twr?{twr:c[k].twr*GLASS.up}:{})};
  for(const k of ['hp','max','shield'])if(c[k])c[k]*=GLASS.down;c.glass=1;return c}
 // A card with its buffs and Unbound form applied
@@ -1754,7 +1754,7 @@ const UNBAN=['unlocked','unlocked3','bonanza'],BONANZA=5;
 // The newer ones: name, and what a card's own screen and its grimoire say
 // ---------- Runes. A rune changes how one card works. A card holds 2, and a new one can take the place of an old one.
 // RUNEN: the numbers. every = which play sets it off, counted in each battle, so nothing is left to chance
-const RUNEN={lucky:2,doubled:3,rich:3,hungry:.2,swift:[1.4,.8],taunt:80,chill:[1,.75],burst:[40,40]};
+const RUNEN={lucky:2,doubled:3,rich:3,hungry:.2,swift:1.4,taunt:80,tough:1.1,chill:[1,.65],burst:[40,40]};
 const every_=(n,k,luck=1)=>Math.floor(n*luck/RUNEN[k])>Math.floor((n-1)*luck/RUNEN[k]);
 const EXTRA={
  ethereal:['Ethereal','It takes no space in your deck or collection, so you can hold one more card.'],
@@ -1767,10 +1767,10 @@ const EXTRA={
  cursed:['Cursed',`It costs ${CURSE.less} less Mana, but each time you play it your weakest tower loses ${CURSE.cost*100}% of its full health. It can never destroy the tower.`],
  opener:['Opener','It is always in your starting hand, and its first play of each battle costs 1 less Mana.'],
  veil:['Invisible','Enemies cannot target it until it attacks. Area damage can still hit it.'],
- swift:['Swift',`It moves ${Math.round(RUNEN.swift[0]*100-100)}% faster but has ${Math.round(100-RUNEN.swift[1]*100)}% less health.`],
+ swift:['Swift',`It moves ${Math.round(RUNEN.swift*100-100)}% faster.`],
  heavy:['Heavy','It cannot be pushed, pulled, slowed, stunned or frozen.'],
- taunt:['Taunt',`Enemy troops within ${RUNEN.taunt/20} tiles attack it first.`],
- chill:['Chill',`Its hits slow enemies by ${Math.round(100-RUNEN.chill[1]*100)}% for ${RUNEN.chill[0]} second.`],
+ taunt:['Taunt',`Enemy troops within ${RUNEN.taunt/20} tiles attack it first. It has ${Math.round(RUNEN.tough*100-100)}% more health.`],
+ chill:['Chill',`Enemies it hits walk and attack ${Math.round(100-RUNEN.chill[1]*100)}% slower for ${RUNEN.chill[0]} second.`],
  burst:['Burst',`It explodes when it dies, for ${RUNEN.burst[0]} damage for each Mana it costs. A group shares that damage.`],
  comeback:['Return','When it dies, it is the next card to come back to your hand.']};
 const RTEXT={evo:['Unbound','It becomes its Unbound form for good, with an ability of its own.'],wings:['Flying','It can fly. Only things that can hit the air can reach it.'],drain:['Mana Drain','Your opponent loses 1 Mana when it dies.'],
@@ -3175,7 +3175,7 @@ function hurt(b,e,n,by,deep){if(e.hp<=0||e.sunk&&!deep||e.jp?.dash)return;if(e.s
 function strike(b,a,e,dmg,x,y){if(a.clan)dmg=clanHit(b,a,e,dmg);
  if(a.ench>0){a.eh=(a.eh||0)+1;{dmg+=a.enchd;b.fx.push({t:'boom',x,y,r:14})}}
  const hitOne=(o,m=1)=>{if(a.hogcurse&&o.kind=='unit'){o.hogt=a.hogcurse;o.hogby=a.s;o.hogq=a.q}
-  hurt(b,o,dmg*m*(o.kind=='tower'&&a.tw||1),a);if(a.slow)slowed(o,a);if(a.freeze)stun(o,a.freeze);if(a.stun)stun(o,a.stun);if(a.hexes)o.hex=a.hexes;if(a.rx?.chill&&o.hp>0)slowed(o,{slow:RUNEN.chill[0],slowk:RUNEN.chill[1]});a.onhit?.(b,a,o,dmg*m);if(a.clan=='frostbite')frost(b,o);if(a.clan=='jollyroger'&&o.kind=='tower')plunder(b,a,o);if(a.act)ACT[a.act].hit?.(b,a,o,dmg*m);
+  hurt(b,o,dmg*m*(o.kind=='tower'&&a.tw||1),a);if(a.slow)slowed(o,a);if(a.freeze)stun(o,a.freeze);if(a.stun)stun(o,a.stun);if(a.hexes)o.hex=a.hexes;if(a.rx?.chill&&o.hp>0)slowed(o,{slow:RUNEN.chill[0],slowk:RUNEN.chill[1],chill:1});a.onhit?.(b,a,o,dmg*m);if(a.clan=='frostbite')frost(b,o);if(a.clan=='jollyroger'&&o.kind=='tower')plunder(b,a,o);if(a.act)ACT[a.act].hit?.(b,a,o,dmg*m);
   if(o.thorns&&!a.shot&&a.hp>0)hurt(b,a,o.thorns)};
  if(a.selfc){x=a.x;y=a.y}
  if(a.chain){const H=[e];let c=e;if(e.hp>0)hitOne(e);while(H.length<a.chain.n){let o=null,bd=a.chain.r;for(const q of b.ents)if(canHit(a,q)&&!q.sunk&&!H.includes(q)){const d=hyp(q.x-c.x,q.y-c.y)-q.r;if(d<bd){bd=d;o=q}}if(!o)break;b.fx.push({t:'zap',x:c.x,y:c.y-8,tx:o.x,ty:o.y-8});hitOne(o,a.surge?1+a.surge*H.length:1);H.push(o);c=o}if(a.circuit)for(const o of H)if(o.hp>0)hitOne(o,.5)}

@@ -6221,7 +6221,7 @@
    "r": 12,
    "m": 6,
    "sz": 0.92,
-   "d": "<b>Ability:</b> becomes a new random card each time you play it, and costs what that card costs. Boss Cards cost 10 Mana. Keeps its buffs and enchantments. Counts as a troop, a spell and a building.",
+   "d": "<b>Ability:</b> becomes a new random card each time you play it, and costs what that card costs. Boss Cards cost 10 Mana. Keeps its buffs and runes. Counts as a troop, a spell and a building.",
    "morph": 1
   },
   "barbarianking": {
@@ -7175,7 +7175,7 @@
    "r": 12,
    "m": 6,
    "sz": 0.92,
-   "d": "<b>Ability:</b> becomes a new random card each time you play it, and costs what that card costs. Boss Cards cost 10 Mana. Keeps its buffs and enchantments. Counts as a troop, a spell and a building.",
+   "d": "<b>Ability:</b> becomes a new random card each time you play it, and costs what that card costs. Boss Cards cost 10 Mana. Keeps its buffs and runes. Counts as a troop, a spell and a building.",
    "morph": 1,
    "twin": "shapeshifter"
   },
@@ -7196,7 +7196,7 @@
    "r": 12,
    "m": 6,
    "sz": 0.92,
-   "d": "<b>Ability:</b> becomes a new random card each time you play it, and costs what that card costs. Boss Cards cost 10 Mana. Keeps its buffs and enchantments. Counts as a troop, a spell and a building.",
+   "d": "<b>Ability:</b> becomes a new random card each time you play it, and costs what that card costs. Boss Cards cost 10 Mana. Keeps its buffs and runes. Counts as a troop, a spell and a building.",
    "morph": 1,
    "twin": "shapeshifter"
   },
@@ -7217,7 +7217,7 @@
    "r": 12,
    "m": 6,
    "sz": 0.92,
-   "d": "<b>Ability:</b> becomes a new random card each time you play it, and costs what that card costs. Boss Cards cost 10 Mana. Keeps its buffs and enchantments. Counts as a troop, a spell and a building.",
+   "d": "<b>Ability:</b> becomes a new random card each time you play it, and costs what that card costs. Boss Cards cost 10 Mana. Keeps its buffs and runes. Counts as a troop, a spell and a building.",
    "morph": 1,
    "twin": "shapeshifter"
   },
@@ -8444,7 +8444,7 @@
   },
   "gambler": {
    "name": "Gambler",
-   "up": "8 random cards of any rarity, and all of them are lucky: 20% chance of 1 Mana each time you play one.",
+   "up": "8 random cards of any rarity, and all of them are Lucky: every 2nd time you play one, gain 1 Mana.",
    "down": "You choose from 6 decks, but they are completely random, with no promise of a spell or a win condition.",
    "price": 0,
    "wild": 1,
@@ -8452,8 +8452,8 @@
   },
   "enchanter": {
    "name": "Enchanter",
-   "up": "Each time you enchant a card, another random card gets a random enchantment for free. Free enchantments never set off more.",
-   "down": "If you enchant nothing between two battles, 4 random cards from your deck or collection are exiled as the next battle begins.",
+   "up": "Each time you put a rune on a card, another random card gets a random rune for free. Free runes never set off more.",
+   "down": "If you use no rune between two battles, 4 random cards from your deck or collection are exiled as the next battle begins.",
    "price": 0,
    "weave": 1
   },
@@ -8655,7 +8655,7 @@
   ],
   "promotion": [
    "Promotion",
-   "Choose 1 of 4 cards. It becomes a random card you do not own that is one rarity higher, up to legendary. Stat changes and enchantments carry over."
+   "Choose 1 of 4 cards. It becomes a random card you do not own that is one rarity higher, up to legendary. Stat changes and runes carry over."
   ],
   "buff2": [
    "Buff 2x",
@@ -8679,19 +8679,99 @@
   ],
   "enchant": [
    "Enchant",
-   "Choose 1 of 4 cards, then choose any enchantment to give it."
+   "Choose 1 of 4 cards, then choose any rune to give it."
   ],
   "unenchant": [
    "UnEnchant",
-   "Choose 1 of 4 enchanted cards and remove one of its enchantments."
+   "Choose 1 of 4 enchanted cards and remove one of its runes."
   ],
   "insure": [
    "Insure",
-   "A random card gets Insurance: 1 extra coin when you sell or discard it, or 10 coins if it is exiled. It also becomes Afraid, which removes every other permanent enchantment and keeps new ones away."
+   "A random card gets Insurance: 1 extra coin when you sell or discard it, or 10 coins if it is exiled. It also becomes Afraid, which removes every other permanent effect and keeps new ones away."
   ],
   "lastchance": [
    "Last Chance",
-   "Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and turn lucky: 20% chance of 1 Mana each time you play one. Your collection limit becomes 0."
+   "Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and become Lucky: every 2nd time you play one, gain 1 Mana. Your collection limit becomes 0."
+  ],
+  "ru_evo": [
+   "Unbound",
+   "It becomes its Unbound form for good, with an ability of its own."
+  ],
+  "ru_wings": [
+   "Flying",
+   "It can fly. Only things that can hit the air can reach it."
+  ],
+  "ru_veil": [
+   "Invisible",
+   "Enemies cannot target it until it attacks. Area damage can still hit it."
+  ],
+  "ru_glass": [
+   "Glass",
+   "It deals 40% more damage but has 25% less health."
+  ],
+  "ru_drain": [
+   "Mana Drain",
+   "Your opponent loses 1 Mana when it dies."
+  ],
+  "ru_hungry": [
+   "Hungry",
+   "Every enemy it beats heals it by 20% of its health."
+  ],
+  "ru_swift": [
+   "Swift",
+   "It moves 40% faster."
+  ],
+  "ru_heavy": [
+   "Heavy",
+   "It cannot be pushed, pulled, slowed, stunned or frozen."
+  ],
+  "ru_taunt": [
+   "Taunt",
+   "Enemy troops within 4 tiles attack it first. It has 10% more health."
+  ],
+  "ru_chill": [
+   "Chill",
+   "Enemies it hits walk and attack 35% slower for 1 second."
+  ],
+  "ru_burst": [
+   "Burst",
+   "It explodes when it dies, for 40 damage for each Mana it costs. A group shares that damage."
+  ],
+  "ru_comeback": [
+   "Return",
+   "When it dies, it is the next card to come back to your hand."
+  ],
+  "ru_lucky": [
+   "Lucky",
+   "Every 2nd time you play it in a battle, gain 1 Mana."
+  ],
+  "ru_doubled": [
+   "Doubled",
+   "Every 3rd time you play it in a battle, a second one follows for free."
+  ],
+  "ru_free": [
+   "Buy 1 Get 1 Free",
+   "In each battle its first play costs 1 more Mana, but its second play is free."
+  ],
+  "ru_opener": [
+   "Opener",
+   "It is always in your starting hand, and its first play of each battle costs 1 less Mana."
+  ],
+  "ru_mender": [
+   "Mender",
+   "Each time you play it, your weakest tower heals 1% of its full health for every Mana it costs."
+  ],
+  "ru_cursed": [
+   "Cursed",
+   "It costs 1 less Mana, but each time you play it your weakest tower loses 3% of its full health. It can never destroy the tower."
+  ],
+  "ru_rich": [
+   "Rich",
+   "It pays 3 coins after every win with it in your deck, or 1 if time ran out."
+  ],
+  "ru_wild": [
+   "Wild",
+   "It is a common, rare, epic and legendary card, all at once."
   ]
  },
  "GRIMS": {
@@ -8713,11 +8793,11 @@
   ],
   "rich": [
    "Rich",
-   "Choose 1 of 4 cards to become rich. After every round, a rich card in your deck has a 1 in 32 chance to pay 20 coins, or 2 if time ran out."
+   "Choose 1 of 4 cards to become Rich. It pays 3 coins after every win."
   ],
   "millionaire": [
    "Millionaire",
-   "All of your cards become rich. After every round, each rich card in your deck has a 1 in 32 chance to pay 20 coins, or 2 if time ran out."
+   "All of your cards with room for a rune become Rich. Each one in your deck pays 3 coins after every win."
   ],
   "hammer": [
    "Ban Hammer",
@@ -8725,15 +8805,15 @@
   ],
   "lucky": [
    "Lucky",
-   "Choose 1 of 4 cards to become lucky: 20% chance of 1 Mana each time you play it."
+   "Choose 1 of 4 cards to become Lucky: every 2nd time you play it, gain 1 Mana."
   ],
   "lucky2": [
    "Lucky 2x",
-   "2 random cards in your deck become lucky: 20% chance of 1 Mana each time you play one. Then choose 1 of 4 cards to ban."
+   "2 random cards in your deck become Lucky: every 2nd time you play one, gain 1 Mana. Then choose 1 of 4 cards to ban."
   ],
   "blessed": [
    "Blessed",
-   "A random card you do not own joins you with 5 random enchantments, past the usual limit. They can be any except Cursed, Wild and Heroic."
+   "A random card you do not own joins you with 5 random runes, past the usual limit. They can be any except Cursed, Wild and Heroic."
   ],
   "ethereal": [
    "Ethereal",
@@ -8741,7 +8821,7 @@
   ],
   "hungry": [
    "Hungry",
-   "Choose 1 of 4 cards to become Hungry. It gains +1 for every other card you discard, sell or exile."
+   "Choose 1 of 4 cards to become Hungry. Every enemy it beats heals it by 20% of its health."
   ],
   "mender": [
    "Mender",
@@ -8753,7 +8833,7 @@
   ],
   "doubled": [
    "Doubled",
-   "Choose 1 of 4 cards to become Doubled. Each time you play it, there is a 10% chance that a second one follows for free."
+   "Choose 1 of 4 cards to become Doubled. Every 3rd time you play it in a battle, a second one follows for free."
   ],
   "wild": [
    "Wild",
@@ -8765,7 +8845,7 @@
   ],
   "cursed": [
    "Cursed",
-   "Choose 1 of 4 cards to become Cursed. It gains +10, but each time you play it your weakest tower loses 2% of its full health. It can never destroy the tower."
+   "Choose 1 of 4 cards to become Cursed. It costs 1 less Mana, but each time you play it your weakest tower loses 3% of its full health. It can never destroy the tower."
   ],
   "opener": [
    "Opener",
@@ -8775,9 +8855,33 @@
    "Invisible",
    "Choose 1 of 4 cards to become Invisible. Enemies cannot target it until it attacks. Area damage can still hit it."
   ],
+  "swift": [
+   "Swift",
+   "Choose 1 of 4 cards to become Swift. It moves 40% faster."
+  ],
+  "heavy": [
+   "Heavy",
+   "Choose 1 of 4 cards to become Heavy. It cannot be pushed, pulled, slowed, stunned or frozen."
+  ],
+  "taunt": [
+   "Taunt",
+   "Choose 1 of 4 cards to become Taunt. Enemy troops within 4 tiles attack it first. It has 10% more health."
+  ],
+  "chill": [
+   "Chill",
+   "Choose 1 of 4 cards to become Chill. Enemies it hits walk and attack 35% slower for 1 second."
+  ],
+  "burst": [
+   "Burst",
+   "Choose 1 of 4 cards to become Burst. It explodes when it dies, for 40 damage for each Mana it costs. A group shares that damage."
+  ],
+  "comeback": [
+   "Return",
+   "Choose 1 of 4 cards to become Return. When it dies, it is the next card to come back to your hand."
+  ],
   "spectrum": [
    "Spectrum",
-   "For each rarity you own, a random card of that rarity gains a random enchantment."
+   "For each rarity you own, a random card of that rarity gains a random rune."
   ],
   "purge": [
    "Peasant Purge",
@@ -8785,11 +8889,11 @@
   ],
   "whitegirl": [
    "Basic White Girl",
-   "Removes all enchantments from a card including permanent enchantments. Then sets coins to 0. Now you're basic and broke, a true basic white girl."
+   "Removes all runes from a card including permanent effects. Then sets coins to 0. Now you're basic and broke, a true basic white girl."
   ],
   "vigilance": [
    "Vigilance",
-   "Choose 1 or 2 of 4 cards. Each one becomes Afraid and gains +6. Afraid is a permanent enchantment that removes all other permanent enchantments and keeps new ones away."
+   "Choose 1 or 2 of 4 cards. Each one becomes Afraid and gains +6. Afraid is a permanent effect that removes all other permanent effects and keeps new ones away."
   ],
   "ban": [
    "Ban",
@@ -8805,15 +8909,27 @@
   ],
   "flyhigh": [
    "Fly High",
-   "A random troop card with 2 or more rarities gains the Flying enchantment."
+   "A random troop card with 2 or more rarities gains the Flying rune."
   ],
   "oneonly": [
    "The One and Only",
-   "After the next round, a random single card in the shop has every enchantment there is. Until then, you can't hold single cards. If you buy it, this grimoire is exiled for the rest of the run."
+   "After the next round, a random single card in the shop has every rune there is. Until then, you can't hold single cards. If you buy it, this grimoire is exiled for the rest of the run."
   ],
   "galore": [
    "Artifact Galore",
-   "Exile all of your cards and set your coins to -100. Then receive 4 blessed cards at random, with 5 enchantments each. You now have 10 artifact slots instead of 5, and 2 boss artifact slots instead of 1. This grimoire is then exiled for the rest of the run."
+   "Exile all of your cards and set your coins to -100. Then receive 4 blessed cards at random, with 5 runes each. You now have 10 artifact slots instead of 5, and 2 boss artifact slots instead of 1. This grimoire is then exiled for the rest of the run."
+  ],
+  "promotion": [
+   "Promotion",
+   "Choose 1 of 4 cards. It becomes a random card you do not own that is one rarity higher, up to legendary. Stat changes and runes carry over."
+  ],
+  "lastchance": [
+   "Last Chance",
+   "Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and become Lucky: every 2nd time you play one, gain 1 Mana. Your collection limit becomes 0."
+  ],
+  "unlocked": [
+   "Pardon",
+   "Choose 1 of 4 banned cards and unban it."
   ],
   "banwave": [
    "Banwave",
@@ -8985,19 +9101,19 @@
   "bare": [
    "rare",
    "Bare Bones",
-   "Cards with no runes and no enchantments cost 1 less the first time you play them in a battle.",
+   "Cards with no boosts and no runes cost 1 less the first time you play them in a battle.",
    1
   ],
   "overdressed": [
    "rare",
    "Overdressed",
-   "Each of your cards can hold 1 more enchantment.",
+   "Each of your cards can hold 1 more rune.",
    1
   ],
   "trophy": [
    "rare",
    "Trophy Rack",
-   "Every 6 towers you destroy, choose a card and give it any enchantment.",
+   "Every 6 towers you destroy, choose a card and give it any rune.",
    1
   ],
   "bookworm": [
@@ -9039,7 +9155,7 @@
   "egg": [
    "epic",
    "Griffin Egg",
-   "Does nothing for 6 rounds. Then it hatches into a Griffin with 5 enchantments."
+   "Does nothing for 6 rounds. Then it hatches into a Griffin with 5 runes."
   ],
   "bones": [
    "rare",
@@ -9272,7 +9388,7 @@
   "flightschool": [
    "mystic",
    "Flight School",
-   "<b>When Bought:</b> Exile all your other artifacts. Then random cards join your collection until it is full or there are no more cards in the game. <b>Passive Ability:</b> Every troop card in your deck and collection has the Flying enchantment."
+   "<b>When Bought:</b> Exile all your other artifacts. Then random cards join your collection until it is full or there are no more cards in the game. <b>Passive Ability:</b> Every troop card in your deck and collection has the Flying rune."
   ],
   "cthrone": [
    "legendary",
@@ -9328,7 +9444,7 @@
   "soulswap": [
    "epic",
    "Soul Swap",
-   "After every win, one of your cards gains an enchantment and another loses one, or loses 2 if it has none."
+   "After every win, one of your cards gains a rune and another loses one, or loses 2 if it has none."
   ],
   "devil": [
    "epic",
@@ -9357,7 +9473,7 @@
   "depths": [
    "rare",
    "The Depths",
-   "Every 4th card you exile enchants another random card for free."
+   "Every 4th card you exile gives another random card a free rune."
   ],
   "bossreveal": [
    "rare",
@@ -9383,13 +9499,13 @@
   "binder": [
    "epic",
    "Spellbinder",
-   "After every round, you are shown an enchantment. Give it to 1 of 4 of your cards, or skip it.",
+   "After every round, you are shown a rune. Give it to 1 of 4 of your cards, or skip it.",
    1
   ],
   "favor": [
    "epic",
    "Divine Favor",
-   "After every boss, 50% chance to bless 1 of 2 random cards: it gains every enchantment it can use except Cursed, Wild and Heroic.",
+   "After every boss, 50% chance to bless 1 of 2 random cards: it gains every rune it can use except Cursed, Wild and Heroic.",
    1
   ],
   "appeal": [
@@ -9401,7 +9517,7 @@
   "sugar": [
    "common",
    "Sugar Daddy",
-   "Each time you remove the last enchantment from a card, you gain 10 coins.",
+   "Each time you remove the last rune from a card, you gain 10 coins.",
    1
   ],
   "lookglass": [
@@ -9412,7 +9528,7 @@
   "dice": [
    "legendary",
    "Loaded Dice",
-   "Doubles every chance you have: Lucky, Doubled, Rich, Insurance, chest prizes, enchanted cards, Boss Cards and more."
+   "Doubles every chance you have: Lucky, Doubled, Rich, Insurance, chest prizes, cards that come with runes, Boss Cards and more. Lucky and Doubled go off twice as often."
   ],
   "mask": [
    "legendary",
@@ -9438,7 +9554,7 @@
   "kingsfeast": [
    "legendary",
    "Feast for Kings",
-   "While a Boss Card is assigned to your Castle Commander, every card in your deck is Hungry. Hungry cards gain +1 for every other card you discard, sell or exile."
+   "While a Boss Card is assigned to your Castle Commander, every card in your deck gains +1 for every other card you discard, sell or exile."
   ],
   "orbc": [
    "common",
@@ -9591,19 +9707,19 @@
   ],
   "sorcery": [
    "Sorcery",
-   "Each card can hold 3 enchantments instead of 2, but Buy 1 Get 1 Free now takes up one of those spaces."
+   "Each card can hold 3 runes instead of 2."
   ],
   "combo": [
    "Combo Starter",
-   "Removes the limit on enchantments. One card can hold every one of them."
+   "Removes the limit on runes. One card can hold every one of them."
   ],
   "binder": [
    "Spellbinder",
-   "After every round, you are shown an enchantment. Give it to 1 of 4 of your cards, or skip it."
+   "After every round, you are shown a rune. Give it to 1 of 4 of your cards, or skip it."
   ],
   "favor": [
    "Divine Favor",
-   "After every boss, 50% chance to bless 1 of 2 random cards: it gains every enchantment it can use except Cursed, Wild and Heroic."
+   "After every boss, 50% chance to bless 1 of 2 random cards: it gains every rune it can use except Cursed, Wild and Heroic."
   ],
   "noble": [
    "Noble Blood",
@@ -9615,7 +9731,7 @@
   ],
   "sugar": [
    "Sugar Daddy",
-   "Each time you remove the last enchantment from a card, you gain 10 coins."
+   "Each time you remove the last rune from a card, you gain 10 coins."
   ],
   "small": [
    "Small Binder",
@@ -9743,15 +9859,15 @@
   ],
   "bare": [
    "Bare Bones",
-   "Cards with no runes and no enchantments cost 1 less the first time you play them in a battle."
+   "Cards with no boosts and no runes cost 1 less the first time you play them in a battle."
   ],
   "overdressed": [
    "Overdressed",
-   "Each of your cards can hold 1 more enchantment."
+   "Each of your cards can hold 1 more rune."
   ],
   "trophy": [
    "Trophy Rack",
-   "Every 6 towers you destroy, choose a card and give it any enchantment."
+   "Every 6 towers you destroy, choose a card and give it any rune."
   ],
   "bookworm": [
    "Bookworm",
@@ -9779,7 +9895,7 @@
   ],
   "egg": [
    "Griffin Egg",
-   "Does nothing for 6 rounds. Then it hatches into a Griffin with 5 enchantments."
+   "Does nothing for 6 rounds. Then it hatches into a Griffin with 5 runes."
   ],
   "bones": [
    "Bone Collector",
@@ -9951,7 +10067,7 @@
   ],
   "flightschool": [
    "Flight School",
-   "<b>When Bought:</b> Exile all your other artifacts. Then random cards join your collection until it is full or there are no more cards in the game. <b>Passive Ability:</b> Every troop card in your deck and collection has the Flying enchantment."
+   "<b>When Bought:</b> Exile all your other artifacts. Then random cards join your collection until it is full or there are no more cards in the game. <b>Passive Ability:</b> Every troop card in your deck and collection has the Flying rune."
   ],
   "cthrone": [
    "Cursed Throne",
@@ -9975,7 +10091,7 @@
   ],
   "soulswap": [
    "Soul Swap",
-   "After every win, one of your cards gains an enchantment and another loses one, or loses 2 if it has none."
+   "After every win, one of your cards gains a rune and another loses one, or loses 2 if it has none."
   ],
   "devil": [
    "Devil's Deck",
@@ -9995,7 +10111,7 @@
   ],
   "depths": [
    "The Depths",
-   "Every 4th card you exile enchants another random card for free."
+   "Every 4th card you exile gives another random card a free rune."
   ],
   "bossreveal": [
    "Boss Reveal",
@@ -10015,7 +10131,7 @@
   ],
   "dice": [
    "Loaded Dice",
-   "Doubles every chance you have: Lucky, Doubled, Rich, Insurance, chest prizes, enchanted cards, Boss Cards and more."
+   "Doubles every chance you have: Lucky, Doubled, Rich, Insurance, chest prizes, cards that come with runes, Boss Cards and more. Lucky and Doubled go off twice as often."
   ],
   "mask": [
    "Jester's Mask",
@@ -10035,7 +10151,7 @@
   ],
   "kingsfeast": [
    "Feast for Kings",
-   "While a Boss Card is assigned to your Castle Commander, every card in your deck is Hungry. Hungry cards gain +1 for every other card you discard, sell or exile."
+   "While a Boss Card is assigned to your Castle Commander, every card in your deck gains +1 for every other card you discard, sell or exile."
   ],
   "orbc": [
    "Simple Chaos Orb",
@@ -10126,6 +10242,12 @@
   "cursed",
   "opener",
   "veil",
+  "swift",
+  "heavy",
+  "taunt",
+  "chill",
+  "burst",
+  "comeback",
   "wings"
  ],
  "ENAMES": {
@@ -10144,7 +10266,13 @@
   "hero": "Heroic",
   "cursed": "Cursed",
   "opener": "Opener",
-  "veil": "Invisible"
+  "veil": "Invisible",
+  "swift": "Swift",
+  "heavy": "Heavy",
+  "taunt": "Taunt",
+  "chill": "Chill",
+  "burst": "Burst",
+  "comeback": "Return"
  },
  "EXTRA": {
   "ethereal": [
@@ -10153,7 +10281,7 @@
   ],
   "hungry": [
    "Hungry",
-   "It gains +1 for every other card you discard, sell or exile."
+   "Every enemy it beats heals it by 20% of its health."
   ],
   "mender": [
    "Mender",
@@ -10165,7 +10293,7 @@
   ],
   "doubled": [
    "Doubled",
-   "Each time you play it, there is a 10% chance that a second one follows for free."
+   "Every 3rd time you play it in a battle, a second one follows for free."
   ],
   "wild": [
    "Wild",
@@ -10177,7 +10305,7 @@
   ],
   "cursed": [
    "Cursed",
-   "It gains +10, but each time you play it your weakest tower loses 2% of its full health. It can never destroy the tower."
+   "It costs 1 less Mana, but each time you play it your weakest tower loses 3% of its full health. It can never destroy the tower."
   ],
   "opener": [
    "Opener",
@@ -10186,6 +10314,30 @@
   "veil": [
    "Invisible",
    "Enemies cannot target it until it attacks. Area damage can still hit it."
+  ],
+  "swift": [
+   "Swift",
+   "It moves 40% faster."
+  ],
+  "heavy": [
+   "Heavy",
+   "It cannot be pushed, pulled, slowed, stunned or frozen."
+  ],
+  "taunt": [
+   "Taunt",
+   "Enemy troops within 4 tiles attack it first. It has 10% more health."
+  ],
+  "chill": [
+   "Chill",
+   "Enemies it hits walk and attack 35% slower for 1 second."
+  ],
+  "burst": [
+   "Burst",
+   "It explodes when it dies, for 40 damage for each Mana it costs. A group shares that damage."
+  ],
+  "comeback": [
+   "Return",
+   "When it dies, it is the next card to come back to your hand."
   ]
  },
  "MARKS": {
@@ -10948,7 +11100,7 @@
   },
   "flrain": {
    "n": "Clean Slate",
-   "d": "Also washes every shield, boost and enchantment off the enemies inside."
+   "d": "Also washes every shield, boost and rune off the enemies inside."
   },
   "tracorns": {
    "n": "Squirrel",
@@ -11387,20 +11539,20 @@
    "d": "Choose 2 of 7 cards. At least one is epic or better."
   },
   "rune": {
-   "name": "Rune",
-   "cost": 10,
-   "k": "rune",
-   "n": 1,
-   "left": 1,
-   "d": "1 random rune."
-  },
-  "runeS": {
-   "name": "Special Rune Pack",
-   "cost": 15,
+   "name": "Rune Pack",
+   "cost": 12,
    "k": "rune",
    "n": 3,
    "left": 1,
    "d": "Choose 1 of 3 runes."
+  },
+  "runeS": {
+   "name": "Special Rune Pack",
+   "cost": 18,
+   "k": "rune",
+   "n": 5,
+   "left": 1,
+   "d": "Choose 1 of 5 runes."
   },
   "runeE": {
    "name": "Enhanced Rune Pack",
@@ -11798,6 +11950,12 @@
    "cursed",
    "opener",
    "veil",
+   "swift",
+   "heavy",
+   "taunt",
+   "chill",
+   "burst",
+   "comeback",
    "wings"
   ]
  },
