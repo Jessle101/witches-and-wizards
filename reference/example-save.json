@@ -3,16 +3,17 @@
   "k:king",
   "c:towerprincess",
   "hogrider",
-  "earthquake",
-  "archers",
-  "knight",
-  "cannon",
-  "thelog",
-  "skeletons",
-  "icespirit"
+  "infernotower",
+  "ncfledge",
+  "hvhoney",
+  "electrospirit",
+  "skeledragons",
+  "trpalm",
+  "suspiciousbush"
  ],
  "run": {
   "v": 11,
+  "carved": 1,
   "arts": [],
   "luck": 1,
   "slain": 0,
@@ -34,157 +35,163 @@
   "at": 0,
   "foes": [
    {
-    "npc": "pip",
-    "n": "Pip Nettlefoot",
-    "i": "pip",
+    "npc": "thistle",
+    "n": "Granny Thistle",
+    "i": "thistle",
     "c": "towerprincess",
     "d": [
-     "goblins",
-     "speargoblins",
-     "goblingang",
-     "berserker",
+     "trpalm",
+     "trthorn",
+     "archers",
+     "giant",
+     "skeledragons",
      "zap",
-     "dartgoblin",
-     "suspiciousbush",
-     "goblinbarrel"
+     "trtumble",
+     "trmistle"
     ],
-    "h": "Arrows or any splash clears the gang for less Mana than it cost him. Keep one ready for the Goblin Barrel."
+    "h": "Fast troops in the other lane. Trees are slow to turn."
    },
    {
     "npc": "neve",
     "n": "Sister Neve",
     "i": "neve",
-    "c": "witchcmd",
+    "c": "towerprincess",
     "d": [
      "icespirit",
      "giantsnowball",
      "archers",
-     "skeledragons",
-     "knight",
      "icegolem",
-     "flyingmachine",
-     "freeze"
+     "sfsnowlings",
+     "sfpenguins",
+     "sfblizzard",
+     "tornado"
     ],
     "h": "Spread your troops out, so one freeze never catches them all."
    },
    {
+    "n": "The Bone Warden",
+    "i": "bonewarden",
+    "c": "cannoneer",
+    "d": [
+     "trthorn",
+     "tracorns",
+     "royalgiant",
+     "dehound",
+     "piharpoon",
+     "goblindemolisher",
+     "electrodragon",
+     "barbarianbarrel"
+    ],
+    "boss": "bonewarden",
+    "h": "Break graves fast. They hold your cards. Something in here heads straight for your towers. A building in the middle will pull it away."
+   },
+   {
+    "npc": "sup",
+    "n": "Baron Sup",
+    "i": "sup",
+    "c": "towerprincess",
+    "d": [
+     "ncleeches",
+     "minions",
+     "archers",
+     "ncfledge",
+     "ncthralls",
+     "zap",
+     "gmourner",
+     "ncbutler"
+    ],
+    "h": "Beat the small ones first, so there is nothing to eat."
+   },
+   {
+    "npc": "nobody",
+    "n": "Nobody",
+    "i": "nobody",
+    "c": "towerprincess",
+    "d": [
+     "gwisps",
+     "ghush",
+     "skeletonbarrel",
+     "suspiciousbush",
+     "barbarians",
+     "archers",
+     "gcoldhand",
+     "gfog"
+    ],
+    "h": "Area damage hits hidden troops. Guard your towers."
+   },
+   {
     "n": "The Mimic",
     "i": "mimic",
-    "c": "towerprincess",
+    "c": "witchcmd",
     "d": [
      "archers",
+     "gaspout",
      "rascals",
-     "berserker",
-     "musketeer",
-     "minipekka",
-     "icegolem",
-     "freeze",
-     "pekka"
+     "dartgoblin",
+     "sficicle",
+     "elixirgolem",
+     "trmaple",
+     "arstrength"
     ],
     "boss": "mimic",
-    "h": "Look at your hand before you play. If a card just bit the air, leave it. Something in here heads straight for your towers. A building in the middle will pull it away. Their P.E.K.K.A wins almost any duel. Distract it with cheap troops."
+    "h": "Look at your hand before you play. If a card just bit the air, leave it. Something in here heads straight for your towers. A building in the middle will pull it away."
    },
    {
-    "npc": "skree",
-    "n": "Captain Skree",
-    "i": "skree",
+    "npc": "rust",
+    "n": "Marshal Rust",
+    "i": "rust",
     "c": "towerprincess",
     "d": [
-     "bats",
-     "minions",
-     "minionhorde",
-     "skeledragons",
-     "zap",
-     "miniongiant",
-     "flyingmachine",
-     "balloon"
-    ],
-    "h": "Bring at least 3 cards that can hit the air, and save them for her flyers."
-   },
-   {
-    "npc": "bile",
-    "n": "Doctor Bile",
-    "i": "bile",
-    "c": "towerprincess",
-    "d": [
-     "tombstone",
-     "minions",
+     "royalrecruits",
+     "royaldelivery",
      "knight",
-     "bomber",
-     "skeletons",
-     "giant",
-     "megaminion",
-     "poison"
-    ],
-    "h": "Do not bunch up around the Giant. That is exactly where the Poison lands."
-   },
-   {
-    "n": "The Executioner",
-    "i": "executioner",
-    "c": "towerprincess",
-    "d": [
-     "firecracker",
-     "electrospirit",
-     "berserker",
-     "megaminion",
-     "zappies",
-     "bombtower",
-     "runegiant",
-     "hunter"
-    ],
-    "boss": "executioner",
-    "h": "Save Mana for the sentenced card, and play it in time. Something in here heads straight for your towers. A building in the middle will pull it away."
-   },
-   {
-    "npc": "hollow",
-    "n": "Madam Hollow",
-    "i": "hollow",
-    "c": "towerprincess",
-    "d": [
-     "tombstone",
-     "bats",
-     "skeletons",
-     "bomber",
-     "arrows",
-     "furnace",
-     "goblinhut",
-     "witch"
-    ],
-    "h": "Kill the makers, not the children. Go for the Witch and her buildings first."
-   },
-   {
-    "npc": "aldous",
-    "n": "Sir Aldous",
-    "i": "aldous",
-    "c": "towerprincess",
-    "d": [
-     "knight",
+     "royalhogs",
      "archers",
-     "minions",
-     "elitebarbarians",
-     "arrows",
-     "minipekka",
-     "valkyrie",
-     "pekka"
+     "giantsnowball",
+     "flyingmachine",
+     "darkprince"
     ],
-    "h": "Never duel the P.E.K.K.A. Distract it with cheap troops and attack the other lane."
+    "h": "Pick one lane to hold with little, and win the other."
    },
    {
-    "n": "The Hydra",
-    "i": "hydra",
-    "c": "wizardcmd",
+    "npc": "wick",
+    "n": "Professor Wick",
+    "i": "wick",
+    "c": "witchcmd",
     "d": [
-     "berserker",
-     "royalgiant",
-     "rascals",
-     "earthquake",
-     "giant",
-     "wizard",
-     "goblindrill",
-     "poison"
+     "arrows",
+     "tesla",
+     "mortar",
+     "fireball",
+     "electrospirit",
+     "archers",
+     "rocket",
+     "lightning"
     ],
-    "boss": "hydra",
-    "h": "Kill the heads to get your Mana back. Cross the river while it is calm, or fly. Something in here heads straight for your towers. A building in the middle will pull it away."
+    "h": "Never group up. Make him waste big spells on cheap troops."
+   },
+   {
+    "d": [
+     "cowitch",
+     "trmistle",
+     "bats",
+     "goblinhut",
+     "skeletons",
+     "healspirit",
+     "firespirit",
+     "wallbreakers"
+    ],
+    "evo": [
+     "cowitch",
+     "firespirit",
+     "trmistle",
+     "goblinhut"
+    ],
+    "n": "Ken the Great",
+    "i": "kengreat",
+    "c": "ken",
+    "boss": "kengreat",
+    "h": "Splash the Whelps behind each Runewood first. On her own she is slow. Several flyers. Keep cards that can hit the air. Something in here heads straight for your towers. A building in the middle will pull it away."
    }
   ],
   "own": [
@@ -201,7 +208,7 @@
     "rich": 0
    },
    {
-    "id": "earthquake",
+    "id": "infernotower",
     "buff": 0,
     "streak": 0,
     "stuck": 0,
@@ -213,7 +220,7 @@
     "rich": 0
    },
    {
-    "id": "archers",
+    "id": "ncfledge",
     "buff": 0,
     "streak": 0,
     "stuck": 0,
@@ -225,7 +232,7 @@
     "rich": 0
    },
    {
-    "id": "knight",
+    "id": "hvhoney",
     "buff": 0,
     "streak": 0,
     "stuck": 0,
@@ -237,7 +244,7 @@
     "rich": 0
    },
    {
-    "id": "cannon",
+    "id": "electrospirit",
     "buff": 0,
     "streak": 0,
     "stuck": 0,
@@ -249,7 +256,7 @@
     "rich": 0
    },
    {
-    "id": "thelog",
+    "id": "skeledragons",
     "buff": 0,
     "streak": 0,
     "stuck": 0,
@@ -261,7 +268,7 @@
     "rich": 0
    },
    {
-    "id": "icespirit",
+    "id": "trpalm",
     "buff": 0,
     "streak": 0,
     "stuck": 0,
@@ -275,12 +282,12 @@
   ],
   "deck": [
    "hogrider",
-   "earthquake",
-   "archers",
-   "knight",
-   "cannon",
-   "thelog",
-   "icespirit"
+   "infernotower",
+   "ncfledge",
+   "hvhoney",
+   "electrospirit",
+   "skeledragons",
+   "trpalm"
   ],
   "cmds": [
    "towerprincess"
@@ -311,15 +318,93 @@
    "towers": 0,
    "time": 0
   },
+  "shut": [
+   "n:doubled",
+   "n:mender",
+   "a:spellslinger",
+   "a:silence",
+   "a:bare",
+   "g:gr_purge",
+   "a:flock",
+   "a:chain",
+   "t:chance",
+   "n:rich",
+   "a:fullcourt",
+   "a:echo",
+   "n:heavy",
+   "g:gr_post",
+   "a:bossreveal",
+   "n:comeback",
+   "a:peasant",
+   "a:streak",
+   "g:gr_summon",
+   "t:runestorm",
+   "a:orbc",
+   "a:monkpurse",
+   "n:chill",
+   "a:purplereign",
+   "g:hammer",
+   "n:taunt",
+   "a:slayer",
+   "a:hoarder",
+   "t:librarycard",
+   "a:bones",
+   "g:gr_story",
+   "n:free",
+   "a:trophy",
+   "a:middleclass",
+   "a:orbr",
+   "n:drain",
+   "a:demon",
+   "a:headhunt",
+   "t:nobleblood",
+   "g:gr_soul",
+   "a:kingsguard",
+   "a:livinglegend",
+   "n:cursed",
+   "a:binder",
+   "t:openshelf",
+   "a:finale",
+   "a:feast",
+   "g:gr_loop",
+   "n:veil",
+   "a:orbe",
+   "t:doublecrown",
+   "a:lonewolf",
+   "a:pendant",
+   "g:gr_twin",
+   "a:overdressed",
+   "n:wild",
+   "a:twinfates",
+   "a:blackbook",
+   "t:crossroads",
+   "a:melting",
+   "a:wings",
+   "g:gr_last",
+   "t:pump",
+   "a:twinthrones",
+   "a:orbl",
+   "a:cthrone",
+   "a:dice",
+   "t:glasscastle",
+   "g:oneonly",
+   "a:kingsfeast",
+   "a:lookglass",
+   "a:mask",
+   "t:bossrush",
+   "g:galore",
+   "a:flightschool",
+   "g:gr_wish"
+  ],
   "noted": [
    "hogrider",
-   "earthquake",
-   "archers",
-   "knight",
-   "cannon",
-   "thelog",
-   "skeletons",
-   "icespirit",
+   "infernotower",
+   "ncfledge",
+   "hvhoney",
+   "electrospirit",
+   "skeledragons",
+   "trpalm",
+   "suspiciousbush",
    "c:towerprincess"
   ],
   "T": {
@@ -331,14 +416,23 @@
    "items": {},
    "c": 0,
    "g": 0,
-   "d": 1798460494364
+   "d": 1798642981981
   },
+  "ever": [
+   "hogrider",
+   "infernotower",
+   "ncfledge",
+   "hvhoney",
+   "electrospirit",
+   "skeledragons",
+   "trpalm"
+  ],
   "fd": {
    "at": 0,
    "p": 0,
    "d": [
     {
-     "id": "goblins",
+     "id": "trpalm",
      "buff": 0,
      "streak": 0,
      "stuck": 0,
@@ -350,7 +444,7 @@
      "rich": 0
     },
     {
-     "id": "speargoblins",
+     "id": "trthorn",
      "buff": 0,
      "streak": 0,
      "stuck": 0,
@@ -362,7 +456,7 @@
      "rich": 0
     },
     {
-     "id": "goblingang",
+     "id": "archers",
      "buff": 0,
      "streak": 0,
      "stuck": 0,
@@ -374,7 +468,19 @@
      "rich": 0
     },
     {
-     "id": "berserker",
+     "id": "giant",
+     "buff": 0,
+     "streak": 0,
+     "stuck": 0,
+     "evo": 0,
+     "free": 0,
+     "drain": 0,
+     "ban": 0,
+     "lucky": 0,
+     "rich": 0
+    },
+    {
+     "id": "skeledragons",
      "buff": 0,
      "streak": 0,
      "stuck": 0,
@@ -398,7 +504,7 @@
      "rich": 0
     },
     {
-     "id": "dartgoblin",
+     "id": "trtumble",
      "buff": 0,
      "streak": 0,
      "stuck": 0,
@@ -410,19 +516,7 @@
      "rich": 0
     },
     {
-     "id": "suspiciousbush",
-     "buff": 0,
-     "streak": 0,
-     "stuck": 0,
-     "evo": 0,
-     "free": 0,
-     "drain": 0,
-     "ban": 0,
-     "lucky": 0,
-     "rich": 0
-    },
-    {
-     "id": "goblinbarrel",
+     "id": "trmistle",
      "buff": 0,
      "streak": 0,
      "stuck": 0,
@@ -448,18 +542,19 @@
  "sound": true,
  "music": true,
  "ui": {
+  "inkNew": 1,
   "bk": 1,
   "ach": {},
   "taught": 1,
   "got": [
    "hogrider",
-   "earthquake",
-   "archers",
-   "knight",
-   "cannon",
-   "thelog",
-   "skeletons",
-   "icespirit",
+   "infernotower",
+   "ncfledge",
+   "hvhoney",
+   "electrospirit",
+   "skeledragons",
+   "trpalm",
+   "suspiciousbush",
    "c:towerprincess"
   ]
  },
@@ -470,14 +565,14 @@
   "cheer": "sparks",
   "back": "wheel",
   "band": "hall",
-  "name": "plain"
+  "name": "white"
  },
  "eco": 1,
  "stats": {
-  "since": 1798460491179,
+  "since": 1798642978900,
   "streak": 0,
   "n": {
-   "open": 6.949700000000026,
+   "open": 6.899700000000023,
    "runs": 1
   },
   "cards": {},

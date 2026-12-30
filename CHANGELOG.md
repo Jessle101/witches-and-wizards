@@ -1,6 +1,6 @@
-# Change log: v115, the tidy-up (31 December 2026, on top of 36 opponents, not released yet)
+# Change log: v116, the tidy-up (31 December 2026, on top of Smarter enemies, not released yet)
 
-Parts that no longer did anything useful after the gear rework are gone or have a new job. Tested in `tests/t115.js`.
+Parts that no longer did anything useful after the gear rework are gone or have a new job. Tested in `tests/t116.js`. Merged with the live build 115, Smarter enemies (commit `398a181` on `main`).
 
 | Part | What was wrong | Now |
 |---|---|---|
@@ -19,7 +19,7 @@ Parts that no longer did anything useful after the gear rework are gone or have 
 - Fixed two rare screens you could not get past: Twin Fates listing a card that had just left your deck, and a free rune for a card with no space left.
 - "Enchanted" cards from packs are "with a rune" now, as everywhere else.
 - Artifacts, runes and grimoires that were retired before still work in runs that hold them. Their code has to stay.
-- **Update required** (`required` is 115): multiplayer kits and battles changed.
+- **Update required** (`required` is 116): multiplayer kits and battles changed.
 - For the team: `DUELBOOKS` lists the multiplayer grimoires, `idle_` says when an artifact can do nothing, `sells` what a class has in its shop, and `ANYORB` the odds of the Simple Chaos Orb.
 
 # Change log: v114, 36 opponents (30 December 2026, on top of the gear rework)
