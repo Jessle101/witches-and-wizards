@@ -543,7 +543,7 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 #juice b{text-shadow:0 1px 2px #000,0 0 4px #000}
 
 /* ----- battle: the edges glow while your own castle is close to falling ----- */
-#field::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s;box-shadow:inset 0 0 70px 14px #ff2f55b0}
+#field::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s;box-shadow:inset 0 0 54px 4px #ff2f55b8}
 #field.low::before{opacity:var(--low,.5);animation:low 1.1s ease-in-out infinite}@keyframes low{50%{opacity:calc(var(--low,.5)*.45)}}
 .still #field.low::before{animation:none}
 #foe small{white-space:nowrap}#app:not(.pc) #foe{max-width:44%}#app:not(.pc) #foe small{font-size:12.5px;letter-spacing:-.01em}
@@ -4863,7 +4863,7 @@ Object.assign(ROWX,{riuni:r=>r.add('Free Hits',1),ripogo:(r,F)=>r.add('In the Ai
 // Every sound goes through one of these, so each kind has its own volume: music, fanfares, battle, menus and bosses, and one for everything
 const BUS={v:{},n:null,ac:null,to(ac,k){if(this.ac!=ac){this.ac=ac;const all=ac.createGain();all.connect(this.lid(ac));this.n={all};for(const q of ['music','fan','fight','menu','boss']){const g=ac.createGain();g.connect(all);this.n[q]=g}for(const q in this.n)this.n[q].gain.value=this.at(q)}return this.n[k]},
  // A limiter behind everything, so a crowded battle never crackles. A browser's compressor also makes everything louder, which the gain after it takes back
- lid(ac){try{const c=ac.createDynamicsCompressor(),g=ac.createGain();c.threshold.value=-13;c.knee.value=6;c.ratio.value=8;c.attack.value=.003;c.release.value=.18;g.gain.value=this.back;c.connect(g).connect(ac.destination);return c}catch(e){return ac.destination}},back:.4457,
+ lid(ac){try{const c=ac.createDynamicsCompressor(),g=ac.createGain();c.threshold.value=-13;c.knee.value=6;c.ratio.value=8;c.attack.value=.003;c.release.value=.18;g.gain.value=this.back;c.connect(g).connect(ac.destination);return c}catch(e){return ac.destination}},back:.524,
  // the music steps aside for a moment when something big happens
  dip(q=.4,s=.9){const m=this.n?.music;if(!m)return;const t=this.ac.currentTime;m.gain.cancelScheduledValues(t);m.gain.setTargetAtTime(this.at('music')*q,t,.04);m.gain.setTargetAtTime(this.at('music'),t+s,.5)},
  at(k){const v=(this.v[k]??100)/100;return v*v},set(k,v){this.v[k]=v;if(this.n)this.n[k].gain.setTargetAtTime(this.at(k),this.ac.currentTime,.03)}};
