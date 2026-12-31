@@ -1,3 +1,17 @@
+# Change log: v119, Version 1.46 (31 December 2026)
+
+**The version players see is 1.46 now. It was called 1.50.** Same game as build 118: no change to the engine, cards, balance or saves.
+
+- **Why:** the owner's rule for version names. A minor update (and sometimes a larger patch) adds 0.01, a major update adds 0.10, so the big update after 1.36 is 1.46. The name stays the same only for a small patch that changes a few things at once.
+- **Name:** changed on the title screen (`<p class="beta">`) and in the mail. Entries below, branches and commits up to build 118 still say 1.50. That is the same version: builds 106 to 118 are "1.50", now 1.46.
+- **Nothing compares version names.** The game, the apps and the server compare the build number only (`BUILD` in `index.html`, `game` in `apps/version.json`, `app.json` on `main`, `ww_min` in the database). So 1.46 after 1.50 is safe, as long as the build goes up.
+- **Mail:** the 1.50 post in `MAIL` is now the 1.46 post, with what builds 111 to 118 added. Its `id` is `1.46`, so everyone sees it as unread once. Players who read the old post have `1.50` in `ui.mail`: when a real Version 1.50 comes, give its post another `id` (for example `1.50-new`), or it will look already read to them.
+- **Icons on Friends and Global Chat:** they are in the game since build 109 (`ICO_` and `buttons()`, styles `.soc_`) and show on the Multiplayer screen. The owner did not see them at first: build 109 went live without raising `required`, so games that were open or cached stayed on the old build. Nothing was wrong in the drawing code.
+- **Update required** (`required` is 119), so that everyone gets this build. Matches would also work between 118 and 119.
+- **Backend:** no change to the database. `ww_min` stays 103.
+- **Website:** released together, see `.github/CHANGES.md` in the `mystix-site` repo (the 11 achievements of build 116 are on the site now).
+- To go back: build 118 is commit `3c993ff` on `main`. It needs a build number above 119.
+
 # Change log: v118, the Training spin (31 December 2026)
 
 Training no longer lets you pick any card. **You pay for a spin, see how many levels it is, and then choose which of a few random cards gets it.** Tested in `tests/t117.js`.
