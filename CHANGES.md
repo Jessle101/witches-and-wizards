@@ -1,9 +1,10 @@
 # Change notes
 
-What changed, newest first, for both developers and both Claudes. `main` holds only the built game. The source, tests, database setup, full change log (`CHANGELOG.md`) and handover (`HANDOFF.md`) are on the version's branch: **`economy`** now (`v1.47` plus builds 121 to 123).
+What changed, newest first, for both developers and both Claudes. `main` holds only the built game. The source, tests, database setup, full change log (`CHANGELOG.md`) and handover (`HANDOFF.md`) are on the version's branch: **`v1.48.1`** now (`v1.47` plus builds 121 to 124).
 
 | Build | Version | What changed | Source branch |
 |---|---|---|---|
+| 124 | 1.48 | Ken drafts 2 cards in a first run and up to 4 later. The Unbound Storm Dragon is weaker, the Hellhound faster and tougher. The Count only goes after ground enemies and follows them. The Family Tree offers 3 families, never Elder Dragons. Grimoires no longer lose runes that they promise to carry over. The engine changed, so the update is required. No database change | `v1.48.1` |
 | 123 | 1.48 | The run economy. Opponents and bosses keep up with your cards at every prestige, Master and Extreme are harder, new prices, par is 1:00 and 2:30, Training costs more and shops get better with each prestige, more Prestige Points. Every number with its reason and the win rates before and after are in `CHANGELOG.md`. The engine changed, so the update is required. No database change | `economy` |
 | 122 | 1.47 | Open Shelf shows all 8 artifact slots. The screen drew only 5, so artifacts 6 to 8 could not be seen, sold or swapped. Only screens changed, not the engine or the database. The update is required so that everyone gets it | `open-shelf` |
 | 121 | 1.47 | Training refills: when a card is trained, another random card takes its place, so more spins fit in one shop. The engine changed, so the update is required. No database change | `training-refill` |
