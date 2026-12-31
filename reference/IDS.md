@@ -15,7 +15,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `skeledragons` | Demon Dragons | common | 4 | unit | Reborn |
 | `speargoblins` | Slingers | common | 2 | unit | Heavy Shoes |
 | `giant` | Oak | rare | 5 | unit | Shade |
-| `wizard` | Fire Wizard | rare | 5 | unit | Hot Coat |
+| `wizard` | Sorcerer | rare | 5 | unit | Hot Coat |
 | `hogrider` | Wheeler | rare | 4 | unit | Crash |
 | `musketeer` | Duellist | rare | 4 | unit | Long Shot |
 | `bombtower` | Toadstool | rare | 4 | bld | Spore Mines |
@@ -84,7 +84,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `goblincurse` | Leprosy | epic | 2 | spell | Big Debt |
 | `rage` | Brew | epic | 2 | spell | Courage |
 | `wallbreakers` | Stinkhorns | epic | 2 | unit | Big Stink |
-| `clone` | Doubles | epic | 3 | spell | Thick Paper |
+| `clone` | Copy | epic | 3 | spell | Thick Paper |
 | `goblinbarrel` | Rainbow | epic | 3 | spell | Double Rainbow |
 | `guards` | Shelfcaps | epic | 3 | unit | New Caps |
 | `tornado` | Broom | epic | 3 | spell | Clean Sweep |
@@ -167,7 +167,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `flmagnum` | Magnum | epic | 6 | unit | Pop the Cork |
 | `flgas` | Gas Flask | rare | 3 | unit | Laughing Gas |
 | `flacid` | Acid Flask | rare | 3 | unit | Rust |
-| `flgrowth` | Growth Flask | epic | 3 | unit | Two Heads |
+| `flgrowth` | Growth Flask | epic | 4 | unit | Two Heads |
 | `fllove` | Love Flask | legendary | 4 | unit | Heartbreak |
 | `flvials` | Vials | common | 2 | unit | Chemistry Set |
 | `fllauncher` | Flask Launcher | epic | 4 | bld | Vending Machine |
@@ -410,11 +410,12 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `gambler` | Gambler | 8 random cards of any rarity, and all of them are Lucky: 50% chance of 1 Mana each time you play one. | You choose from 6 decks, but they are completely random, with no promise of a spell or a win condition. |
 | `enchanter` | Enchanter | Each time you put a rune on a card, another random card gets a random rune for free. Free runes never set off more. | If you use no rune between two battles, 4 random cards from your deck or collection are exiled as the next battle begins. |
 | `rogue` | Rogue | Your deck is 7 cards, so your best ones come back sooner. | One less answer in battle, and your collection holds 2 cards instead of 8. |
-| `underdog` | Underdog | Nothing at all. This one is meant to be hard. | You start with Underdog, an artifact you can never sell or lose. All of your cards are set to -10, for good. |
-| `barry` | You're a Wizard Barry! | Choose Fire Wizard, Frost Wizard or Storm Wizard, and start with a spell, a troop and a flask of the same kind. The wizard is Locked and Indestructible, and an Unbound Pyro holds your towers. While you have 2 or more wizards in play, your spells cost 1 less Mana. | You start with only 4 cards, and every card in packs, chests and the shop is a spell. |
+| `underdog` | Underdog | The shop sells Training Packs instead of runes and grimoires. | All 8 cards you start with are at -15. That is not permanent: train them, or replace them. |
+| `barry` | You're a Wizard Barry! | Choose Sorcerer, Frost Wizard or Storm Wizard, and start with a spell, a troop and a flask of the same kind. The wizard is Locked and Indestructible, and an Unbound Pyro holds your towers. While you have 2 or more wizards in play, your spells cost 1 less Mana. | You start with only 4 cards, and every card in packs, chests and the shop is a spell. |
 | `darkmirrors` | Dark Echo | Start with 2 Dark Echoes, an Echo and the Dark Pendant artifact, all Locked and Indestructible. On Novice, those 3 cards are Unbound. You choose from 2 decks. | The other 5 cards are completely random, with no promise of a spell or a win condition. Echoes do nothing until there is a card to copy. |
 | `shapeshift` | Shapeshifting | Start with 4 Shapeshifters, all Locked and Indestructible. On Novice, they are all Unbound. | They are the only cards you start with. The other 4 places in your deck fill up as you find cards. |
 | `kensgrasp` | Ken's Grasp | Ken holds your towers, and some of your 9 start Unbound, Ken included: 4 on Novice, 3 on Apprentice, 2 on Master, 1 on Extreme. | All 9 are Locked and Indestructible, so nothing can swap, ban, discard or exile them. New cards and Commanders can join your collection, but never take their place. |
+| `cheapskate` | Cheapskate | Start with 100 coins and the Cheap as Chips relic. Your starting decks only have cards that cost 1, 2 or 3 Mana. | You can only buy 2 items from the shop each time. |
 
 ## Difficulty modes
 
@@ -422,8 +423,8 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 |---|---|---|
 | `novice` | Novice | Enemy Mana fills 12% slower. Bosses are 1 level lower, and their castles have 25% less health. Your standing towers heal 15% after every normal win. Bosses and opponents grow more slowly with each prestige. |
 | `apprentice` | Apprentice | The standard game. |
-| `master` | Master | Opponents carry the runes, grimoires and artifacts of one prestige higher, from round 1. Bosses are 1 level higher, and grow faster with each prestige. After a boss, Mystic items are 3 times as likely as after other rounds, and more so with each prestige. Everywhere else they are half as likely as on Apprentice. |
-| `extreme` | Extreme | Everything from Master, but bosses are 2 levels higher instead of 1, and grow the fastest. After a boss, Mystic items are 6 times as likely instead of 3. Enemy Mana fills 4% faster. Normal opponents have 15% more castle health. Beating a boss heals half as much, and fallen towers stay down. |
+| `master` | Master | Opponents carry the runes, grimoires and artifacts of one prestige higher, from round 1. Bosses are 1 level higher, and grow faster with each prestige. After a boss, Mythix items are 3 times as likely as after other rounds, and more so with each prestige. Everywhere else they are a third less likely than on Apprentice. |
+| `extreme` | Extreme | Everything from Master, but bosses are 2 levels higher instead of 1, and grow the fastest. After a boss, Mythix items are 6 times as likely instead of 3. Enemy Mana fills 4% faster. Normal opponents have 15% more castle health. Beating a boss heals half as much, and fallen towers stay down. |
 
 ## Enchantments (flags on a card)
 
@@ -452,7 +453,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `comeback` | Return |
 | `wings` | Flying |
 
-## Artifacts (129, GEMS in code)
+## Artifacts (130, GEMS in code)
 
 | ID | Name | Rarity | Text | Looking Glass can triple it |
 |---|---|---|---|---|
@@ -463,6 +464,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `widehat` | Wide Brim Hat | common | Your spells cover 15% more area. | yes |
 | `breath` | Deep Breath | common | Start every battle with 2 more Mana. | yes |
 | `underdog` | Underdog | legendary | All of your cards, in your deck and your collection, are set to -10. Nothing can change that, and this artifact cannot be sold, swapped or lost. |  |
+| `hideyhole` | Hidey-Hole | epic | Boss Marks do nothing while this artifact is in play. Your Mana fills 20% slower, and after every boss you have to ban 1 of 4 cards. |  |
 | `cmdtower` | Command Tower | epic | Your Commander is Unbound while this artifact is in play. |  |
 | `oak` | Oak Shield | rare | Your troops that cost 5 Mana or more ignore the first hit they take. | yes |
 | `ruleof3` | Rule of Three | rare | Every 3rd card you play that costs 3 Mana is free. |  |
@@ -561,7 +563,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `appeal` | Appeal | common | Gain 6 coins whenever one of your cards is unbanned. | yes |
 | `sugar` | Sugar Daddy | common | Each time you remove the last rune from a card, you gain 10 coins. | yes |
 | `lookglass` | Looking Glass | legendary | Triples the effect of one of your other artifacts, good and bad. Tap an artifact to choose it. |  |
-| `dice` | Loaded Dice | legendary | Doubles every chance you have: chest prizes, cards that come with runes, Commanders, Boss Cards, boss artifacts, Mystic items, and Epic or better Training spins. Lucky and Doubled go off twice as often. |  |
+| `dice` | Loaded Dice | legendary | Doubles every chance you have: chest prizes, cards that come with runes, Commanders, Boss Cards, boss artifacts, Mythix items, and Epic or better Training spins. Lucky and Doubled go off twice as often. |  |
 | `mask` | Jester's Mask | legendary | Every card counts as every rarity for your artifacts, and your deck can hold any number of champions. |  |
 | `stone` | Philosopher's Stone | legendary | Runes you use are twice as strong. | yes |
 | `chance` | Second Chance | legendary | Lose a battle and you get to fight it again. Then this shatters. |  |
@@ -606,6 +608,9 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `crossroads` | Crossroads | Choose 1 of 2 opponents before every normal round. Price: You earn no interest. |
 | `bossrush` | Boss Rush | Every boss leaves a Supernova Chest. Price: A boss waits every 2nd round. |
 | `chance` | Second Chance | Lose a battle and you can fight it again. Price: It then breaks and takes all your coins. |
+| `cheap` | Cheap as Chips | Only cards that cost 1, 2 and 3 mana can appear in card packs and the shops. Your mana rate permanently increases by 10%. Price: Exile all cards you have that aren't 1, 2 or 3 mana. All cards that cost 4 or more mana are now also permanently removed from this run’s lootpool. |
+| `unfazed` | Unfazed | Boss Marks do nothing. Price: You receive 15% less Mana for the rest of the run. |
+| `blackbelt` | Black Belt | Every Card Pack in the shop is a Training Pack instead. Price: Exile 1 card after every battle you win, or 2 if time runs out. |
 
 ## Runes
 
@@ -721,14 +726,17 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `rune` | Rune Pack | 12 | Choose 1 of 3 runes. |
 | `runeS` | Special Rune Pack | 18 | Choose 1 of 5 runes. |
 | `runeE` | Enhanced Rune Pack | 25 | Choose 2 of 7 runes. |
+| `train` | Training Pack | 6 | 1 random training. Trainings make your cards stronger, or bring banned cards back. |
+| `trainS` | Special Training Pack | 12 | Choose 1 of 3 trainings. |
+| `trainE` | Enhanced Training Pack | 20 | Choose 2 of 7 trainings. |
 | `grimoire` | Grimoire | 20 | 1 random grimoire. |
 | `grimoireS` | Special Grimoire Pack | 30 | Choose 1 of 3 grimoires. |
 | `grimoireE` | Enhanced Grimoire Pack | 50 | Choose 2 of 7 grimoires. |
 | `artifact` | Artifact | 30 | Stays on the shelf until you beat the next boss. |
-| `hire` | Hire a Commander | 80 | A random Commander you do not own: 50% rare, 40% epic, 9.9% legendary, 0.1% champion. They stay for the whole run, at +2. |
+| `hire` | Hire a Commander | 80 | A random Commander you do not own: 50% rare, 40% epic, 9.9% legendary, 0.1% champion. They stay for the whole run, at +2. The King can turn up Unbound as a legendary. |
 | `artifact1` | Random Artifact |  | A single artifact. |
 | `commander` | Commander | 0 | A random Commander you do not own. |
-| `mystic` | Mystic Bonus | 0 | A Mystic grimoire or artifact. |
+| `mystic` | Mythix Bonus | 0 | A Mythix grimoire or artifact. |
 
 ## Chests
 

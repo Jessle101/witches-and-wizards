@@ -1,3 +1,33 @@
+# Change log: v120, Version 1.47 (31 December 2026)
+
+A minor update from the owner's list. **Update required** (`required` is 120): the engine changed, and online matches only work between identical engines. No database change: `ww_min` stays 103. Runs saved by build 119 play on (`node tests/oldsave.js index.html old.html`).
+
+| What | Now | Where in `index.html` |
+|---|---|---|
+| Names | Fire Wizard is Sorcerer, Doubles is Copy, The King Commander is The King, Mystic is Mythix. **Only the words changed, every id is the same** (`wizard`, `clone`, `k:king`, `mystic`) | card tables, `ledger`, `RAR` |
+| Demon Dragons | Were already in the Demons family since build 106. Nothing to change | `FAMILY` |
+| Loss screen | Shows the artifacts and relics of the run under Final Deck | `ended`, `relics()` |
+| Title screen | The witch and the wizard are the champion cards, drawn with depth: `LIT` gives every shape light, a bevel and a shadow. `hero()` adds the disc and the glow. The cards themselves look as before | `LIT`, `SP.herowitch`, `SP.herowizard` |
+| Cheap as Chips (relic) | The owner's exact words, so don't edit them. +10% Mana. Cards that cost 1 to 3 only. Cards you own that cost 0 or more than 3 are exiled, unless Indestructible. Only offered if you would keep 4 cards. Not for Ken's Grasp | `RELICT.cheap`, `cheap_`, `poolOf`, `takeRelic` |
+| Unfazed (relic) | No Boss Marks, 15% less Mana for the rest of the run | `faze`, `marksOf`, `manaUp` |
+| Hidey-Hole (artifact, epic) | No Boss Marks while in play, 20% less Mana while in play, and you ban 1 of 4 cards after every boss. Never offered together with Unfazed | `HIDE`, `faze`, `boons` |
+| Black Belt (relic) | Every card pack in the shop is a Training Pack, with the same odds and price. After every win you exile 1 of 4 cards, or 2 if time ran out. Never under 4 cards. Single cards in the shop and packs in chests stay | `stock`, `boons`, `aim` with `x:'exile'` |
+| Training Packs | 6, 12 and 20 coins, and 1 random, 1 of 3 and 2 of 7, like card packs. They hold 12 of the 16 old runes: all but Enchant, UnEnchant, Insure and Last Chance, which give or take enchantments | `ITEM.train`, `trainS`, `trainE`, `TIERS.train`, `TRAINS`, `rollPick` |
+| Underdog | The 8 starting cards begin at -15 and can be trained. New cards are normal. The shop sells Training Packs, not runes and grimoires. The Underdog artifact is only in runs from before 1.47: those keep it, and their old shop | `CLASSES.underdog.low`, `wares` |
+| Cheapskate (class) | 100 coins, the Cheap as Chips relic, 6 decks of cards that cost 1 to 3, and 2 purchases in each shop. A free Boss Card, repairs, rerolls and Training do not count | `CLASSES.cheapskate`, `buysLeft`, `blocked` = `'limit'`, `run.bought` |
+| The King | One target, no area damage, on both sides. **Unbound:** hits an area (1.4 tiles, as he did before) and takes half damage from spells (`b.magic`). Troops that a spell brings do full damage | `KEEPER`, `CROWNED`, `hurt` |
+| The King, Unbound | Only where Commanders are random: in a chest, or Hire a Commander. He counts as one of the legendary Commanders. Command Tower and Confidence can't do it | `findable`, `enlist`, `run.king` |
+| Mythix odds | 1.5 times on Novice and Apprentice. It was 1 before Version 1.26 and 2 since. Master and Extreme never had the doubling, so they are as they were | `MODES.more` |
+| Judgement | The horn waits 9 seconds as before, then sounds on its next hit on a troop, building or tower. 990 health and 154 damage (were 900 and 140) | `horn`, `strike`, `fateTick` |
+| Growth Flask | 4 Mana (was 3). Its troop also gets +4 (20%) until it dies | `ACT.growth` |
+
+- **New saved fields:** `run.king`, `run.bought`, `run.faze`, and `buff:-75` on an Underdog's first cards. Nothing old changed its meaning.
+- **New relics and Hidey-Hole are open from the start.** They are not in `LATER`, so nobody has to beat bosses for them.
+- **Tests:** `tests/t120.js` is new. Older tests were changed where the rules changed on purpose. All rule tests pass. `t107` can fail now and then by chance, in build 119 too. The screens were checked without a browser (jsdom).
+- **Not tested:** real phones, the installed apps, logged-in play, a multiplayer match between two people, and how balanced the new class and relics are.
+- **Website:** released together, see `.github/CHANGES.md` in `mystix-site`.
+- **To go back:** build 119 is commit `f9b122f` on `main`. It needs a build number above 120.
+
 # Change log: v119, Version 1.46 (31 December 2026)
 
 **The version players see is 1.46 now. It was called 1.50.** Same game as build 118: no change to the engine, cards, balance or saves.

@@ -222,7 +222,7 @@
    ]
   },
   "wizard": {
-   "name": "Fire Wizard",
+   "name": "Sorcerer",
    "school": "troop",
    "rarity": "rare",
    "cost": 5,
@@ -2219,7 +2219,7 @@
    "suicide": 1
   },
   "clone": {
-   "name": "Doubles",
+   "name": "Copy",
    "school": "spell",
    "rarity": "epic",
    "cost": 3,
@@ -4196,7 +4196,7 @@
    "name": "Growth Flask",
    "school": "troop",
    "rarity": "epic",
-   "cost": 3,
+   "cost": 4,
    "k": "unit",
    "n": 1,
    "hp": 350,
@@ -4209,7 +4209,7 @@
    "r": 9,
    "m": 2,
    "sz": 0.92,
-   "d": "Your nearest troop drinks it and grows 50% bigger and stronger.",
+   "d": "Your nearest troop drinks it, grows 50% bigger and stronger, and gets +4 until it dies.",
    "act": "growth"
   },
   "fllove": {
@@ -5617,8 +5617,8 @@
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 900,
-   "dmg": 140,
+   "hp": 990,
+   "dmg": 154,
    "cd": 1.3,
    "first": 0.5,
    "range": 90,
@@ -5627,7 +5627,7 @@
    "r": 11,
    "m": 4,
    "sz": 1.1,
-   "d": "Its horn brings back your last fallen troop, again and again.",
+   "d": "Once its horn is ready, its next hit on a troop or building brings back your last fallen troop. Then the horn has to get ready again.",
    "fly": 1,
    "air": 1,
    "shot": "soul",
@@ -9535,16 +9535,18 @@
   },
   "underdog": {
    "name": "Underdog",
-   "up": "Nothing at all. This one is meant to be hard.",
-   "down": "You start with Underdog, an artifact you can never sell or lose. All of your cards are set to -10, for good.",
+   "up": "The shop sells Training Packs instead of runes and grimoires.",
+   "down": "All 8 cards you start with are at -15. That is not permanent: train them, or replace them.",
    "price": 0,
-   "gems": [
-    "underdog"
+   "low": 15,
+   "shop": [
+    "card",
+    "train"
    ]
   },
   "barry": {
    "name": "You're a Wizard Barry!",
-   "up": "Choose Fire Wizard, Frost Wizard or Storm Wizard, and start with a spell, a troop and a flask of the same kind. The wizard is Locked and Indestructible, and an Unbound Pyro holds your towers. While you have 2 or more wizards in play, your spells cost 1 less Mana.",
+   "up": "Choose Sorcerer, Frost Wizard or Storm Wizard, and start with a spell, a troop and a flask of the same kind. The wizard is Locked and Indestructible, and an Unbound Pyro holds your towers. While you have 2 or more wizards in play, your spells cost 1 less Mana.",
    "down": "You start with only 4 cards, and every card in packs, chests and the shop is a spell.",
    "price": 0,
    "picks": [
@@ -9624,12 +9626,23 @@
     "firespirit",
     "wallbreakers"
    ]
+  },
+  "cheapskate": {
+   "name": "Cheapskate",
+   "up": "Start with 100 coins and the Cheap as Chips relic. Your starting decks only have cards that cost 1, 2 or 3 Mana.",
+   "down": "You can only buy 2 items from the shop each time.",
+   "price": 0,
+   "coins": 100,
+   "relics": [
+    "cheap"
+   ],
+   "buys": 2
   }
  },
  "MODES": {
   "novice": {
    "name": "Novice",
-   "more": 2,
+   "more": 1.5,
    "points": 0,
    "flat": 1,
    "lv": -1,
@@ -9649,7 +9662,7 @@
   },
   "apprentice": {
    "name": "Apprentice",
-   "more": 2,
+   "more": 1.5,
    "points": 1,
    "might": 0.9,
    "climb": 0.025,
@@ -9671,7 +9684,7 @@
    "d": [
     "Opponents carry the runes, grimoires and artifacts of one prestige higher, from round 1.",
     "Bosses are 1 level higher, and grow faster with each prestige.",
-    "After a boss, Mystic items are 3 times as likely as after other rounds, and more so with each prestige. Everywhere else they are half as likely as on Apprentice."
+    "After a boss, Mythix items are 3 times as likely as after other rounds, and more so with each prestige. Everywhere else they are a third less likely than on Apprentice."
    ]
   },
   "extreme": {
@@ -9689,7 +9702,7 @@
    "mystic": 6,
    "d": [
     "Everything from Master, but bosses are 2 levels higher instead of 1, and grow the fastest.",
-    "After a boss, Mystic items are 6 times as likely instead of 3.",
+    "After a boss, Mythix items are 6 times as likely instead of 3.",
     "Enemy Mana fills 4% faster.",
     "Normal opponents have 15% more castle health.",
     "Beating a boss heals half as much, and fallen towers stay down."
@@ -10105,6 +10118,11 @@
    "legendary",
    "Underdog",
    "All of your cards, in your deck and your collection, are set to -10. Nothing can change that, and this artifact cannot be sold, swapped or lost."
+  ],
+  "hideyhole": [
+   "epic",
+   "Hidey-Hole",
+   "Boss Marks do nothing while this artifact is in play. Your Mana fills 20% slower, and after every boss you have to ban 1 of 4 cards."
   ],
   "cmdtower": [
    "epic",
@@ -10656,7 +10674,7 @@
   "dice": [
    "legendary",
    "Loaded Dice",
-   "Doubles every chance you have: chest prizes, cards that come with runes, Commanders, Boss Cards, boss artifacts, Mystic items, and Epic or better Training spins. Lucky and Doubled go off twice as often."
+   "Doubles every chance you have: chest prizes, cards that come with runes, Commanders, Boss Cards, boss artifacts, Mythix items, and Epic or better Training spins. Lucky and Doubled go off twice as often."
   ],
   "mask": [
    "legendary",
@@ -10805,7 +10823,10 @@
   "glasscastle",
   "crossroads",
   "bossrush",
-  "chance"
+  "chance",
+  "cheap",
+  "unfazed",
+  "blackbelt"
  ],
  "ARTS": {
   "efficiency": [
@@ -10907,6 +10928,10 @@
   "underdog": [
    "Underdog",
    "All of your cards, in your deck and your collection, are set to -10. Nothing can change that, and this artifact cannot be sold, swapped or lost."
+  ],
+  "hideyhole": [
+   "Hidey-Hole",
+   "Boss Marks do nothing while this artifact is in play. Your Mana fills 20% slower, and after every boss you have to ban 1 of 4 cards."
   ],
   "cmdtower": [
    "Command Tower",
@@ -11266,7 +11291,7 @@
   ],
   "dice": [
    "Loaded Dice",
-   "Doubles every chance you have: chest prizes, cards that come with runes, Commanders, Boss Cards, boss artifacts, Mystic items, and Epic or better Training spins. Lucky and Doubled go off twice as often."
+   "Doubles every chance you have: chest prizes, cards that come with runes, Commanders, Boss Cards, boss artifacts, Mythix items, and Epic or better Training spins. Lucky and Doubled go off twice as often."
   ],
   "mask": [
    "Jester's Mask",
@@ -12705,6 +12730,33 @@
    "left": 2,
    "d": "Choose 2 of 7 runes."
   },
+  "train": {
+   "name": "Training Pack",
+   "cost": 6,
+   "k": "rune",
+   "tp": 1,
+   "n": 1,
+   "left": 1,
+   "d": "1 random training. Trainings make your cards stronger, or bring banned cards back."
+  },
+  "trainS": {
+   "name": "Special Training Pack",
+   "cost": 12,
+   "k": "rune",
+   "tp": 1,
+   "n": 3,
+   "left": 1,
+   "d": "Choose 1 of 3 trainings."
+  },
+  "trainE": {
+   "name": "Enhanced Training Pack",
+   "cost": 20,
+   "k": "rune",
+   "tp": 1,
+   "n": 7,
+   "left": 2,
+   "d": "Choose 2 of 7 trainings."
+  },
   "grimoire": {
    "name": "Grimoire",
    "cost": 20,
@@ -12741,7 +12793,7 @@
    "name": "Hire a Commander",
    "cost": 80,
    "k": "hire",
-   "d": "A random Commander you do not own: 50% rare, 40% epic, 9.9% legendary, 0.1% champion. They stay for the whole run, at +2."
+   "d": "A random Commander you do not own: 50% rare, 40% epic, 9.9% legendary, 0.1% champion. They stay for the whole run, at +2. The King can turn up Unbound as a legendary."
   },
   "artifact1": {
    "name": "Random Artifact",
@@ -12759,12 +12811,12 @@
    "d": "A random Commander you do not own."
   },
   "mystic": {
-   "name": "Mystic Bonus",
+   "name": "Mythix Bonus",
    "cost": 0,
    "k": "mystic",
    "n": 1,
    "left": 1,
-   "d": "A Mystic grimoire or artifact."
+   "d": "A Mythix grimoire or artifact."
   }
  },
  "CHEST": {

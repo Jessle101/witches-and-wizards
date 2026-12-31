@@ -1,6 +1,6 @@
 const fs=require('fs'),A=require('assert');const E=new Function(fs.readFileSync('index.html','utf8').split('<script id="engine">')[1].split('</script>')[0]+';return E')();
 let n=0,bad=0;const T=(t,f)=>{n++;try{f()}catch(e){bad++;console.log('FAIL',t,'|',String(e.stack).slice(0,400))}},pk=a=>a[Math.random()*a.length|0];
-const mk=()=>{const r=E.newRun('underdog');E.pickDeck(r,0);return r};
+const mk=()=>{const r=E.newRun('underdog');E.pickDeck(r,0);E.gainArt(r,'underdog');for(const e of r.own)e.buff=0;return r}; // the artifact, as in runs from before v1.47
 T('every class is free',()=>{A.ok(Object.values(E.CLASSES).every(c=>c.price===0))});
 T('no bonus of any kind',()=>{const r=mk(),q=E.newRun('squire');A.equal(r.eff,0);A.equal(r.coins,q.coins);A.equal(r.cap,q.cap);A.deepEqual(r.queue,[])});
 T('half stats, whatever else a card has',()=>{const r=mk();for(const e of r.own){if(E.C[e.id].mirror)continue;A.equal(E.pct(e),-50);const a=E.stat(e),b=E.stat(E.entry(e.id));for(const k of ['hp','dmg'])if(b[k])A.ok(Math.abs(a[k]/b[k]-.5)<.03,e.id+k+a[k]/b[k]);A.equal(a.cost,b.cost)}const e=r.own.find(e=>!E.C[e.id].mirror);e.buff=50;A.equal(E.pct(e),-50)});

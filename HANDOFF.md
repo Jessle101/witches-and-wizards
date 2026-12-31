@@ -281,11 +281,11 @@ Inside `run`:
 
 - Keep it simple. Every number a player sees must be true.
 - Card stats and rules are our own since the card balance update (`REMAKE`). Commanders follow the same idea, and the Main Castle's numbers are in `KEEP` and `KEEPER` (`tests/t108.js`). Ken's numbers are written out in full and must not change.
-- Prestige is cosmetic only. All 15 classes are free.
+- Prestige is cosmetic only. All 18 classes are free.
 - Every rune, grimoire, artifact and relic works in every class, unless its text says otherwise (Runesmith's shop has no grimoires).
-- Boss Cards and boss artifacts are red. Grimoires have no rarity, except The One and Only: **Mystic**, glowing purple.
+- Boss Cards and boss artifacts are red. Grimoires have no rarity, except The One and Only: **Mythix** (Mystic before 1.47), glowing purple.
 - Library entries stay `???` until found in the game. This includes new things.
-- Underdog is meant to be bad: all cards at 50%, no bonuses.
+- Underdog is meant to be hard: its 8 first cards start at -15 since 1.47, not for good, and its shop sells Training Packs.
 - "A card of your choice" offers 4 cards. Random effects pick from deck and collection.
 - Bosses do not remember the player between runs. Their tone is dark. Rewards favor speed more than they punish slowness.
 - Ken the Great: only ever in round 9, meant to be the hardest final boss but not by much (computer player winning about 2 or 3 of 5 in a first run). Drafts 4 cards as Goblins. Evolved Rune Giant with 3 evolved Berserkers 3.5 s after each arrival. Mana at the player's speed. Catchphrase: "The men come first. I like my men too much."
