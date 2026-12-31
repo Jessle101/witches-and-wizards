@@ -501,6 +501,10 @@ Live on `main`. Version 1.26 plus only the `magistra` class and the random start
 ### v1.31 (96) and v1.50 (97)
 (As of 1.31; `main` is at 1.33 now.) Live on `main`: Version 1.31, which is 1.30 plus three bug fixes (branch `v1.31-bugfix`, test `tests/t96.js`). Branch `v1.50` is the next major update, not released: it has 1.31 plus everything from branch `v1.31` (Arcana, Elder Dragons, family artifacts).
 
+### v125, Giants, Family Traits and a new Necromancer, on branch `v1.48`
+
+On top of `v1.48.1`. **A new family needs a line in `FAMILY` and one in `TRAIT`** (`t125` checks this). A trait that is a number goes in `famUp`; one that does something goes in `famTake`, `famHit` or `famFall`. A match sends `fam` and `fam2` as numbers, so **never change the order of the families in `FAMILY` without raising `required`**. Traps: the class key `necromancer` is "I'm a Fun Guy", and the Necromancer is `lich`. The cards `giant` and `runegiant` are Giants now, not Trees. A Necromancer's Graveyard is `run.grave` plus every troop in `run.ever` that is no longer in `run.own`.
+
 ### v124, Ken's draft, four cards and the grimoires, released
 
 Released on `main` on 1 January 2027, source on branch `v1.48.1`, on top of `economy`. **Runes never get lost any more:** anything that turns a card into another one goes through `become`, and anything that hands runes over goes through `handOver`. Use `takers` to pick cards that can take a card's runes. Tests: `t124` and `tests/browser/v124.py`. To go back: build 123 is commit `84752b5` on `main`. It needs a build number above 124, or installed apps will not take it.
