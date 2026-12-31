@@ -1,3 +1,13 @@
+# Change log: v121, Training refills (31 December 2026)
+
+When a card is trained, another random card takes its place at once, so there is always a full set to choose from. Tested in `tests/t117.js`.
+
+- The new card is one you own that is not on show and has not trained in this shop. It is saved with the run (`drill.on`), so leaving or reloading never changes it.
+- Each card still trains once per shop. With no other card left, the trained one stays, marked with what it gained.
+- **More spins are possible in one shop:** before, 3 cards on show meant 3 spins at most. Now only coins and the size of the collection limit it. Odds and prices are unchanged: 8 coins, then 4 more each time.
+- The screen says which card came in. The Library text says the same.
+- To go back: build 120 is commit `069c2f7` on `main`. It needs a build number above 121.
+
 # Change log: v120, Version 1.47 (31 December 2026)
 
 A minor update from the owner's list. **Update required** (`required` is 120): the engine changed, and online matches only work between identical engines. No database change: `ww_min` stays 103. Runs saved by build 119 play on (`node tests/oldsave.js index.html old.html`).
