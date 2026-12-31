@@ -1,3 +1,15 @@
+# Change log: v122, Open Shelf shows all its slots (31 December 2026)
+
+A bug fix. **With the relic Open Shelf you now see and use all 8 artifact slots.** Tested in `tests/browser/v122.py`.
+
+- **What was wrong:** the rules gave you 8 slots, but `rack()` always drew 5 for each boss slot. The 6th to 8th artifact could be bought and worked in battle, but you could not see, sell, swap or triple them.
+- **Where it showed:** the shop, the New Artifact screen, and the screen for what a beaten boss leaves. All three use `rack()`, so all three are fixed. Artifact Galore with Open Shelf (16 slots and 2 for bosses) had the same problem and is fixed too.
+- **Phones and tablets:** two rows of 4, next to a tall boss slot. **PC, from 1240 px wide:** one row of 8 and the boss slot. Without Open Shelf nothing looks different.
+- A bought artifact flies to its own slot (`purchase`), however many slots there are.
+- `rack()` counts with `slotsOf` and `seatsOf` now, so a change of `PRICES.slots` shows by itself.
+- No change to the engine, saves, prices or the database. Runs that already hold more than 5 artifacts show them all again. `required` is 122 so that everyone gets the fix: online matches would also work between 121 and 122.
+- To go back: build 121 is commit `97b1c8f` on `main`. It needs a build number above 122.
+
 # Change log: v121, Training refills (31 December 2026)
 
 When a card is trained, another random card takes its place at once, so there is always a full set to choose from. Tested in `tests/t117.js`.

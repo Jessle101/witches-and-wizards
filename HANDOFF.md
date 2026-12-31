@@ -499,6 +499,10 @@ Live on `main`. Version 1.26 plus only the `magistra` class and the random start
 ### v1.31 (96) and v1.50 (97)
 (As of 1.31; `main` is at 1.33 now.) Live on `main`: Version 1.31, which is 1.30 plus three bug fixes (branch `v1.31-bugfix`, test `tests/t96.js`). Branch `v1.50` is the next major update, not released: it has 1.31 plus everything from branch `v1.31` (Arcana, Elder Dragons, family artifacts).
 
+### v122, Open Shelf shows all its slots, released
+
+Released on `main` on 31 December 2026, source on branch `open-shelf`, on top of `training-refill`. Only screens changed: `rack()`, `purchase()` and the style `.rack.long`. Anything that shows artifact slots must count with `E.slotsOf(run)` and `E.seatsOf(run)`, never with 5. Test: `tests/browser/v122.py`. To go back: build 121 is commit `97b1c8f` on `main`. It needs a build number above 122, or installed apps will not take it.
+
 ### v121, Training refills, released
 
 Released on `main` on 31 December 2026, source on branch `training-refill`, on top of `v1.47`. A trained card is replaced in `drill.on` by another random one, in `train()`. Tests in `t117`. To go back: build 120 is commit `069c2f7` on `main`. It needs a build number above 121, or installed apps will not take it.
