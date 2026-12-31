@@ -1,9 +1,10 @@
 # Change notes
 
-What changed, newest first, for both developers and both Claudes. `main` holds only the built game. The source, tests, database setup, full change log (`CHANGELOG.md`) and handover (`HANDOFF.md`) are on the version's branch: **`v1.47`** now.
+What changed, newest first, for both developers and both Claudes. `main` holds only the built game. The source, tests, database setup, full change log (`CHANGELOG.md`) and handover (`HANDOFF.md`) are on the version's branch: **`training-refill`** now (`v1.47` plus build 121).
 
 | Build | Version | What changed | Source branch |
 |---|---|---|---|
+| 121 | 1.47 | Training refills: when a card is trained, another random card takes its place, so more spins fit in one shop. The engine changed, so the update is required. No database change | `training-refill` |
 | 120 | 1.47 | The Cheapskate class, Training Packs with the old runes, 3 relics, Hidey-Hole, The King hits one target and can be Unbound, a new Underdog, Judgement and Growth Flask changed, new names, new title art. The engine changed, so the update is required. No database change | `v1.47` |
 | 119 | 1.46 | Version 1.50 is called 1.46 now, on the title screen and in the mail. The mail lists what builds 111 to 118 added. No change to the engine or the database | `v1.46` |
 | 118 | 1.46 (then 1.50) | Training is a spin | `training-spin` |
