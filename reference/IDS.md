@@ -568,7 +568,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `stone` | Philosopher's Stone | legendary | Runes you use are twice as strong. | yes |
 | `chance` | Second Chance | legendary | Lose a battle and you get to fight it again. Then this shatters. |  |
 | `twinthrones` | Twin Thrones | legendary | Your Castle Commander leads two Boss Cards at once. |  |
-| `kingsfeast` | Feast for Kings | legendary | While a Boss Card is assigned to your Castle Commander, every card in your deck gains +1 for every other card you discard, sell or exile. |  |
+| `kingsfeast` | Feast for Kings | legendary | While a Boss Card is assigned to your Castle Commander, every card in your deck gains +1 for every other card you skip, discard, sell or exile. |  |
 | `orbc` | Simple Chaos Orb | common | Becomes a random artifact, and changes after every round. Usually common or rare, sometimes better. |  |
 | `orbr` | Rare Chaos Orb | rare | Becomes a random rare artifact, and changes after every round. |  |
 | `orbe` | Epic Chaos Orb | epic | Becomes a random epic artifact, and changes after every round. |  |
@@ -698,7 +698,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `unlocked` | Pardon | Choose 1 of 4 banned cards and unban it. |
 | `banwave` | Banwave | 1% chance to ban all of your cards, or 50% if 3 or more are banned already. If it happens, 8 Card Packs become your new deck. |
 | `gr_promote` | Promotion | Trade a card for one that is a rarity higher, up to legendary. Choose from 3. Its boosts and runes carry over. |
-| `gr_tree` | Family Tree | Choose a family and 3 of its cards. Then give up 3 of yours for them. |
+| `gr_tree` | Family Tree | Choose 1 of 3 families, then 3 of its cards. Give up 3 of yours for them. Never Elder Dragons. |
 | `gr_purge` | Peasant Purge | Every common you own turns into a rare. You see the new cards first. Boosts and runes carry over. |
 | `gr_story` | New Story | Choose 1 of 3 full decks. It takes the place of yours, and your boosts and runes move across. |
 | `gr_post` | Trading Post | Trade any number of your cards for others of the same rarity. You see the new ones first. Boosts and runes carry over. |

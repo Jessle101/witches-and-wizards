@@ -288,7 +288,7 @@ Inside `run`:
 - Underdog is meant to be hard: its 8 first cards start at -15 since 1.47, not for good, and its shop sells Training Packs.
 - "A card of your choice" offers 4 cards. Random effects pick from deck and collection.
 - Bosses do not remember the player between runs. Their tone is dark. Rewards favor speed more than they punish slowness.
-- Ken the Great: only ever in round 9, meant to be the hardest final boss but not by much (computer player winning about 2 or 3 of 5 in a first run). Drafts 4 cards as Goblins. Evolved Rune Giant with 3 evolved Berserkers 3.5 s after each arrival. Mana at the player's speed. Catchphrase: "The men come first. I like my men too much."
+- Ken the Great: only ever in round 9, meant to be the hardest final boss but not by much (computer player winning about 2 or 3 of 5 in a first run). Drafts 2 cards as Goblins in a first run, and 4 from Prestige 2 on Master and Extreme, 3 on Apprentice and 4 on Novice (`DRAFT`). Evolved Rune Giant with 3 evolved Berserkers 3.5 s after each arrival. Mana at the player's speed. Catchphrase: "The men come first. I like my men too much."
 
 ### How the owner works with Claude
 
@@ -453,7 +453,7 @@ Nothing is half done. Items 1 to 3 are safe to start. The rest need the owner's 
 | 4 | **Ask:** should the title still say "Beta 1.0"? | The number is chosen, and changed at line 3983 and in Android's `versionName` |
 | 5 | **Ask:** bring back the "Full Rules" page from the old How to Play? | Yes or no |
 | 6 | **Ask:** refund Prestige Points once spent on classes? | If yes: paid once per save, never twice, and older saves still load |
-| 7 | **Ask:** make Ken easier in first runs? A strong computer player beats him in 15% of 150 fights, and the other final bosses in 97%. Slower Mana alone is not enough: 29% at 80%, 34% at 60%. His escort does not matter. The draft does: 34% with 2 cards instead of 4, 47% with 2 cards and 80% Mana (`DRAFT`, `even`) | Computer player wins about 2 or 3 of 5 against Ken in a first run, and Ken stays the hardest |
+| 7 | **Ask:** make Ken a little easier still in first runs? With 2 cards drafted (build 124) a strong computer player beats him in 34% of 150 fights. With 80% Mana as well it is 47% (`even`). His escort does not matter | Computer player wins about 2 or 3 of 5 against Ken in a first run, and Ken stays the hardest |
 | 8 | **Ask:** permanent upgrades still say "for good" (Evolve, Fly High and others). Change that? | One wording everywhere |
 | 9 | **Ask:** the LGBT storyline: which character, what story? | Text approved by the owner before it goes in |
 | 10 | Balance of the newest things (section 10) | Played by people. Any change of numbers approved by the owner |
@@ -500,6 +500,10 @@ Live on `main`. Version 1.26 plus only the `magistra` class and the random start
 
 ### v1.31 (96) and v1.50 (97)
 (As of 1.31; `main` is at 1.33 now.) Live on `main`: Version 1.31, which is 1.30 plus three bug fixes (branch `v1.31-bugfix`, test `tests/t96.js`). Branch `v1.50` is the next major update, not released: it has 1.31 plus everything from branch `v1.31` (Arcana, Elder Dragons, family artifacts).
+
+### v124, Ken's draft, four cards and the grimoires, released
+
+Released on `main` on 1 January 2027, source on branch `v1.48.1`, on top of `economy`. **Runes never get lost any more:** anything that turns a card into another one goes through `become`, and anything that hands runes over goes through `handOver`. Use `takers` to pick cards that can take a card's runes. Tests: `t124` and `tests/browser/v124.py`. To go back: build 123 is commit `84752b5` on `main`. It needs a build number above 124, or installed apps will not take it.
 
 ### v123, Version 1.48, the run economy, released
 

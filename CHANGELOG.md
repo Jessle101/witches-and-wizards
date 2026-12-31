@@ -1,3 +1,31 @@
+# Change log: v124, Ken's draft, four cards and the grimoires (1 January 2027)
+
+The owner's list. **Update required** (`required` is 124): the engine changed. No database change. Runs saved by build 123 play on.
+
+| What | Was | Now | Where in `index.html` |
+|---|---|---|---|
+| Ken the Great drafts | 4 cards, always | 2 in the first run. All 4 from Prestige 2 on Master and Extreme, Prestige 3 on Apprentice and Prestige 4 on Novice, with 3 on the way there. The text on the map names the number | `DRAFT`, `draftSize`, `rulesFor` |
+| Storm Dragon, Unbound | Friends within 3 tiles could not be hurt, and lightning struck every enemy outside for full damage | Friends take 30% less damage, and the lightning does 30% of its damage | `REALM.calm`, `REALM.gale` |
+| Hellhound | 1150 health, medium speed, 10% faster for each hit, up to 8 hits | 1350 health, fast, 20% faster for each hit, up to 5 hits | `dehound`, `ACT.hound` |
+| Family Tree | Any family | 1 of 3 random families, and never the Elder Dragons | `RITE.tree`, `kinOf`, `read_` |
+| The Count | Flew at the weakest enemy, flyers included, and landed on nothing if it had died by then. The landing bite did not heal him | Only ground enemies, which are all he can bite. He follows his prey, and turns to the next one if it falls first. The landing bite heals him | `ACT.count.prey`, `fly`, `dash`, `ABIL.swarm` |
+| Runes that carry over | Promotion, Peasant Purge, Trading Post, New Story and Soul Trade dropped every rune that the new card could not use: 10 to 15% of all runes, in up to 9 of 10 uses | None is lost. New cards are picked from those that can take the runes. If there is no such card, a rune becomes a random one that fits. New Story gives each old card's boosts and runes to the new card that can use most of them, and keeps what the Feast for Kings gave | `takers`, `handOver`, `become`, `swaps`, `rite` |
+| Skipping a new card | Already fed the Feast for Kings, but its text did not say so | The text says it. Tested for packs, chests and a full collection | `GEMS.kingsfeast` |
+
+Won against an average card of the same cost, with the same 7 other cards on both sides (computer players, about 215 to 260 battles each, good to about 6%):
+
+| | Before | Now |
+|---|---|---|
+| Storm Dragon, Unbound | 86% | 64% |
+| Hellhound | 40% | 52% |
+| Count | 42% | 41% |
+| Count, Unbound | 80% | 71% |
+| For comparison: Moon Dragon 84%, Wind Dragon 82%, Ash Dragon 73%, Stone Dragon 62%, Colossus 50%, all Unbound | | |
+
+- **Ken in a first run:** a strong computer player beat him in 15% of 150 fights with 4 cards drafted, and in 34% with 2.
+- **Tests:** `tests/t124.js` and `tests/browser/v124.py` are new. `t60`, `t97` and `t106` were changed where the rules changed on purpose.
+- To go back: build 123 is commit `84752b5` on `main`. It needs a build number above 124.
+
 # Change log: v123, Version 1.48, the run economy (1 January 2027)
 
 Castles, opponents, shop prices, Training, par times and Prestige Points, set again from measurements. **Update required** (`required` is 123): the engine changed, and online matches only work between identical engines. No database change. Runs saved by build 122 play on (`node tests/oldsave.js index.html old.html`).

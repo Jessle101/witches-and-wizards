@@ -3705,17 +3705,17 @@
    "cost": 3,
    "k": "unit",
    "n": 1,
-   "hp": 1150,
+   "hp": 1350,
    "dmg": 180,
    "cd": 1.2,
    "first": 0.4,
    "range": 16,
    "see": 150,
-   "sp": 20,
+   "sp": 30,
    "r": 11,
    "m": 5,
    "sz": 1.06,
-   "d": "Runs at buildings, faster every time it is hurt.",
+   "d": "Runs at buildings. Every hit it takes makes it faster.",
    "only": 1,
    "act": "hound"
   },
@@ -6085,7 +6085,7 @@
    "r": 12,
    "m": 6,
    "sz": 1.12,
-   "d": "Heals with every bite. <b>On Deploy:</b> becomes a cloud of bats and lands on the weakest enemy. Repeats.",
+   "d": "Heals with every bite. <b>On Deploy:</b> becomes a cloud of bats and bites the weakest ground enemy near him. Repeats.",
    "feast": 0.4,
    "auto": {
     "k": "swarm",
@@ -10024,7 +10024,7 @@
   ],
   "gr_tree": [
    "Family Tree",
-   "Choose a family and 3 of its cards. Then give up 3 of yours for them."
+   "Choose 1 of 3 families, then 3 of its cards. Give up 3 of yours for them. Never Elder Dragons."
   ],
   "gr_purge": [
    "Peasant Purge",
@@ -10702,7 +10702,7 @@
   "kingsfeast": [
    "legendary",
    "Feast for Kings",
-   "While a Boss Card is assigned to your Castle Commander, every card in your deck gains +1 for every other card you discard, sell or exile."
+   "While a Boss Card is assigned to your Castle Commander, every card in your deck gains +1 for every other card you skip, discard, sell or exile."
   ],
   "orbc": [
    "common",
@@ -11313,7 +11313,7 @@
   ],
   "kingsfeast": [
    "Feast for Kings",
-   "While a Boss Card is assigned to your Castle Commander, every card in your deck gains +1 for every other card you discard, sell or exile."
+   "While a Boss Card is assigned to your Castle Commander, every card in your deck gains +1 for every other card you skip, discard, sell or exile."
   ],
   "orbc": [
    "Simple Chaos Orb",
@@ -12578,7 +12578,7 @@
   },
   "stormdragon": {
    "n": "Eye of the Storm",
-   "d": "Friends within 3 tiles of it cannot be hurt. Every 3 seconds, lightning strikes every enemy outside that eye."
+   "d": "Friends within 3 tiles of it take 30% less damage. Its lightning strikes every enemy outside that eye, for 30% of its damage."
   },
   "golddragon": {
    "n": "Hoard",
