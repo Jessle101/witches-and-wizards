@@ -453,10 +453,12 @@ Nothing is half done. Items 1 to 3 are safe to start. The rest need the owner's 
 | 4 | **Ask:** should the title still say "Beta 1.0"? | The number is chosen, and changed at line 3983 and in Android's `versionName` |
 | 5 | **Ask:** bring back the "Full Rules" page from the old How to Play? | Yes or no |
 | 6 | **Ask:** refund Prestige Points once spent on classes? | If yes: paid once per save, never twice, and older saves still load |
-| 7 | **Ask:** slow down Ken's Mana in first runs? Make the other final bosses harder? | Computer player wins about 2 or 3 of 5 against Ken in a first run, and Ken stays the hardest |
+| 7 | **Ask:** make Ken easier in first runs? A strong computer player beats him in 15% of 150 fights, and the other final bosses in 97%. Slower Mana alone is not enough: 29% at 80%, 34% at 60%. His escort does not matter. The draft does: 34% with 2 cards instead of 4, 47% with 2 cards and 80% Mana (`DRAFT`, `even`) | Computer player wins about 2 or 3 of 5 against Ken in a first run, and Ken stays the hardest |
 | 8 | **Ask:** permanent upgrades still say "for good" (Evolve, Fly High and others). Change that? | One wording everywhere |
 | 9 | **Ask:** the LGBT storyline: which character, what story? | Text approved by the owner before it goes in |
 | 10 | Balance of the newest things (section 10) | Played by people. Any change of numbers approved by the owner |
+| 11 | **Ask:** stop the Magistra's Consistency at +10? Her cards gain +1 a round with no limit. With the numbers of v123 a strong computer player still beats 87% of bosses with her in Prestige 4, and 56% with other classes. With a limit of +10 it is 70% (28 runs each) | One line in `pct` |
+| 12 | **Ask:** pay 1 Prestige Point for beating the boss of round 6, when a run ends before Prestige 1? About 4 in 10 runs of an average computer player end there with nothing | `worthOf` |
 
 ---
 
@@ -498,6 +500,10 @@ Live on `main`. Version 1.26 plus only the `magistra` class and the random start
 
 ### v1.31 (96) and v1.50 (97)
 (As of 1.31; `main` is at 1.33 now.) Live on `main`: Version 1.31, which is 1.30 plus three bug fixes (branch `v1.31-bugfix`, test `tests/t96.js`). Branch `v1.50` is the next major update, not released: it has 1.31 plus everything from branch `v1.31` (Arcana, Elder Dragons, family artifacts).
+
+### v123, Version 1.48, the run economy, released
+
+Released on `main` on 1 January 2027, source on branch `economy`, on top of `open-shelf`. Every number is in one place: castles in `YARD` and `foeHp`, opponents in `MIGHT`, `mightAt` and `paceOf`, difficulties in `MODES`, prices in `ITEM`, `ONE` and `CMD_PRICE`, shop odds in `SHOP`, `HEAT` and `stockOdds`, Training in `TRAIN`, par in `PACE`, Prestige Points in `MODES.points`. What changed, why, and the win rates before and after are in CHANGELOG.md. Tests: `t123` and `tests/browser/v123.py`. If cards get a new way to grow, opponents have to grow with it: a boss should have about as many levels as the player's cards at the same point of a run. To go back: build 122 is commit `3a93939` on `main`. It needs a build number above 123, or installed apps will not take it.
 
 ### v122, Open Shelf shows all its slots, released
 

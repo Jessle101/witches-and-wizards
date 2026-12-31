@@ -9432,11 +9432,11 @@
   },
   "merchant": {
    "name": "Merchant",
-   "up": "Start with 40 coins.",
-   "down": "Regular Chests hold 5 fewer coins.",
+   "up": "Start with 60 coins.",
+   "down": "Regular Chests hold 3 fewer coins.",
    "price": 0,
-   "coins": 40,
-   "chest": -5
+   "coins": 60,
+   "chest": -3
   },
   "paladin": {
    "name": "Paladin",
@@ -9663,7 +9663,7 @@
   "apprentice": {
    "name": "Apprentice",
    "more": 1.5,
-   "points": 1,
+   "points": 2,
    "might": 0.9,
    "climb": 0.025,
    "wall": 0.2,
@@ -9673,38 +9673,40 @@
   },
   "master": {
    "name": "Master",
-   "points": 4,
+   "points": 8,
    "ahead": 1,
    "lv": 1,
-   "might": 1.05,
+   "might": 1.15,
    "climb": 0.015,
    "wall": 0.22,
    "mystic": 3,
-   "calm": 0.84,
+   "calm": 0.93,
+   "hp": 1.1,
    "d": [
     "Opponents carry the runes, grimoires and artifacts of one prestige higher, from round 1.",
+    "Normal opponents have 10% more castle health.",
     "Bosses are 1 level higher, and grow faster with each prestige.",
     "After a boss, Mythix items are 3 times as likely as after other rounds, and more so with each prestige. Everywhere else they are a third less likely than on Apprentice."
    ]
   },
   "extreme": {
    "name": "Extreme",
-   "points": 8,
+   "points": 20,
    "ahead": 1,
-   "calm": 0.68,
+   "calm": 0.8,
    "flow": 1.04,
-   "hp": 1.15,
+   "hp": 1.25,
    "heal": 0.5,
    "lv": 2,
-   "might": 1.15,
+   "might": 1.35,
    "climb": 0.015,
    "wall": 0.25,
    "mystic": 6,
    "d": [
     "Everything from Master, but bosses are 2 levels higher instead of 1, and grow the fastest.",
     "After a boss, Mythix items are 6 times as likely instead of 3.",
-    "Enemy Mana fills 4% faster.",
-    "Normal opponents have 15% more castle health.",
+    "The Mana of normal opponents fills 4% faster.",
+    "They have 25% more castle health instead of 10%.",
     "Beating a boss heals half as much, and fallen towers stay down."
    ]
   }
@@ -12692,7 +12694,7 @@
   },
   "special": {
    "name": "Special Card Pack",
-   "cost": 12,
+   "cost": 10,
    "k": "card",
    "n": 3,
    "left": 1,
@@ -12700,7 +12702,7 @@
   },
   "enhanced": {
    "name": "Enhanced Card Pack",
-   "cost": 20,
+   "cost": 16,
    "k": "card",
    "n": 7,
    "left": 2,
@@ -12716,7 +12718,7 @@
   },
   "runeS": {
    "name": "Special Rune Pack",
-   "cost": 18,
+   "cost": 16,
    "k": "rune",
    "n": 5,
    "left": 1,
@@ -12724,7 +12726,7 @@
   },
   "runeE": {
    "name": "Enhanced Rune Pack",
-   "cost": 25,
+   "cost": 22,
    "k": "rune",
    "n": 7,
    "left": 2,
@@ -12741,7 +12743,7 @@
   },
   "trainS": {
    "name": "Special Training Pack",
-   "cost": 12,
+   "cost": 10,
    "k": "rune",
    "tp": 1,
    "n": 3,
@@ -12750,7 +12752,7 @@
   },
   "trainE": {
    "name": "Enhanced Training Pack",
-   "cost": 20,
+   "cost": 16,
    "k": "rune",
    "tp": 1,
    "n": 7,
@@ -12759,7 +12761,7 @@
   },
   "grimoire": {
    "name": "Grimoire",
-   "cost": 20,
+   "cost": 14,
    "k": "grimoire",
    "n": 1,
    "left": 1,
@@ -12767,7 +12769,7 @@
   },
   "grimoireS": {
    "name": "Special Grimoire Pack",
-   "cost": 30,
+   "cost": 26,
    "k": "grimoire",
    "n": 3,
    "left": 1,
@@ -12775,7 +12777,7 @@
   },
   "grimoireE": {
    "name": "Enhanced Grimoire Pack",
-   "cost": 50,
+   "cost": 44,
    "k": "grimoire",
    "n": 7,
    "left": 2,
@@ -12791,7 +12793,7 @@
   },
   "hire": {
    "name": "Hire a Commander",
-   "cost": 80,
+   "cost": 55,
    "k": "hire",
    "d": "A random Commander you do not own: 50% rare, 40% epic, 9.9% legendary, 0.1% champion. They stay for the whole run, at +2. The King can turn up Unbound as a legendary."
   },
@@ -12998,7 +13000,8 @@
     2,
     35
    ]
-  ]
+  ],
+  "grow": 0.25
  },
  "PRIZE": {
   "usual": [
@@ -13101,18 +13104,18 @@
   ],
   "epic": [
    20,
-   9,
-   17
+   8,
+   14
   ],
   "legendary": [
    15,
-   18,
-   38
+   14,
+   26
   ],
   "champion": [
    5,
-   39,
-   65
+   28,
+   45
   ]
  },
  "SCRAP": {
@@ -13157,18 +13160,37 @@
  },
  "MIGHT": {
   "base": 6,
-  "each": 17,
+  "each": 24,
   "spread": 0.25,
   "magic": [
-   0.7,
-   0.15
+   0.4,
+   0.65
   ],
-  "small": 0.3333333333333333,
-  "flow": 0.06
+  "most": 3,
+  "small": 0.75,
+  "flow": 0.14,
+  "warm": [
+   0,
+   0,
+   5
+  ],
+  "pace": [
+   0.93,
+   0.08,
+   1.5
+  ],
+  "ken": {
+   "each": 17,
+   "magic": [
+    0.7,
+    0.15
+   ],
+   "most": 99
+  }
  },
  "PACE": {
-  "par": 90,
-  "boss": 180,
+  "par": 60,
+  "boss": 150,
   "fast": 1.5,
   "slow": 0.15,
   "power": 3

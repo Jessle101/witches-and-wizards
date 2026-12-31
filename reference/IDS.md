@@ -400,7 +400,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 |---|---|---|---|
 | `squire` | Squire | Every time you open a Regular Chest, you open a second one. | You discard 1 card of your choice from your deck before your run begins. |
 | `magistra` | Magistra | Tired of not being taken seriously enough, she studied for hours perfecting the best decks she possibly could- Consistency is the key. She has 6 strong and viable decks to choose from! Such amazing synergy caused all of the cards to be enchanted with Consistency. | Bad news is good luck separating any of them.. They are all really tightly bond deck-mates! |
-| `merchant` | Merchant | Start with 40 coins. | Regular Chests hold 5 fewer coins. |
+| `merchant` | Merchant | Start with 60 coins. | Regular Chests hold 3 fewer coins. |
 | `paladin` | Paladin | Your towers have 40% more health, and standing towers heal 15% after every normal win. | Your Mana fills 5% slower. |
 | `warlock` | Warlock | Your Mana fills 10% faster. | Beating a boss heals standing towers by 50% instead of fully, and fallen towers stay down. |
 | `runesmith` | Runesmith | Start with an Enhanced Rune Pack: choose 2 of 7 runes. | The shop never sells grimoires. You can only find them in chests. |
@@ -423,8 +423,8 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 |---|---|---|
 | `novice` | Novice | Enemy Mana fills 12% slower. Bosses are 1 level lower, and their castles have 25% less health. Your standing towers heal 15% after every normal win. Bosses and opponents grow more slowly with each prestige. |
 | `apprentice` | Apprentice | The standard game. |
-| `master` | Master | Opponents carry the runes, grimoires and artifacts of one prestige higher, from round 1. Bosses are 1 level higher, and grow faster with each prestige. After a boss, Mythix items are 3 times as likely as after other rounds, and more so with each prestige. Everywhere else they are a third less likely than on Apprentice. |
-| `extreme` | Extreme | Everything from Master, but bosses are 2 levels higher instead of 1, and grow the fastest. After a boss, Mythix items are 6 times as likely instead of 3. Enemy Mana fills 4% faster. Normal opponents have 15% more castle health. Beating a boss heals half as much, and fallen towers stay down. |
+| `master` | Master | Opponents carry the runes, grimoires and artifacts of one prestige higher, from round 1. Normal opponents have 10% more castle health. Bosses are 1 level higher, and grow faster with each prestige. After a boss, Mythix items are 3 times as likely as after other rounds, and more so with each prestige. Everywhere else they are a third less likely than on Apprentice. |
+| `extreme` | Extreme | Everything from Master, but bosses are 2 levels higher instead of 1, and grow the fastest. After a boss, Mythix items are 6 times as likely instead of 3. The Mana of normal opponents fills 4% faster. They have 25% more castle health instead of 10%. Beating a boss heals half as much, and fallen towers stay down. |
 
 ## Enchantments (flags on a card)
 
@@ -721,19 +721,19 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `common` | Common Card | 5 | 1 random common card. |
 | `lord` | Boss Card | 0 | A Boss Card, free. Assign it to your Castle Commander and that boss walks out for you once every minute. |
 | `stash` | The Collector's Cards | 12 | Choose 1 of the cards The Collector played. |
-| `special` | Special Card Pack | 12 | Choose 1 of 3 cards. At least one is rare or better. |
-| `enhanced` | Enhanced Card Pack | 20 | Choose 2 of 7 cards. At least one is epic or better. |
+| `special` | Special Card Pack | 10 | Choose 1 of 3 cards. At least one is rare or better. |
+| `enhanced` | Enhanced Card Pack | 16 | Choose 2 of 7 cards. At least one is epic or better. |
 | `rune` | Rune Pack | 12 | Choose 1 of 3 runes. |
-| `runeS` | Special Rune Pack | 18 | Choose 1 of 5 runes. |
-| `runeE` | Enhanced Rune Pack | 25 | Choose 2 of 7 runes. |
+| `runeS` | Special Rune Pack | 16 | Choose 1 of 5 runes. |
+| `runeE` | Enhanced Rune Pack | 22 | Choose 2 of 7 runes. |
 | `train` | Training Pack | 6 | 1 random training. Trainings make your cards stronger, or bring banned cards back. |
-| `trainS` | Special Training Pack | 12 | Choose 1 of 3 trainings. |
-| `trainE` | Enhanced Training Pack | 20 | Choose 2 of 7 trainings. |
-| `grimoire` | Grimoire | 20 | 1 random grimoire. |
-| `grimoireS` | Special Grimoire Pack | 30 | Choose 1 of 3 grimoires. |
-| `grimoireE` | Enhanced Grimoire Pack | 50 | Choose 2 of 7 grimoires. |
+| `trainS` | Special Training Pack | 10 | Choose 1 of 3 trainings. |
+| `trainE` | Enhanced Training Pack | 16 | Choose 2 of 7 trainings. |
+| `grimoire` | Grimoire | 14 | 1 random grimoire. |
+| `grimoireS` | Special Grimoire Pack | 26 | Choose 1 of 3 grimoires. |
+| `grimoireE` | Enhanced Grimoire Pack | 44 | Choose 2 of 7 grimoires. |
 | `artifact` | Artifact | 30 | Stays on the shelf until you beat the next boss. |
-| `hire` | Hire a Commander | 80 | A random Commander you do not own: 50% rare, 40% epic, 9.9% legendary, 0.1% champion. They stay for the whole run, at +2. The King can turn up Unbound as a legendary. |
+| `hire` | Hire a Commander | 55 | A random Commander you do not own: 50% rare, 40% epic, 9.9% legendary, 0.1% champion. They stay for the whole run, at +2. The King can turn up Unbound as a legendary. |
 | `artifact1` | Random Artifact |  | A single artifact. |
 | `commander` | Commander | 0 | A random Commander you do not own. |
 | `mystic` | Mythix Bonus | 0 | A Mythix grimoire or artifact. |

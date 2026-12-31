@@ -1,6 +1,6 @@
 const fs=require('fs'),A=require('assert');const E=new Function(fs.readFileSync('index.html','utf8').split('<script id="engine">')[1].split('</script>')[0]+';return E')();
 let n=0,bad=0;const T=(t,f)=>{n++;try{f()}catch(e){bad++;console.log('FAIL',t,'|',String(e.message).slice(0,260))}},near=(x,y,d,m='')=>A.ok(Math.abs(x-y)<=d,`${m} ${x.toFixed(2)} should be ${y}`);
-const base=(k='squire')=>{const r=E.newRun(k);E.pickDeck(r,0);r.queue=[];return r},W={common:[35,2,6],rare:[25,4,8],epic:[20,9,17],legendary:[15,18,38],champion:[5,39,65]};
+const base=(k='squire')=>{const r=E.newRun(k);E.pickDeck(r,0);r.queue=[];return r},W={common:[35,2,6],rare:[25,4,8],epic:[20,8,14],legendary:[15,14,26],champion:[5,28,45]};
 const win=(r,at,t=0)=>{r.at=at;E.winRound(r,{t,ents:[],over:{how:''},sides:[{used:{}}]});return r};
 T('odds and prices of the 3 cards, every round, never owned, never a Commander',()=>{const c={},P={};let N=0;for(let i=0;i<9000;i++){const r=win(base(),i%8),L=r.shop.filter(o=>o.p=='single');A.equal(L.length,3);A.equal(new Set(L.map(o=>o.id)).size,3);for(const o of L){A.ok(E.POOL.includes(o.id));A.ok(!E.C[o.id].boss);A.ok(!r.own.some(e=>e.id==o.id));const q=E.C[o.id].rarity;N++;c[q]=(c[q]||0)+1;(P[q]??={})[E.tag(r,o)]=1}}
  for(const q in W){near(100*c[q]/N,W[q][0],1.1,q);const v=Object.keys(P[q]).map(Number).sort((a,b)=>a-b);A.equal(v[0],W[q][1],q);A.equal(v.at(-1),W[q][2],q);A.equal(v.length,W[q][2]-W[q][1]+1,q+' every price turns up')}});

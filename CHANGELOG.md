@@ -1,3 +1,57 @@
+# Change log: v123, Version 1.48, the run economy (1 January 2027)
+
+Castles, opponents, shop prices, Training, par times and Prestige Points, set again from measurements. **Update required** (`required` is 123): the engine changed, and online matches only work between identical engines. No database change. Runs saved by build 122 play on (`node tests/oldsave.js index.html old.html`).
+
+**Why.** Computer players played whole runs against the real opponents, shopping as they went. After the first run the game never got harder: cards grew by 37 to 45% with every prestige (Training is new), while opponents were still set for 25%. Now every prestige is a step up.
+
+| Won on Apprentice, strong player | First run | Prestige 1 | 2 | 3 | 4 | Battles |
+|---|---|---|---|---|---|---|
+| Normal rounds, build 122 | 100% | 100% | 100% | 100% | 100% | 5,400 |
+| Normal rounds, build 123 | 100% | 100% | 100% | 99% | 96% | 3,600 |
+| Bosses, build 122 | 90% | 93% | 90% | 93% | 86% | |
+| Bosses, build 123 | 88% | 87% | 84% | 65% | 56% | |
+
+| Bosses won, 122 to 123 | First run | Prestige 1 | 2 | 3 |
+|---|---|---|---|---|
+| Novice, strong player | 90 to 93% | 93 to 92% | 93 to 88% | 93 to 84% |
+| Master, strong player | 90 to 88% | 89 to 87% | 91 to 72% | 90 to 59% |
+| Extreme, strong player | 82 to 78% | 90 to 78% | 85 to 57% | 85 to 44% |
+| Apprentice, average player | 88 to 83% | 85 to 79% | 88 to 74% | 89 to 57% |
+| Apprentice, beginner | 61 to 67% | 43 to 40% | | |
+| Novice, beginner | 68 to 78% | 58 to 65% | | |
+
+They are computer players, not people. 24,322 battles are behind these two tables. A boss number is good to about 7% for the strong player and 12% for the other two.
+
+| What | Was | Now | Why | Where in `index.html` |
+|---|---|---|---|---|
+| Castles of normal opponents, first run | 30% in every round | 30% in round 1, then 2.5% more each round, 48% in round 8 | Wins got faster every round while your deck grew | `YARD`, `foeHp(p,boss,mode,at)` |
+| The same, with each prestige | +10%, and +7% from Prestige 3 | As much more as a boss castle: +20% on Apprentice | They fell behind your towers, which gain 20% | `foeHp` |
+| Strength of opponents' cards | Bosses +4, +8, +11 in Prestige 1, 2, 3. Normal opponents a third of that | Bosses +6, +10, +15. Normal opponents three quarters of that | They have to keep up with Training | `MIGHT.each`, `MIGHT.small` |
+| Runes on opponents' cards | 0.8 to 1.1 each for bosses, a third for the others | 1 to 2.3 in Prestige 1 to 3, never more than 3. Three quarters for the others | You have 2 to 2.8 on every card | `MIGHT.magic`, `MIGHT.most` |
+| Normal opponents in rounds 7 and 8 of the first run | Nothing | +1 on every card | The last step before the final boss | `MIGHT.warm` |
+| Mana of bosses | 6% faster with each prestige, up to yours | 14% faster, up to that of a normal opponent | Bosses were slower than the opponents before them | `MIGHT.flow` |
+| Mana of normal opponents | Exactly yours from Prestige 1 | 94% of yours at the start of Prestige 1, 1% more each round, up to 150% in Prestige 8 | The curve was flat | `paceOf`, `MIGHT.pace` |
+| Master | | Normal opponents have 10% more castle health. Bosses 10% stronger, and their Mana 11% faster | It paid 4 times the points and was no harder than Apprentice | `MODES.master` |
+| Extreme | Castles of normal opponents +15% | +25%. Bosses 17% stronger, and their Mana 18% faster | It paid 8 times the points and was hardly harder | `MODES.extreme` |
+| Special and Enhanced Card and Training Packs | 12 and 20 coins | 10 and 16 | Fair for what they do | `ITEM` |
+| Special and Enhanced Rune Packs | 18 and 25 | 16 and 22 | | `ITEM` |
+| Grimoire, Special, Enhanced | 20, 30, 50 | 14, 26, 44 | A single grimoire was the worst buy in the shop | `ITEM` |
+| Single cards | Epic 9 to 17, legendary 18 to 38, champion 39 to 65 | 8 to 14, 14 to 26, 28 to 45 | Over 9,163 battles, a legendary card won no more than a common one, and a champion hardly more. Rarity buys something special, not strength | `ONE` |
+| Hire a Commander | 80 | 55 | | `ITEM.hire` |
+| Commanders in the Collection | Rare 65, epic 80, legendary 125 | 50, 70, 90. Champion stays 500 | The legendary ones, Hag and Juggler, won less than the rare Pyro | `CMD_PRICE` |
+| Training | 8, 12, 16 at every prestige | The same in the first run, then 10, 15, 20 in Prestige 1, 12, 18, 24 in Prestige 2, and so on | Half of all coins went here, because it never got dearer while everything else did its job | `TRAIN.rise`, `trainFrom`, `trainStep` |
+| Shops between bosses | The same odds at every prestige | Each prestige moves packs and artifacts a quarter of the way to the odds after a boss. Equal from Prestige 4 | Coins piled up from Prestige 3, with little left to buy | `SHOP.grow`, `stockOdds` |
+| Par | 1:30, and 3:00 against a boss | 1:00 and 2:30 | From round 4 a strong player beat it in 9 of 10 wins, so the bonus and the free reroll came by themselves. Now it is 7 or 8 of 10, and about 5 for an average player | `PACE` |
+| Merchant | 40 coins, Regular Chests hold 5 fewer | 60 coins, 3 fewer | He earned hardly more than anyone else, and less later | `CLASSES.merchant` |
+| Prestige Points | Times 1, 4 and 8 on Apprentice, Master and Extreme | Times 2, 8 and 20. Novice still pays 1 | Runs end sooner now. This way an hour of play pays about the same | `MODES.points`, `pay()` |
+
+- **Left alone, because the numbers were right:** coins in chests and which chest you get (a normal round pays 41 coins, a boss 73), rerolls (2, 3, 5, 8, 12: hunting with them adds 5% at most), interest (saving 50 and spending everything come out even), repairs, Greedy, artifact prices, Rune Packs, basic Card Packs, Hire odds, Boss Cards.
+- **Ken the Great is untouched**, as is the Ken Commander (500 coins). `MIGHT.ken` holds the numbers Ken's fight had before.
+- **Screens:** Shop Odds, Speed Bonus, Making Cards Stronger, Might, Castle Health and Prestige Points in the Library, the difficulty texts, the Merchant, the map and the Stats page read the new numbers from the engine. The mail has a letter for 1.48.
+- **Tests:** `tests/t123.js` and `tests/browser/v123.py` are new, and `t120` and `t123` are in `run_all.sh`. `t81`, `chest_test` and `shelf_test` were changed where the numbers changed on purpose.
+- **Not tested:** real phones, the installed apps, logged-in play, a match between two people, and how it feels to a person. The computer players do not fall for a boss's tricks the way people do.
+- To go back: build 122 is commit `3a93939` on `main`. It needs a build number above 123.
+
 # Change log: v122, Open Shelf shows all its slots (31 December 2026)
 
 A bug fix. **With the relic Open Shelf you now see and use all 8 artifact slots.** Tested in `tests/browser/v122.py`.
