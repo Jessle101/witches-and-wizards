@@ -1,0 +1,20 @@
+# Change notes
+
+What changed, newest first, for both developers and both Claudes. `main` holds only the built game. The source, tests, database setup, full change log (`CHANGELOG.md`) and handover (`HANDOFF.md`) are on the version's branch: **`v1.46`** now.
+
+| Build | Version | What changed | Source branch |
+|---|---|---|---|
+| 119 | 1.46 | Version 1.50 is called 1.46 now, on the title screen and in the mail. The mail lists what builds 111 to 118 added. No change to the engine or the database | `v1.46` |
+| 118 | 1.46 (then 1.50) | Training is a spin | `training-spin` |
+| 117 | 1.46 (then 1.50) | The tidy-up: parts that did nothing are gone or have a new job | `tidy-up` |
+| 116 | 1.46 (then 1.50) | Rare visitors, 11 achievements | `visitors` |
+| 115 | 1.46 (then 1.50) | Smarter enemies | `visitors` |
+| 114 | 1.46 (then 1.50) | 36 opponents with changing decks | `new-enemies` |
+| 113 | 1.46 (then 1.50) | The gear rework: runes, grimoires, relics, artifacts, Training, boss unlocks | `gear-rework` |
+| 112 | 1.46 (then 1.50) | Skip new cards for coins, or add them to the collection | `gear-rework` |
+| 111 | 1.46 (then 1.50) | Look, sound and feel | `polish-test` |
+| 110 | 1.46 (then 1.50) | Card stats show again when logged in | `v1.50` |
+| 107 to 109 | 1.46 (then 1.50) | Logos on the log-in buttons, icons on Friends and Global Chat | `v1.50` |
+| 106 | 1.46 (then 1.50) | All 254 cards | `v1.50` |
+
+**Version names:** +0.01 for a minor update, +0.10 for a major one, the same name only for a small patch. **The build number** goes up by 1 with every release and never down: apps and open games update by it, not by the name.
