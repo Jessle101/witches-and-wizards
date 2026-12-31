@@ -499,9 +499,9 @@ Live on `main`. Version 1.26 plus only the `magistra` class and the random start
 ### v1.31 (96) and v1.50 (97)
 (As of 1.31; `main` is at 1.33 now.) Live on `main`: Version 1.31, which is 1.30 plus three bug fixes (branch `v1.31-bugfix`, test `tests/t96.js`). Branch `v1.50` is the next major update, not released: it has 1.31 plus everything from branch `v1.31` (Arcana, Elder Dragons, family artifacts).
 
-### v117, the Training spin, released
+### v118, the Training spin, released
 
-Released on `main` on 31 December 2026, source on branch `training-spin`. It holds build 116 (rare visitors, smarter enemies, 36 opponents) too. All numbers are in `TRAIN`, tests in `t117`. To go back: build 116 is commit `7d83ac3` on `main`. It needs a build number above 117, or installed apps will not take it.
+Released on `main` on 31 December 2026, source on branch `training-spin`. It holds everything up to build 117 (the tidy-up). All numbers are in `TRAIN`, tests in `t117`. To go back: build 117 is commit `095c37d` on `main`. It needs a build number above 118, or installed apps will not take it.
 
 ### v113, the gear rework, released
 
@@ -524,6 +524,10 @@ Released on `main` on 31 December 2026 as build **114**, source on branch `new-e
 
 ### v116, rare visitors
 
-Released on `main` on 31 December 2026 as build **116**. To go back: the last build without it is commit `398a181` on `main`. It needs a build number above 116, or installed apps will not take it. Known and not fixed: Twin Fates (`fates`) can offer cards that left the deck after the offer was made; picking them does nothing.
+Released on `main` on 31 December 2026 as build **116**. To go back: the last build without it is commit `398a181` on `main`. It needs a build number above 116, or installed apps will not take it. The Twin Fates problem it had is fixed in v117.
 
 On branch `visitors`, on top of `new-enemies` and build 115 (smarter enemies, commit `398a181` on `main`). `GUESTS` (texts), `GUEST` (percent), `FOURS` (the Duke's sets), `visit(run)` (called in `winRound`), `meetGuest(run,k)` (puts one in this round), `guestDeck(k,run)`, `thank` (prizes), `whoIs(id)` (an opponent or a visitor: use it instead of `NPCS[id]` for anyone in `run.foes`). A visitor's foe has `guest:1`. Their ids start with `v_`. The Shadow's deck is refreshed in `foeDeck`. Achievements: `beat_(id)` is a win before the time ran out.
+
+### v117, the tidy-up
+
+Released on `main` on 31 December 2026 as build **117**, source on branch `tidy-up`, on top of `visitors`. To go back: the last build without it is commit `7d83ac3` on `main`. It needs a build number above 117, or installed apps will not take it. Raise the server's minimum build to 117. `DUELBOOKS` lists the grimoires in multiplayer packs. `idle_(run,k)` says when an artifact could do nothing in this run, so the shop, chests and orbs skip it: add a line there for a new artifact that needs something first. `sells(run,k)` says if a class has a kind of thing in its shop, for relics whose price is losing it. `GONE_` holds Library entries nobody can find any more. The favorite runes on profiles (`EN20`) still list old runes and miss the new ones, because the server has to accept the new ones first. Tests: `tests/t116.js`, `tests/browser/v116.py`.

@@ -1,4 +1,4 @@
-# Change log: v117, the Training spin (31 December 2026)
+# Change log: v118, the Training spin (31 December 2026)
 
 Training no longer lets you pick any card. **You pay for a spin, see how many levels it is, and then choose which of a few random cards gets it.** Tested in `tests/t117.js`.
 
@@ -17,8 +17,32 @@ Training no longer lets you pick any card. **You pay for a spin, see how many le
 - The result is saved before the window starts to roll, so leaving or reloading never changes it. If you try to leave the shop with levels still to give, the Training screen opens first.
 - A tap stops the window early. With reduced motion on, it does not roll.
 - New picture for Training: a dummy. The old one said +2.
-- **Update required** (`required` is 117), because online matches only work between identical engines. Runs saved by build 116 play on.
+- **Update required** (`required` is 118), because online matches only work between identical engines. Runs saved by build 117 play on.
 - For the team: `TRAIN` has every number. `run.drill` holds the cards of this shop, who has trained, and a spin that is waiting.
+
+# Change log: v117, the tidy-up (31 December 2026)
+
+Parts that no longer did anything useful after the gear rework are gone or have a new job. Tested in `tests/t116.js` and `tests/browser/v116.py`.
+
+| Part | What was wrong | Now |
+|---|---|---|
+| Multiplayer grimoires | 10 of the 12 only gave 1 rune, the same as a cheaper rune pack | Promotion, Family Tree, Peasant Purge, Trading Post, New Story, Soul Trade and Thin Book, with Spectrum and Vigilance kept. They never bring a champion. Bots use them too |
+| Dark Pendant | Only worked with Dark Echo or Shapeshifter | Your Boss Card walks out every 45 seconds instead of 60. Boss Cards from your hand still cost 5. Only turns up if you have a Boss Card or one of those two cards |
+| Black Book | Almost nothing bans cards any more | After every win, you may ban 1 of 4 cards. Still 1 more starting Mana for each banned card, up to 5. It stops asking at 5, or when a ban would leave your deck short |
+| Boss Reveal | Only showed the bosses of rounds 3 and 6 | Also starts every boss restriction 45 seconds late |
+| Simple Chaos Orb | Only 5 artifacts to turn into | Any rarity: common 50%, rare 40%, epic 9%, legendary 1% |
+| Artifact odds in the shop | 42% common, with only 6 common artifacts left. New players saw Tripwire in 4 of 5 shops | Usual: 24, 54, 18, 4 (was 42, 40, 15, 3). After a boss: 12, 46, 32, 10 (was 20, 42, 28, 10) |
+| First artifacts | Tripwire was the only common one for new players | Long Quiver, Coupon Book, Stamp Collection and Command Tower are open from the start. Spellslinger and Vow of Silence (1 boss), Full Court (3) and Clean Streak (4) take their places |
+| Artifacts with nothing to do | Could still be offered | No Coupon Book or Monk's Purse with Closed Market, no Are You Interested? with Crossroads, no Command Tower when all your Commanders are Unbound |
+| Relics without a price | Runesmith has no grimoires in the shop, Archivist no cards | Library Card is not offered to Runesmith, nor Noble Blood to Archivist |
+| Library | Insurance and Afraid could not be found any more, so nobody new could finish it or earn Enlightened | Only shown to players who had them |
+| Help pages | Named old relics that are gone | List what raises your odds today. Loaded Dice names what it really doubles |
+
+- Fixed: Twin Fates could list a card that had just left your deck, and get stuck.
+- "Enchanted" cards from packs are "with a rune" now, as everywhere else.
+- Artifacts, runes and grimoires that were retired before still work in runs that hold them. Their code has to stay.
+- **Update required** (`required` is 117): multiplayer kits and battles changed.
+- For the team: `DUELBOOKS` lists the multiplayer grimoires, `idle_` says when an artifact can do nothing, `sells` what a class has in its shop, and `ANYORB` the odds of the Simple Chaos Orb.
 
 # Change log: v116, rare visitors (31 December 2026)
 

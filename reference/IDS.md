@@ -470,7 +470,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `heavycrown` | Heavy Crown | epic | Cards that cost 6 Mana or more cost 1 less. | yes |
 | `peasant` | Peasant Uprising | rare | Common cards come back to your hand 2 cards sooner. |  |
 | `fullcourt` | Full Court | rare | Play a common, a rare, an epic and a legendary card in a row, in any order, and your next card is free. | yes |
-| `pendant` | Dark Pendant | epic | Boss Cards cost 5 Mana instead of 10. |  |
+| `pendant` | Dark Pendant | epic | Your Boss Card walks out every 45 seconds instead of 60. Played from your hand, Boss Cards cost 5 Mana instead of 10. |  |
 | `middleclass` | Middle Class | rare | With 4 or more rare cards in your deck, your Mana bar holds 15 instead of 10, and you start with 3 more. | yes |
 | `purplereign` | Purple Reign | epic | Play 2 epic cards in a row, and your next card costs 2 less. | yes |
 | `livinglegend` | Living Legend | epic | If your deck has only one legendary card, it comes back at full health the first time it dies in a battle. | yes |
@@ -489,7 +489,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `trophy` | Trophy Rack | rare | Every 6 towers you destroy, choose a card and give it any rune. | yes |
 | `bookworm` | Bookworm | rare | Your spells gain +1 each time you use a grimoire. | yes |
 | `streak` | Clean Streak | rare | Win a round without losing a tower, and your first card in the next battle is free. | yes |
-| `blackbook` | Black Book | epic | Start each battle with 1 more Mana for each of your banned cards, up to 5. | yes |
+| `blackbook` | Black Book | epic | After every win, you may ban 1 of 4 cards. Start each battle with 1 more Mana for each of your banned cards, up to 5. | yes |
 | `slayer` | Giant Slayer | rare | The first time a boss drops to half its health, it is stunned for 5 seconds. | yes |
 | `demon` | Speed Demon | epic | Beat a round before par, and your next battle starts with 2X Mana for 20 seconds. | yes |
 | `melting` | Melting Crown | epic | All your cards gain +6, but it loses 1 every round until it is gone. | yes |
@@ -552,7 +552,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `shackle` | Broken Shackle | rare | Boss restrictions start 45 seconds late. | yes |
 | `goonoff` | Goon Repellent | common | Skips the first group of goons before every boss. | yes |
 | `depths` | The Depths | rare | Every 4th card you exile gives another random card a free rune. |  |
-| `bossreveal` | Boss Reveal | rare | Round 3 and 6 bosses are now always visible. |  |
+| `bossreveal` | Boss Reveal | rare | You always see the bosses of rounds 3 and 6. The restriction of every boss starts 45 seconds late. |  |
 | `headhunt` | Head Hunter | epic | Every boss you beat leaves its Boss Card behind. |  |
 | `smoke` | Smoke Bomb | common | Sell it, and the next boss has no arena effect. |  |
 | `counter` | Counterplay | common | In boss rounds, after 4:00 your Mana fills 2% faster for each card you own. | yes |
@@ -561,13 +561,13 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `appeal` | Appeal | common | Gain 6 coins whenever one of your cards is unbanned. | yes |
 | `sugar` | Sugar Daddy | common | Each time you remove the last rune from a card, you gain 10 coins. | yes |
 | `lookglass` | Looking Glass | legendary | Triples the effect of one of your other artifacts, good and bad. Tap an artifact to choose it. |  |
-| `dice` | Loaded Dice | legendary | Doubles every chance you have: Lucky, Doubled, Rich, Insurance, chest prizes, cards that come with runes, Boss Cards and more. Lucky and Doubled go off twice as often. |  |
+| `dice` | Loaded Dice | legendary | Doubles every chance you have: chest prizes, cards that come with runes, Commanders, Boss Cards, boss artifacts, Mystic items, and Epic or better Training spins. Lucky and Doubled go off twice as often. |  |
 | `mask` | Jester's Mask | legendary | Every card counts as every rarity for your artifacts, and your deck can hold any number of champions. |  |
 | `stone` | Philosopher's Stone | legendary | Runes you use are twice as strong. | yes |
 | `chance` | Second Chance | legendary | Lose a battle and you get to fight it again. Then this shatters. |  |
 | `twinthrones` | Twin Thrones | legendary | Your Castle Commander leads two Boss Cards at once. |  |
 | `kingsfeast` | Feast for Kings | legendary | While a Boss Card is assigned to your Castle Commander, every card in your deck gains +1 for every other card you discard, sell or exile. |  |
-| `orbc` | Simple Chaos Orb | common | Becomes a random common artifact, and changes after every round. |  |
+| `orbc` | Simple Chaos Orb | common | Becomes a random artifact, and changes after every round. Usually common or rare, sometimes better. |  |
 | `orbr` | Rare Chaos Orb | rare | Becomes a random rare artifact, and changes after every round. |  |
 | `orbe` | Epic Chaos Orb | epic | Becomes a random epic artifact, and changes after every round. |  |
 | `orbl` | Legendary Chaos Orb | legendary | Becomes a random legendary artifact, and changes after every round. |  |
