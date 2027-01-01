@@ -1,3 +1,15 @@
+# Change log: v129, Version 1.51, log-in and accounts (1 January 2027, branch `v1.51`)
+
+A patch the owner asked for, same version number. The game's rules and cards did not change, but the update is required (`required` is 129), so that everyone has the same log-in. **Database: migration `v151_login`** = `.github/server/login.sql` in the website's repo. The website has the same changes (its `.github/CHANGES.md`).
+
+- **Google, Discord, GitHub:** a new player only chooses a username (`comeBack`, `ww_finish`, whose date of birth is optional now).
+- **Add Email and Password:** in the profile of an account without a password (`mx_login` says so). `addLogin` sends a 6-digit code, `prove` checks it, and only then is the password set, on the same account. The same address as the account has gets a log-in code (`/otp`), another address an email change (`PUT /user`, then `/verify`). Inside mystix.games the button opens the website's profile. After that, both ways in work.
+- **Date of birth:** no longer asked on the main menu. It is asked when a player without one opens Friends or Global Chat (`age`, `pullF`). The server has the same rule: `mx_friends` answers `age: false` and empty lists, `mx_friend` answers `age`. Sign-up with an email still asks for it. Ages did not change: 4 to 125 is accepted, Global Chat and messages are for 18 and over, friends and friendly battles for everyone with a date of birth.
+- **Email sign-up:** the code screen is back in use, because **Confirm email** is on again in Supabase (Sign In / Providers). Emails go through Purelymail (`noreply@mystix.games`). The template "Magic link or OTP" holds the 6-digit code now, like the others.
+- **One account per person:** a Google, Discord or GitHub log-in still never joins an account with a password (`mx_no_join`). New: a sign-up nobody verified no longer blocks the real owner of the address. What was typed there is thrown away.
+- **Tested:** the flows above in the real pages with a stand-in server and a real Postgres. **Not tested:** the installed apps and real phones.
+- **Way back:** build 128 is commit `baaf89e` on `main`, under a number above 129. Turn Confirm email off only together with that.
+
 # Change log: v128, Version 1.51, High Hopes exiles (1 January 2027, branch `v1.51`)
 
 A patch the owner asked for, same version number. **Update required** (`required` is 128): the engine changed. No database change.
