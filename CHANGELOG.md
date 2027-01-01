@@ -1,3 +1,39 @@
+# Change log: v127, Version 1.51, exile for good, stat buffs, Enchantments and Your Castle (1 January 2027, branch `v1.51`)
+
+The owner's list. **Update required** (`required` is 127): the engine changed. No database change. Runs saved by build 126 play on. Built on top of build 126 (`v1.50-new`, f741d59) with everything in it kept.
+
+| What | Was | Now | Where in `index.html` |
+|---|---|---|---|
+| Exile | An exiled card could come back with Time Loop, Boomerang or from packs in some ways | It leaves the run's loot pool for good. Time Loop, Boomerang, Twin Pages, the Griffin Egg, packs and the shop never bring it back. Only An Eye for An Eye does | `lostOf`, `homing`, `run.gone` |
+| Rune: Vampiric (`vampiric`) | | +1 for every 3 exiled cards. A normal rune. Not in matches | `EXTRA.vampiric`, `VAMP`, `vampOf`, `outfit` |
+| Grimoire: An Eye for An Eye (`gr_eye`) | | Choose an exiled card: back in the collection and the loot pool. 2 random cards with 2 or more runes are banned. Only offered with 1 exiled card and 2 such cards | `exiledOf`, `laden`, `canRead`, `rite` |
+| Grimoire: Counter Spell (`gr_counter`) | | Takes all stat changes, runes and Enchantments off one card. Negative stat changes too, so it helps an Underdog | `altered`, `counter_` |
+| Enchantments | Called permanent effects: Indestructible, Locked, Consistency, Insurance, Boomerang, Gilded, Soulmates | New name. Only Counter Spell takes one off. A ban leaves them on (Consistency keeps its streak), and a card that is discarded, sold or exiled and comes back still has them. They take no rune slot, as before | `PERMS`, `STAYS`, `keepEnch`, `run.ench`, `run.enchOwn`, `setBan`, `tidy` |
+| Basic White Girl (`whitegirl`) and Afraid (`afraid`) | Basic White Girl was in no pack any more. Afraid could still be had in matches, from Vigilance, and the Library showed both to players who had met them | Removed. Vigilance (matches only) gives +6 and nothing else. The old rune Insure gives Insurance only. `sync` cleans old runs | `sync`, `GRIMS`, `FX` |
+| Mythix runes (Last Laugh, Adopted) | 1 rune slot | 2 slots, and they count as 2 runes wherever runes are counted (Runic Buff, Promotion, An Eye for An Eye). A card from an older run that is past the limit keeps what it has, and a new rune only replaces as much as it needs | `runeSize`, `runesOn`, `crampedBy` |
+| Choosing a card for a rune | | A red "(!) FULL" or "(!) NO ROOM" across the card, and a line that says how many slots are taken | `.brim_`, `tight` |
+| Mythix relic: Adapt (`adapt`) | | Becomes any relic that can work in the run. The first choice is free. Then once in every shop it can change for 300 coins. As rare as the other Mythix finds: among the 3 relics after a boss, or as a Mythix bonus in a chest | `RELICT.adapt`, `ADAPT`, `adaptable`, `adaptStop`, `become_`, `changeAdapt`, `run.adapt`, `run.adapted` |
+| Boss Rush | A boss every 2nd round | One more boss, in round 8. Every boss is 5% harder and the Final Boss 10%: health and hits of boss and towers, a bonus on every card, more runes and a better chance of Unbound cards. Only in runs with the relic. Boss rounds already rolled in a 1.50 run stay until the next prestige | `RUSHAT`, `RUSH`, `rushed` |
+| Training Packs | 6, 10 and 16 coins | 9, 15 and 24. Each stat buff you take costs extra by rarity: 1, 2, 3, 4, and 20 for Mythix. You can go below 0. You can take one or none | `ITEM.train*`, `STATCOST`, `statFee`, `canPass`, `pass` |
+| Rarity of stat buffs | | The odds of Card Packs (50, 30, 15, 5), and Mythix 3 times as rare as a champion. A Special pack has at least one rare, an Enhanced pack at least one epic | `STATS`, `STATODDS`, `rollStat` |
+| New stat buffs | | Random Buff, Common Buff, Rare Buff, Runic Buff | `step1` |
+| Changed stat buffs | | Overpowered is epic: +5 on one card, -1 on 5 others. High Hopes: ban any number, then 1 of 4 cards gets +2 for each. Wise Buff: any card, +2. Promotion: only stat changes carry over, +1 for each rune the old card had | `hopeful`, `step1` |
+| Common Ground, Unlocked, Unlocked 3x, Unban Bonanza | In Training Packs | Out of them. They still work if an old run has one waiting | `TRAINS` |
+| Underdog | Single cards in the shop | Stat buffs in their place, at the prices and odds of single cards. Mythix is 3 times as rare as a champion and costs twice as much. Rerolls cost 4, then 8, 16, 32 | `statShop`, `STATONE`, `rerollCost` |
+| Opponents | | They use Random Buff and the new Overpowered | `FOE_ARMS` and the deck roll |
+| Family sorting | | In the Library, in Settings (Card Order) and in the collection (By Family) | `orderNow`, `byKin`, `kinName` |
+| Family Traits menu | | In the collection, under Your Castle: each family in your deck, the cards you own, the others in gray, and an info button for the trait | `kinMenu`, `kinRows` |
+| Active traits | In words on a card's page | A badge on the card, like a rune. In a battle: a badge under the opponent's name (phone) or the full text (PC). Also on the pause and round screens | `fxOf` (`kin`), `kinBar`, `kinBox` |
+| Your Castle | Your Commanders, and a separate part for Boss Cards | One menu: The King, the Commanders, the Boss Cards. Tap a Boss Card you own to put it in charge. Ones you have not won are gray and cannot be bought. Boss Cards and The King show all their numbers | `castleMenu`, `lordInfo`, `kingInfo`, `lordRows` |
+| Words | "in your deck or collection" | "that you own" | all over |
+
+- **New save fields:** `run.adapt`, `run.adapted`, `run.ench`, `run.enchOwn`, the card flag `vampiric`, and the shop ware `{p:'stat',k,cost}`. `mx_stats` and `mx_ach` read nothing that changed.
+- **Changed tests, because the rules changed:** `t49`, `t78`, `t79`, `t95`, `t111`, `t112`, `t113`, `t120`, `t123`, `t125`, `t126`, `chest_test`, `rite.js`. New: `tests/t127.js`.
+- **Tested:** all rule tests, 400 runs saved by build 126, random runs in every class, and the new screens in Chrome at 320, 390 and 1440 pixels wide.
+- **Not tested:** real phones, the installed apps, logged-in play and a match between two people.
+- **For the Library:** its words were only changed where this version made them wrong. The full overhaul is a separate piece of work on branch `v1.51-library`.
+- **Way back:** build 126 is commit `8939c6a` on `main`, under a number above 127.
+
 # Change log: v126, Version 1.50, Giants, Family Traits, a new Necromancer and ten Mythix and champion ideas (1 January 2027, branch `v1.50-new`)
 
 The owner's list. **Update required** (`required` is 126): the engine changed. No database change. Runs saved by build 125 play on. Built on top of build 125 with everything in it kept.

@@ -416,9 +416,9 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `packrat` | Packrat | Start with an Enhanced Card Pack: choose 2 of 7 cards. Your collection holds 24 cards instead of 8. | Your towers have 10% less health. |
 | `necromancer` | I'm a Fun Guy | Start with a whole patch of mushrooms: Spore Witch, Bloom, Rotcap and more. | The deck is always the same, and your towers have 15% less health. |
 | `gambler` | Gambler | 8 random cards of any rarity, and all of them are Lucky: 50% chance of 1 Mana each time you play one. | You choose from 6 decks, but they are completely random, with no promise of a spell or a win condition. |
-| `enchanter` | Enchanter | Each time you put a rune on a card, another random card gets a random rune for free. Free runes never set off more. | If you use no rune between two battles, 4 random cards from your deck or collection are exiled as the next battle begins. |
+| `enchanter` | Enchanter | Each time you put a rune on a card, another random card gets a random rune for free. Free runes never set off more. | If you use no rune between two battles, 4 random cards that you own are exiled as the next battle begins. |
 | `rogue` | Rogue | Your deck is 7 cards, so your best ones come back sooner. | One less answer in battle, and your collection holds 2 cards instead of 8. |
-| `underdog` | Underdog | The shop sells Training Packs instead of runes and grimoires. | Your 8 starting cards are at -10, and so is every new card from chests and the shop. |
+| `underdog` | Underdog | The shop sells Training Packs instead of runes and grimoires, and stat buffs instead of single cards. | Your 8 starting cards are at -10, and so is every new card from chests and the shop. Rerolls cost double, and each one costs 100% more than the last. |
 | `barry` | You're a Wizard Barry! | Choose Sorcerer, Frost Wizard or Storm Wizard, and start with a spell, a troop and a flask of the same kind. The wizard is Locked and Indestructible, and an Unbound Pyro holds your towers. While you have 2 or more wizards in play, your spells cost 1 less Mana. | You start with only 4 cards, and every card in packs, chests and the shop is a spell. |
 | `lich` | Necromancer | Nothing stays dead: troops you sell, discard or exile go to your Graveyard, which starts with 2. Every 40 seconds in battle, one rises as a spirit with half its health, for 15 seconds. From 6 troops 2 rise at once, and from 12 it is 3. | Every deck is half Demons and half undead, with no promise of a win condition, and your towers have 20% less health. |
 | `darkmirrors` | Dark Echo | Start with 2 Dark Echoes, an Echo and the Dark Pendant artifact, all Locked and Indestructible. On Novice, those 3 cards are Unbound. You choose from 2 decks. | The other 5 cards are completely random, with no promise of a spell or a win condition. Echoes do nothing until there is a card to copy. |
@@ -460,6 +460,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `chill` | Chill |
 | `burst` | Burst |
 | `comeback` | Return |
+| `vampiric` | Vampiric |
 | `wings` | Flying |
 
 ## Artifacts (130, GEMS in code)
@@ -547,7 +548,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `bloodmoney` | Blood Money | epic | 20 coins after every win, but your towers lose 5% of their health. | yes |
 | `blindfold` | Blindfold | epic | Every chest holds a bonus item, but you cannot see enemy decks before a fight. |  |
 | `wings` | Wings | legendary | All your troops of one rarity can fly. It picks a different rarity after every round, out of the ones you own a troop of. That can even be your Boss Card. |  |
-| `flightschool` | Flight School | mystic | <b>When Bought:</b> Exile all your other artifacts. Then random cards join your collection until it is full or there are no more cards in the game. <b>Passive Ability:</b> Every troop card in your deck and collection has the Flying rune. |  |
+| `flightschool` | Flight School | mystic | <b>When Bought:</b> Exile all your other artifacts. Then random cards join your collection until it is full or there are no more cards in the game. <b>Passive Ability:</b> Every troop card that you own has the Flying rune. |  |
 | `cthrone` | Cursed Throne | legendary | All your cards cost 1 less Mana, but your towers have half as much health. |  |
 | `headstart` | Headstart | rare | Start every round with 3 extra Mana, but new cards from packs arrive banned. | yes |
 | `greedy` | Greedy | rare | Chests hold double coins, but running out of time ends your run. Bosses get a time limit too: 4:00. | yes |
@@ -574,7 +575,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `lookglass` | Looking Glass | legendary | Triples the effect of one of your other artifacts, good and bad. Tap an artifact to choose it. |  |
 | `dice` | Loaded Dice | legendary | Doubles every chance you have: chest prizes, cards that come with runes, Commanders, Boss Cards, boss artifacts, Mythix items, and Epic or better Training spins. Lucky and Doubled go off twice as often. |  |
 | `mask` | Jester's Mask | legendary | Every card counts as every rarity for your artifacts, and your deck can hold any number of champions. |  |
-| `stone` | Philosopher's Stone | legendary | Runes you use are twice as strong. | yes |
+| `stone` | Philosopher's Stone | legendary | Stat buffs you use are twice as strong. | yes |
 | `chance` | Second Chance | legendary | Lose a battle and you get to fight it again. Then this shatters. |  |
 | `twinthrones` | Twin Thrones | legendary | Your Castle Commander leads two Boss Cards at once. |  |
 | `kingsfeast` | Feast for Kings | legendary | While a Boss Card is assigned to your Castle Commander, every card in your deck gains +1 for every other card you skip, discard, sell or exile. |  |
@@ -615,32 +616,39 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `pump` | Mana Collection | Once 2X Mana starts, yours fills at 2.5X. Price: Start every battle with 4 less Mana. |
 | `glasscastle` | Glass Castle | Your towers deal double damage. Price: Your towers never heal. |
 | `crossroads` | Crossroads | Choose 1 of 2 opponents before every normal round. Price: You earn no interest. |
-| `bossrush` | Boss Rush | Every boss leaves a Supernova Chest. Price: A boss waits every 2nd round. |
+| `bossrush` | Boss Rush | Every boss leaves a Supernova Chest. Price: Another boss waits in round 8. Every boss is 5% harder, and the Final Boss 10%. |
 | `chance` | Second Chance | Lose a battle and you can fight it again. Price: It then breaks and takes all your coins. |
 | `cheap` | Cheap as Chips | Only cards that cost 1, 2 and 3 mana can appear in card packs and the shops. Your mana rate permanently increases by 10%. Price: Exile all cards you have that aren't 1, 2 or 3 mana. All cards that cost 4 or more mana are now also permanently removed from this run’s lootpool. |
 | `unfazed` | Unfazed | Boss Marks do nothing. Price: You receive 15% less Mana for the rest of the run. |
+| `adapt` | Adapt | Choose any relic in the game. Adapt becomes that relic. Price: Once in every shop, you may change it to any other relic for 300 coins. |
 | `blackbelt` | Black Belt | Every Card Pack in the shop is a Training Pack instead. Price: Exile 1 card after every battle you win, or 2 if time runs out. |
 
 ## Runes
 
 | ID | Name | Text |
 |---|---|---|
-| `buff` | Buff | Choose 1 of 4 cards. It gains +2. |
-| `better` | Better Buff | Choose 1 of 4 cards. It gains +4, but 2 other random cards in your deck or collection lose 1. |
+| `buff` | Buff | Choose 1 of 4 cards. It gains +1. |
+| `randombuff` | Random Buff | A random card that you own gains +2. |
+| `commonbuff` | Common Buff | Choose 1 of 4 common cards. It gains +2. |
+| `better` | Better Buff | Choose 1 of 4 cards. It gains +4, but 2 other random cards that you own lose 1. |
 | `consistency` | Consistency | Choose 1 of 4 cards in your deck. It becomes Locked and Indestructible, and gains +1 for each round in a row it is used. |
-| `enhance` | Enhance | A random card in your deck or collection gains +3. |
+| `enhance` | Enhance | A random card that you own gains +3. |
 | `commonground` | Common Ground | Every common card you own gains +2. |
+| `rarebuff` | Rare Buff | Every rare card you own gains +1. |
+| `wisebuff` | Wise Buff | Choose any card, and give it +2. |
+| `runicbuff` | Runic Buff | Choose 1 of 3 random cards you own. It gains +1 for each rune on it. |
+| `highhopes` | High Hopes | Ban as many cards as you want from your collection. Then choose 1 of 4 cards, and give it +2 for each card you banned. |
 | `royal` | Royal Treatment | Choose 1 of 4 legendary or champion cards. It gains +5. |
-| `promotion` | Promotion | Choose 1 of 4 cards. It becomes a random card you do not own that is one rarity higher, up to legendary. Stat changes and runes carry over. |
-| `buff2` | Buff 2x | 2 random cards in your deck or collection gain +2 each. |
-| `overpowered` | Overpowered | A random card in your deck or collection gains +10. Every other card you own loses 1. |
+| `promotion` | Promotion | Choose 1 of 4 cards. It becomes a random card you do not own that is one rarity higher, up to legendary. Only stat changes carry over, and it gains +1 for each rune the old card had. |
+| `buff2` | Buff 2x | 2 random cards that you own gain +2 each. |
+| `overpowered` | Overpowered | A random card that you own gains +5, then 5 other cards that you own lose 1. |
 | `unlocked` | Unlocked | Choose 1 of 4 banned cards and unban it. |
-| `unlocked3` | Unlocked 3x | Unbans up to 3 random cards. For each one, a random card in your deck or collection loses 1. |
+| `unlocked3` | Unlocked 3x | Unbans up to 3 random cards. For each one, a random card that you own loses 1. |
 | `reversal` | Reversal | Choose 2 cards. Their bonuses turn around completely: -5 becomes +5, and +10 becomes -10. |
 | `bonanza` | Unban Bonanza | 5% chance to unban every one of your banned cards. |
 | `enchant` | Enchant | Choose 1 of 4 cards, then choose any rune to give it. |
-| `unenchant` | UnEnchant | Choose 1 of 4 enchanted cards and remove one of its runes. |
-| `insure` | Insure | A random card gets Insurance: 1 extra coin when you sell or discard it, or 10 coins if it is exiled. It also becomes Afraid, which removes every other permanent effect and keeps new ones away. |
+| `unenchant` | UnEnchant | Choose 1 of 4 cards with a rune and remove one of its runes. |
+| `insure` | Insure | A random card gets Insurance: 1 extra coin when you sell or discard it, or 10 coins if it is exiled. |
 | `lastchance` | Last Chance | Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and become Lucky: 50% chance of 1 Mana each time you play one. Your collection limit becomes 0. |
 | `ru_evo` | Unbound | It becomes its Unbound form for good, with an ability of its own. |
 | `ru_wings` | Flying | It can fly. Only things that can hit the air can reach it. |
@@ -661,10 +669,11 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `ru_mender` | Mender | Each time you play it, your weakest tower heals 1% of its full health for every Mana it costs. |
 | `ru_cursed` | Cursed | It costs 1 less Mana, but each time you play it your weakest tower loses 3% of its full health. It can never destroy the tower. |
 | `ru_rich` | Rich | It pays 3 coins after every win with it in your deck, or 1 if time ran out. |
+| `ru_vampiric` | Vampiric | Gain +1 for every 3 exiled cards. |
 | `ru_wild` | Wild | It is a common, rare, epic and legendary card, all at once. |
-| `ru_lastlaugh` | Last Laugh | When its health runs out, it fights on for 4 more seconds. Nothing can hurt it then, and nothing can save it. |
-| `ru_adopted` | Adopted | It belongs to every family at once. It counts toward every Family Trait and every family artifact, and gets each one you have. |
-| `boomerang` | Boomerang | Choose a card. If it is banned, exiled or discarded, it comes back after the next round with +3, up to +15 in total. Selling it does not count. |
+| `ru_lastlaugh` | Last Laugh | When its health runs out, it fights on for 4 more seconds. Nothing can hurt it then, and nothing can save it. It takes up 2 rune slots. |
+| `ru_adopted` | Adopted | It belongs to every family at once. It counts toward every Family Trait and every family artifact, and gets each one you have. It takes up 2 rune slots. |
+| `boomerang` | Boomerang | Choose a card. If it is banned or discarded, it comes back after the next round with +3, up to +15 in total. Selling it does not count. |
 | `gilded` | Gilded | Choose a card. It has +1 for every 20 coins you hold when a battle starts, up to +10. |
 | `soulmates` | Soulmates | Choose 2 cards. After you play one, the other costs 2 less Mana, but at least 1, until you play it. If one is banned, so is the other. |
 
@@ -698,17 +707,17 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `chill` | Chill | Choose 1 of 4 cards to become Chill. Enemies it hits walk and attack 35% slower for 1 second. |
 | `burst` | Burst | Choose 1 of 4 cards to become Burst. It explodes when it dies, for 40 damage for each Mana it costs. A group shares that damage. |
 | `comeback` | Return | Choose 1 of 4 cards to become Return. When it dies, it is the next card to come back to your hand. |
+| `vampiric` | Vampiric | Choose 1 of 4 cards to become Vampiric. Gain +1 for every 3 exiled cards. |
 | `spectrum` | Spectrum | For each rarity you own, a random card of that rarity gains a random rune. |
 | `purge` | Peasant Purge | Bans every common card you own. All of your other cards gain +4. |
-| `whitegirl` | Basic White Girl | Removes all runes from a card including permanent effects. Then sets coins to 0. Now you're basic and broke, a true basic white girl. |
-| `vigilance` | Vigilance | Choose 1 or 2 of 4 cards. Each one becomes Afraid and gains +6. Afraid is a permanent effect that removes all other permanent effects and keeps new ones away. |
+| `vigilance` | Vigilance | Choose 1 or 2 of 4 cards. Each one gains +6. |
 | `ban` | Ban | Choose 1 of 4 cards to ban. |
 | `ban2` | Ban 2x | Choose 1 of 4 cards to ban, twice. |
 | `confidence` | Confidence | Exile every card that is not in your deck. If that exiles 10 cards or more, choose one of your Commanders to be Unbound for good. |
 | `flyhigh` | Fly High | A random troop card with 2 or more rarities gains the Flying rune. |
 | `oneonly` | The One and Only | After the next round, a random single card in the shop has every rune there is, except the Mythix ones. Until then, you can't hold single cards. If you buy it, this grimoire is exiled for the rest of the run. |
 | `galore` | Artifact Galore | Exile all of your cards and set your coins to -100. Then receive 4 blessed cards at random, with 5 runes each. You now have 10 artifact slots instead of 5, and 2 boss artifact slots instead of 1. This grimoire is then exiled for the rest of the run. |
-| `promotion` | Promotion | Choose 1 of 4 cards. It becomes a random card you do not own that is one rarity higher, up to legendary. Stat changes and runes carry over. |
+| `promotion` | Promotion | Choose 1 of 4 cards. It becomes a random card you do not own that is one rarity higher, up to legendary. Only stat changes carry over, and it gains +1 for each rune the old card had. |
 | `lastchance` | Last Chance | Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and become Lucky: 50% chance of 1 Mana each time you play one. Your collection limit becomes 0. |
 | `unlocked` | Pardon | Choose 1 of 4 banned cards and unban it. |
 | `banwave` | Banwave | 1% chance to ban all of your cards, or 50% if 3 or more are banned already. If it happens, 8 Card Packs become your new deck. |
@@ -722,7 +731,9 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `gr_summon` | Royal Summons | Choose 1 of 3 champions. Then give up 2 of your cards. |
 | `gr_twin` | Twin Pages | Choose a card. You now own two of it, runes and all. |
 | `gr_pardon` | Pardon | Unban up to 3 cards of your choice. |
-| `gr_loop` | Time Loop | Every card you have lost this run comes back. Choose which ones to keep. |
+| `gr_loop` | Time Loop | Every card you have lost this run comes back, except exiled ones. Choose which ones to keep. |
+| `gr_counter` | Counter Spell | Remove all stat changes, runes and Enchantments from any one card you own. |
+| `gr_eye` | An Eye for An Eye | Choose an exiled card to bring back to your collection and loot pool. Ban two cards at random that have 2 or more runes. |
 | `gr_thin` | Thin Book | Your deck holds 1 card less for the rest of the run, so your best ones come back sooner. |
 | `gr_soul` | Soul Trade | Move every rune from one card to another, past the usual limit. You lose the first card. |
 | `gr_last` | Last Chance | Every card in your deck becomes Lucky. You lose all of your other cards, and can never hold any besides your deck again. |
@@ -734,16 +745,16 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 |---|---|---|---|
 | `basic` | Card Pack | 6 | 1 random card of any rarity. |
 | `common` | Common Card | 5 | 1 random common card. |
-| `lord` | Boss Card | 0 | A Boss Card, free. Assign it to your Castle Commander and that boss walks out for you once every minute. |
+| `lord` | Boss Card | 0 | A Boss Card, free. Assign it to The King in Your Castle and that boss walks out for you once every minute. |
 | `stash` | The Collector's Cards | 12 | Choose 1 of the cards The Collector played. |
 | `special` | Special Card Pack | 10 | Choose 1 of 3 cards. At least one is rare or better. |
 | `enhanced` | Enhanced Card Pack | 16 | Choose 2 of 7 cards. At least one is epic or better. |
 | `rune` | Rune Pack | 12 | Choose 1 of 3 runes. |
 | `runeS` | Special Rune Pack | 16 | Choose 1 of 5 runes. |
 | `runeE` | Enhanced Rune Pack | 22 | Choose 2 of 7 runes. |
-| `train` | Training Pack | 6 | 1 random training. Trainings make your cards stronger, or bring banned cards back. |
-| `trainS` | Special Training Pack | 10 | Choose 1 of 3 trainings. |
-| `trainE` | Enhanced Training Pack | 16 | Choose 2 of 7 trainings. |
+| `train` | Training Pack | 9 | 1 random stat buff of any rarity. Taking it costs extra coins, by its rarity. |
+| `trainS` | Special Training Pack | 15 | Choose 1 of 3 stat buffs. At least one is rare or better. Taking it costs extra coins, by its rarity. |
+| `trainE` | Enhanced Training Pack | 24 | Choose up to 2 of 7 stat buffs. At least one is epic or better. Each one costs extra coins, by its rarity. |
 | `grimoire` | Grimoire | 14 | 1 random grimoire. |
 | `grimoireS` | Special Grimoire Pack | 26 | Choose 1 of 3 grimoires. |
 | `grimoireE` | Enhanced Grimoire Pack | 44 | Choose 2 of 7 grimoires. |
@@ -751,7 +762,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `hire` | Hire a Commander | 55 | A random Commander you do not own: 50% rare, 40% epic, 9.9% legendary, 0.1% champion. They stay for the whole run, at +2. The King can turn up Unbound as a legendary. |
 | `artifact1` | Random Artifact |  | A single artifact. |
 | `commander` | Commander | 0 | A random Commander you do not own. |
-| `mystic` | Mythix Bonus | 0 | A Mythix rune, permanent effect, training, grimoire or artifact. |
+| `mystic` | Mythix Bonus | 0 | A Mythix rune, Enchantment, stat buff, relic, grimoire or artifact. |
 
 ## Chests
 

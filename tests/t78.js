@@ -15,17 +15,16 @@ const isSpell=k=>E.C[k].k=='spell'||k=='shapeshifter';
  b.ents.filter(e=>e.type=='wizard')[0].hp=0;E.step(b,1/30);ok('back to 4',c('fireball')==4);
  let t=0;const q=mk('barry');const B=E.start(q,true);while(!B.over&&t<200){E.step(B,1/30);t+=1/30}ok('one card fight runs',t>5,t)}
 // ---- Basic White Girl
-{const r=mk();const e=r.own[0];Object.assign(e,{lucky:1,wings:1,evo:1,inv:1,locked:1,stuck:1,streak:4,insured:1,afraid:1});use(r,'grimoire','whitegirl');ok('only cards with something',r.queue[0].t=='cleanse'&&r.queue[0].from.length==1);E.choose(r,[e.id]);ok('all gone, broke',!E.worn(e).length&&!E.perms(r,e).length&&!e.streak&&r.coins===0,[e,r.coins]);
- const k=mk('kensgrasp');k.own[0].lucky=1;use(k,'grimoire','whitegirl');ok('Ken\'s nine keep their locks',k.queue[0].from.every(id=>E.worn(k.own.find(e=>e.id==id)).length));E.choose(k,[k.queue[0].from[0]]);ok('still locked',k.own.every(e=>e.locked&&e.inv))}
+{const r=mk();const e=r.own[0];Object.assign(e,{lucky:1,wings:1,evo:1,inv:1,locked:1,stuck:1,streak:4,insured:1,buff:25});r.coins=7;use(r,'grimoire','gr_counter');ok('Counter Spell: only cards with something',r.queue[0].t=='give'&&r.queue[0].from.length==1);E.choose(r,[e.id]);ok('all gone, coins stay',!E.worn(e).length&&!E.perms(r,e).length&&!e.streak&&!e.buff&&r.coins===7,[e,r.coins]);
+ const k=mk('kensgrasp');k.own[0].lucky=1;use(k,'grimoire','gr_counter');ok('Ken\'s nine keep their locks',k.queue[0].from.every(id=>E.worn(k.own.find(e=>e.id==id)).length));E.choose(k,[k.queue[0].from[0]]);ok('still locked',k.own.every(e=>e.locked&&e.inv))}
 // ---- Insurance, Afraid
 {const r=mk();const e=give(r,'zap',{insured:1});r.deck=r.deck.filter(k=>k!='zap');E.tidy(r);r.deck=r.own.filter(o=>o!=e).slice(0,8).map(e=>e.id);const v=E.scrapOf(e);r.coins=0;ok('sold: 1 extra',E.sellCard(r,'zap')==v+1&&r.coins==v+1,r.coins)}
 {const r=mk();const e=r.own[0];e.insured=1;r.coins=0;r.queue=[{t:'replace',e:E.entry(E.POOL.find(k=>!r.own.some(o=>o.id==k)))}];E.choose(r,e.id);ok('discarded: 1',r.coins==1,r.coins)}
 {const r=mk();const e=give(r,E.POOL.find(k=>!r.own.some(o=>o.id==k)),{insured:1});r.coins=0;use(r,'grimoire','confidence');ok('exiled: 10',r.coins==10&&r.gone.includes(e.id),r.coins)}
-{for(let i=0;i<50;i++){const r=mk();r.own.forEach(e=>{e.inv=e.locked=e.stuck=1;e.streak=2});use(r,'rune','insure');const L=r.own.filter(e=>e.insured);if(L.length!=1||!L[0].afraid||L[0].inv||L[0].locked||L[0].stuck||L[0].streak){ok('insure',0,L);break}if(i==49)ok('Insure: one card, insured and afraid only',1)}
- const r=mk();r.own.forEach(e=>e.afraid=1);ok('Consistency passes over Afraid',!E.useful(r,'rune','consistency'))}
+{for(let i=0;i<50;i++){const r=mk();r.own.forEach(e=>{e.inv=e.locked=e.stuck=1;e.streak=2});use(r,'rune','insure');const L=r.own.filter(e=>e.insured);if(L.length!=1||L[0].afraid||!L[0].inv||!L[0].locked||!L[0].stuck||!L[0].streak){ok('insure',0,L);break}if(i==49)ok('Insure: one card, and its Enchantments stay',1)}}
 // ---- Vigilance
-for(const c of [1,2]){const r=mk();r.own.forEach(e=>e.inv=1);use(r,'grimoire','vigilance');const q=r.queue[0];ok('4 to choose from',q.from.length==4);E.choose(r,[]);ok('must choose one',r.queue[0]==q);E.choose(r,q.from.slice(0,c));const L=r.own.filter(e=>e.afraid);ok(c+' chosen',L.length==c&&L.every(e=>e.buff==30&&!e.inv),L)}
-{const r=mk();use(r,'grimoire','vigilance');E.choose(r,r.queue[0].from);ok('never more than 2',r.own.filter(e=>e.afraid).length==2)}
+for(const c of [1,2]){const r=mk();r.own.forEach(e=>e.inv=1);use(r,'grimoire','vigilance');const q=r.queue[0];ok('4 to choose from',q.from.length==4);E.choose(r,[]);ok('must choose one',r.queue[0]==q);E.choose(r,q.from.slice(0,c));const L=r.own.filter(e=>e.buff);ok(c+' chosen',L.length==c&&L.every(e=>e.buff==30&&e.inv&&!e.afraid),L)}
+{const r=mk();use(r,'grimoire','vigilance');E.choose(r,r.queue[0].from);ok('never more than 2',r.own.filter(e=>e.buff).length==2)}
 // ---- Flying
 {const r=mk();const e=give(r,'knight',{wings:1});ok('an ordinary enchantment',E.ENCHANT.includes('wings')&&!E.PERMS.includes('wings')&&E.worn(e).includes('wings'));ok('not for spells, buildings or flyers',!E.suits('zap','wings')&&!E.suits('cannon','wings')&&!E.suits('babydragon','wings')&&E.suits('knight','wings'));r.queue=[{t:'pick',p:'rune',k:'rune',opts:['unenchant'],left:1}];r.own.forEach(o=>o!=e&&E.ENCHANT.forEach(k=>o[k]=0));E.choose(r,0);E.choose(r,'knight');ok('UnEnchant removes it',!e.wings);const full=give(r,'giant',{lucky:1,rich:1});ok('takes a space',!E.fits(full,'wings',r))}
 // ---- Artifact Galore
