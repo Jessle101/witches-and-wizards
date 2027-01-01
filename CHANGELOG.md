@@ -1,40 +1,9 @@
-# Change log: v128, Version 1.51, the new Library (1 January 2027, branch `v1.51-library`)
+# Change log: v128, Version 1.51, High Hopes exiles (1 January 2027, branch `v1.51`)
 
-A patch to 1.51: same version, same mail. **Only the Library's screens and words changed.** The engine is the one of build 127, letter for letter, so the update is not required. No database change, no new save fields. Built on top of build 127 with everything in it kept.
+A patch the owner asked for, same version number. **Update required** (`required` is 128): the engine changed. No database change.
 
-| What | Was | Now | Where in `index.html` |
-|---|---|---|---|
-| Sections | 8 | 12, under three headings: Collection, The Dungeon, The Rules. New: Opponents, Classes, How It Works, Glossary. Each has a picture, and the ones with things to unlock show how many you have | `SHELF`, `AISLES`, `SIGN`, `share` |
-| How It Works | | More than 30 pages in 5 tabs: Battles, Troops and Spells, Deck and Collection, Runes and Strength, Runs and Shop | `KNOW` (`battle`, `field`, `deckPage`, `power`, `runs`) |
-| Glossary | | About 80 words in 5 groups, and Banned, Discarded, Sold, Skipped and Exiled side by side. Players who type "discord" find Discard | `KNOW` (`WORDS`, `LOSS`) |
-| Words that explain themselves | | The first time a word like "exile" stands in a text it is underlined, and a tap or the mouse explains it | `GLOSS`, `gloss` |
-| Opponents | | All 36, with their plan, the answer to it, their cards and your record, and the 6 rare visitors | `KNOW` (`foes_`, `guests_`) |
-| Classes | | Every class with its numbers and cards, and the 4 difficulties side by side | `KNOW` (`classes_`, `modes_`) |
-| Good to Know | | On the pages of runes, artifacts, relics, grimoires and stat buffs: what their own text leaves out, such as which cards suit a rune, which relics clash, prices and the boss that unlocks it | `KNOW.more`, `NOTES` |
-| Families | Trait and cards | The family's artifact as well | `KNOW.kinMore` |
-| Multiplayer | One text, and Competitive "Coming soon" | 6 folds: how to play, battles, the rules, runs, Competitive and medals, friends and chat | `duels`, `MP.book` |
-| Search | Cards and boosts | Also words and every page | `leaves`, `LEAVES` |
-| On a PC | One narrow column | The sections at the side, pages in up to 3 columns, and a panel beside the cards that shows what you point at | `.libs_`, `.side_`, `#sheet` |
-| On a phone | | 3 rows of 4 sections, compact pages that fold | `<style id="libs">` |
-| Speed | Every picture was drawn at once | Pictures inside a closed fold wait until it is opened | `paint`, `shut_` |
-
-**Words that were wrong or incomplete, set right by the code:**
-
-- New cards and Rune Packs said that all runes are equally likely. Invisible is 4 times rarer, and only unlocked runes turn up.
-- The Enhanced Grimoire Pack left out The Wish, which is rarer than the other Mythix grimoires.
-- "All towers are restored after a boss, unless Warlock or Extreme": those get half, and fallen towers stay down. With Glass Castle nothing heals.
-- A Boss Card's page gave it the odds of Lucky and Rich cards (50% for 1 Mana, 3 coins a win). It is 20% for 1 Mana each time it walks out, and 1 in 32 for 20 coins after a win.
-- Starting Decks left out the Cheapskate.
-- Multiplayer called Competitive "Coming soon".
-
-**Where the numbers come from:** the pages read them from `E` while they are drawn, so a later change of a price or a chance shows by itself. What the rules keep nowhere as a number is written by hand, and `tests/library.js` plays those facts out. When it fails after a change of the rules, the page named in the test needs new words.
-
-**When you add something:** a new card, rune, grimoire, artifact, relic, stat buff, class, opponent or difficulty turns up in the Library by itself. A new rule or word needs a line in `KNOW`, above `const SHELF`.
-
-- **Tested:** `tests/library.js` (24 facts), every page, entry, link and search new and revealed in a simulated browser, and `tests/browser/library.py` in Chrome at 340, 390, 1180 and 1600 pixels wide: no errors, nothing runs off the screen.
-- **Not tested:** real phones and the installed apps.
-- **Seen on the way, not changed:** a boss shakes off some stuns 40% sooner and others 60% sooner, depending on what stuns it.
-- **Way back:** build 127 is commit `17c8461` on `main`, under a number above 128.
+- **High Hopes** exiles the cards you choose instead of banning them, so they leave the run's loot pool like every exiled card. They count for Vampiric and An Eye for An Eye, and Insurance pays for them. Its description, its screens and the 1.51 mail say so. In `step1` (`hopes`), `hopesPick`, `RUNES.highhopes`.
+- **Tests:** `tests/t127.js` checks it. **Way back:** build 127 is commit `17c8461` on `main`, under a number above 128.
 
 # Change log: v127, Version 1.51, exile for good, stat buffs, Enchantments and Your Castle (1 January 2027, branch `v1.51`)
 
