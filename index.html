@@ -552,7 +552,7 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 .anat{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center}
 .anat .card{transform:none;width:104px;min-height:132px}
 .anat .slots{margin:0}
-.defs{display:grid;gap:7px;margin:8px 0 0}
+#lib .defs{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:8px 0 0}
 #lib .defs>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:start;background:#0c071266;border-radius:10px;padding:8px 11px;text-align:left}
 #lib .defs dt{color:#ffe07a;font-weight:800;text-align:left}
 #lib .defs dd{margin:0;text-align:left;font-weight:500;line-height:1.3}
@@ -571,7 +571,7 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 .fates5 dl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0 0}
 #lib .fates5 dl div{display:block;background:#ffffff0f;border-radius:9px;padding:6px 10px}
 #lib .fates5 dt{font-size:13px;color:var(--soft)}
-#lib .fates5 dd{margin:0;font-weight:800;font-size:15.5px;line-height:1.2}
+#lib .fates5 dd{margin:0;text-align:left;font-weight:800;font-size:15.5px;line-height:1.2}
 .lead_{background:#2b1f36;border-radius:16px;padding:13px 14px 15px}
 .lead_ h3{font-size:22px;margin:0}
 /* glossary */
@@ -603,7 +603,7 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 .more_{clear:both;margin-top:11px;padding:10px 12px 11px;border-radius:12px;background:#0c071266}
 .more_>b{color:#ffe07a}
 .more_ p{margin:4px 0 0;line-height:1.35}
-@media(max-width:560px){.big_ canvas{width:62px;height:59px}#lib .defs>div{grid-template-columns:96px minmax(0,1fr)}.anat{grid-template-columns:92px minmax(0,1fr);gap:12px}.anat .card{width:92px}.open_ table{font-size:14px}.open_ th,.open_ td{padding:6px 2px}.open_ th:first-child{white-space:normal}}
+@media(max-width:560px){.text_ .tally_ p{display:none}.guest_{grid-template-columns:62px minmax(0,1fr);gap:12px}.guest_>canvas{width:62px;height:59px}.big_ canvas{width:62px;height:59px}#lib .defs>div{grid-template-columns:96px minmax(0,1fr)}.anat{grid-template-columns:92px minmax(0,1fr);gap:12px}.anat .card{width:92px}.open_ table{font-size:14px}.open_ th,.open_ td{padding:6px 2px}.open_ th:first-child{white-space:normal}}
 /* PC: the sections stand on the left, the text gets columns, and a card is read beside the others */
 @media(min-width:1000px) and (min-height:520px){
 #scr>.libs_{display:grid;grid-template-columns:216px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:14px 26px;align-items:start;--wide:min(1480px,100%)}
@@ -621,6 +621,7 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 #scr>.libs_>#chips{grid-row:2;justify-content:flex-start!important}
 #scr>.libs_>#sels{grid-row:3}
 #scr>.libs_>#lib{grid-row:4}
+#scr>.libs_>#sels:not(:has(.sel_:nth-child(2))){max-width:300px}
 #scr>.libs_>#chips[hidden]~#sels{grid-row:2}
 #scr>.libs_>#sheet{grid-row:5;width:min(720px,100%);justify-self:center}
 #lib>.deck+h3,#lib>h3{text-align:left!important}
@@ -638,7 +639,7 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 }
 @media(min-width:1240px) and (min-height:520px){
 #scr>.libs_.side_{grid-template-columns:216px minmax(0,1fr) 380px;--wide:min(1640px,100%)}
-#scr>.libs_.side_>#sheet{grid-column:3;grid-row:2/span 3;width:auto;justify-self:stretch;position:sticky;top:88px;bottom:auto;max-height:calc(100dvh - 116px);box-shadow:0 6px 24px #0007}
+#scr>.libs_.side_:has(>#lib)>#sheet{align-self:start;grid-column:3;grid-row:2/span 3;width:auto;justify-self:stretch;position:sticky;top:88px;bottom:auto;max-height:calc(100dvh - 116px);box-shadow:0 6px 24px #0007}
 #sheet.idle_{border-style:dashed;text-align:center;padding:38px 20px}
 #sheet.idle_ p{margin:0 0 6px}
 .side_ #sheet .big_ canvas{width:104px;height:99px}
@@ -8153,7 +8154,7 @@ const field=()=>fold_('tesla','Who Attacks Whom',list(
   '<b>Distracting:</b> a cheap troop placed right beside a big one turns it around. Groups work best, because it has to beat them one at a time.',
   'Towers follow the same rule: they shoot one target until it is gone.',
   '<b>Ground</b> troops cannot hit flying ones. Check "Targets" on a card.'),1)
- +fold_('knight','Reading a Card',`<div class="anat"><div class="card ${kls('knight')} evo">${face({...E.entry('knight'),buff:15,evo:1,lucky:1})}</div><ul class="slots"><li><span><b>Top left:</b> its Mana cost. A green number is lower than usual.</span></li><li><span><b>Color:</b> blue for troops, green for spells, yellow for buildings, white for Commanders and red for Boss Cards.</span></li><li><span><b>Diamond at the bottom:</b> its rarity. Gray, orange, purple, rainbow or gold, from common to champion.</span></li><li><span><b>Round badges:</b> its runes and permanent effects. A glowing edge means it has at least one.</span></li><li><span><b>Number at the bottom:</b> its extra strength, such as +3.</span></li></ul></div><h4>What the numbers mean</h4><dl class="defs">${Object.entries(SEEN).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`)
+ +fold_('knight','Reading a Card',`<div class="anat"><div class="card ${kls('knight')} evo">${face({...E.entry('knight'),buff:15,evo:1,lucky:1})}</div><ul class="slots"><li><span><b>Top left:</b> its Mana cost. A green number is lower than usual.</span></li><li><span><b>Color:</b> blue for troops, green for spells, yellow for buildings, white for Commanders and red for Boss Cards.</span></li><li><span><b>Diamond at the bottom:</b> its rarity. Gray, orange, purple, rainbow or gold, from common to champion.</span></li><li><span><b>Round badges:</b> its runes and enchantments. A glowing edge means it has at least one.</span></li><li><span><b>Number at the bottom:</b> its extra strength, such as +3.</span></li></ul></div><h4>What the numbers mean</h4><dl class="defs">${Object.entries(SEEN).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`)
  +fold_('arrows','Troops, Spells and Buildings',list(
   '<b>Troops</b> walk, or fly, and fight. Most need 1 second before they move.',
   '<b>Spells</b> work once, or for a few seconds, where you drop them. Most do only about a third of their damage to towers. They also hit invisible troops.',
@@ -8194,7 +8195,7 @@ const deckPage=()=>fold_('basic','Deck, Collection and Loot Pool',list(
   '<b>Cards that you own:</b> both together, banned ones left out.',
   `<b>Loot pool:</b> every card that can still turn up in this run. At the start that is all ${E.POOL.length} cards, except those you already own. Exiled cards leave it for good.`,
   'You can move cards between deck and collection at any time in the shop, for free.',
-  'If a card leaves your deck, the next best one from your collection takes its place by itself.',
+  'If a card leaves your deck, another one from your collection takes its place by itself.',
   'A battle needs at least 4 cards. Nothing can ban you below that.'),1)
  +fold_('depths','Banned, Discarded, Sold, Skipped, Exiled',losses()+`<p><b>${nm('p:','inv',{inv:['Indestructible']})}</b> cards cannot be banned, discarded, sold or exiled. They "parry" it.</p>`)
  +fold_('re_bigbinder','When Your Collection Is Full',list(
@@ -8202,7 +8203,7 @@ const deckPage=()=>fold_('basic','Deck, Collection and Loot Pool',list(
   'Locked and Indestructible cards cannot be given up. Banned cards take no space.',
   'If your limit drops, you choose which cards to discard until you are under it.',
   `${niceR('bigbinder')} removes the limit.`))
- +fold_('fx_doubled','Every Badge on a Card',`<p>Runes, permanent effects and Boss Marks each have a badge. These are all of them.</p><div class="bdgs_">${FX.filter(f=>!['insured','afraid','ethereal','hero'].includes(f[0])).map(f=>{const k=E.RUNE20.includes(f[0])||E.MYRUNES.includes(f[0])?'n:'+f[0]:E.PERMS.includes(f[0])?'p:'+f[0]:'';return k&&!known(k)?`<div class="bdg_ dim" style="--a:#6d6877"><i>${cvs(f[3],40,38)}</i><p><b>???</b><br>You have not had this one yet.</p></div>`:badge(f)}).join('')}</div>`)
+ +fold_('fx_doubled','Every Badge on a Card',`<p>Runes, enchantments and Boss Marks each have a badge. These are all of them.</p><div class="bdgs_">${FX.filter(f=>!['insured','afraid','ethereal','hero'].includes(f[0])).map(f=>{const k=E.RUNE20.includes(f[0])||E.MYRUNES.includes(f[0])?'n:'+f[0]:E.PERMS.includes(f[0])?'p:'+f[0]:'';return k&&!known(k)?`<div class="bdg_ dim" style="--a:#6d6877"><i>${cvs(f[3],40,38)}</i><p><b>???</b><br>You have not had this one yet.</p></div>`:badge(f)}).join('')}</div>`)
  +fold_('jackpot','Families',list(
   `Every card belongs to one of ${E.FAMS.length} families. Its card tells you which.`,
   `<b>Family Trait:</b> with ${E.TRAITMIN} cards of a family in your battle deck, all of them get a bonus.`,
@@ -8225,11 +8226,11 @@ const power=()=>fold_('overpowered','Card Strength',list(
   'Not every rune suits every card. Each rune’s own page says which cards can take it.',
   'Runes stay on the card. If it is traded for another card, they move across. A rune that the new card cannot use becomes a random one that it can.',
   'Unbound counts as a rune and takes a place like any other.')+`<p>${jump('boosts','ench','','See every rune')}</p>`)
- +fold_('lock','Permanent Effects',list(
+ +fold_('lock','Enchantments',list(
   'They take none of the places for runes, and you cannot take them off a card.',
   '<b>Locked:</b> it stays in your deck.','<b>Indestructible:</b> it cannot be banned, discarded, sold or exiled.',
   `<b>Consistency:</b> Locked and Indestructible, and +${E.amt(E.BIND)} for each round in a row that it fights.`,
-  'The others are Mythix, so they are very rare.')+`<p>${jump('boosts','perm','','See every permanent effect')}</p>`)
+  'The others are Mythix, so they are very rare.')+`<p>${jump('boosts','perm','','See every enchantment')}</p>`)
  +fold_('fxevo','Unbound Cards',list(
   'Every card has an Unbound form with an ability of its own. It is a rune, so it takes one place.',
   `Commanders can be Unbound too. ${nice('cmdtower')} does it for as long as you have it.`,
@@ -8356,7 +8357,7 @@ const WORDS=()=>[
  ['Castle Commander','cards','The King, who stands on your Main Castle. He leads your Boss Card.','','how|runs|Boss Cards and the Castle Commander'],
  ['Boss Card','cards','A beaten boss that fights for you. It walks out every minute and costs no Mana.','','how|runs|Boss Cards and the Castle Commander'],
  ['Rune','boost','Changes how one card works. A card holds 2.','runes enchantment','how|power|Runes'],
- ['Permanent effect','boost','Like a rune, but it takes no space and stays on the card for good.','','how|power|Permanent Effects'],
+ ['Enchantment','boost','Like a rune, but it takes no space and stays on the card for good.','','how|power|Enchantments'],
  ['Locked','boost','It cannot be swapped out of your deck.'],
  ['Indestructible','boost','It cannot be banned, discarded, sold or exiled. A boss can still take it for one fight.'],
  ['Consistency','boost',`Locked, Indestructible and +${E.amt(E.BIND)} for every round in a row that the card fights.`],
@@ -8491,7 +8492,7 @@ let sect='cards',tab='all',sortBy='',only='all',type='all',evos=false,evoc=false
  const fill=()=>{fill_();if(!revealed&&(!hunt||hunt.length>4&&REVEAL.toLowerCase().includes(hunt)))lib.insertAdjacentHTML('beforeend',`<button class="alt" id="bare">${REVEAL}</button>`)};
  const fill_=()=>{const find=!!hunt,evo=sect=='cards'&&evos,row=$('chips'),bare=!find&&(sect=='bosses'||TEXTY.has(sect));board.classList.toggle('side_',!bare);board.classList.toggle('text_',bare&&!(sect=='bosses'&&tab=='bosses'));scr.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',!find&&b.dataset.s==sect));row.innerHTML=find?'':chips();row.hidden=!row.innerHTML;
   $('sels').hidden=bare;if(!bare)$('sels').innerHTML=pick('by','Sort',Object.fromEntries(Object.entries(SORTS).filter(([k])=>hasMana()||!CARDY.includes(k))),sorted_())+(find?'':pick('only','Show',SHOWS,only))+(!find&&sect=='cards'?pick('type','Type',TYPES,type):'');
-  info.hidden=true;if(!find&&sect=='fam'){lib.innerHTML=kins();return paint()}if(!find&&(TEXTY.has(sect)||tab=='guide')){lib.innerHTML=pageOf(sect,tab);return paint()}if(!find&&tab=='fallen'){lib.innerHTML=lore();return paint()}
+  info.hidden=true;if(!find&&sect=='fam'){lib.innerHTML=kins();return paint()}if(!find&&(TEXTY.has(sect)||tab=='guide')){lib.innerHTML=pageOf(sect,tab);if(side.matches&&(['how','loot','multi'].includes(sect)||tab=='guide'))lib.querySelectorAll('details.fold').forEach(d=>d.open=true);return paint()}if(!find&&tab=='fallen'){lib.innerHTML=lore();return paint()}
   const L=all.filter(k=>{const q=L_.get(k),ok=known(k);if(find)return ok&&(q.name.toLowerCase().includes(hunt)||plain(q.kind=='Boss'?'':q.text()).includes(hunt)||q.kind.toLowerCase()==hunt);
    if(sect=='cards'){if(q.kind!=(evo?'Unbound Card':'Card')||type!='all'&&card(k).school!=type&&!card(k).morph)return false}else if(!HOLDS[sect](q))return false;return(tab=='all'||q.tab==tab)&&(sect=='bosses'||only=='all'||ok==(only=='open'))}).sort(order);
   const low=q=>q.toLowerCase(),W=find?KNOW.wordsOf().map(w=>[w,[low(w[0]),...low(w[0]+' '+(w[3]||'')).split(' ')].some(x=>x.startsWith(hunt))?2:plain(w[2]).includes(hunt)?1:0]).filter(x=>x[1]):[],words=n=>{const X=W.filter(x=>x[1]==n).slice(0,6);return X.length?`<h3>Glossary</h3><div class="words">${X.map(x=>KNOW.word(x[0])).join('')}</div>`:''},F=find?leaves().map(f=>[f,low(f.name).includes(hunt)?2:f.text.includes(hunt)?1:0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]):[],folds=F.length?`<h3>Pages <span class="soft">${F.length}</span></h3><div class="folds_">${F.slice(0,24).map(f=>`<div><p class="path_">${SHELF[f.s][0]}${SHELF[f.s][1].length?', '+SHELF[f.s][1].find(x=>x[0]==f.t)?.[1]:''}</p>${f.html}</div>`).join('')}</div>`:'',all_n=L.length+F.length+W.length;
