@@ -549,7 +549,7 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 .clock_ b{font-size:20px}.clock_ small{font-size:13.5px;opacity:.85}
 .map_{display:block;width:100%;max-width:460px;margin:2px auto 10px;height:auto}
 /* a card, explained */
-.anat{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center}
+.anat{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start}
 .anat .card{transform:none;width:104px;min-height:132px}
 .anat .slots{margin:0}
 #lib .defs{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:8px 0 0}
@@ -637,7 +637,7 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 .fold .fates5{grid-template-columns:1fr}
 .modes_{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .kins.one_{grid-template-columns:repeat(auto-fit,minmax(400px,1fr))}
-.fold .bdgs_{grid-template-columns:1fr 1fr}
+.fold .bdgs_{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .kin_[open] .mini{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
 }
 @media(min-width:1240px) and (min-height:520px){
@@ -8099,13 +8099,15 @@ const pc_=n=>Math.round(n*100)+'%',list=(...L)=>`<ul class="slots">${L.filter(Bo
  badge=f=>`<div class="bdg_" style="--a:${f[2]}"><i>${cvs(f[3],40,38)}</i><p><b>${f[1]}</b><br>${f[0]=='evo'?'Unbound: it has an ability of its own.':f[4]({id:'knight',streak:0,stuck:1,undying:1,copycat:1,headhunter:1,regrowing:1,strings:1,shadowed:1})}</p></div>`;
 
 // what happens to a card you lose, side by side. It opens the Glossary, and has a page of its own
+// a grimoire by its name, or ??? while it is a mystery
+const book_=n=>{const k=Object.keys(E.GRIMS).find(k=>E.GRIMS[k][0]==n);return k?nm('g:',k,E.GRIMS):`<b>${n}</b>`};
 const LOSS=()=>[
- ['fx_banned','Banned','#ff8a9a','The card is still yours, but you cannot use it. It leaves your battle deck and takes no space in your collection.','When something unbans it',`The ${nm('g:','gr_pardon',E.GRIMS)} grimoire unbans up to ${E.RITE.pardon} cards. It keeps its runes and its strength, but loses Consistency.`,'No'],
+ ['fx_banned','Banned','#ff8a9a','The card is still yours, but you cannot use it. It leaves your battle deck and takes no space in your collection.','When something unbans it',`The ${nm('g:','gr_pardon',E.GRIMS)} grimoire unbans up to ${E.RITE.pardon} cards. It keeps its runes, its strength and its enchantments.`,'No'],
  ['tossed','Discarded','#ffb35c','The card leaves you. It makes room for a new one, or your collection got smaller.','Yes, by luck','It can turn up again in packs and shops, as a fresh card without its runes and strength.','No'],
  ['coin','Sold','#ffd45e','You let it go in your collection, for coins.','Yes, by luck','The same as a discarded card.',LOW.map(q=>`${E.SCRAP[q]}`).join(', ').replace(/, (\d+)$/,' or $1')],
  ['skipped','Skipped','#8fd0ff','A new card that you turned down before it ever joined you.','Yes, by luck','The same as a discarded card.','As if you sold it'],
  ['depths','Exiled','#c58bff','The card is gone for the rest of the run. It is also taken out of the loot pool, so no pack, chest or shop can bring it.','Almost never',exiledBack(),'No']];
-const exiledBack=()=>E.GRIMS.gr_eye?`Only ${nm('g:','gr_eye',E.GRIMS)} can bring it back.`:'Hardly anything can bring it back.';
+const exiledBack=()=>Object.values(E.GRIMS).some(g=>g[0]=='An Eye for An Eye')?`Only the ${book_('An Eye for An Eye')} grimoire can bring it back, and then it is in the loot pool again.`:'Hardly anything can bring it back.';
 const losses=()=>`<div class="fates5">${LOSS().map(([id,n,c,what,back,how,pay])=>`<section style="--a:${c}"><h4>${lossPic(id,c)}${n}</h4><p>${what}</p><dl><div><dt>Comes back?</dt><dd>${back}</dd></div><div><dt>Coins</dt><dd>${pay}</dd></div></dl><p class="soft">${how}</p></section>`).join('')}</div>`;
 // five small pictures: barred, falling, coins, turned away, swallowed
 const lossPic=(id,c)=>{const card='<rect x="-8" y="-11" width="16" height="22" rx="3.5" fill="#f4ecff" stroke="#17101f" stroke-width="2.4"/>',P={fx_banned:`${card}<circle r="9" fill="none" stroke="${c}" stroke-width="3.4"/><path d="M-6.4-6.4L6.4 6.4" stroke="${c}" stroke-width="3.4"/>`,tossed:`<g transform="rotate(24) translate(1 -2)">${card}</g><path d="M-12 9l5 5 5-5M-7 14V4" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`,coin:`<g transform="translate(-4 -1)">${card}</g><circle cx="7" cy="6" r="7.5" fill="${c}" stroke="#17101f" stroke-width="2.4"/><path d="M7 2.6v6.8" stroke="#17101f" stroke-width="2.4" stroke-linecap="round"/>`,skipped:`<g opacity=".55" transform="translate(-5 0)">${card}</g><path d="M-1-7l7 7-7 7M6-7l7 7-7 7" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`,depths:`<ellipse cy="9" rx="14" ry="5.5" fill="#1b0f2b" stroke="${c}" stroke-width="2.4"/><g transform="translate(0 -3) scale(.82)">${card}</g><path d="M-9 9Q0 15 9 9" fill="none" stroke="${c}" stroke-width="2.4"/>`};return `<svg viewBox="-17 -17 34 34" width="40" height="40" aria-hidden="true">${P[id]}</svg>`};
@@ -8211,7 +8213,9 @@ const deckPage=()=>fold_('basic','Deck, Collection and Loot Pool',list(
   `Every card belongs to one of ${E.FAMS.length} families. Its card tells you which.`,
   `<b>Family Trait:</b> with ${E.TRAITMIN} cards of a family in your battle deck, all of them get a bonus.`,
   `<b>Family artifact:</b> each family has an artifact of its own. It only turns up while you own ${E.CLANMIN} or more of its cards.`,
-  'Helpers belong to the family of the card that sent them.')+`<p>${jump('fam','all','','See every family')}</p>`);
+  'Helpers belong to the family of the card that sent them.',
+  'The family menu on the Collection screen shows every family in your deck. The cards you still miss are gray, and the info button tells you the trait.',
+  'While a trait works, its badge is on each of those cards.')+`<p>${jump('fam','all','','See every family')}</p>`);
 
 // ----- How It Works: making cards better -----
 const power=()=>fold_('overpowered','Card Strength',list(
@@ -8223,14 +8227,15 @@ const power=()=>fold_('overpowered','Card Strength',list(
   'What a card sends out or leaves behind gets the same bonus.')+`<p>${jump('loot','more','Making Cards Stronger')}</p>`,1)
  +fold_('rune','Runes',list(
   `A card holds ${E.SLOTS&&2} runes. ${nice('overdressed')} adds 1.`,
-  'A third rune can only take the place of one that is there.',
+  'A third rune can only take the place of one that is there. When you add a rune, cards with no room are marked <b>FULL</b>.',
   'The same rune cannot be on a card twice.',
   mythSlots(),
   'Not every rune suits every card. Each rune’s own page says which cards can take it.',
   'Runes stay on the card. If it is traded for another card, they move across. A rune that the new card cannot use becomes a random one that it can.',
   'Unbound counts as a rune and takes a place like any other.')+`<p>${jump('boosts','ench','','See every rune')}</p>`)
  +fold_('lock','Enchantments',list(
-  'They take none of the places for runes, and you cannot take them off a card.',
+  'An enchantment is like a rune that stays for good. It takes none of the places for runes.',
+  `Only the ${book_('Counter Spell')} grimoire can take enchantments off a card. Banning or discarding the card does not.`,
   '<b>Locked:</b> it stays in your deck.','<b>Indestructible:</b> it cannot be banned, discarded, sold or exiled.',
   `<b>Consistency:</b> Locked and Indestructible, and +${E.amt(E.BIND)} for each round in a row that it fights.`,
   'The others are Mythix, so they are very rare.')+`<p>${jump('boosts','perm','','See every enchantment')}</p>`)
@@ -8260,13 +8265,13 @@ const power=()=>fold_('overpowered','Card Strength',list(
   `As an artifact in the shop, while you have at least 3 artifacts.`,
   'On Master and Extreme, bosses drop them far more often, and everything else a little less.')}`)
  +fold_('lock','Unlocking New Things',`<p>A new player starts with some of the runes, grimoires, artifacts and relics. Every boss you beat unlocks ${E.OPENS} more, for good and for every run. All ${E.LATER.length} are unlocked after ${Math.ceil(E.LATER.length/E.OPENS)} bosses.</p>${unlockBar()}<p class="soft">Something you have already had is always unlocked. The rarest and most powerful things come last.</p>`);
-const mythSlots=()=>'A card can only hold 1 Mythix rune.';
+const mythSlots=()=>'A <b>Mythix rune</b> takes 2 places. It is stronger, but it also counts as 2 runes wherever runes are counted.';
 const unlockBar=()=>{const n=Object.values(ui.fallen||{}).reduce((a,v)=>a+v,0),left=E.shutFor(n,seen).length,all=E.LATER.length;return `<span class="meter" style="--w:${(all-left)/all*100}%"><i></i><b>${all-left} / ${all} unlocked</b></span>`};
 
 // ----- How It Works: a run -----
 const runs=()=>fold_('pp','The Shape of a Run',`<div class="road9">${[...Array(E.ROUNDS)].map((_,i)=>`<i class="${E.isBoss(i,null)?'b':''}">${i+1}</i>`).join('')}</div>${list(
   'Choose a difficulty, a class and a deck. Then fight, open the chest, visit the shop, and go on.',
-  'Rounds 3, 6 and 9 are bosses. In the other rounds you meet one of 36 opponents.',
+  `Rounds 3, 6 and 9 are bosses. In the other rounds you meet one of 36 opponents. ${niceR('bossrush')} adds a boss in round 8.`,
   'Beat round 9 and you reach the next <b>prestige</b>. The 9 rounds start again, only harder, and you keep everything.',
   'There is no last prestige. You go on until you lose.',
   'The run ends when your Main Castle falls, or when you end it from the Pause menu. It is saved between battles, so you can close the game and go on later.')}`,1)
@@ -8296,14 +8301,14 @@ const runs=()=>fold_('pp','The Shape of a Run',`<div class="road9">${[...Array(E
   '<b>Prestige Points</b> are paid when a run ends. They buy looks for your profile and your arena, never strength.')+`<p>${jump('loot','more','Prestige Points')}</p>`)
  +fold_('bonewarden','Boss Cards and the Castle Commander',list(
   'A beaten boss can leave its card in the very next shop, for free.',
-  'Assign it to The King on the Collection screen. It can never go in a deck.',
+  'Open <b>Your Castle</b> on the Collection screen and tap the boss to choose it. A Boss Card cannot be bought and never goes in a deck.',
   `From then on that boss walks out of your Main Castle every ${E.LORD.every} seconds, on the left and then on the right, without costing Mana. The first time is after ${E.LORD.every} seconds.`,
   `Each time it walks out, there is a 20% chance that you gain 1 Mana. Every boss has that.`,
   `After a win, there is a small chance, 1 in ${E.RICH.lord[0]}, that it pays ${E.RICH.lord[1]} coins.`,
   `${nice('pendant')} makes it come every ${E.LORD.quick} seconds, and ${nice('twinthrones')} gives you two at once.`))
  +fold_('towerprincess','Commanders',list(
   'Your Commander stands on both side towers. You start with the Sentry.',
-  `Buy one on the Collection screen, hire one in the shop, or find one in a chest. A hired one has +2 for the whole run.`,
+  `Buy one under <b>Your Castle</b> on the Collection screen, hire one in the shop, or find one in a chest. A hired one has +2 for the whole run.`,
   'You can switch between the ones you have in every shop, for free.')+`<p>${jump('crew','all','','See every Commander')}</p>`);
 const how={battle,field,deck:deckPage,power,runs};
 
@@ -8351,16 +8356,17 @@ const WORDS=()=>[
  ['Cards that you own','cards','Your battle deck and your collection together. Banned cards do not count.','own'],
  ['Rarity','cards','Common, rare, epic, legendary or champion. It decides how often a card turns up and what it costs, not how strong it has to be.','common rare epic legendary'],
  ['Champion','cards','The highest rarity. It has an ability, and a deck holds only 1.','','how|field|Champions'],
- ['Mythix','cards','Rarer than any card. Only runes, effects, grimoires, artifacts and trainings can be Mythix.','','how|power|Mythix'],
+ ['Mythix','cards','Rarer than any card. Only runes, enchantments, grimoires, artifacts, relics and stat buffs can be Mythix.','','how|power|Mythix'],
  ['Family','cards',`A group of cards that belong together. With ${E.TRAITMIN} in your deck they get a Family Trait.`,'families trait','fam|all|'],
  ['Family Trait','cards',`The bonus of a family. It works as long as ${E.TRAITMIN} or more of its cards are in your battle deck.`,'','fam|all|'],
  ['Strength, +1 and -1','cards','Each point is 5% of the health and damage a card normally has. 0 is normal and is not shown.','buff plus minus boost','how|power|Card Strength'],
  ['Unbound','cards','A card’s second form, with an ability of its own. It counts as a rune.','evolved','how|power|Unbound Cards'],
  ['Commander','cards','Who stands on your two side towers.','','how|runs|Commanders'],
  ['Castle Commander','cards','The King, who stands on your Main Castle. He leads your Boss Card.','','how|runs|Boss Cards and the Castle Commander'],
+ ['Your Castle','cards','The menu on the Collection screen with The King, your Commanders and your Boss Cards.','','how|runs|Boss Cards and the Castle Commander'],
  ['Boss Card','cards','A beaten boss that fights for you. It walks out every minute and costs no Mana.','','how|runs|Boss Cards and the Castle Commander'],
- ['Rune','boost','Changes how one card works. A card holds 2.','runes enchantment','how|power|Runes'],
- ['Enchantment','boost','Like a rune, but it takes no space and stays on the card for good.','','how|power|Enchantments'],
+ ['Rune','boost','Changes how one card works. A card holds 2, and a Mythix rune takes both places.','runes full','how|power|Runes'],
+ ['Enchantment','boost','Like a rune, but it takes no space and stays on the card for good. Only Counter Spell removes it.','enchantments permanent effect effects','how|power|Enchantments'],
  ['Locked','boost','It cannot be swapped out of your deck.'],
  ['Indestructible','boost','It cannot be banned, discarded, sold or exiled. A boss can still take it for one fight.'],
  ['Consistency','boost',`Locked, Indestructible and +${E.amt(E.BIND)} for every round in a row that the card fights.`],
@@ -8384,7 +8390,7 @@ const WORDS=()=>[
  ['Rare visitor','run',`Somebody special who can turn up in rounds ${E.GUESTAT.map(n=>n+1).join(', ').replace(/, (\d+)$/,' and $1')}.`,'guest','foes|guests|'],
  ['Boss level','run','1 to 5. Every level adds something to the fight. It grows with the rounds, the prestige and the difficulty.','','bosses|guide|Rounds and Levels'],
  ['Graveyard','run','The Necromancer’s collection of fallen troops. Some of them rise again in every battle.','necromancer','class|classes|']];
-const trainWords=()=>[['Training','boost','In the shop: pay for a spin, then give the levels to 1 of the cards shown. Training Packs are something else.','','loot|more|Making Cards Stronger'],['Training Pack','boost','A pack with cards made stronger inside, instead of new cards.','','loot|packs|Training Packs']];
+const trainWords=()=>[['Training','boost','In the shop: pay for a spin, then give the levels to 1 of the cards shown. Training Packs are something else.','','loot|more|Making Cards Stronger'],['Stat Buff','boost','Makes cards you own stronger. Stat Buffs come out of Training Packs, and each costs extra coins on top of the pack.','buff training','loot|packs|Training Packs'],['Training Pack','boost','A pack of Stat Buffs, instead of new cards.','','loot|packs|Training Packs']];
 let words_,wordsOf=()=>words_??=WORDS().sort((a,b)=>a[0].localeCompare(b[0],'en'));
 const word=([w,g,t,,to])=>`<article class="word" data-w="${w}"><h4>${w}<small>${GROUPS[g]}</small></h4><p>${t}</p>${to?`<button class="jump" data-jump="${to}">Read more</button>`:''}</article>`;
 const glossary=g=>(g=='all'||g=='lose'?`<section class="lead_"><h3>Five Ways to Lose a Card</h3>${losses()}</section>`:'')+`<div class="words">${wordsOf().filter(w=>g=='all'||w[1]==g).map(word).join('')}</div>`;
@@ -8434,7 +8440,7 @@ const NOTES={
  'n:opener':()=>'With more Openers than places in your hand, a few of them have to wait.',
  'n:veil':()=>'It is rarer than other runes: a random draw leaves it out 3 times out of 4.',
  'n:evo':()=>'Each card’s Unbound ability is in the Cards section: turn on Unbound there.',
- 'n:lastlaugh':()=>'Only 1 Mythix rune fits on a card.','n:adopted':()=>'Only 1 Mythix rune fits on a card.'};
+ 'n:lastlaugh':()=>'A Mythix rune takes 2 places, so it fills most cards.','n:adopted':()=>'A Mythix rune takes 2 places, so it fills most cards.'};
 const more=k=>{const L=[],id=k.slice(2);
  if(k.startsWith('n:'))L.push(suitText(id));
  if(k.startsWith('a:')&&E.CLAN[id])L.push(`The artifact of the ${E.CLAN[id]}. It turns up while you own ${E.CLANMIN} or more of them.`);
