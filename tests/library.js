@@ -25,4 +25,11 @@ T('a shield takes the whole hit that breaks it',()=>{const b=calm(deckRun()),g=p
 T('tiles and speeds',()=>{A.equal(E.TILE,20);A.deepEqual([E.COLS,E.ROWS],[18,32])});
 T('opponents: 5 commons, 2 rares, 1 epic',()=>{for(const k in E.NPCS){const c={};for(const id of E.npcDeck(E.NPCS[k],0))c[E.C[id].rarity]=(c[E.C[id].rarity]||0)+1;A.deepEqual(c,{common:5,rare:2,epic:1},k)}});
 T('a family artifact only with 2 of its cards, and a relic never beside one it clashes with',()=>{A.equal(E.CLANMIN,2);for(let i=0;i<400;i++){const L=E.relicOffer(deckRun());A.ok(!L.some(a=>L.some(b=>a!=b&&E.clash(a,b))))}});
+// what 1.51 changed
+T('a Mythix rune fills 2 places and counts as 2, and a card takes only 1',()=>{const r=deckRun(),e=r.own[0];A.equal(E.runeSize('lastlaugh'),2);A.ok(E.fits(e,'lastlaugh',r));e.lastlaugh=1;A.equal(E.runesOn(e),2);A.ok(!E.fits(e,'swift',r));const w=deckRun(M8,['overdressed']),x=w.own[0];x.lastlaugh=1;A.ok(E.fits(x,'swift',w)&&!E.fits(x,'adopted',w))});
+T('Vampiric: +1 for every 3 exiled cards',()=>{const r=deckRun();r.gone=['wizard','zap','fireball','arrows','rage','log','tesla'];A.equal(E.vampOf(r),2)});
+T('stat buffs: extra cost by rarity, the packs 9, 15 and 24',()=>{A.deepEqual(E.STATCOST,{common:1,rare:2,epic:3,legendary:4,mystic:20});A.deepEqual(['train','trainS','trainE'].map(k=>E.ITEM[k].cost),[9,15,24])});
+T('an Underdog pays 4, 8, 16 for rerolls, the others 2, 3, 5',()=>{const c=k=>[0,1,2].map(n=>{const r=E.newRun(k);r.rolls=n;r.free=0;return E.rerollCost(r)});A.deepEqual(c('underdog'),[4,8,16]);A.deepEqual(c('squire'),[2,3,5])});
+T('Boss Rush: rounds 3, 6, 8 and 9, the 8th at the level of the 9th',()=>{A.deepEqual(E.RUSHAT,[2,5,7,8]);for(const p of [0,1,2,3])A.equal(E.levelOf({mode:'apprentice',prestige:p},7),E.levelOf({mode:'apprentice',prestige:p},8))});
+T('Basic White Girl and Afraid are gone',()=>{A.ok(!E.GRIMS.whitegirl);A.ok(!E.PERMS.includes('afraid'))});
 console.log(`${n-f} of ${n} passed`);process.exit(f?1:0);
