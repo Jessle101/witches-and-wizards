@@ -1,0 +1,17 @@
+# Pictures of the Library, for the branch that works on it. Never on main
+name: Library shots
+on:
+  push:
+    branches: [v1.51-library]
+permissions: {contents: read}
+concurrency: {group: library-shots, cancel-in-progress: true}
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && python3 tools/make_test.py && python3 tests/browser/library.py shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: library-shots, path: shots, retention-days: 5}
