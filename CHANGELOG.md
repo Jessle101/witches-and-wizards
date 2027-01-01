@@ -1,3 +1,7 @@
+# Change log: v130, Version 1.51, Mythix items last in the Library (1 January 2027, branch `v1.51-library`)
+
+The owner's ask, same version number. Only the Library's order changed: every Mythix item closes its group, as the Mythix grimoires did already, so Adapt now comes after Black Belt. A to Z and Z to A stay by name, and High First starts with Mythix. In `order` (`base`). The engine is the one of build 128, so the update is not required. No database change. **Way back:** build 129 is commit `91f26c0` on `main`, under a number above 130.
+
 # Change log: v129, Version 1.51, the new Library (1 January 2027, branch `v1.51-library`)
 
 A patch to 1.51: same version, same mail. **Only the Library's screens and words changed.** The engine is the one of build 128, letter for letter, so the update is not required. No database change, no new save fields. Built on top of build 128 with everything in it kept.
