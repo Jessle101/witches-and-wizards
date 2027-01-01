@@ -9,7 +9,7 @@ for(const c in E.CLASSES)for(const m of ['novice','extreme']){const A=mk(c,m),B=
  ok(c+' same battle twice',E.tellOf(b)==E.tellOf(go()));ok(c+' ends',!!b.over,b.t);
  const T=b.ents.filter(e=>e.kind=='tower'&&e.s==1&&e.hp>0),kt=T.find(e=>e.at=='k');
  for(const how of ['win','loss','draw','bye']){const r=JSON.parse(JSON.stringify(A));E.raceOn(r,how,how=='bye'?undefined:b,0,'Ann');ok(c+how+' goes on',r.at==3&&r.stage=='chest'&&!r.chest.sig,[r.at,r.stage]);ok(c+how+' chest',how=='win'?r.chest.kind!='satchel':r.chest.kind=='satchel',r.chest.kind);
-  if(how=='loss'&&kt){const v=r.hp.k*E.KEEP*E.castle(r).hp;ok(c+' gets the winner\'s castle health',near(Math.min(kt.hp,E.KEEP*E.castle(r).hp),v,1),[kt.hp,v])}E.openChest(r);E.emptyChest(r)}}
+  if(how=='loss'&&kt){const v=r.hp.k*E.KEEP*E.castle(r).hp;ok(c+' gets the winner\'s castle health',near(Math.min(Math.max(kt.hp,.01*E.KEEP*E.castle(r).hp),E.KEEP*E.castle(r).hp),v,1),[kt.hp,v])}E.openChest(r);E.emptyChest(r)}}
 {const r=mk('squire');for(const k of ['knight','giant','bats','zap','wizard','witch'].filter(k=>!r.own.some(e=>e.id==k)))r.own.push(E.entry(k));r.coins=30;const a=r.own.length,z=E.toppled(r,1);ok('first fall exiles 2',r.own.length==a-2&&z.lost.length==2&&r.coins==0&&r.gone.length==2,[a,r.own.length]);ok('towers',r.hp.l==.1&&r.hp.k==.2);E.toppled(r,2);ok('second exiles 4',r.own.length==a-6,r.own.length);E.toppled(r,50);ok('4 cards stay',r.own.length==4,r.own.length);ok('deck is real',r.deck.every(k=>r.own.some(e=>e.id==k)))}
 {const r=mk('merchant');r.at=8;E.raceOn(r,'win',E.duel(5,E.fair(E.duelKit(r)),E.fair(E.duelKit(r)),60),0,'Ann');ok('round 9 leads to the next prestige',r.prestige==1&&r.at==0)}
 console.log(n+' tests, '+bad+' failed');process.exit(bad?1:0);

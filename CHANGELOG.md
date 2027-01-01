@@ -56,7 +56,7 @@ From Prestige 1, only in the fight with that boss, never in the first run and ne
 | The Dealer | House Cut | Every 3rd card you play costs more Mana, up to 10 | +1 | +2 | +4 |
 | Ken the Great | Tiny Towers | Your towers have less health and do less damage | 20% | 60% | 85% |
 
-- **The wall:** boss fights won by weak, average, good and top builds on Apprentice (72 each): Prestige 4 69, 75, 94, 93%. Prestige 5 11, 16, 58, 75%. Prestige 8 2, 12, 40, 50%. Prestige 10 1, 8, 34, 41%.
+- **The wall:** whole runs on Apprentice from the start of Prestige 4 until they lose (36 each, weak, average, good and top builds). Past Prestige 4: 31, 61, 86, 92%. Past Prestige 5: 0, 17, 44, 44%. Past Prestige 7: 0, 3, 11, 17%. In build 135, 71% of weak runs got past Prestige 4 and 58% past Prestige 5 (24 runs).
 - **How close they are in power:** the same strong builds against the same bosses, with one curse at a time. At the strength of Prestige 6 each costs 4 to 12 points of win rate, at Prestige 8 3 to 14 (96 fights each, give or take 4).
 - **Second boss (`secondOf`):** from Prestige 5, always one of the six bosses of rounds 3 and 6, rolled with the run's opponents, so it does not change when you reload. It brings its restriction and its curse, not its body. The Court of Shades already brings two bosses, so it gets the curse of the first one and nothing else.
 - **Ken the Great:** everything he had is unchanged. Tiny Towers and the second boss come on top.
@@ -65,7 +65,7 @@ From Prestige 1, only in the fight with that boss, never in the first run and ne
 - **Counters** (`S.feats`, `S.slain`) are kept during a battle and banked once, in `banked`. A lost battle banks nothing for Battle Rhythm.
 - **Not changed:** multiplayer matches. The new and returned artifacts are not offered there (`SOLOART`), and the chances there are even.
 - **Saves:** runs saved in build 135 open and go on.
-- **Tests:** `tests/t136.js` (boosts) and `tests/t137.js` (curses, second bosses, Endless health) are new and in `run_all.sh`. `t81`, `t110`, `t111`, `t113` and `t123` were changed where numbers changed on purpose.
+- **Tests:** `tests/t136.js` (boosts) and `tests/t137.js` (curses, second bosses, Endless health) are new and in `run_all.sh`. `t81`, `t110`, `t111`, `t113`, `t123` and `t94` were changed where numbers changed on purpose.
 - **Simulated runs** (computer player, Apprentice, 20 runs, 60 boss fights for each prestige): with the new boosts 91, 98, 95, 83, 83, 70, 60, 58 and 41% won from the first run to Prestige 8. Without them 90, 98, 91, 63, 31 and 16% up to Prestige 5. Build 135 (30 runs): 86, 90, 92, 84, 73 and 65%. Kingslayer alone won 22 of 24 at X1.1, and 17 of 24 at X1.05; no boost won 6 of 24.
 - **Not tested:** real phones, the installed apps, logged-in play, and matches between two people online. Screens were checked in WebKit, the engine of Safari, at phone and PC size.
 - To go back: build 135 is commit `7a72a7c` on `main`. It needs a build number above 136.
