@@ -514,9 +514,9 @@ Live on `main`. Version 1.26 plus only the `magistra` class and the random start
 
 Released on `main` on 1 January 2027, source on branch `new-art`, on top of `v1.48.1`. Only drawing changed, the engine is the one of build 124, so `required` stayed at 124. How it works is under "Bodies in battle" in section 3.3b. Test: `tests/browser/newart.py`. It was tried in Chrome and in Safari's engine, not on real phones: do the checklist in section 7 by hand. To go back: build 124 is commit `ae7691a` on `main`. It needs a build number above 125, or installed apps will not take it.
 
-### v135, Version 1.52, chests that froze, ready but not released
+### v135, Version 1.52, chests that froze, released
 
-Source on branch `chest-fix`, on top of `bosses`. Only screens changed. **Anything a chest can hold needs a drawing in `SP`** (or an entry in `PIC`). Its name on the chest comes from `SHORT`, or from `ITEM` if it has none there. `tests/t135.js` checks both. To go back: build 134 is commit `21ec6ea` on `main`. It needs a build number above 135.
+Released on `main` on 1 January 2027. Source on branch `chest-fix`, on top of `bosses`. Only screens changed. **Anything a chest can hold needs a drawing in `SP`** (or an entry in `PIC`). Its name on the chest comes from `SHORT`, or from `ITEM` if it has none there. `tests/t135.js` checks both. To go back: build 134 is commit `21ec6ea` on `main`. It needs a build number above 135.
 
 ### v134, Version 1.52, the bosses, released
 
