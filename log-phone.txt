@@ -1,2 +1,5 @@
-phone errors []
-bad 0
+Traceback (most recent call last):
+  File "/home/runner/work/witches-and-wizards/witches-and-wizards/tests/browser/library.py", line 31, in <module>
+    for s,k in [('cards','megaknight'),('boosts','a:mixology'),('boosts','n:swift'),('boosts','t:closedmarket','t:adapt','t:bossrush','g:gr_counter','g:gr_eye','n:vampiric','r:highhopes'),('crew','hydra'),('bosses','b:hydra')]:
+        ^^^
+ValueError: too many values to unpack (expected 2)
