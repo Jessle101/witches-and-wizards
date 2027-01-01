@@ -2,7 +2,7 @@
 
 Made by `node tools/make_ids.js` from the engine itself. The left column is what code and saves use; never rename those.
 
-## Cards players can own (254)
+## Cards players can own (257)
 
 | ID | Name | Rarity | Mana | Kind (unit = troop, bld = building) | Unbound form |
 |---|---|---|---|---|---|
@@ -14,7 +14,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `minions` | Gargoyles | common | 3 | unit | Dive Bomb |
 | `skeledragons` | Demon Dragons | common | 4 | unit | Reborn |
 | `speargoblins` | Slingers | common | 2 | unit | Heavy Shoes |
-| `giant` | Oak | rare | 5 | unit | Shade |
+| `giant` | Giant | rare | 5 | unit | Big Shadow |
 | `wizard` | Sorcerer | rare | 5 | unit | Hot Coat |
 | `hogrider` | Wheeler | rare | 4 | unit | Crash |
 | `musketeer` | Duellist | rare | 4 | unit | Long Shot |
@@ -93,7 +93,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `freeze` | Winter | epic | 4 | spell | Shatter |
 | `goblindrill` | Burrow | epic | 4 | bld | Back Door |
 | `hunter` | Scatter Mage | epic | 4 | unit | Tangle Hex |
-| `runegiant` | Runewood | epic | 4 | unit | Third Rune |
+| `runegiant` | Mama Rune Giant | epic | 4 | unit | Third Rune |
 | `balloon` | Puffball | epic | 5 | unit | Spore Rain |
 | `bowler` | Skittler | epic | 5 | unit | Strike |
 | `cannoncart` | Wagon | epic | 5 | unit | Repair Kit |
@@ -179,6 +179,9 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `trmistle` | Mistletoe | epic | 3 | unit | Truce |
 | `trredwood` | Redwood | legendary | 8 | unit | Evergreen |
 | `trthorn` | Thornwall | common | 3 | bld | Overgrowth |
+| `gitiny` | Tiny | common | 3 | unit | Growth Spurt |
+| `giflop` | Belly Flop | rare | 4 | spell | He Gets Up |
+| `gistalk` | Beanstalk | epic | 6 | bld | The One Upstairs |
 | `piswab` | Swabbies | common | 2 | unit | Mutiny |
 | `piparrot` | Parrot | rare | 2 | unit | Polly Wants Two |
 | `pipeg` | Peg Leg | common | 3 | unit | Dig Here |
@@ -360,7 +363,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `pip` | Pip Nettlefoot | Leprechaun Ringleader | early |
 | `marrow` | Old Marrow | Gravedigger | mid |
 | `neve` | Sister Neve | Frostbinder | early |
-| `tobb` | Tobb | Oak's Best Friend | early |
+| `tobb` | Tobb | Giant's Best Friend | early |
 | `skree` | Captain Skree | Skymaster | mid |
 | `ember` | Ember Quill | Pyromancer | mid |
 | `dagna` | Dagna Rockfist | Wrecker | mid |
@@ -399,19 +402,20 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | ID | Name | Up | Down |
 |---|---|---|---|
 | `squire` | Squire | Every time you open a Regular Chest, you open a second one. | You discard 1 card of your choice from your deck before your run begins. |
-| `magistra` | Magistra | Tired of not being taken seriously enough, she studied for hours perfecting the best decks she possibly could- Consistency is the key. She has 6 strong and viable decks to choose from! Such amazing synergy caused all of the cards to be enchanted with Consistency. | Bad news is good luck separating any of them.. They are all really tightly bond deck-mates! |
+| `magistra` | Magistra | Choose from 6 strong decks that she perfected herself. Every card in them has Consistency. | The deck-mates are inseparable: Locked and Indestructible. |
 | `merchant` | Merchant | Start with 60 coins. | Regular Chests hold 3 fewer coins. |
 | `paladin` | Paladin | Your towers have 40% more health, and standing towers heal 15% after every normal win. | Your Mana fills 5% slower. |
 | `warlock` | Warlock | Your Mana fills 10% faster. | Beating a boss heals standing towers by 50% instead of fully, and fallen towers stay down. |
 | `runesmith` | Runesmith | Start with an Enhanced Rune Pack: choose 2 of 7 runes. | The shop never sells grimoires. You can only find them in chests. |
 | `archivist` | Archivist | Start with 2 random artifacts. | The shop never sells cards. You can only find them in chests. |
 | `packrat` | Packrat | Start with an Enhanced Card Pack: choose 2 of 7 cards. Your collection holds 24 cards instead of 8. | Your towers have 10% less health. |
-| `necromancer` | Necromancer | Start with an army of the dead: Spore Witch, Bloom, Rotcap and more. | The deck is always the same, and your towers have 15% less health. |
+| `necromancer` | I'm a Fun Guy | Start with a whole patch of mushrooms: Spore Witch, Bloom, Rotcap and more. | The deck is always the same, and your towers have 15% less health. |
 | `gambler` | Gambler | 8 random cards of any rarity, and all of them are Lucky: 50% chance of 1 Mana each time you play one. | You choose from 6 decks, but they are completely random, with no promise of a spell or a win condition. |
 | `enchanter` | Enchanter | Each time you put a rune on a card, another random card gets a random rune for free. Free runes never set off more. | If you use no rune between two battles, 4 random cards from your deck or collection are exiled as the next battle begins. |
 | `rogue` | Rogue | Your deck is 7 cards, so your best ones come back sooner. | One less answer in battle, and your collection holds 2 cards instead of 8. |
-| `underdog` | Underdog | The shop sells Training Packs instead of runes and grimoires. | All 8 cards you start with are at -15. That is not permanent: train them, or replace them. |
+| `underdog` | Underdog | The shop sells Training Packs instead of runes and grimoires. | Your 8 starting cards are at -10, and so is every new card from chests and the shop. |
 | `barry` | You're a Wizard Barry! | Choose Sorcerer, Frost Wizard or Storm Wizard, and start with a spell, a troop and a flask of the same kind. The wizard is Locked and Indestructible, and an Unbound Pyro holds your towers. While you have 2 or more wizards in play, your spells cost 1 less Mana. | You start with only 4 cards, and every card in packs, chests and the shop is a spell. |
+| `lich` | Necromancer | Nothing stays dead: troops you sell, discard or exile go to your Graveyard, which starts with 2. Every 40 seconds in battle, one rises as a spirit with half its health, for 15 seconds. From 6 troops 2 rise at once, and from 12 it is 3. | Every deck is half Demons and half undead, with no promise of a win condition, and your towers have 20% less health. |
 | `darkmirrors` | Dark Echo | Start with 2 Dark Echoes, an Echo and the Dark Pendant artifact, all Locked and Indestructible. On Novice, those 3 cards are Unbound. You choose from 2 decks. | The other 5 cards are completely random, with no promise of a spell or a win condition. Echoes do nothing until there is a card to copy. |
 | `shapeshift` | Shapeshifting | Start with 4 Shapeshifters, all Locked and Indestructible. On Novice, they are all Unbound. | They are the only cards you start with. The other 4 places in your deck fill up as you find cards. |
 | `kensgrasp` | Ken's Grasp | Ken holds your towers, and some of your 9 start Unbound, Ken included: 4 on Novice, 3 on Apprentice, 2 on Master, 1 on Extreme. | All 9 are Locked and Indestructible, so nothing can swap, ban, discard or exile them. New cards and Commanders can join your collection, but never take their place. |
@@ -586,7 +590,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `candle` | Snuffed Candle | boss | Enemies cannot see your troops for the first 1.5 seconds after they land. | yes |
 | `rollcall` | Roll Call | boss | Every 45 seconds, the 2 strongest troops you lost since the last call come back as shades, with 30% of their health. | yes |
 | `whistle` | Drill Whistle | boss | Every time you defeat a Leprechaun troop, a Leprechaun runs out from behind your Main Castle, on the left and then on the right. | yes |
-| `portrait` | Family Portrait | boss | Every 60 seconds, a Runewood joins you at a bridge with 2 Whelps behind her, at the left bridge and then at the right. | yes |
+| `portrait` | Family Portrait | boss | Every 60 seconds, a Mama Rune Giant joins you at a bridge with 2 Whelps behind her, at the left bridge and then at the right. | yes |
 
 ## Relics
 

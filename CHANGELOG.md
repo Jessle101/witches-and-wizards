@@ -1,3 +1,55 @@
+# Change log: v126, Version 1.50, Giants, Family Traits, a new Necromancer and ten Mythix and champion ideas (1 January 2027, branch `v1.50-new`)
+
+The owner's list. **Update required** (`required` is 126): the engine changed. No database change. Runs saved by build 125 play on. Built on top of build 125 with everything in it kept.
+
+| What | Was | Now | Where in `index.html` |
+|---|---|---|---|
+| Family Traits | | With 4 or more cards of a family in your deck, all of them have its trait. A deck of 8 can have 2. The family's spells cover 10% more area instead (Spells: 25%). One trait for each of the 22 families. Only your own side has them, or both players in a match. Computer opponents have none, so the numbers of build 123 still hold for them | `TRAIT`, `TRAITMIN`, `traitsOf`, `famUp`, `famTake`, `famHit`, `famFall`, `outfit`, `gearOf` (`fam`, `fam2`) |
+| Oak (`giant`), now Giant | 3340 health, 232 damage, 2 Saplings when he falls | 4175 health (+25%), 197 damage (-15%). When he falls, the ground shakes: 110 damage and a push. New drawing. Unbound: Big Shadow, the same healing as before | `REMAKE.giant`, `SP.giant`, `giantly` |
+| Runewood (`runegiant`), now Mama Rune Giant | 2790 health, 138 damage | 3348 health (+20%), 128 damage (-7.5%). Whoever she powers up also gets +1 for the rest of the battle, once. New drawing. Ken's lines use the new name | `REMAKE.runegiant` (`rune.up`), `runeUp`, `SP.runegiant` |
+| New family: Giants | Both were Trees | Giant, Mama Rune Giant and 3 new cards. No artifact of its own yet | `FAMILY.Giants` |
+| Tiny (`gitiny`) | | Common troop, 3 Mana. Jumps in with a stomp. Unbound: after 8 seconds he grows, +50% | `C`, `EVOS` |
+| Belly Flop (`giflop`) | | Rare spell, 4 Mana. 400 damage and a second of stun on the ground. Unbound: a Tiny joins | `C`, `EVOS`, `FLY` |
+| Beanstalk (`gistalk`) | | Epic building, 6 Mana. A Tiny right away and another every 13 seconds. Unbound: a half-strength Giant when it breaks | `C`, `EVOS` |
+| Underdog | The first 8 cards at -15 | The first 8 at -10, and every new card from packs, chests and the shop at -10. New runs only: cards in a running run keep what they have | `CLASSES.underdog.low`, `green` |
+| Magistra | A long text | A short one that says the same | `CLASSES.magistra` |
+| Necromancer (key `necromancer`) | | Called "I'm a Fun Guy", with a new portrait. Same key, deck and numbers, so runs and records stay | `CLASSES.necromancer` |
+| New class: Necromancer (key `lich`) | | Decks of 4 Demons and 4 Ghosts or 4 Night Court cards, so two traits from the start. Troops that you sell, discard or exile go to the Graveyard, which starts with 2. After 20 seconds and then every 40, one rises as a spirit with half its health for 15 seconds. 2 rise from 6 troops, 3 from 12. Towers have 20% less health. Works in matches too | `CLASSES.lich`, `RISEN`, `graveOf`, `graveKit`, `classDeck`, `EVERY` |
+| Library | | Families: every family, its trait and its cards. Boosts has Training Packs with their 12 runes. A card's page names its family's trait. "All" counts them, so the total went up | `SHELF`, `kins`, `every`, `USED.r` |
+| Your Cards, card pages | | Show the active traits. A Necromancer sees the Graveyard | `collection`, `perks` |
+
+**The traits**, and how often a deck with the trait beat the same deck without it (simple computer players, 120 battles each, good to about 9%; 50% means no difference):
+
+| Family | Trait | Won |
+|---|---|---|
+| Leprechauns | Attack 15% faster | 58% |
+| Shrooms | Slow enemies around them by 25% for 2 seconds when they fall | 47% |
+| Trolls | Heal 2% a second | 58% |
+| Gargoyles | 30% less damage from spells | 46% |
+| Armour | A shield worth 8% of their health | 69% at 12%, so it was cut to 8% |
+| Giants | 10% less damage, which goes back as thorns (the owner's numbers) | 71% |
+| Trees | 10% more health, cannot be pushed or pulled | 61% |
+| Riders | Move 20% faster | 47% |
+| Flasks | 12% more damage | 57% |
+| Sky Beasts | 20% less damage from towers | 55% |
+| Great Beasts | Heal 12% with every kill | 52% |
+| Steamworks | 8% faster, buildings last 25% longer | 63% |
+| Demons | Wings, move and attack 10% faster (the owner's numbers) | 78% |
+| Pirates | 15% more damage to towers | 48% |
+| Snowfolk | Hits slow by 15% for 1.5 seconds | 51% |
+| Night Court | Heal by 15% of their damage | 56% |
+| Hive | Hits poison for 2 seconds, 12% of the hit a second | 57% |
+| Ghosts | Invisible for the first 2 seconds | 60% |
+| Arcana | First hit does 50% more | 72% with double, so it was cut to 50% more |
+| Elder Dragons | 15% more health and damage | 60% |
+| Coven | Half a tile more reach | 53% |
+| Spells | 25% more area | 50% |
+
+- **Classes against normal opponents** (first run, simple computer player, 110 battles each): Squire 73%, I'm a Fun Guy 79%, Necromancer 88%, with a Graveyard filled a little faster than most people will. If he turns out too strong, change `RISEN` or his `wall`.
+- **Fixed on the way:** Buff 2x stopped the run when only one card could take it (seen once in random test runs). That card gets both now.
+- **Tests:** `tests/t125.js` is new. `t107`, `t111` and `t120` were changed where the rules changed on purpose. The last line of `t107` ("plays nearly all of them") is random and also fails now and then on build 124.
+- **Not tested:** a real browser, phones, the installed apps, logged-in play, a match between two people, and how it feels to a person.
+
 # Change log: v125, Version 1.49, the new art (1 January 2027, branch `new-art`)
 
 The owner's request: better shapes and faces, front and back views for all troops, walking, attacks, getting hit, dying, effects for every kind of troop, and a simpler floor. **Only drawing changed.** The engine script is byte for byte the one of build 124, so saves, online matches, balance and the database are not affected. No database change. **The update is not required** (`required` stays 124), because the rules are the same. The website shows it to everyone at once, and the apps fetch it on the next start.

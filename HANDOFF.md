@@ -513,6 +513,9 @@ Live on `main`. Version 1.26 plus only the `magistra` class and the random start
 ### v125, Version 1.49, the new art, released
 
 Released on `main` on 1 January 2027, source on branch `new-art`, on top of `v1.48.1`. Only drawing changed, the engine is the one of build 124, so `required` stayed at 124. How it works is under "Bodies in battle" in section 3.3b. Test: `tests/browser/newart.py`. It was tried in Chrome and in Safari's engine, not on real phones: do the checklist in section 7 by hand. To go back: build 124 is commit `ae7691a` on `main`. It needs a build number above 125, or installed apps will not take it.
+### v125, Giants, Family Traits and a new Necromancer, on branch `v1.48`
+
+On top of `v1.48.1`. **A new family needs a line in `FAMILY` and one in `TRAIT`** (`t125` checks this). A trait that is a number goes in `famUp`; one that does something goes in `famTake`, `famHit` or `famFall`. A match sends `fam` and `fam2` as numbers, so **never change the order of the families in `FAMILY` without raising `required`**. Traps: the class key `necromancer` is "I'm a Fun Guy", and the Necromancer is `lich`. The cards `giant` and `runegiant` are Giants now, not Trees. A Necromancer's Graveyard is `run.grave` plus every troop in `run.ever` that is no longer in `run.own`.
 
 ### v124, Ken's draft, four cards and the grimoires, released
 

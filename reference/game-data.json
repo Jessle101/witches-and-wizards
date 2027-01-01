@@ -196,14 +196,14 @@
    "d": "Three fast throwers with a very long throw."
   },
   "giant": {
-   "name": "Oak",
+   "name": "Giant",
    "school": "troop",
    "rarity": "rare",
    "cost": 5,
    "k": "unit",
    "n": 1,
-   "hp": 3340,
-   "dmg": 232,
+   "hp": 4175,
+   "dmg": 197,
    "cd": 1.6,
    "first": 0.6,
    "range": 22,
@@ -213,13 +213,12 @@
    "m": 18,
    "only": 1,
    "sz": 1.4,
-   "d": "Slow and very tough. Only attacks buildings. Two Saplings grow where he falls.",
-   "leave": [
-    [
-     "trsapling",
-     2
-    ]
-   ]
+   "d": "Slow and enormous. Only attacks buildings. When he falls, the ground shakes: it hurts enemies and pushes them back.",
+   "nova": {
+    "dmg": 110,
+    "r": 56,
+    "knock": 26
+   }
   },
   "wizard": {
    "name": "Sorcerer",
@@ -2435,14 +2434,14 @@
    "act": "way"
   },
   "runegiant": {
-   "name": "Runewood",
+   "name": "Mama Rune Giant",
    "school": "troop",
    "rarity": "epic",
    "cost": 4,
    "k": "unit",
    "n": 1,
-   "hp": 2790,
-   "dmg": 138,
+   "hp": 3348,
+   "dmg": 128,
    "cd": 1.4,
    "first": 0.6,
    "range": 24,
@@ -2451,12 +2450,13 @@
    "r": 15,
    "m": 18,
    "sz": 1.34,
-   "d": "Attacks buildings. Two nearby troops do 75 more damage with every hit.",
+   "d": "Attacks buildings. Two nearby troops do 75 more damage with every hit, and get +1 until the battle ends.",
    "only": 1,
    "rune": {
     "n": 2,
     "r": 130,
-    "dmg": 75
+    "dmg": 75,
+    "up": 1
    }
   },
   "balloon": {
@@ -4441,6 +4441,64 @@
    "sz": 1.05,
    "d": "A short hedge. Pushes back anything that hits it up close.",
    "act": "thorn"
+  },
+  "gitiny": {
+   "name": "Tiny",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 3,
+   "k": "unit",
+   "n": 1,
+   "hp": 1480,
+   "dmg": 158,
+   "cd": 1.3,
+   "first": 0.5,
+   "range": 18,
+   "see": 110,
+   "sp": 24,
+   "r": 13,
+   "m": 8,
+   "sz": 0.96,
+   "d": "The smallest Giant. Jumps in with a stomp that hurts ground enemies and pushes them back.",
+   "drop": {
+    "dmg": 120,
+    "r": 44,
+    "knock": 20
+   }
+  },
+  "giflop": {
+   "name": "Belly Flop",
+   "school": "spell",
+   "rarity": "rare",
+   "cost": 4,
+   "k": "spell",
+   "rad": 76,
+   "dmg": 400,
+   "twr": 100,
+   "d": "A Giant drops in, belly first. Flattens ground enemies and stuns them for a second.",
+   "stun": 1,
+   "floor": 1,
+   "ps": 230
+  },
+  "gistalk": {
+   "name": "Beanstalk",
+   "school": "building",
+   "rarity": "epic",
+   "cost": 6,
+   "k": "bld",
+   "n": 1,
+   "hp": 1250,
+   "dmg": 0,
+   "cd": 13,
+   "first": 0,
+   "range": 0,
+   "sp": 0,
+   "r": 20,
+   "life": 30,
+   "sz": 1.05,
+   "d": "A Tiny climbs down right away, and another one every 13 seconds.",
+   "spawns": "gitiny",
+   "sn": 1
   },
   "piswab": {
    "name": "Swabbies",
@@ -7487,6 +7545,9 @@
   "trmistle",
   "trredwood",
   "trthorn",
+  "gitiny",
+  "giflop",
+  "gistalk",
   "piswab",
   "piparrot",
   "pipeg",
@@ -8005,7 +8066,7 @@
      ]
     ]
    ],
-   "tip": "Splash the Whelps behind each Runewood first. On her own she is slow."
+   "tip": "Splash the Whelps behind each Mama Rune Giant first. On her own she is slow."
   }
  },
  "NPCS": {
@@ -8128,7 +8189,7 @@
   },
   "tobb": {
    "n": "Tobb",
-   "t": "Oak's Best Friend",
+   "t": "Giant's Best Friend",
    "when": "early",
    "core": [
     "archers",
@@ -8159,8 +8220,8 @@
     ]
    ],
    "up": "electrowizard",
-   "plan": "An Oak in front, everyone else hiding behind it.",
-   "tip": "Beat the friends behind the Oak, then pull it with a building.",
+   "plan": "A Giant in front, everyone else hiding behind it.",
+   "tip": "Beat the friends behind the Giant, then pull it with a building.",
    "hi": "This is Gerald. Gerald, say hello. Gerald says hello.",
    "bye": "Gerald is not crying. You are crying.",
    "gloat": "Good boy, Gerald!"
@@ -8315,8 +8376,8 @@
     ]
    ],
    "up": "motherwitch",
-   "plan": "An Oak to hold you in place while the poison does its work.",
-   "tip": "Do not bunch up around the Oak.",
+   "plan": "A Giant to hold you in place while the poison does its work.",
+   "tip": "Do not bunch up around the Giant.",
    "hi": "Say aah. Longer. Longer.",
    "bye": "A full recovery? Disgusting.",
    "gloat": "The treatment was a success. The patient, less so."
@@ -9425,8 +9486,8 @@
   },
   "magistra": {
    "name": "Magistra",
-   "up": "Tired of not being taken seriously enough, she studied for hours perfecting the best decks she possibly could- Consistency is the key. She has 6 strong and viable decks to choose from! Such amazing synergy caused all of the cards to be enchanted with Consistency.",
-   "down": "Bad news is good luck separating any of them.. They are all really tightly bond deck-mates!",
+   "up": "Choose from 6 strong decks that she perfected herself. Every card in them has Consistency.",
+   "down": "The deck-mates are inseparable: Locked and Indestructible.",
    "price": 0,
    "made": 1
   },
@@ -9494,8 +9555,8 @@
    "wall": 0.9
   },
   "necromancer": {
-   "name": "Necromancer",
-   "up": "Start with an army of the dead: Spore Witch, Bloom, Rotcap and more.",
+   "name": "I'm a Fun Guy",
+   "up": "Start with a whole patch of mushrooms: Spore Witch, Bloom, Rotcap and more.",
    "down": "The deck is always the same, and your towers have 15% less health.",
    "deck": [
     "skeletonarmy",
@@ -9536,9 +9597,9 @@
   "underdog": {
    "name": "Underdog",
    "up": "The shop sells Training Packs instead of runes and grimoires.",
-   "down": "All 8 cards you start with are at -15. That is not permanent: train them, or replace them.",
+   "down": "Your 8 starting cards are at -10, and so is every new card from chests and the shop.",
    "price": 0,
-   "low": 15,
+   "low": 10,
    "shop": [
     "card",
     "train"
@@ -9580,6 +9641,14 @@
    ],
    "cmd": "wizardcmd",
    "spells": 1
+  },
+  "lich": {
+   "name": "Necromancer",
+   "up": "Nothing stays dead: troops you sell, discard or exile go to your Graveyard, which starts with 2. Every 40 seconds in battle, one rises as a spirit with half its health, for 15 seconds. From 6 troops 2 rise at once, and from 12 it is 3.",
+   "down": "Every deck is half Demons and half undead, with no promise of a win condition, and your towers have 20% less health.",
+   "price": 0,
+   "dead": 1,
+   "wall": 0.8
   },
   "darkmirrors": {
    "name": "Dark Echo",
@@ -10805,7 +10874,7 @@
   "portrait": [
    "boss",
    "Family Portrait",
-   "Every 60 seconds, a Runewood joins you at a bridge with 2 Whelps behind her, at the left bridge and then at the right.",
+   "Every 60 seconds, a Mama Rune Giant joins you at a bridge with 2 Whelps behind her, at the left bridge and then at the right.",
    1
   ]
  },
@@ -11385,7 +11454,7 @@
   ],
   "portrait": [
    "Family Portrait",
-   "Every 60 seconds, a Runewood joins you at a bridge with 2 Whelps behind her, at the left bridge and then at the right."
+   "Every 60 seconds, a Mama Rune Giant joins you at a bridge with 2 Whelps behind her, at the left bridge and then at the right."
   ]
  },
  "ENCHANT": [
@@ -11721,8 +11790,8 @@
    "d": "When a shield breaks, that one charges for double damage."
   },
   "giant": {
-   "n": "Shade",
-   "d": "Heals your troops behind it by 40 a second."
+   "n": "Big Shadow",
+   "d": "Your troops behind him rest in his shadow, and heal 40 a second."
   },
   "wizard": {
    "n": "Hot Coat",
@@ -11934,7 +12003,7 @@
   },
   "runegiant": {
    "n": "Third Rune",
-   "d": "Powers up 3 troops, and it lasts after the tree dies."
+   "d": "Powers up 3 troops, and it lasts after she falls."
   },
   "balloon": {
    "n": "Spore Rain",
@@ -12287,6 +12356,18 @@
   "trredwood": {
    "n": "Evergreen",
    "d": "Grows back from its stump at half size each time it falls, three times."
+  },
+  "gitiny": {
+   "n": "Growth Spurt",
+   "d": "After 8 seconds he shoots up, with 50% more health and damage."
+  },
+  "giflop": {
+   "n": "He Gets Up",
+   "d": "A Tiny climbs out of the hole and joins the fight."
+  },
+  "gistalk": {
+   "n": "The One Upstairs",
+   "d": "When it breaks or withers, a Giant with half his strength comes down."
   },
   "trthorn": {
    "n": "Overgrowth",
