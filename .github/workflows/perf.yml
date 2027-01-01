@@ -4,16 +4,38 @@ on:
   push:
     branches: [perf-bench]
 permissions:
-  contents: read
+  contents: write
 concurrency: {group: perf, cancel-in-progress: true}
 jobs:
-  chrome:
+  plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    outputs: {m: "${{ steps.p.outputs.m }}", refs: "${{ steps.p.outputs.refs }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "m=$(tr -d '\n' < tests/perf/plan.json)" >> $GITHUB_OUTPUT; echo "refs=$(cat tests/perf/refs.txt)" >> $GITHUB_OUTPUT
+  run:
+    needs: plan
+    strategy: {fail-fast: false, matrix: {job: "${{ fromJSON(needs.plan.outputs.m) }}"}}
+    runs-on: ${{ matrix.job.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - run: npm i --no-save --no-package-lock playwright@1.56.1
-      - run: bash tests/perf/run.sh chromium
+      - if: matrix.job.engine != 'chromium'
+        run: npx playwright install --with-deps ${{ matrix.job.engine }}
+      - run: bash tests/perf/run.sh ${{ matrix.job.engine }} ${{ matrix.job.scenes }} ${{ needs.plan.outputs.refs }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: chrome, path: perf-out}
+        with: {name: "out-${{ strategy.job-index }}", path: perf-out}
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: got, merge-multiple: true}
+      - run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git checkout -q --orphan results; git rm -rfq --cached .; mv got /tmp/got; git clean -fdxq; cp /tmp/got/* .; git add -A; git commit -qm "Bench results ${{ github.run_id }}"; git push -fq origin HEAD:perf-results
