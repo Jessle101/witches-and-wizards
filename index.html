@@ -581,6 +581,8 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 .word h4 small{font:600 13px/1 'Alegreya Sans',sans-serif;color:var(--soft);white-space:nowrap}
 .word p{margin:4px 0 0;line-height:1.38}
 .word .jump{margin-top:8px;font-size:14px;padding:4px 10px 5px}
+#lib .kin_>div>.mk{margin:4px 0 14px}
+#lib .cls_ dl>div:last-child{grid-column:1/-1}
 /* classes, difficulties, opponents */
 .kin_ .good,.kin_ .bad{padding-left:24px;position:relative}
 .kin_ .good::before,.kin_ .bad::before{position:absolute;left:2px;font-weight:900;font-size:19px;line-height:1.2}
@@ -623,6 +625,7 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 #scr>.libs_>#lib{grid-row:4}
 #scr>.libs_>#sels:not(:has(.sel_:nth-child(2))){max-width:300px}
 #scr>.libs_>#chips[hidden]~#sels{grid-row:2}
+#scr>.libs_>#sels[hidden]~#lib{grid-row:3/span 2}
 #scr>.libs_>#sheet{grid-row:5;width:min(720px,100%);justify-self:center}
 #lib>.deck+h3,#lib>h3{text-align:left!important}
 .text_ #lib>.fold,.folds_>.fold,.folds_>div{break-inside:avoid}
@@ -7422,8 +7425,8 @@ const sign=n=>E.signed(n);
 // ---------- What makes a card special. One list feeds the badges, the colored frame, the label and the words on every screen. ----------
 // key on the card, name, frame color, badge picture, what it means
 const FX=[
- ['lucky','Lucky','#4fe06a','clover',()=>E.RTEXT.lucky[1]],
- ['rich','Rich','#ffc93c','coin',()=>E.RTEXT.rich[1]],
+ ['lucky','Lucky','#4fe06a','clover',e=>E.C[e?.id]?.boss?'Each time it walks out, there is a 20% chance to gain 1 Mana.':E.RTEXT.lucky[1]],
+ ['rich','Rich','#ffc93c','coin',e=>E.C[e?.id]?.boss?`After every win while it is assigned, there is a 1 in ${E.RICH.lord[0]} chance that it pays ${E.RICH.lord[1]} coins, or 2 if time ran out.`:E.RTEXT.rich[1]],
  ['evo','Unbound','#c77bff','fxevo',e=>E.evoText(e.id)],
  ['free','Buy 1 Get 1 Free','#ff7a5c','fxfree',()=>'In each battle the first play costs 1 more Mana and the second is free.'],
  ['drain','Mana Drain','#46b4ff','fxdrain',()=>'Your opponent loses 1 Mana when it dies.'],
