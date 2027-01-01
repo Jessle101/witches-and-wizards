@@ -1,3 +1,10 @@
+# Change log: v128, Version 1.51, High Hopes exiles (1 January 2027, branch `v1.51`)
+
+A patch the owner asked for, same version number. **Update required** (`required` is 128): the engine changed. No database change.
+
+- **High Hopes** exiles the cards you choose instead of banning them, so they leave the run's loot pool like every exiled card. They count for Vampiric and An Eye for An Eye, and Insurance pays for them. Its description, its screens and the 1.51 mail say so. In `step1` (`hopes`), `hopesPick`, `RUNES.highhopes`.
+- **Tests:** `tests/t127.js` checks it. **Way back:** build 127 is commit `17c8461` on `main`, under a number above 128.
+
 # Change log: v127, Version 1.51, exile for good, stat buffs, Enchantments and Your Castle (1 January 2027, branch `v1.51`)
 
 The owner's list. **Update required** (`required` is 127): the engine changed. No database change. Runs saved by build 126 play on. Built on top of build 126 (`v1.50-new`, f741d59) with everything in it kept.

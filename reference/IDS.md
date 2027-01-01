@@ -637,7 +637,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `rarebuff` | Rare Buff | Every rare card you own gains +1. |
 | `wisebuff` | Wise Buff | Choose any card, and give it +2. |
 | `runicbuff` | Runic Buff | Choose 1 of 3 random cards you own. It gains +1 for each rune on it. |
-| `highhopes` | High Hopes | Ban as many cards as you want from your collection. Then choose 1 of 4 cards, and give it +2 for each card you banned. |
+| `highhopes` | High Hopes | Exile as many cards as you want from your collection. Then choose 1 of 4 cards, and give it +2 for each card you exiled. |
 | `royal` | Royal Treatment | Choose 1 of 4 legendary or champion cards. It gains +5. |
 | `promotion` | Promotion | Choose 1 of 4 cards. It becomes a random card you do not own that is one rarity higher, up to legendary. Only stat changes carry over, and it gains +1 for each rune the old card had. |
 | `buff2` | Buff 2x | 2 random cards that you own gain +2 each. |
