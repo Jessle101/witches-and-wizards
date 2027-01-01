@@ -1,3 +1,7 @@
+# Change log: v133, Version 1.51, add Google, Discord and GitHub to an account (1 January 2027, branch `v1.51`)
+
+Same version number, the update is not required, the engine did not change. A player can add Google, Discord and GitHub to an existing account in the website's profile, and then log in with them in the game too. Only two texts changed here. The work is in the website's repo: `link` in `login.js`, migration `v151_link`, and Allow manual linking is on in Supabase. **Way back:** build 132 is commit `dbb93c1` on `main`.
+
 # Change log: v132, Version 1.51, Family Reunion and the Gambler (1 January 2027, branch `v1.51-family-reunion`, also on `v1.51`)
 
 A patch the owner asked for, same version number, 1.51 mail edited in place. **Update required** (`required` is 132): the engine changed. No database change, no new save fields, nothing to change on the website.
