@@ -1,0 +1,19 @@
+# Times the game on a bench browser. Only runs on the branch perf-bench. Nothing here is released.
+name: Perf
+on:
+  push:
+    branches: [perf-bench]
+permissions:
+  contents: read
+concurrency: {group: perf, cancel-in-progress: true}
+jobs:
+  chrome:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save --no-package-lock playwright@1.56.1
+      - run: bash tests/perf/run.sh chromium
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: chrome, path: perf-out}
