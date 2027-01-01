@@ -9801,10 +9801,11 @@
   },
   "reunion": {
    "name": "Family Reunion",
-   "up": "Choose from 6 decks, each from a different family. Every card in them is from that family, so its Family Trait works from the start.",
-   "down": "A family with fewer than 8 cards brings random guests, and there is no promise of a spell or a win condition.",
+   "up": "Choose from 6 decks, each built around a different family, so its Family Trait works from the start.",
+   "down": "Every card you get that is not from that family is at -4.",
    "price": 0,
-   "kin": 1
+   "kin": 1,
+   "away": 4
   }
  },
  "MODES": {

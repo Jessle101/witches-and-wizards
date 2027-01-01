@@ -1,3 +1,12 @@
+# Change log: v133, Version 1.51, Family Reunion's cost (1 January 2027, branch `v1.51`)
+
+The owner's correction, same version number, mail unchanged. **Update required** (`required` is 133): the engine changed. No database change, nothing for the website.
+
+- **Family Reunion:** every card you get that is not from the starting deck's family is at -4, however it comes: packs, shop, chests, grimoires, a full collection, a card that turns into another. Cards of the starting deck never pay, the Giants' random guests included. New text for gain and cost. Adopted counts as family, so it gives the 4 back. Shapeshifter has no family, so it pays.
+- **Where:** `outsider`, called by `green` (what packs and the shop show), `gain` and `tidy`. New save fields: `run.clan` (the family), `e.home` (the card it was in the starting deck), `e.away` (has the -4 now). A Family Reunion run begun in build 132 has no `clan` and goes on without the cost.
+- **Tests:** `tests/t132.js`. **Not tested:** phones, installed apps, an online match.
+- **Way back:** build 132 is commit `dbb93c1` on `main`, under a number above 133.
+
 # Change log: v132, Version 1.51, Family Reunion and the Gambler (1 January 2027, branch `v1.51-family-reunion`, also on `v1.51`)
 
 A patch the owner asked for, same version number, 1.51 mail edited in place. **Update required** (`required` is 132): the engine changed. No database change, no new save fields, nothing to change on the website.

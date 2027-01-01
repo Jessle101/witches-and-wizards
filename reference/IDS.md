@@ -425,7 +425,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `shapeshift` | Shapeshifting | Start with 4 Shapeshifters, all Locked and Indestructible. On Novice, they are all Unbound. | They are the only cards you start with. The other 4 places in your deck fill up as you find cards. |
 | `kensgrasp` | Ken's Grasp | Ken holds your towers, and some of your 9 start Unbound, Ken included: 4 on Novice, 3 on Apprentice, 2 on Master, 1 on Extreme. | All 9 are Locked and Indestructible, so nothing can swap, ban, discard or exile them. New cards and Commanders can join your collection, but never take their place. |
 | `cheapskate` | Cheapskate | Start with 100 coins and the Cheap as Chips relic. Your starting decks only have cards that cost 1, 2 or 3 Mana. | You can only buy 2 items from the shop each time. |
-| `reunion` | Family Reunion | Choose from 6 decks, each from a different family. Every card in them is from that family, so its Family Trait works from the start. | A family with fewer than 8 cards brings random guests, and there is no promise of a spell or a win condition. |
+| `reunion` | Family Reunion | Choose from 6 decks, each built around a different family, so its Family Trait works from the start. | Every card you get that is not from that family is at -4. |
 
 ## Difficulty modes
 
