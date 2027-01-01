@@ -28,7 +28,7 @@ with sync_playwright() as p:
             if over:bad+=1;print('OVER',name,s,t,over)
             if full and s in('how','fam','class','foes','bosses','multi','loot') and t!='bosses':shot(f'{s}-{t or "all"}-open',True)
         if full:
-            for s,k in [('cards','megaknight'),('boosts','a:mixology'),('boosts','n:swift'),('boosts','t:closedmarket','t:adapt','t:bossrush','g:gr_counter','g:gr_eye','n:vampiric','r:highhopes'),('crew','hydra'),('bosses','b:hydra')]:
+            for s,k in [('cards','megaknight'),('boosts','a:mixology'),('boosts','n:swift'),('boosts','t:closedmarket'),('boosts','t:adapt'),('boosts','g:gr_counter'),('boosts','n:vampiric'),('boosts','r:highhopes'),('crew','hydra'),('bosses','b:hydra')]:
                 g.locator(f'[data-s={s}]').click();g.wait_for_timeout(200);e=g.locator(f'#lib [data-k="{k}"]').first
                 e.scroll_into_view_if_needed();e.click();shot('entry-'+k.replace(':','-'))
             for q in ['exile','ban']:J("q=>{const b=document.getElementById('hunt');b.value=q;b.oninput()}",q);g.wait_for_timeout(400);J("document.getElementById('scr').scrollTop=0");shot('search-'+q)
