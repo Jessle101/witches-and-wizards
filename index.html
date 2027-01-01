@@ -529,6 +529,132 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 }
 #racebar{position:absolute;z-index:7;top:calc(env(safe-area-inset-top,0px) + 6px);left:50%;transform:translateX(-50%);background:#17101fee;border:2px solid #6b4f8f;border-radius:99px;padding:3px 14px;font-size:15px;white-space:nowrap;pointer-events:none}#racebar i{color:#ff6b7d;font-style:normal}#racebar.hot{border-color:#ff6b5a;color:#ffb0a4}#app.racing :is(#scr,#peek){padding-top:calc(46px + env(safe-area-inset-top,0px))}#app:has(#scr[hidden]) #racebar{display:none}.medal{display:flex;align-items:center;justify-content:center;gap:9px;font-size:19px}.medal b{color:#ffd45e;font-size:23px}.mpt.two2{grid-template-columns:1fr 1fr}
 #pvps{display:contents}#pvps>*{break-inside:avoid}</style>
+<style id="libs">
+/* ----- the Library: sections, pages of text, glossary, and the panel beside the cards ----- */
+.secs h4{display:none}
+.secs .sects button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0!important}
+.secs .sects button canvas,.secs .sects button small{display:none}
+#scr .secs{display:grid;grid-template-columns:1fr;gap:5px}
+#scr .secs .sects{display:grid;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#scr .secs .sects button{min-height:40px;padding:4px 2px;font-size:clamp(12px,3.45vw,15.5px)}
+.jump{display:inline-flex;align-items:center;gap:6px;background:#ffffff14;color:#ffe07a;border-radius:10px;padding:5px 11px 6px;font-weight:800;font-size:15px;line-height:1.15;text-align:left;vertical-align:middle;box-shadow:inset 0 0 0 1.5px #ffffff1f}
+.jump::after{content:'';width:7px;height:7px;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:rotate(45deg);flex:none}
+.jump:hover,.jump:focus-visible{background:#ffffff2b}
+.slots .jump{padding:2px 9px 3px;font-size:14.5px}
+.wd{border-bottom:2px dotted #ffd45e99;cursor:help}
+#tip:has(br){max-width:min(320px,90vw)}
+#lib .fold summary h3{font-size:21px}
+#lib .lit_{box-shadow:0 0 0 3px var(--sun)}
+.fold .slots,.panel .slots{gap:7px;margin:11px 0 0}
+.panel .slots{margin:0}
+.folds_{display:grid;gap:12px;align-items:start}
+.folds_ .path_{margin:0 0 4px 4px;font-size:14px;color:var(--soft)}
+/* mana over time, the map */
+.clock_{display:flex;gap:4px;margin-top:4px}
+.clock_ i{width:var(--w);background:color-mix(in srgb,var(--c) 70%,#1c1428);border-radius:10px;padding:8px 10px;font-style:normal;display:grid;line-height:1.1}
+.clock_ b{font-size:20px}.clock_ small{font-size:13.5px;opacity:.85}
+.map_{display:block;width:100%;max-width:460px;margin:2px auto 10px;height:auto}
+/* a card, explained */
+.anat{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start}
+.anat .card{transform:none;width:104px;min-height:132px}
+.anat .slots{margin:0}
+#lib .defs{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:8px 0 0}
+#lib .defs>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:start;background:#0c071266;border-radius:10px;padding:8px 11px;text-align:left}
+#lib .defs dt{color:#ffe07a;font-weight:800;text-align:left}
+#lib .defs dd{margin:0;text-align:left;font-weight:500;line-height:1.3}
+.bdgs_{display:grid;gap:9px;margin-top:12px}
+.bdg_{display:grid;grid-template-columns:44px minmax(0,1fr);gap:11px;align-items:center}
+.bdg_ i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 34%,#150d20);box-shadow:inset 0 0 0 2.5px var(--a)}
+.bdg_ i canvas{width:32px;height:30px;background:none}
+.bdg_ p{margin:0!important;line-height:1.25;font-size:15.5px}
+.bdg_.dim{opacity:.7}
+/* the five ways to lose a card */
+.fates5{display:grid;gap:9px;margin-top:10px}
+.fates5 section{background:#0c071266;border-radius:14px;padding:10px 13px 12px;box-shadow:inset 4px 0 0 var(--a)}
+#lib .fates5 h4{display:flex;align-items:center;gap:10px;margin:0;color:var(--a);font-size:20px}
+.fates5 h4 svg{width:36px;height:36px;flex:none}
+.fates5 p{margin:6px 0 0;line-height:1.35}
+.fates5 dl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0 0}
+#lib .fates5 dl div{display:block;background:#ffffff0f;border-radius:9px;padding:6px 10px}
+#lib .fates5 dt{font-size:13px;color:var(--soft)}
+#lib .fates5 dd{margin:0;text-align:left;font-weight:800;font-size:15.5px;line-height:1.2}
+.lead_{background:#2b1f36;border-radius:16px;padding:13px 14px 15px}
+.lead_ h3{font-size:22px;margin:0}
+/* glossary */
+.words{display:grid;gap:8px}
+.word{background:#2b1f36;border-radius:14px;padding:10px 14px 12px}
+#lib .word h4{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;font-size:19px;color:#ffe07a}
+.word h4 small{font:600 13px/1 'Alegreya Sans',sans-serif;color:var(--soft);white-space:nowrap}
+.word p{margin:4px 0 0;line-height:1.38}
+.word .jump{margin-top:8px;font-size:14px;padding:4px 10px 5px}
+#lib .kin_>div>.mk{margin:4px 0 14px}
+#lib .cls_ dl>div:last-child{grid-column:1/-1}
+/* classes, difficulties, opponents */
+.kin_ .good,.kin_ .bad{padding-left:24px;position:relative}
+.kin_ .good::before,.kin_ .bad::before{position:absolute;left:2px;font-weight:900;font-size:19px;line-height:1.2}
+.kin_ .good::before{content:'+';color:var(--plus)}.kin_ .bad::before{content:'−';color:var(--minus)}
+.cls_[open]>summary small,.cls_[open] .kinless{display:none}
+.modes_{display:grid;gap:12px}
+.modes_ .panel h3{display:flex;align-items:center;gap:9px;margin:0 0 9px;font-size:23px}
+.modes_ .panel>p{margin:11px 0 0;line-height:1.35}
+.open_{padding:4px 0 0}.open_ table{margin-top:2px}
+.open_ td{font-size:15px;line-height:1.2}
+.foe_ summary canvas{border-radius:12px;background-clip:padding-box}
+.foe_ .mini{margin:6px 0}
+.guest_{display:grid;grid-template-columns:84px minmax(0,1fr);gap:15px;align-items:start}
+.guest_>canvas{width:84px;height:80px;border-radius:14px}
+.guest_ h3{margin:0;font-size:22px}.guest_ p{margin:5px 0 0;line-height:1.35}
+.keys_.see b{background:#0c0712;border-radius:8px;padding:5px 11px;min-width:42px;text-align:center}
+/* an entry: its picture, and what its own text leaves out */
+.big_{float:right;margin:0 0 6px 12px;border-radius:14px;background:radial-gradient(circle at 50% 42%,#ffffff1f,#0000 70%)}
+.big_ canvas{display:block;width:84px;height:80px;background:none!important}
+.more_{clear:both;margin-top:11px;padding:10px 12px 11px;border-radius:12px;background:#0c071266}
+.more_>b{color:#ffe07a}
+.more_ p{margin:4px 0 0;line-height:1.35}
+@media(max-width:560px){.text_ .tally_ p{display:none}.guest_{grid-template-columns:62px minmax(0,1fr);gap:12px}.guest_>canvas{width:62px;height:59px}.big_ canvas{width:62px;height:59px}#lib .defs>div{grid-template-columns:96px minmax(0,1fr)}.anat{grid-template-columns:92px minmax(0,1fr);gap:12px}.anat .card{width:92px}.open_ table{font-size:14px}.open_ th,.open_ td{padding:6px 2px}.open_ th:first-child{white-space:normal}}
+/* PC: the sections stand on the left, the text gets columns, and a card is read beside the others */
+@media(min-width:1000px) and (min-height:520px){
+#scr>.libs_{display:grid;grid-template-columns:216px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:14px 26px;align-items:start;--wide:min(1480px,100%)}
+#scr>.libs_>*{grid-column:2}
+#scr>.libs_>.tally_{grid-column:1/-1}
+#scr>.libs_>.secs{grid-column:1;grid-row:2/span 3;position:sticky;top:88px;display:flex;flex-direction:column;gap:5px}
+#scr .secs h4{display:block;margin:10px 0 1px 6px;font:800 14px/1 'Alegreya Sans',sans-serif;letter-spacing:.02em;color:#ffd99a}
+#scr .secs h4:first-child{margin-top:0}
+#scr .secs .sects{grid-template-columns:1fr;gap:4px}
+#scr .secs .sects button{justify-content:flex-start;min-height:42px;padding:3px 11px 4px 9px;font-size:16.5px;background:#3a2b47;opacity:1}
+#scr .secs .sects button:hover{background:#54406b}
+#scr .secs .sects button[aria-pressed=true]{background:#6b4a9a}
+#scr .secs .sects button canvas{display:block;width:30px;height:28px;background:none!important;flex:none}
+#scr .secs .sects button small{display:block;margin-left:auto;font-size:13px;font-weight:700;opacity:.75}
+#scr>.libs_>#chips{grid-row:2;justify-content:flex-start!important}
+#scr>.libs_>#sels{grid-row:3}
+#scr>.libs_>#lib{grid-row:4}
+#scr>.libs_>#sels:not(:has(.sel_:nth-child(2))){max-width:300px}
+#scr>.libs_>#chips[hidden]~#sels{grid-row:2}
+#scr>.libs_>#sels[hidden]~#lib{grid-row:3/span 2}
+#scr>.libs_>#sheet{grid-row:5;width:min(720px,100%);justify-self:center}
+#lib>.deck+h3,#lib>h3{text-align:left!important}
+.text_ #lib>.fold,.folds_>.fold,.folds_>div{break-inside:avoid}
+.text_ #lib:has(>.fold:nth-child(2)),.folds_,#lib #spd{display:block;columns:2;column-gap:14px}
+.text_ #lib:has(>.fold:nth-child(2))>*,.folds_>*,#lib #spd>*{margin:0 0 12px}
+.text_ #lib:has(>.fold:nth-child(2))>:is(.speed,p,h3,#bare){column-span:all}
+.words{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.fates5{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.fold .fates5{grid-template-columns:1fr}
+.modes_{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.kins.one_{grid-template-columns:repeat(auto-fit,minmax(400px,1fr))}
+.fold .bdgs_{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.kin_[open] .mini{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+}
+@media(min-width:1240px) and (min-height:520px){
+#scr>.libs_.side_{grid-template-columns:216px minmax(0,1fr) 380px;--wide:min(1640px,100%)}
+#scr>.libs_.side_:has(>#lib)>#sheet{align-self:start;grid-column:3;grid-row:2/span 3;width:auto;justify-self:stretch;position:sticky;top:88px;bottom:auto;max-height:calc(100dvh - 116px);box-shadow:0 6px 24px #0007}
+#sheet.idle_{border-style:dashed;text-align:center;padding:38px 20px}
+#sheet.idle_ p{margin:0 0 6px}
+.side_ #sheet .big_ canvas{width:104px;height:99px}
+}
+@media(min-width:1500px) and (min-height:520px){.text_ #lib:has(>.fold:nth-child(2)){columns:3}.libs_ .kins:not(.one_){grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 <style id="polish">
 /* ==================== The look of every screen, in one place ====================
    Loaded last. Spacing, headers, cards in your hand, scrollbars, focus and the PC layout are decided here, so every screen follows the same few rules. */
@@ -7365,8 +7491,8 @@ const sign=n=>E.signed(n);
 // ---------- What makes a card special. One list feeds the badges, the colored frame, the label and the words on every screen. ----------
 // key on the card, name, frame color, badge picture, what it means
 const FX=[
- ['lucky','Lucky','#4fe06a','clover',()=>E.RTEXT.lucky[1]],
- ['rich','Rich','#ffc93c','coin',()=>E.RTEXT.rich[1]],
+ ['lucky','Lucky','#4fe06a','clover',e=>E.C[e?.id]?.boss?'Each time it walks out, there is a 20% chance to gain 1 Mana.':E.RTEXT.lucky[1]],
+ ['rich','Rich','#ffc93c','coin',e=>E.C[e?.id]?.boss?`After every win while it is assigned, there is a 1 in ${E.RICH.lord[0]} chance that it pays ${E.RICH.lord[1]} coins, or 2 if time ran out.`:E.RTEXT.rich[1]],
  ['evo','Unbound','#c77bff','fxevo',e=>E.evoText(e.id)],
  ['free','Buy 1 Get 1 Free','#ff7a5c','fxfree',()=>'In each battle the first play costs 1 more Mana and the second is free.'],
  ['drain','Mana Drain','#46b4ff','fxdrain',()=>'Your opponent loses 1 Mana when it dies.'],
@@ -7505,7 +7631,7 @@ addEventListener('keydown',e=>{if(!catching)return;if(!catching.x.isConnected){c
 const NET={url:'https://swqddtrgnvhjjuehucfh.supabase.co',key:'sb_publishable_HVFoKe3kvL4MPWFCxslU6Q_RAn8czWN'};
 // The game itself still reads and writes the save under KEY. An account only copies it up and down: everything about that is in here.
 const ACC=(()=>{
-const BUILD=129; // the same number as `game` in apps/version.json: raise both with every release
+const BUILD=130; // the same number as `game` in apps/version.json: raise both with every release
 const AK='witches-and-wizards-account',MAXN=15,GAP=60,MINN=3,NAME=/^[A-Za-z0-9 \u3005\u3041-\u3096\u309D\u309E\u30A1-\u30FA\u30FC-\u30FE\u3131-\u3163\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7A3]+$/,OURS=/^(admin|administrator|moderator|mod|support|staff|official|system|developer|owner|guest|yourname)[0-9]*$/;
 // user: {id,name,at,exp,rt = the login, rev and sum = the online save this device last matched, sent, out = must log in again}. wait: a sign-up that still needs its code
 const read=()=>{try{const a=JSON.parse(localStorage.getItem(AK));return{user:a?.user||null,wait:a?.wait||null}}catch{return{user:null,wait:null}}};
@@ -7799,7 +7925,7 @@ function profile(){const in__=!!A.user&&!A.user.out,n=guest_||A.user?.name||'You
 return{call:mine_,why,age,flairs:flairs_,fresh1:n=>cards.delete(n+'|'),get in(){return!guest_&&!!A.user&&!A.user.out},profile,medals,ranked,standing,flair:x=>`<span class="flair f-${x}">[${FLAIRS[x]}]</span>`,card,fresh,here,pose,handles,bar,site,SITE,need,cut,who,safe,touch,pass,register:()=>guest_?signin(register):register(),login:()=>guest_?signin():login(),leave:leave_,look:look_,update,get guest(){return guest_},get due(){return due},resume(){const r=SS.getItem('ww-run');SS.removeItem('ww-run');return !!r},start:()=>{if(cameBack)comeBack(cameBack);else if(A.wait&&NET.url)code();else sync().then(ink_)},get name(){return A.user?.name},get frozen(){return frozen}}})();
 // ---------- Mail: a letter for every numbered update. Newest first. ui.mail holds the ones that were read ----------
 const MAIL=[
- {id:'1.51',title:'Version 1.51',date:'1 January 2027',list:['Exile means exile now. Whatever you exile is out of the run for good... unless you find the right book.','A new rune that feeds on what you exile, and a grimoire that takes an eye for an eye.','Adapt, a Mythix relic that can be any relic it likes.','Mythix runes are as strong as ever, but take up 2 rune slots. Cards that are full say so.','Training Packs hold stat buffs of every rarity, with new ones to find. The good ones cost a little extra, and High Hopes asks you to exile for it.','The Underdog finds stat buffs on the shelf, but pays a lot more to reroll.','Boss Rush has changed: watch out for round 8, and for bosses that hit harder.','Sort your cards by family, see what each family still needs, and check your Family Traits in the middle of a fight.','Permanent effects are called Enchantments now, and only a new grimoire can undo one.','Your Castle brings The King, your Commanders and your Boss Cards together in one place.']},
+ {id:'1.51',title:'Version 1.51',date:'1 January 2027',list:['Exile means exile now. Whatever you exile is out of the run for good... unless you find the right book.','A new rune that feeds on what you exile, and a grimoire that takes an eye for an eye.','Adapt, a Mythix relic that can be any relic it likes.','Mythix runes are as strong as ever, but take up 2 rune slots. Cards that are full say so.','Training Packs hold stat buffs of every rarity, with new ones to find. The good ones cost a little extra, and High Hopes asks you to exile for it.','The Underdog finds stat buffs on the shelf, but pays a lot more to reroll.','Boss Rush has changed: watch out for round 8, and for bosses that hit harder.','Sort your cards by family, see what each family still needs, and check your Family Traits in the middle of a fight.','Permanent effects are called Enchantments now, and only a new grimoire can undo one.','Your Castle brings The King, your Commanders and your Boss Cards together in one place.','The Library is new from top to bottom. Every rule, every word and every opponent has a page, and it can even tell exile from discard.']},
  {id:'1.50-new',title:'Version 1.50',date:'1 January 2027',list:['Family Traits: put 4 cards of one family in your deck and they all get something extra.','A new family: the Giants. Two old friends have joined it, with new names and new looks, and three more came along.','A new Necromancer, for whom nothing stays dead. The old one is a real Fun Guy now.','Three champion buildings: the Clock Tower, the Wishing Well and The Throne. Somebody has to sit on it.','Two champion spells: Eclipse turns off the lights, and Curtain Call brings everyone back on stage.','New Mythix finds. Two runes, three permanent effects, and a training that turns two cards completely around.','The Underdog starts a little higher, but every new card starts low too.','The Library has pages for the families and for Training Packs, and a place for everything new.']},
  {id:'1.49',title:'Version 1.49',date:'1 January 2027',list:['A new look for every troop, with better shapes, shading and faces.','Troops turn around: you see them from the side, the front and the back.','They walk, wind up, swing, stab, bite and slam.','Hits land harder, and every troop has its own way to go down.','Fire, ice, lightning, spores, coins and many more effects.','A calmer floor in every arena, so the fight is easier to follow.','Ken the Great has not changed. He says he was perfect already.','The rules, your cards and your progress are the same.']},
  {id:'1.48',title:'Version 1.48',date:'1 January 2027',list:['Opponents and bosses grow faster with every prestige, so each one is a real step up.','Special and Enhanced packs cost less. So do grimoires, Commanders, and epic, legendary and champion cards.','With every prestige the shop gets better, and Training costs a little more.','Win in less than 1:00, or 2:30 against a boss, for better chests and a free reroll.','Runs pay more Prestige Points on Apprentice, Master and Extreme.','Normal opponents have more castle health on Master and Extreme.','The Merchant starts with 60 coins.','Ken the Great only takes 2 of your cards in the first run. He takes more with every prestige.','Runes and boosts always carry over when a grimoire turns a card into another one.','The Hellhound is faster and tougher, and the Unbound Storm Dragon is weaker.','The Count follows his prey, and only goes after enemies he can bite.','The Family Tree shows you 3 families, and never Elder Dragons.']},
@@ -7953,7 +8079,7 @@ function dossier(k){const B=E.BOSS[k],L=fileLv,q={...E.numbers(k=='shades'?L-1:L
 function guide(){const M={mode:'apprentice'},at=[2,5,8],lv=(p,i)=>E.levelOf({...M,prestige:p},i),P=[0,1,2,3],pn=p=>p?'Prestige '+p:'First run';
  const fold=(id,t,h,open)=>`<details class="fold"${open?' open':''}><summary>${cvs(id,40,38)}<h3>${t}</h3></summary><div>${h}</div></details>`,grid=(cell,rows=P,head=['Round 3','Round 6','Round 9'])=>`<table><tr><th></th>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(p=>`<tr><th>${pn(p)}</th>${at.map((i,j)=>`<td>${cell(p,i,j)}</td>`).join('')}</tr>`).join('')}</table>`,bar=(n,most,t,c)=>`<span class="bar" style="--w:${n/most*100}%;--c:${c||'#ff6b88'}"><i></i><b>${t}</b></span>`;
  const O=E.HIRE.odds,rest=(100-E.PLAIN.boss)*(1-E.HIRE.champion/100),of=q=>Object.keys(E.CMD).filter(k=>E.CMD[k].rarity==q),odds=Object.keys(E.CMD).filter(k=>k!='ken').map(k=>[k,k=='towerprincess'?E.PLAIN.boss:rest*O[E.CMD[k].rarity]/100/of(E.CMD[k].rarity).length]),marks=Object.entries(E.MARKOF);
- return fold('pp','Rounds and Levels',`<div class="road9">${[...Array(9)].map((_,i)=>`<i class="${i%3==2?'b':''}">${i+1}</i>`).join('')}</div><p>Bosses stand at rounds 3, 6 and 9. Beat round 9 and you reach the next prestige, where all 9 rounds start again, only harder.</p><p>From Prestige 1, rounds 3 and 6 each have a ${E.INTRUDE}% chance of a boss that usually waits in round 9.</p><p>Every boss has a level. These are the levels on Apprentice:</p>${grid((p,i)=>`<b class="lvchip l${Math.min(5,lv(p,i))}">${lv(p,i)}</b>`)}<p class="soft">Novice is 1 level lower, Master 1 higher and Extreme 2 higher. From Prestige 1, no boss is below level 3.</p>`,1)
+ return fold('pp','Rounds and Levels',`<div class="road9">${[...Array(9)].map((_,i)=>`<i class="${i%3==2?'b':''}">${i+1}</i>`).join('')}</div><p>Bosses stand at rounds 3, 6 and 9. Beat round 9 and you reach the next prestige, where all 9 rounds start again, only harder.</p><p>From Prestige 1, rounds 3 and 6 each have a ${E.INTRUDE}% chance of a boss that usually waits in round 9.</p><p>With ${niceR('bossrush')}, another boss waits in round 8, at the level of round 9. Then every boss is ${E.RUSH.boss*100}% harder and the Final Boss ${E.RUSH.last*100}%.</p><p>Every boss has a level. These are the levels on Apprentice:</p>${grid((p,i)=>`<b class="lvchip l${Math.min(5,lv(p,i))}">${lv(p,i)}</b>`)}<p class="soft">Novice is 1 level lower, Master 1 higher and Extreme 2 higher. From Prestige 1, no boss is below level 3.</p>`,1)
  +fold('rune','What Each Level Adds',`<ol class="ladder"><li><b class="lvchip l1">1</b><span>A restriction, and 1 wave of goons.</span></li><li><b class="lvchip l2">2</b><span>An arena effect, and a second wave.</span></li><li><b class="lvchip l3">3</b><span>Boss Marks, a third wave, and a harder restriction.</span></li><li><b class="lvchip l4">4</b><span>Everything comes faster and lasts longer.</span></li><li><b class="lvchip l5">5</b><span>The harshest numbers for its abilities.</span></li></ol><p>With every boss level, the boss itself also gets 12% stronger, and its goons grow too.</p>`)
  +fold('lock','Restrictions and Arena Effects','<p><b>Restriction:</b> something that works against you from the first second, such as buried cards or crossed lanes.</p><p><b>Arena Effect:</b> something that changes the arena for the whole fight once the boss has arrived, such as a flood.</p><p>The shop and the screen before each fight show you what is coming.</p>')
  +fold('skeletons','Goons',`<p>Small groups that walk in before the boss does.</p><div class="tl">${[0,1,2].map(i=>`<i style="left:${(E.WAVE1+E.WAVEGAP*i)/60*100}%"><b>${E.WAVE1+E.WAVEGAP*i} s</b></i>`).join('')}<i class="b" style="left:${E.enterAt(3)/60*100}%"><b>${E.enterAt(3)} s</b></i></div><p class="soft">The gray dots are goons and the red one is the boss, at level 3 and above. With fewer waves the boss comes sooner: ${E.enterAt(1)} seconds in at level 1, and ${E.enterAt(2)} at level 2.</p>${met('kengreat')?`<p>Ken the Great is different. His goons follow ${E.ESCORT} seconds after each of his arrivals.</p>`:''}`)
@@ -7963,7 +8089,7 @@ function guide(){const M={mode:'apprentice'},at=[2,5,8],lv=(p,i)=>E.levelOf({...
  +fold('grimoire','Runes, Grimoires and Artifacts',`<p>Bosses carry their own upgrades: runes, then grimoires, then artifacts.</p>${grid((p,i)=>`<span class="gear">${E.loadout(p,true,i).map((n,j)=>`<span class="${n?'':'dim'}">${cvs(['rune','grimoire','efficiency'][j],26,25)}${n}</span>`).join('')}</span>`)}<p class="soft">Each prestige adds a rune, every second one a grimoire and every third one an artifact. Master and Extreme bosses are always one prestige ahead.</p>`)
  +fold('fxevo','Might',`<p>From Prestige 1, the cards of bosses roll for runes and extra strength. Both grow with every prestige, but the runes stop at 3 per card. Normal opponents get three quarters of it. In rounds 7 and 8 of the first run, their cards have +1.</p><table><tr><th></th><th>Runes per card</th><th>Extra strength</th></tr>${[1,2,3,5,10].map(p=>`<tr><th>Prestige ${p}</th><td>${bar(E.mightAt('magic',p),E.mightAt('magic',10),num(+E.mightAt('magic',p).toFixed(1)),'#c77bff')}</td><td>${bar(E.mightAt('mid',p),E.mightAt('mid',10),sign(E.mightAt('mid',p)))}</td></tr>`).join('')}</table><p class="soft">Averages for round 9 on Apprentice, before runes and grimoires. Rounds 3 and 6 are lower.</p><table><tr><th>Prestige 5</th><th>Extra strength</th></tr>${Object.values(E.MODES).map(m=>`<tr><th>${m.name}</th><td>${bar(E.mightAt('mid',5,m),E.mightAt('mid',5,E.MODES.extreme),sign(E.mightAt('mid',5,m)))}</td></tr>`).join('')}</table><p>Normal opponents also find better cards: Unbound cards from Prestige 1, legendaries from Prestige 2 and a champion from Prestige 3. On Master and Extreme they are one prestige ahead.</p><p>The Mana of opponents and bosses speeds up as well, until Prestige 8.${met('kengreat')?' Only Ken the Great stays at your speed.':''}</p>`)
  +fold('fx_mender','Castle Health',`<table><tr><th></th><th>You</th><th>Boss</th><th>Opponent</th></tr>${[0,1,2,3,5,10].map(p=>`<tr><th>${pn(p)}</th><td>${Math.round((1+E.KEEPUP.hp*p)*100)}%</td><td>${Math.round(E.foeHp(p,true,E.MODES.apprentice)*100)}%</td><td>${[0,7].map(i=>Math.round(E.foeHp(p,false,E.MODES.apprentice,i)*100)).join('–')}%</td></tr>`).join('')}</table><p class="soft">Compared with a full castle, on Apprentice. Opponents have the first number in round 1 and the second in round 8. With each prestige, a boss castle gains ${Object.values(E.MODES).map(m=>`${Math.round(m.wall*100)}% on ${m.name}`).join(', ')}. Novice bosses also start with 25% less. Your towers and boss towers also gain damage, at half the rate they gain health. Towers of normal opponents gain half as much damage as those of bosses.</p>`)
- +fold('pristine','Rewards',`<ul class="slots"><li>A Pristine Chest (${E.PRIZE.boss[0][1]}%) or a Supernova Chest (${E.PRIZE.boss[1][1]}%).</li><li>All your towers are restored, unless you are a Warlock or playing on Extreme.</li><li>Its Boss Card: ${E.LORD.chance}% chance, or ${E.LORD.prestige}% from the boss that brings a new prestige.</li><li>One of its 2 boss artifacts: ${E.DROP}% chance.</li><li>The next part of its story.</li></ul>`)}
+ +fold('pristine','Rewards',`<ul class="slots"><li>A Pristine Chest (${E.PRIZE.boss[0][1]}%) or a Supernova Chest (${E.PRIZE.boss[1][1]}%).</li><li><span>All your towers are restored. A Warlock, and everyone on Extreme, gets half of it, and fallen towers stay down. With ${niceR('glasscastle')}, nothing heals.</span></li><li>Its Boss Card: ${E.LORD.chance}% chance, or ${E.LORD.prestige}% from the boss that brings a new prestige.</li><li>One of its 2 boss artifacts: ${E.DROP}% chance.</li><li>The next part of its story.</li></ul>`)}
 // ---------- Loot Pool: every chance in the game, read from the same numbers the game rolls with ----------
 let lootS=0;const TINTS={common:'#6f9bd8',rare:'#ffa53a',epic:'#c86bff',legendary:'#5fdcd5',champion:'#ffc93c'};
 const fold_=(id,t,h,open)=>`<details class="fold"${open?' open':''}><summary>${cvs(id,40,38)}<h3>${t}</h3></summary><div>${h}</div></details>`;
@@ -7983,15 +8109,15 @@ function lootPool(part){const I=E.ITEM,C_=E.CHEST,S=lootS,P=E.PRIZE,speed=`<div 
   +fold_('regular','Regular Chest',`${coins('regular')}<h4>1 card pack</h4>${oddsList(T('regular','pack').map(item))}<h4>Bonus item</h4>${oddsList(T('regular','bonus').map(item))}${extras('regular')}`)
   +fold_('pristine','Pristine Chest',`${coins('pristine')}<p>Always 1 ${I[C_.pristine.extra].name}.</p><h4>1 better card pack</h4>${oddsList(T('pristine','pack').map(item))}<h4>Bonus item</h4>${oddsList(T('pristine','bonus').map(item))}${extras('pristine')}`)
   +fold_('supernova','Supernova Chest',`${coins('supernova')}<p>Always 1 ${I.enhanced.name}, plus one of each of these:</p><h4>Second card pack</h4>${oddsList(T('supernova','card').map(item))}<h4>Rune pack</h4>${oddsList(T('supernova','rune').map(item))}<h4>Grimoire pack</h4>${oddsList(T('supernova','grimoire').map(item))}<h4>Artifacts</h4>${oddsList(C_.supernova.gems.map(([n,p])=>['artifact1',n>1?n+' artifacts':'1 artifact',p]))}${extras('supernova')}`)
-  +fold_('bonewarden','Boss Rewards',`<table><tr><th></th><th>Round 3</th><th>Round 6</th><th>Round 9</th></tr>${[['Pristine Chest',...Array(3).fill(P.boss[0][1])],['Supernova Chest',...Array(3).fill(P.boss[1][1])],['Free Boss Card',E.LORD.chance,E.LORD.chance,E.LORD.prestige],['Boss artifact',E.DROP,E.DROP,E.DROP]].map(([t,...L])=>`<tr><th>${t}</th>${L.map(n=>`<td><b>${n}%</b></td>`).join('')}</tr>`).join('')}</table><p>Beating any boss also:</p><ul class="slots"><li>Restores all your towers, unless you are a Warlock or playing on Extreme.</li><li>Fills the next shop with better packs and artifacts. See Shop Odds under Other.</li><li>Lets you choose 1 of 3 relics. Each has a price, and lasts the whole run.</li><li>Unlocks ${E.OPENS} more runes, grimoires, artifacts or relics for every run, until you have them all.</li><li>Tells you the next part of its story in Lore.</li></ul><p><b>Boss levels:</b> a higher level makes the fight harder, but the rewards stay the same. Only the round changes them. The boss that brings a new prestige, in round 9, has the ${E.LORD.prestige}% chance.</p><p class="soft">Each boss has 2 boss artifacts, and you never get one you already have.</p>`)
+  +fold_('bonewarden','Boss Rewards',`<table><tr><th></th><th>Round 3</th><th>Round 6</th><th>Round 9</th></tr>${[['Pristine Chest',...Array(3).fill(P.boss[0][1])],['Supernova Chest',...Array(3).fill(P.boss[1][1])],['Free Boss Card',E.LORD.chance,E.LORD.chance,E.LORD.prestige],['Boss artifact',E.DROP,E.DROP,E.DROP]].map(([t,...L])=>`<tr><th>${t}</th>${L.map(n=>`<td><b>${n}%</b></td>`).join('')}</tr>`).join('')}</table><p>Beating any boss also:</p><ul class="slots"><li><span>Restores all your towers. A Warlock, and everyone on Extreme, gets half of it, and fallen towers stay down. With ${niceR('glasscastle')}, nothing heals.</span></li><li>Fills the next shop with better packs and artifacts. See Shop Odds under Other.</li><li>Lets you choose 1 of 3 relics. Each has a price, and lasts the whole run.</li><li>Unlocks ${E.OPENS} more runes, grimoires, artifacts or relics for every run, until you have them all.</li><li>Tells you the next part of its story in Lore.</li></ul><p><b>Boss levels:</b> a higher level makes the fight harder, but the rewards stay the same. Only the round changes them. The boss that brings a new prestige, in round 9, has the ${E.LORD.prestige}% chance.</p><p class="soft">Each boss has 2 boss artifacts, and you never get one you already have.</p>`)
   +fold_('rich','Speed Bonus',`<p>Faster wins raise the chance of the better pack and of a bonus item. The bonus starts at par and is full at a third of it.</p><table><tr><th></th><th>Par</th><th>Full bonus</th></tr><tr><th>Regular round</th><td>${mmss(E.PACE.par)}</td><td>${mmss(E.PACE.par/3)}</td></tr><tr><th>Boss round</th><td>${mmss(E.PACE.boss)}</td><td>${mmss(E.PACE.boss/3)}</td></tr></table><p>A slow win lowers your chances only a little. Beating par also makes your first reroll in the next shop free.</p>`);
  const pack=(k,min,rest)=>{const n=I[k].n,big=q=>1-(1-drawn(min).filter(([r])=>LOW.indexOf(r)>=q).reduce((a,[,p])=>a+p/100,0))*(1-drawn(0).filter(([r])=>LOW.indexOf(r)>=q).reduce((a,[,p])=>a+p/100,0))**(n-1);return `<p>${I[k].d}</p>${min?`<h4>The guaranteed card</h4>${raresList(drawn(min),75)}<h4>The other ${n-1}</h4>`:''}${raresList(drawn(0),75)}${n>1?`<h4>At least one in the pack</h4>${raresList([['legendary',big(3)*100],['champion',big(4)*100]])}`:''}`};
- const shopOf=(L,i)=>L[i][1],trio=(kind,t)=>`<p>All ${kind}s that can do something for you right now are equally likely.</p><div class="mini wide">${t.map(k=>`<span>${cvs(k,48,45)}<small><b>${I[k].name}</b><br>${I[k].n>1?`Choose ${I[k].left} of ${I[k].n}`:'1 at random'}<br>${I[k].cost} coins</small></span>`).join('')}</div><p class="soft">You can discard a single random one. The first discard of each kind is free in a run, and after that it costs 5 coins.</p>`;
+ const shopOf=(L,i)=>L[i][1],trio=(kind,t)=>`<p>All ${kind}s that you have unlocked and that can do something for you right now are equally likely${kind=='rune'?', apart from Invisible, which is 4 times rarer':''}.</p><div class="mini wide">${t.map(k=>`<span>${cvs(k,48,45)}<small><b>${I[k].name}</b><br>${I[k].n>1?`Choose ${I[k].left} of ${I[k].n}`:'1 at random'}<br>${I[k].cost} coins</small></span>`).join('')}</div><p class="soft">You can discard a single random one. The first discard of each kind is free in a run, and after that it costs 5 coins.</p>`;
  const packs=()=>fold_('basic','Card Pack',`${pack('basic',0)}<p class="soft">${I.basic.cost} coins in the shop.</p>`,1)
   +fold_('special','Special Card Pack',`${pack('special',1)}<p class="soft">${I.special.cost} coins in the shop.</p>`)
   +fold_('enhanced','Enhanced Card Pack',`${pack('enhanced',2)}<p class="soft">${I.enhanced.cost} coins in the shop.</p>`)
-  +fold_('clover','Cards With Runes',`<p>Any card in a card pack, or sold on its own in the shop, can arrive with a rune on it.</p>${oddsList([['fxevo','1 rune',E.CHARMED.one],['fxevo','2 runes',E.CHARMED.two]])}<p>It can be any rune that suits the card, except Mana Drain. All are equally likely.</p>`)
-  +fold_('buff','Rune Packs',trio('rune',['rune','runeS','runeE']))+fold_('train','Training Packs',`<p>They hold <b>stat buffs</b>, which make your cards stronger. An Underdog finds these packs in the shop instead of runes and grimoires. With ${niceR('blackbelt')}, they take the place of every card pack there.</p><div class="mini wide">${['train','trainS','trainE'].map(k=>`<span>${cvs(k,48,45)}<small><b>${I[k].name}</b><br>${I[k].n>1?`Choose ${I[k].left>1?'up to ':''}${I[k].left} of ${I[k].n}`:'1 at random'}<br>${I[k].cost} coins</small></span>`).join('')}</div><h4>Rarity and extra cost</h4><p>Rarities have the odds of a card pack, with Mythix in the place of champions, and 3 times as rare. A Special pack holds at least 1 rare or better, and an Enhanced one at least 1 epic or better. Each stat buff you take costs extra coins. You can go below 0 for it, and you can always skip.</p><table><tr><th></th><th>Chance</th><th>Extra cost</th></tr>${Object.entries(E.STATODDS).map(([q,n],_,L)=>`<tr><th>${RAR[q]}</th><td>${+(n*100/L.reduce((a,x)=>a+x[1],0)).toFixed(1)}%</td><td>${coins_(E.STATCOST[q])}</td></tr>`).join('')}</table><h4>An Underdog's single stat buffs</h4><p>The Underdog's shop also sells them one by one, instead of single cards. They have no extra cost.</p><table><tr><th></th><th>Chance</th><th>Price</th></tr>${Object.entries(E.STATONE).map(([q,[n,a,b]],_,L)=>q=='champion'?'':`<tr><th>${RAR[q]}</th><td>${+(n*100/L.filter(x=>x[0]!='champion').reduce((a,x)=>a+x[1][0],0)).toFixed(1)}%</td><td>${a} to ${b} coins</td></tr>`).join('')}</table><h4>All stat buffs</h4><ul class="slots">${[...E.TRAINS].map(k=>`<li><span><b class="r-${E.STATS[k]}">${E.RUNES[k][0]}:</b> ${known('r:'+k)||k!='reversal'?E.RUNES[k][1]:'???'}</span></li>`).join('')}</ul>`)+fold_('grimoire','Grimoire Packs',trio('grimoire',['grimoire','grimoireS','grimoireE'])+`<p>Each grimoire in an Enhanced Grimoire Pack has a ${E.MODES.apprentice.more*E.ONLY}% chance (${E.ONLY}% on Master and Extreme) to be ${known('g:oneonly')?'<b>The One and Only</b>':'<b>???</b>'} instead, and the same chance to be ${known('g:galore')?'<b>Artifact Galore</b>':'<b>???</b>'}. These are Mythix grimoires. Each rune in an Enhanced Rune Pack has the same chance to be a Mythix rune or Enchantment. The only other way to find one is as a Mythix bonus in a chest.</p>`)
+  +fold_('clover','Cards With Runes',`<p>Any card in a card pack, or sold on its own in the shop, can arrive with a rune on it.</p>${oddsList([['fxevo','1 rune',E.CHARMED.one],['fxevo','2 runes',E.CHARMED.two]])}<p>It can be any rune that suits the card and that you have unlocked, except Mana Drain. They are all equally likely, apart from Invisible, which is 4 times rarer.</p>`)
+  +fold_('buff','Rune Packs',trio('rune',['rune','runeS','runeE']))+fold_('train','Training Packs',`<p>They hold <b>stat buffs</b>, which make your cards stronger. An Underdog finds these packs in the shop instead of runes and grimoires. With ${niceR('blackbelt')}, they take the place of every card pack there.</p><div class="mini wide">${['train','trainS','trainE'].map(k=>`<span>${cvs(k,48,45)}<small><b>${I[k].name}</b><br>${I[k].n>1?`Choose ${I[k].left>1?'up to ':''}${I[k].left} of ${I[k].n}`:'1 at random'}<br>${I[k].cost} coins</small></span>`).join('')}</div><h4>Rarity and extra cost</h4><p>Rarities have the odds of a card pack, with Mythix in the place of champions, and 3 times as rare. A Special pack holds at least 1 rare or better, and an Enhanced one at least 1 epic or better. Each stat buff you take costs extra coins. You can go below 0 for it, and you can always skip.</p><table><tr><th></th><th>Chance</th><th>Extra cost</th></tr>${Object.entries(E.STATODDS).map(([q,n],_,L)=>`<tr><th>${RAR[q]}</th><td>${+(n*100/L.reduce((a,x)=>a+x[1],0)).toFixed(1)}%</td><td>${coins_(E.STATCOST[q])}</td></tr>`).join('')}</table><h4>An Underdog's single stat buffs</h4><p>The Underdog's shop also sells them one by one, instead of single cards. They have no extra cost.</p><table><tr><th></th><th>Chance</th><th>Price</th></tr>${Object.entries(E.STATONE).map(([q,[n,a,b]],_,L)=>q=='champion'?'':`<tr><th>${RAR[q]}</th><td>${+(n*100/L.filter(x=>x[0]!='champion').reduce((a,x)=>a+x[1][0],0)).toFixed(1)}%</td><td>${a} to ${b} coins</td></tr>`).join('')}</table><h4>All stat buffs</h4><ul class="slots">${[...E.TRAINS].map(k=>`<li><span><b class="r-${E.STATS[k]}">${E.RUNES[k][0]}:</b> ${known('r:'+k)||k!='reversal'?E.RUNES[k][1]:'???'}</span></li>`).join('')}</ul>`)+fold_('grimoire','Grimoire Packs',trio('grimoire',['grimoire','grimoireS','grimoireE'])+`<p>Each grimoire in an Enhanced Grimoire Pack has a ${E.MODES.apprentice.more*E.ONLY}% chance (${E.ONLY}% on Master and Extreme) to be ${known('g:oneonly')?'<b>The One and Only</b>':'<b>???</b>'} instead, and the same chance to be ${known('g:galore')?'<b>Artifact Galore</b>':'<b>???</b>'}. ${known('g:gr_wish')?'<b>The Wish</b>':'<b>???</b>'} is ${Math.round(1/E.WISHED)} times rarer still. These are Mythix grimoires. Each rune in an Enhanced Rune Pack has the same chance to be a Mythix rune or Enchantment. The only other way to find one is as a Mythix bonus in a chest.</p>`)
   +fold_('artifact','Random Artifact',`<p>From a chest, an artifact rolls its rarity first:</p>${raresList(E.HEAT.boss)}<p>You never get one you already have.</p>`)
   +fold_('lock','Good to Know','<ul class="slots"><li>Packs never hold a card you already own, or one you have exiled this run. Discarded cards can come back.</li><li>An exiled card is out of this run\'s loot pool for good, and no boost brings it back. Only the grimoire An Eye for An Eye can.</li><li>A Mythix rune takes up 2 rune slots, and counts as 2 runes.</li><li>If you own every card of a rarity, the other rarities take its share.</li><li>If you own every card, the pack pays you its price in coins.</li><li>You can skip a new card for the coins it would sell for. Skipping a pack pays for the best cards you could still have kept.</li><li>When your collection is full, a new card has to replace another, or you can skip it for coins.</li></ul>');
  const one=E.ONE,shop=(a,b)=>`<table><tr><th></th><th>Usually</th><th>After a boss</th></tr>${a.map(([t,x,y])=>`<tr><th>${t}</th><td>${chance(x)}</td><td>${chance(y)}</td></tr>`).join('')}</table>`,hire=E.HIRE,share=(100-hire.champion)/100;
@@ -7999,7 +8125,7 @@ function lootPool(part){const I=E.ITEM,C_=E.CHEST,S=lootS,P=E.PRIZE,speed=`<div 
  const kin=Object.values(E.CLASSES),plain=n=>`<b>${n}</b>`;
  const other=()=>fold_('kingcmd','Hire a Commander',`<p>Once you have beaten your first boss, every shop has a chance to offer one:</p>${oddsList([['hire','Hire a Commander in the shop',hire.chance]])}<p>It costs ${I.hire.cost} coins. You always get someone you do not own, and they are ${up10} for the whole run.</p><h4>Who turns up</h4>${raresList([...Object.entries(hire.odds).map(([q,n])=>[q,n*share]),['champion',hire.champion]])}<p>Inside a rarity, everyone is equally likely. If you own every Commander of a rarity, the others take its share.</p><p>Chests can hold a free Commander too: ${oneIn(E.COMMANDER.regular)} Regular Chests, ${oneIn(E.COMMANDER.pristine)} Pristine Chests and ${oneIn(E.COMMANDER.supernova)} Supernova Chests. Who turns up has the same odds, but they come without the boost.</p><p class="soft">You can also buy one on the Collection screen: ${['rare','epic','legendary','champion'].map((q,i)=>`${RAR[q]} ${E.CMD_PRICE[q]}${i?'':' coins'}`).join(', ')}.</p>`,1)
   +fold_('bonewarden','Free Boss Cards',`<p>A beaten boss can leave its Boss Card in the very next shop, for free.</p>${oddsList([['bonewarden','Rounds 3 and 6',E.LORD.chance],['hydra','Round 9, for a new prestige',E.LORD.prestige]])}<p>It is always the card of the boss you just beat, and never one you already have. Take it before you leave that shop.</p><p>${nice('headhunt')} makes it certain.</p>`)
-  +fold_('squire','Starting Decks',`<p>A starting deck has 8 cards, and every card starts at its normal strength. Most classes choose from 6 random decks. Each has a win condition, a spell, and random troops and buildings.</p><p class="soft">Each card is Common ${E.DEAL.common}%, Rare ${E.DEAL.rare}%, Epic ${E.DEAL.epic}%, Legendary ${E.DEAL.legendary}% or Champion ${E.DEAL.champion}% of the time, with 1 Champion at most and never as the spell.</p><p class="soft">Gambler chooses from 6 decks with card pack odds and no promises. Rogue's decks have 7 cards. Dark Echo chooses from 2 decks. A Necromancer's decks are 4 Demons with 4 Ghosts or 4 Night Court cards. You're a Wizard Barry!, Shapeshifting, I'm a Fun Guy and Ken's Grasp have cards of their own.</p><h4>The Magistra's 6 decks</h4><p class="soft">Only she can choose these. Every card in them starts with Consistency.</p>${Object.values(E.STARTERS).map(S=>`<h4>${S.n}</h4><p class="soft">${S.d.map(k=>E.C[k].name).join(', ')}</p>`).join('')}`)
+  +fold_('squire','Starting Decks',`<p>A starting deck has 8 cards, and every card starts at its normal strength. Most classes choose from 6 random decks. Each has a win condition, a spell, and random troops and buildings.</p><p class="soft">Each card is Common ${E.DEAL.common}%, Rare ${E.DEAL.rare}%, Epic ${E.DEAL.epic}%, Legendary ${E.DEAL.legendary}% or Champion ${E.DEAL.champion}% of the time, with 1 Champion at most and never as the spell.</p><p class="soft">Gambler chooses from 6 decks with card pack odds and no promises. Rogue's decks have 7 cards. Dark Echo chooses from 2 decks. A Cheapskate’s decks only have cards that cost 1, 2 or 3 Mana. A Necromancer's decks are 4 Demons with 4 Ghosts or 4 Night Court cards. You're a Wizard Barry!, Shapeshifting, I'm a Fun Guy and Ken's Grasp have cards of their own.</p><h4>The Magistra's 6 decks</h4><p class="soft">Only she can choose these. Every card in them starts with Consistency.</p>${Object.values(E.STARTERS).map(S=>`<h4>${S.n}</h4><p class="soft">${S.d.map(k=>E.C[k].name).join(', ')}</p>`).join('')}`)
   +fold_('merchant','Shop Odds',`<p>The shop is better right after a boss. Every prestige makes the other shops better too: they move a quarter of the way toward the odds after a boss, and reach them at Prestige ${Math.round(1/E.SHOP.grow)}.</p><h4>Artifacts, 3 for sale</h4>${shop(E.HEAT.usual.map(([q,n],i)=>[RAR[q],n,E.HEAT.boss[i][1]]))}<p class="soft">With at least 3 artifacts in play, each one for sale has a ${E.MODES.apprentice.more*E.ONLY}% chance (${E.ONLY}% on Master and Extreme) to be ${known('a:flightschool')?'Flight School':'???'}, a Mythix artifact for ${E.PRICE.mystic} coins. It can also be a Mythix bonus in a chest.</p><h4>Packs, 3 for sale</h4>${shop(['Basic','Special','Enhanced'].map((t,i)=>[t,shopOf(E.SHOP.usual,i),shopOf(E.SHOP.postBoss,i)]))}<p class="soft">One pack is always cards. The other two are different kinds, and a card pack there is at least Special.</p><h4>Single cards, 3 for sale</h4><table><tr><th></th><th>Chance</th><th>Price</th></tr>${Object.entries(one).map(([q,[p,a,b]])=>`<tr><th>${RAR[q]}</th><td>${p}%</td><td>${a} to ${b} coins</td></tr>`).join('')}</table><h4>Artifact prices</h4><table>${LOW.slice(0,4).map(q=>`<tr><th>${RAR[q]}</th><td>${E.PRICE[q]} coins</td></tr>`).join('')}</table><p class="soft">Rerolling costs ${E.REROLL} coins. Each reroll after that costs 50% more, rounded up: ${[...Array(5)].reduce(L=>[...L,E.nextRoll(L[L.length-1])],[E.REROLL]).slice(1).join(', ')} and so on. It starts over in the next shop. An Underdog pays ${E.REROLL*2} for the first, and twice as much for each one after.</p>`)
   +fold_('dice','What Raises Your Odds',`<ul class="slots"><li><span>${nice('dice')}: doubles every chance you have, from chests to Boss Cards.</span></li><li><span>${nice('headhunt')}: every boss leaves its Boss Card.</span></li><li><span>${niceR('closedmarket')}: every chest is at least Pristine.</span></li><li><span>${niceR('bossrush')}: every boss leaves a Supernova Chest.</span></li><li><span>${niceR('blindfold')}: every chest holds a bonus item.</span></li><li><span>${niceR('nobleblood')}: no new common cards ever appear.</span></li></ul>`)
   +fold_('buff','Making Cards Stronger',`<p><b>Training</b> in the shop shows ${E.TRAIN.show} of your cards at random. Pay for a spin, see how many levels it is, then choose which card gets it. Another random card then takes its place. Each card can train once per shop.</p><p>The first spin costs ${E.TRAIN.cost} coins. Each one after that in the same shop costs ${E.TRAIN.more} more. With every prestige, the first spin costs ${E.TRAIN.rise[0]} more and each step ${E.TRAIN.rise[1]} more.</p>${oddsList(E.TRAIN.rolls.map(([k,p,n])=>['',`+${n} ${RAR[k]}`,p,GLO[k]]))}<p>Your first ${E.TRAIN.early} bosses each add 1 more card to choose from. After that, every round 9 boss adds 1, up to ${E.TRAIN.most}.</p><p class="soft">Each +1 is 5% of the health and damage a normal card has. A few artifacts give it too.</p>`)
@@ -8007,61 +8133,489 @@ function lootPool(part){const I=E.ITEM,C_=E.CHEST,S=lootS,P=E.PRIZE,speed=`<div 
   +fold_('pp','Prestige Points',`<p>Paid when a run ends, for the prestige it reached. Each prestige adds more than the one before, except on Novice. These are the totals:</p><table><tr><th></th><th>Prestige 1</th><th>Prestige 2</th><th>Prestige 3</th></tr>${Object.values(E.MODES).map(m=>`<tr><th>${m.name}</th>${[1,3,6].map(n=>`<td>${m.flat||n*m.points}</td>`).join('')}</tr>`).join('')}</table>`);
  return part=='packs'?packs():part=='more'?other():chests()}
 // how multiplayer works, and the notice about bots
-const duels=()=>fold_('royalrecruits','Casual',MP.info(),1)
- 
- +fold_('twinthrones','Competitive','<p>Coming soon.</p>');
+const duels=()=>{const M=MP.book(),L=(...a)=>`<ul class="slots">${a.map(t=>`<li><span>${t}</span></li>`).join('')}</ul>`,R_=[['novice',0],['apprentice',200],['master',500],['extreme',900]];
+ return fold_('royalrecruits','How to Play With Others',L(
+  'You need a free account and an internet connection. Everybody needs the newest version of the game.',
+  '<b>Random Opponent:</b> finds one other player. You both play the standard rules, and one battle decides the match.',
+  `<b>Create a Lobby:</b> for 2 to 10 players. A public one can be seen by everyone. For a private one you share its code of 4 numbers. The host picks the mode, the format and the rules, and can add up to ${M.bots} bots. They do not count towards the player limit.`,
+  '<b>Casual Endless:</b> one open lobby for everybody. It starts 5 minutes after the first player joins, and bots take the places that are still empty then.',
+  'Nothing in multiplayer changes your own run, your coins, your stats or your Library.'),1)
+ +fold_('guards','Battles Against Players',L(
+  'Both sides follow the same rules. Mana fills equally fast, and 4X Mana comes to both of you.',
+  'If the time runs out, the player with more towers standing wins. If that is equal, the one whose towers have more health left does. If even that is equal, it is a draw.',
+  'Three draws in a row cost both players a life.',
+  'Other players have Family Traits, runes and artifacts, just like you.',
+  'The battle does not stop when you leave the screen.',
+  'In a single battle, your runes and grimoires come from free packs, and nothing Mythix turns up.'))
+ +fold_('grimoire','The Standard Rules',`<p>${M.classic} The packs are free, and a deck holds up to ${M.champ} champion.</p><h4>Rules you can pick in a lobby</h4>${L(...M.presets.map(([k,t])=>`<b>${k}:</b> ${t}`))}<h4>Formats</h4>${L(...M.formats.map(([n,t])=>`<b>${n}:</b> ${t}.`))}`)
+ +fold_('kingsguard','Runs Against Other Players',L(
+  '<b>Standard:</b> 9 rounds, with a duel in rounds 3, 6 and 9, and 2 lives. When you lose a life, your towers get exactly the health the winner’s towers had left. Whoever wins in round 9 wins the match, unless they are still behind on lives.',
+  '<b>Boss Mode:</b> 9 rounds with bosses, then the Finale against each other. If your castle falls before the Finale, you lose all coins, 2 cards are exiled for each time it has fallen, and your side towers go on at 10% and your castle at 20%.',
+  '<b>Endless:</b> up to 10 players with the same class, deck and extra perk. A duel every third round, until one is left.',
+  'Everyone plays at the same time, against a clock. When it runs out, you go into the duel with what you have.'))
+ +fold_('twinthrones','Competitive and Medals',`<p>The same three modes, but for medals. Bots never play there.</p>${L('A win gives medals and a loss costs some. It is more against stronger players and in longer modes: Standard moves the least, Endless the most.','Leaving a match counts as a loss.','Your medals decide the difficulty of your matches.')}<table><tr><th>Rank</th><th>From</th></tr>${R_.map(([k,n])=>`<tr><th>${E.MODES[k].name}</th><td>${n} medals</td></tr>`).join('')}</table>`)
+ +fold_('soulmates','Friends and Chat',L(
+  'Add players by name, and invite one to a friendly battle once a minute. An invite lasts 5 minutes.',
+  'Private lobbies of your friends are at the top of the lobby list.',
+  'Friends who are both 18 or over can message each other. Global Chat is for 18 and over too.'))};
 // who the bosses used to be
 let whoOn=null;
 function lore(){const F=k=>ui.fallen?.[k]||0,heard=HARDER.reduce((a,k)=>a+Math.min(3,F(k)),0),free=HARDER.filter(F).length,all=HARDER.length*3;
  const row=k=>{const n=F(k),open=whoOn==k,B=E.BOSS[k],gift=Object.keys(E.SIG).filter(a=>E.SIG[a]==k),place=GATE(k)?'round 3 or 6':'round 9';
   return `<article class="who${n?'':' shut'}${open?' open':''}" style="--bc:${STAGE.TINT[k]}"><button data-who1="${k}" aria-expanded="${open}"><span class="pane"><canvas data-px="${k}" data-m="${n?'who':'eyes'}" width="36" height="${n?36:15}"></canvas></span><span><b>${n?PX.WHO[k][0]:'???'}</b><small>${n?`${B.n}, beaten ${nth(n)}`:`Something waits in ${place}`}</small><span class="beads" role="img" aria-label="${Math.min(3,n)} of 3 parts heard">${[1,2,3].map(i=>`<i class="${n>=i?'on':''}"></i>`).join('')}</span></span></button>${open?`<div class="tale">${n?`<p>${PX.WHO[k][1]}</p><h4>Last Words</h4><span class="tales">${[1,2,3].map(i=>`<button class="alt" data-tale="${i-1}" data-who="${k}"${n<i?' disabled':''}>${n<i?'???':'Part '+i}</button>`).join('')}</span>${n<3?`<p class="soft">Beat ${B.n.replace('The ','the ')} again to hear part ${n+1}.</p>`:'<p class="soft">You have heard the whole story.</p>'}${gift.length?`<h4>Left Behind</h4>${gift.map(a=>{const ok=known('a:'+a);return `<div class="mk${ok?'':' dim'}">${cvs(a,46,44)}<p><b>${ok?E.GEMS[a][1]:'???'}</b><br><span class="soft">${ok?PX.LORE[a]:'You have not found this one yet.'}</span></p></div>`}).join('')}`:''}`:`<p>Something is looking back at you. Beat the boss in ${place} to find out who it used to be.</p>`}</div>`:''}</article>`};
  return `<p>Nobody built this dungeon. It keeps whoever gets deepest, and every boss was once somebody who got this far.</p><div class="told"><span><b>${free} of ${HARDER.length}</b> set free</span><span><b>${heard} of ${all}</b> parts heard</span><i style="--w:${heard/all*100}%"></i></div><div class="whos">${HARDER.map(row).join('')}${free==HARDER.length?`<article class="who" style="--bc:#e9dff0"><button data-who1="you" aria-expanded="${whoOn=='you'}"><span class="pane"><canvas data-px="you" width="36" height="36"></canvas></span><span><b>The Last Frame</b><small>All seven are free</small></span></button>${whoOn=='you'?`<div class="tale"><p>${STAGE.soul('you').split('<br>')[1]}</p></div>`:''}</article>`:''}</div>`}
+// ---------- The Library's own pages: how everything works, the glossary, the classes and the people you meet ----------
+// Every number that the rules keep in a table is read from there. The few that are only written inside the rules are checked by tests/library.js
+const KNOW=(()=>{
+const pc_=n=>Math.round(n*100)+'%',list=(...L)=>`<ul class="slots">${L.filter(Boolean).map(t=>`<li><span>${t}</span></li>`).join('')}</ul>`,
+ grid=(head,rows)=>`<table>${head?`<tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>`:''}${rows.map(([a,...r])=>`<tr><th>${a}</th>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`,
+ // a small button that takes you to another page. title: the fold to open there
+ jump=(s,t,title,say)=>`<button class="jump" data-jump="${s}|${t}|${title}">${say||title}</button>`,
+ // pictures of cards. One you have not unlocked stays a mystery
+ minis=L=>`<div class="mini">${L.map(k=>{const ok=known(k);return `<span class="${ok?'':'dim'}">${cvs(k,48,45)}<small>${ok?E.C[k].name:'???'}</small></span>`}).join('')}</div>`,
+ nm=(p,k,T)=>known(p+k)?`<b>${T[k][p=='a:'?1:0]}</b>`:'<b>???</b>',
+ badge=f=>`<div class="bdg_" style="--a:${f[2]}"><i>${cvs(f[3],40,38)}</i><p><b>${f[1]}</b><br>${f[0]=='evo'?'Unbound: it has an ability of its own.':f[4]({id:'knight',streak:0,stuck:1,undying:1,copycat:1,headhunter:1,regrowing:1,strings:1,shadowed:1})}</p></div>`;
+
+// what happens to a card you lose, side by side. It opens the Glossary, and has a page of its own
+// a grimoire by its name, or ??? while it is a mystery
+const book_=n=>{const k=Object.keys(E.GRIMS).find(k=>E.GRIMS[k][0]==n);return k?nm('g:',k,E.GRIMS):`<b>${n}</b>`};
+const LOSS=()=>[
+ ['fx_banned','Banned','#ff8a9a','The card is still yours, but you cannot use it. It leaves your battle deck and takes no space in your collection.','When something unbans it',`The ${nm('g:','gr_pardon',E.GRIMS)} grimoire unbans up to ${E.RITE.pardon} cards. It keeps its runes, its strength and its enchantments.`,'No'],
+ ['tossed','Discarded','#ffb35c','The card leaves you. It makes room for a new one, or your collection got smaller.','Yes, by luck','It can turn up again in packs and shops, without the runes and strength you gave it. Its enchantments come back with it.','No'],
+ ['coin','Sold','#ffd45e','You let it go in your collection, for coins.','Yes, by luck','The same as a discarded card.',LOW.map(q=>`${E.SCRAP[q]}`).join(', ').replace(/, (\d+)$/,' or $1')],
+ ['skipped','Skipped','#8fd0ff','A new card that you turned down before it ever joined you.','Yes, by luck','The same as a discarded card.','As if you sold it'],
+ ['depths','Exiled','#c58bff','The card is gone for the rest of the run. It is also taken out of the loot pool, so no pack, chest or shop can bring it.','Almost never',exiledBack(),'No']];
+const exiledBack=()=>Object.values(E.GRIMS).some(g=>g[0]=='An Eye for An Eye')?`Only the grimoire ${book_('An Eye for An Eye')} can bring it back, and then it is in the loot pool again.`:'Hardly anything can bring it back.';
+const losses=()=>`<div class="fates5">${LOSS().map(([id,n,c,what,back,how,pay])=>`<section style="--a:${c}"><h4>${lossPic(id,c)}${n}</h4><p>${what}</p><dl><div><dt>Comes back?</dt><dd>${back}</dd></div><div><dt>Coins</dt><dd>${pay}</dd></div></dl><p class="soft">${how}</p></section>`).join('')}</div>`;
+// five small pictures: barred, falling, coins, turned away, swallowed
+const lossPic=(id,c)=>{const card='<rect x="-8" y="-11" width="16" height="22" rx="3.5" fill="#f4ecff" stroke="#17101f" stroke-width="2.4"/>',P={fx_banned:`${card}<circle r="9" fill="none" stroke="${c}" stroke-width="3.4"/><path d="M-6.4-6.4L6.4 6.4" stroke="${c}" stroke-width="3.4"/>`,tossed:`<g transform="rotate(24) translate(1 -2)">${card}</g><path d="M-12 9l5 5 5-5M-7 14V4" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`,coin:`<g transform="translate(-4 -1)">${card}</g><circle cx="7" cy="6" r="7.5" fill="${c}" stroke="#17101f" stroke-width="2.4"/><path d="M7 2.6v6.8" stroke="#17101f" stroke-width="2.4" stroke-linecap="round"/>`,skipped:`<g opacity=".55" transform="translate(-5 0)">${card}</g><path d="M-1-7l7 7-7 7M6-7l7 7-7 7" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`,depths:`<ellipse cy="9" rx="14" ry="5.5" fill="#1b0f2b" stroke="${c}" stroke-width="2.4"/><g transform="translate(0 -3) scale(.82)">${card}</g><path d="M-9 9Q0 15 9 9" fill="none" stroke="${c}" stroke-width="2.4"/>`};return `<svg viewBox="-17 -17 34 34" width="40" height="40" aria-hidden="true">${P[id]}</svg>`};
+
+// ----- How It Works: a fight -----
+const arena=()=>`<svg class="map_" viewBox="0 0 360 250" role="img" aria-label="Half of the arena: the river with two bridges, and your three towers"><rect x="4" y="4" width="352" height="242" rx="16" fill="#8f9bcf"/><g stroke="#ffffff1c">${[...Array(17)].map((_,i)=>`<path d="M${20*(i+1)} 44V246"/>`).join('')}${[...Array(10)].map((_,i)=>`<path d="M4 ${44+20*i}H356"/>`).join('')}</g><path d="M4 44V20A16 16 0 0 1 20 4H340A16 16 0 0 1 356 20V44z" fill="#35b4d3"/><rect x="40" y="2" width="60" height="44" rx="4" fill="#a9a3b8"/><rect x="260" y="2" width="60" height="44" rx="4" fill="#a9a3b8"/><g stroke="#17101f" stroke-width="2.5" stroke-linejoin="round" fill="#3d86f0"><rect x="40" y="110" width="60" height="60" rx="8"/><rect x="260" y="110" width="60" height="60" rx="8"/><rect x="140" y="160" width="80" height="80" rx="10"/></g><g font-family="Alegreya Sans,sans-serif" font-weight="900" font-size="14" fill="#17101f" text-anchor="middle"><text x="70" y="29">Bridge</text><text x="290" y="29">Bridge</text><text x="180" y="29">River</text><text x="180" y="86">Your Side</text></g><g font-family="Alegreya Sans,sans-serif" font-weight="900" font-size="13" fill="#fff" text-anchor="middle"><text x="70" y="137">Side</text><text x="70" y="152">Tower</text><text x="290" y="137">Side</text><text x="290" y="152">Tower</text><text x="180" y="197">Main</text><text x="180" y="212">Castle</text></g></svg>`;
+const battle=()=>{const P=E.PACE,S=E.SURGE,M=E.MIGHT.pace;return fold_('kingcmd','Winning and Losing',list(
+  '<b>Win:</b> destroy their Main Castle. The two side towers can stay up.',
+  '<b>Lose:</b> your own Main Castle falls. That ends the run, unless something like Second Chance saves you.',
+  'If both Main Castles fall at the same moment, you win.',
+  `<b>Regular rounds</b> last ${mmss(E.ROUND)}. If nobody has won by then, you still move on, but with a small Satchel instead of a chest.`,
+  '<b>Boss rounds</b> have no time limit.',
+  `With ${niceR('greedy')}, running out of time ends the run, and bosses get a limit of ${mmss(E.GREEDY.boss)}.`,
+  `The bar under the clock is your speed bonus. It runs from the start to par, which is ${mmss(P.par)}, or ${mmss(P.boss)} against a boss. ${jump('loot','chests','Speed Bonus')}`),1)
+ +fold_('breath','Mana and the Clock',`<div class="clock_"><i style="--w:40%;--c:#6f9bd8"><b>1X</b><small>0:00</small></i><i style="--w:40%;--c:#b07bff"><b>2X</b><small>${mmss(S[0])}</small></i><i style="--w:20%;--c:#e5446a"><b>4X</b><small>${mmss(S[1])}</small></i></div>${list(
+  `You start with 5 Mana and can hold 10. You gain 1 about every ${num(E.cfg.regen)} seconds.`,
+  `<b>2X Mana</b> starts at ${mmss(S[0])}, for both of you. Everyone also gets 1 Mana right then.`,
+  `<b>4X Mana</b> starts at ${mmss(S[1])}, and only for your opponent. You stay at 2X, so finish a boss before then. In multiplayer, both players get 4X.`,
+  `A full bar gains nothing, so Mana is lost while you wait at 10.`,
+  'Everything that says "fills faster" or "fills slower" changes how fast your bar fills, and adds up.')}<h4>How fast your opponents’ Mana fills</h4>${grid(['','Opponents','Boss'],[0,3,6].map(i=>[`Rounds ${i+1} to ${i+3}`,`${pc_(E.DIFF[i][1])} to ${pc_(E.DIFF[i+1][1])}`,pc_(E.DIFF[i+2][1])]))}<p class="soft">Compared with yours, in your first 9 rounds on Apprentice. From Prestige 1 it is ${pc_(M[0]+M[1])} and grows by ${pc_(M[1])} with each prestige, up to ${pc_(M[2])}. Each boss also has a pace of its own. Difficulty changes it too: see ${jump('class','modes','','Difficulties')}.</p>`)
+ +fold_('guards','The Arena',`${arena()}${list(
+  `The arena is ${E.COLS} tiles wide and ${E.ROWS} tiles long. Every range and radius in the game is in these tiles.`,
+  '<b>Lanes:</b> left and right, each with a bridge and a side tower. Troops on foot can only cross the river on a bridge. Flying ones cross anywhere.',
+  '<b>Troops and buildings</b> go on your own side. Buildings also need free ground.',
+  '<b>Spells</b> can land anywhere, towers included.',
+  'When a side tower of theirs falls, you can also play on that bridge and on the ground just behind the river in that lane. Buildings still cannot stand on a bridge.',
+  'A few cards dig, fly or jump in, and can be played almost anywhere. Their own text says so.')}`)
+ +fold_('hoarder','Your Hand',list(
+  `You hold 4 cards, and 5 with ${nice('hoarder')}. The small card beside them comes next.`,
+  'A card you play goes to the back of the line. With 8 cards in your deck, you see it again after 4 others. A smaller deck brings your best cards back sooner.',
+  'The card that moves into the empty place needs a moment before you can play it: 2 seconds, or 1 once 2X Mana has started.',
+  '<b>Champions and Elder Dragons</b> stay out of your hand until they have fallen, and only then go to the back of the line.',
+  'Your first hand is random. Echo and Dark Echo are never in it, because they would have nothing to copy, and a card with the Opener rune always is.'))
+ +fold_('royaldelivery','Your Towers',`${grid(['','Health','Damage','Range'],[['Side tower (Sentry)',E.SIDE.toLocaleString('en-US'),E.CMD.towerprincess.dmg,num(E.CMD.towerprincess.range/20)+' tiles'],['Main Castle',E.KEEP.toLocaleString('en-US'),E.KEEPER.dmg,num(E.KEEPER.range/20)+' tiles']])}${list(
+  'Your <b>Commander</b> stands on both side towers and decides their health, damage and ability.',
+  `<b>The King</b> stands on the Main Castle. He sleeps until the castle takes damage or a side tower falls. Then he needs ${E.WAKE} seconds to wake up.`,
+  `Each prestige gives your towers ${pc_(E.KEEPUP.hp)} more health and ${pc_(E.KEEPUP.hp*E.KEEPUP.hit)} more damage.`,
+  '<b>Your weakest tower</b>, as in Mender, Cursed and Fine Print, is the one with the smallest share of its health left. The Main Castle only counts when it is clearly the weakest.',
+  'Damage stays after the battle. See '+jump('how','runs','Your Towers Between Battles')+'.')}`)
+ +fold_('dice','Controls',`<h4>Touch</h4>${list('Drag a card onto the arena, or tap the card and then the place.','Drag it back down to the cards to keep it.')}<h4>Mouse and keyboard</h4><div class="keys_ see">${KEYS.map(([k,n])=>`<div><span>${n}</span><b>${keyName(keyOf(k))}</b></div>`).join('')}</div><p class="soft">You can change every key, and turn on Quick Play, in Settings. On a PC you can drag the two panels to either side of the arena.</p>`)};
+
+// ----- How It Works: what happens on the field -----
+const SEEN={Hitpoints:'How much damage it can take. Every card in a group has its own.','Damage':'What one hit does. "x 3" means three at once.','Damage per Second':'Damage divided by Hit Speed. The best number for comparing two cards.','Hit Speed':'Seconds between two hits. Lower is faster.',Range:'How far it can hit, in tiles. Melee means it has to stand right next to its target.',Targets:'Ground, or Air and Ground. "Buildings" means it walks past troops and only attacks buildings and towers.','Tower Damage':'What one hit does to a tower, when that is not the same as its normal damage.',Shield:'Extra health that has to break first. What is left of the hit that breaks it is lost.',Speed:'Slow is under 0.9 tiles a second, Medium under 1.3, Fast under 1.7. Very Fast is anything above.','Deploy Time':'How long it stands still after you play it. 1 second if the card does not say.',Lifetime:'How long a building stands. Its health runs down evenly over that time, even if nobody hits it.','Charge Damage':'The hit at the end of a run of 2 tiles. A charge is also twice as fast.','Death Damage':'What it does to enemies around it when it dies.',Count:'How many of them one card brings.',Ability:'A champion’s special move, and how often it comes back.',Radius:'How far a spell or an explosion reaches from its middle.'};
+const field=()=>fold_('tesla','Who Attacks Whom',list(
+  'You choose where and when. After that, your troops walk and fight on their own.',
+  'A troop heads for the nearest tower in its lane. On the way it turns to the closest enemy it can see, which is 5.5 tiles for most. Cards that only attack buildings can see further.',
+  'It can still change its mind until it starts hitting. From then on it stays with that target until the target dies, hides or gets away.',
+  '<b>Pulling:</b> put a building in the middle of your side, and troops that only attack buildings walk to it instead of to your tower.',
+  '<b>Distracting:</b> a cheap troop placed right beside a big one turns it around. Groups work best, because it has to beat them one at a time.',
+  'Towers follow the same rule: they shoot one target until it is gone.',
+  '<b>Ground</b> troops cannot hit flying ones. Check "Targets" on a card.'),1)
+ +fold_('knight','Reading a Card',`<div class="anat"><div class="card ${kls('knight')} evo">${face({...E.entry('knight'),buff:15,evo:1,lucky:1})}</div><ul class="slots"><li><span><b>Top left:</b> its Mana cost. A green number is lower than usual.</span></li><li><span><b>Color:</b> blue for troops, green for spells, yellow for buildings, white for Commanders and red for Boss Cards.</span></li><li><span><b>Diamond at the bottom:</b> its rarity. Gray, orange, purple, rainbow or gold, from common to champion.</span></li><li><span><b>Round badges:</b> its runes and enchantments. A glowing edge means it has at least one.</span></li><li><span><b>Number at the bottom:</b> its extra strength, such as +3.</span></li></ul></div><h4>What the numbers mean</h4><dl class="defs">${Object.entries(SEEN).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`)
+ +fold_('arrows','Troops, Spells and Buildings',list(
+  '<b>Troops</b> walk, or fly, and fight. Most need 1 second before they move.',
+  '<b>Spells</b> work once, or for a few seconds, where you drop them. Most do only about a third of their damage to towers. They also hit invisible troops.',
+  '<b>Buildings</b> stand still and lose health over time. They pull enemies that only attack buildings.',
+  '<b>Win conditions</b> are the cards that go for the towers themselves. Most starting decks have one, and a deck without one finds it hard to win.')+`<h4>All ${E.WINS.size} win conditions</h4>${minis([...E.WINS].filter(k=>E.POOL.includes(k)).sort(byRarity))}`)
+ +fold_('freeze','Effects in Battle',list(
+  '<b>Stun and Freeze:</b> it stands still and does nothing. Its next attack and any charge start over. Bosses shake it off in about half the time.',
+  '<b>Slow:</b> it walks slower. Some slows also make it attack slower, and their card says so.',
+  '<b>Chill</b> (the rune): 35% slower walking and attacking, for 1 second.',
+  '<b>Brew and speed boosts:</b> faster walking and attacking. The strongest one counts, they do not add up.',
+  '<b>Push and Pull:</b> moves troops and breaks their charge. Very heavy troops and bosses do not move.',
+  '<b>Poison:</b> damage every second. It goes on after the hit.',
+  '<b>Cursed by a Hex:</b> takes 25% more damage.',
+  '<b>Shield:</b> breaks first. Even a huge hit only breaks the shield.',
+  '<b>Invisible:</b> cannot be chosen as a target. Area damage and spells still hit it. Most show themselves when they attack.',
+  '<b>Flying:</b> only hit by cards, towers and spells that reach the air. It ignores the river.',
+  '<b>Area damage:</b> hits everything close to the target. The best answer to groups.',
+  '<b>Helpers:</b> troops that another card sends out or leaves behind. They share its extra strength, but not its runes.',
+  '<b>Copies:</b> look the same but are weaker, and nothing happens when they die.'))
+ +fold_('goldenknight','Champions',list(
+  'They cost a little more and have an ability that fires by itself. You never have to tap it.',
+  'Some answer the first hit they take. The others start about 3 seconds after they land. Then the ability comes back every few seconds, as their card says.',
+  `A deck holds 1. ${niceR('doublecrown')} allows 2, and with ${nice('mask')} there is no limit.`,
+  `They come back to your hand only after they have fallen. The ${nm('n:','comeback',Object.fromEntries(E.RUNE20.map(k=>[k,[E.RTEXT[k][0]]])))} rune makes that quicker.`,
+  'A champion never turns up in a starting deck as the spell, and only the Royal Summons grimoire lets you choose one.'))
+ +fold_('ashdragon','Elder Dragons',`<p>While an Elder Dragon is alive, it changes the whole arena, for both sides. You can only have one of each out at a time, and it returns to your hand after it has fallen.</p>${list(...E.DRAGONS.map(k=>known(k)?`<b>${E.C[k].name}:</b> ${E.C[k].d}`:'<b>???:</b> You have not found this one yet.'))}`)
+ +fold_('mirror','Cards That Copy',list(
+  `<b>${E.C.mirror.name}:</b> plays your last card again, for 1 more Mana and with +2. It costs 10 at most, and never copies itself.`,
+  `<b>${E.C.darkmirror.name}:</b> plays the last card your opponent played, for the same Mana. It changes ${E.DARK.lag} second after they play something new. Their Boss Card costs ${E.DARK.boss} Mana through it.`,
+  ...(E.C.shapeshifter?[`<b>${E.C.shapeshifter.name}:</b> turns into a new random card every time you play it. It counts as a troop, a spell and a building.`]:[]),
+  'An average Mana cost leaves these cards out, because their cost is never the same.'));
+
+// ----- How It Works: what you own -----
+const cap_=k=>E.CLASSES[k].cap??E.CAP;
+const deckPage=()=>fold_('basic','Deck, Collection and Loot Pool',list(
+  '<b>Battle deck:</b> the cards you fight with. Usually 8.',
+  `<b>Collection:</b> the cards you keep beside it. Usually ${E.CAP} more. Packrat holds ${cap_('packrat')} and Rogue ${cap_('rogue')}.`,
+  '<b>Cards that you own:</b> both together, banned ones left out.',
+  `<b>Loot pool:</b> every card that can still turn up in this run. At the start that is all ${E.POOL.length} cards, except those you already own. Exiled cards leave it for good.`,
+  'You can move cards between deck and collection at any time in the shop, for free.',
+  'If a card leaves your deck, another one from your collection takes its place by itself.',
+  'A battle needs at least 4 cards. Nothing can ban you below that.'),1)
+ +fold_('depths','Banned, Discarded, Sold, Skipped, Exiled',losses()+`<p><b>${nm('p:','inv',{inv:['Indestructible']})}</b> cards cannot be banned, discarded, sold or exiled. They "parry" it.</p>`)
+ +fold_('re_bigbinder','When Your Collection Is Full',list(
+  'A new card then needs a place. Choose one of yours to discard, or skip the new card for coins.',
+  'Locked and Indestructible cards cannot be given up. Banned cards take no space.',
+  'If your limit drops, you choose which cards to discard until you are under it.',
+  `${niceR('bigbinder')} removes the limit.`))
+ +fold_('fx_doubled','Every Badge on a Card',`<p>Runes, enchantments and Boss Marks each have a badge. These are all of them.</p><div class="bdgs_">${FX.filter(f=>!['insured','afraid','ethereal','hero'].includes(f[0])).map(f=>{const k=E.RUNE20.includes(f[0])||E.MYRUNES.includes(f[0])?'n:'+f[0]:E.PERMS.includes(f[0])?'p:'+f[0]:'';return k&&!known(k)?`<div class="bdg_ dim" style="--a:#6d6877"><i>${cvs(f[3],40,38)}</i><p><b>???</b><br>You have not had this one yet.</p></div>`:badge(f)}).join('')}</div>`)
+ +fold_('jackpot','Families',list(
+  `Every card belongs to one of ${E.FAMS.length} families. Its card tells you which.`,
+  `<b>Family Trait:</b> with ${E.TRAITMIN} cards of a family in your battle deck, all of them get a bonus.`,
+  `<b>Family artifact:</b> each family has an artifact of its own. It only turns up while you own ${E.CLANMIN} or more of its cards.`,
+  'Helpers belong to the family of the card that sent them.',
+  'The family menu on the Collection screen shows every family in your deck. The cards you still miss are gray, and the info button tells you the trait.',
+  'While a trait works, its badge is on each of those cards.')+`<p>${jump('fam','all','','See every family')}</p>`);
+
+// ----- How It Works: making cards better -----
+const LOW4_=()=>Object.entries(E.STATCOST).map(([q,n])=>[q=='mystic'?'Mythix':q,n]);
+const power=()=>fold_('overpowered','Card Strength',list(
+  'Every card starts at 0, which is never shown.',
+  'Each +1 is 5% more health, damage and healing than the card normally has. Each -1 is 5% less.',
+  'So +4 is 20% more and +20 is double.',
+  'Spells also last longer with it. Mana cost, range and speed never change.',
+  'A card never drops below a quarter of its normal strength.',
+  'What a card sends out or leaves behind gets the same bonus.')+`<p>${jump('loot','more','Making Cards Stronger')}</p>`,1)
+ +fold_('rune','Runes',list(
+  `A card holds ${E.SLOTS&&2} runes. ${nice('overdressed')} adds 1.`,
+  'A third rune can only take the place of one that is there. When you add a rune, cards with no room are marked <b>FULL</b>.',
+  'The same rune cannot be on a card twice.',
+  mythSlots(),
+  'Not every rune suits every card. Each rune’s own page says which cards can take it.',
+  'Runes stay on the card. If a grimoire trades it for another card, they move across. A rune that the new card cannot use becomes a random one that it can.',
+  'Unbound counts as a rune and takes a place like any other.')+`<p>${jump('boosts','ench','','See every rune')}</p>`)
+ +fold_('lock','Enchantments',list(
+  'An enchantment is like a rune that stays for good. It takes none of the places for runes.',
+  `Only the grimoire ${book_('Counter Spell')} can take enchantments off a card. Banning or discarding the card does not: if it comes back to you, they are still on it.`,
+  '<b>Locked:</b> it stays in your deck.','<b>Indestructible:</b> it cannot be banned, discarded, sold or exiled.',
+  `<b>Consistency:</b> Locked and Indestructible, and +${E.amt(E.BIND)} for each round in a row that it fights.`,
+  'The others are Mythix, so they are very rare.')+`<p>${jump('boosts','perm','','See every enchantment')}</p>`)
+ +fold_('buff','Stat Buffs',list(
+  'They make cards that you own stronger, each in its own way.',
+  'They come out of Training Packs. Each one you take also costs coins on top of the pack, by its rarity: '+LOW4_().map(([q,n])=>`${n} for ${q}`).join(', ')+'.',
+  'You can go below 0 coins for it. You can also take fewer than the pack allows, or none.',
+  `The shop sells the packs to an Underdog, and to anyone with ${niceR('blackbelt')}. An Underdog can buy single stat buffs too.`,
+  `${nice('stone')} makes the ones you use twice as strong.`)+`<p>${jump('boosts','train','','See every stat buff')} ${jump('loot','packs','Training Packs','Chances and prices')}</p>`)
+ +fold_('fxevo','Unbound Cards',list(
+  'Every card has an Unbound form with an ability of its own. It is a rune, so it takes one place.',
+  `Commanders can be Unbound too. ${nice('cmdtower')} does it for as long as you have it.`,
+  'Opponents get Unbound cards from Prestige 1.')+`<p>${jump('cards','all','','Turn on Unbound in the Cards section')}</p>`)
+ +fold_('grimoire','Grimoires',list(
+  'A grimoire is read once, right away, and changes which cards you have.',
+  'You can look first. Until you confirm, you can put the book away, and nothing has happened.',
+  'Only grimoires that can do something for you turn up.',
+  'Runes and extra strength move across when a card is traded.')+`<p>${jump('boosts','grims','','See every grimoire')}</p>`)
+ +fold_('artifact','Artifacts',list(
+  `They work by themselves for as long as you own them. You have ${E.SLOTS} slots, and never two of the same.`,
+  'There is 1 extra slot that only takes a <b>boss artifact</b>. More of those need a normal slot.',
+  `Prices: ${LOW.slice(0,4).map(q=>`${RAR[q]} ${E.PRICE[q]}`).join(', ')}. You can sell one again for half of that.`,
+  `Some only turn up when they can help you. Family artifacts need ${E.CLANMIN} cards of the family, and a few need a Boss Card.`,
+  `<b>Chaos Orbs</b> turn into another artifact after every round.`,
+  `${nice('lookglass')} triples one other artifact, with its downsides. It cannot triple all of them.`)+`<p>${jump('boosts','gems','','See every artifact')}</p>`)
+ +fold_('re_crossroads','Relics',list(
+  'After every boss you are offered 3, and may take 1. It is free, but it always has a downside.',
+  'A relic lasts for the whole run. It takes no slot and cannot be sold.',
+  'You are never offered two that work against each other. Each relic’s page names the ones it does not go with.',
+  `${niceR('adapt')} is the one Mythix relic. It becomes any other relic you like, and in every shop it can change once for ${E.ADAPT} coins.`)+`<p>${jump('boosts','relics','','See every relic')}</p>`)
+ +fold_('mystic','Mythix',`<p>The rarest things in the game. They glow purple.</p>${list(
+  `In a chest: ${oneIn(E.MODES.apprentice.more*E.MYSTERY.regular)} Regular Chests, ${oneIn(E.MODES.apprentice.more*E.MYSTERY.pristine)} Pristine Chests and ${oneIn(E.MODES.apprentice.more*E.MYSTERY.supernova)} Supernova Chests on Novice and Apprentice.`,
+  `In an Enhanced Rune Pack, an Enhanced Grimoire Pack or a Training Pack.`,
+  `As an artifact in the shop, while you have at least 3 artifacts.`,
+  'Very rarely, as one of the relics you are offered after a boss.',
+  'On Master and Extreme, bosses drop them far more often, and everything else a little less.')}`)
+ +fold_('lock','Unlocking New Things',`<p>A new player starts with some of the runes, grimoires, artifacts and relics. Every boss you beat unlocks ${E.OPENS} more, for good and for every run. All ${E.LATER.length} are unlocked after ${Math.ceil(E.LATER.length/E.OPENS)} bosses.</p>${unlockBar()}<p class="soft">Something you have already had is always unlocked. The rarest and most powerful things come last.</p>`);
+const mythSlots=()=>'A <b>Mythix rune</b> takes 2 places and counts as 2 runes wherever runes are counted. A card can only hold 1 of them.';
+const unlockBar=()=>{const n=Object.values(ui.fallen||{}).reduce((a,v)=>a+v,0),left=E.shutFor(n,seen).length,all=E.LATER.length;return `<span class="meter" style="--w:${(all-left)/all*100}%"><i></i><b>${all-left} / ${all} unlocked</b></span>`};
+
+// ----- How It Works: a run -----
+const runs=()=>fold_('pp','The Shape of a Run',`<div class="road9">${[...Array(E.ROUNDS)].map((_,i)=>`<i class="${E.isBoss(i,null)?'b':''}">${i+1}</i>`).join('')}</div>${list(
+  'Choose a difficulty, a class and a deck. Then fight, open the chest, visit the shop, and go on.',
+  `Rounds 3, 6 and 9 are bosses. In the other rounds you meet one of 36 opponents. ${niceR('bossrush')} adds a boss in round 8.`,
+  'Beat round 9 and you reach the next <b>prestige</b>. The 9 rounds start again, only harder, and you keep everything.',
+  'There is no last prestige. You go on until you lose.',
+  'The run ends when your Main Castle falls, or when you end it from the Pause menu. It is saved between battles, so you can close the game and go on later.')}`,1)
+ +fold_('rebuild','Your Towers Between Battles',list(
+  'Damage stays. Your towers start the next battle with the health they had left.',
+  `<b>Repair Bench</b> in the shop: every standing tower gets ${pc_(E.BENCH.heal)} back, for ${E.BENCH.mend} coins. Each repair after that in the same shop costs ${E.BENCH.more} more.`,
+  `A fallen side tower can be raised for ${E.BENCH.raise} coins. It returns at ${pc_(E.BENCH.back)} health.`,
+  'Beating a boss restores all of them. Warlocks and Extreme only get half, and fallen towers stay down.',
+  `On Novice, standing towers also heal ${pc_(E.MODES.novice.mend)} after every normal win. Paladins get that on every difficulty.`,
+  `With ${niceR('glasscastle')}, they never heal at all.`))
+ +fold_('merchant','The Shop',list(
+  'You visit it after every win. It sells 3 artifacts, 3 single cards and 3 packs.',
+  '<b>Reroll</b> swaps everything for new goods. Free Boss Cards, Hire a Commander and whatever you hold stay.',
+  `It starts at ${E.REROLL} coins and costs half as much again each time. It starts over in the next shop. An Underdog pays ${E.REROLL*2}, and twice as much each time.`,
+  '<b>Hold:</b> keep 1 thing for later. It stays through rerolls and into the next shop, until you buy it or let it go.',
+  'The first reroll is free after a win before par.',
+  'Right after a boss, the shop is much better. Every prestige brings the other shops closer to that.',
+  'You can see what comes next before you leave.')+`<p>${jump('loot','more','Shop Odds')} ${jump('loot','more','Coins')}</p>`)
+ +fold_('coin','Coins',list(
+  `<b>Interest:</b> 1 coin for every ${E.INTEREST.each} you still have after a win, up to ${E.INTEREST.most}. So saving up to ${E.INTEREST.each*E.INTEREST.most} pays off.`,
+  'A few things can put you below 0, such as the extra cost of a stat buff. You can go on, but you cannot buy anything until you are back above it.',
+  'Coins are lost when the run ends. Prestige Points are not.')+`<p>${jump('loot','more','Coins','All the ways to earn coins')}</p>`)
+ +fold_('hydra','Prestige',list(
+  `Your towers gain ${pc_(E.KEEPUP.hp)} health with each one, and half as much damage.`,
+  'Opponents gain health, runes, strength and better cards too. See '+jump('bosses','guide','Might')+' and '+jump('bosses','guide','Castle Health')+'.',
+  'The shop gets better, Training costs more, and you can train more of your cards.',
+  '<b>Prestige Points</b> are paid when a run ends. They buy looks for your profile and your arena, never strength.')+`<p>${jump('loot','more','Prestige Points')}</p>`)
+ +fold_('bonewarden','Boss Cards and the Castle Commander',list(
+  'A beaten boss can leave its card in the very next shop, for free.',
+  'Open <b>Your Castle</b> on the Collection screen and tap the boss to choose it. A Boss Card cannot be bought and never goes in a deck.',
+  `From then on that boss walks out of your Main Castle every ${E.LORD.every} seconds, on the left and then on the right, without costing Mana. The first time is after ${E.LORD.every} seconds.`,
+  `Each time it walks out, there is a 20% chance that you gain 1 Mana. Every boss has that.`,
+  `After a win, there is a small chance, 1 in ${E.RICH.lord[0]}, that it pays ${E.RICH.lord[1]} coins.`,
+  `${nice('pendant')} makes it come every ${E.LORD.quick} seconds, and ${nice('twinthrones')} gives you two at once.`))
+ +fold_('towerprincess','Commanders',list(
+  'Your Commander stands on both side towers. You start with the Sentry.',
+  `Buy one under <b>Your Castle</b> on the Collection screen, hire one in the shop, or find one in a chest. A hired one has +2 for the whole run.`,
+  'You can switch between the ones you have in every shop, for free.')+`<p>${jump('crew','all','','See every Commander')}</p>`);
+const how={battle,field,deck:deckPage,power,runs};
+
+// ----- Glossary: [word, group, what it means, other words for it, where to read more] -----
+const GROUPS={lose:'Losing Cards',fight:'In Battle',cards:'Cards',boost:'Boosts',run:'Your Run'};
+const WORDS=()=>[
+ ['Ban','lose','The card stays yours, but you cannot use it. It leaves your deck and takes no space in your collection, until something unbans it.','banned bans unban unbanned','how|deck|Banned, Discarded, Sold, Skipped, Exiled'],
+ ['Unban','lose','A banned card returns, with its runes and its strength. If your collection is full, it needs a place first.','pardon'],
+ ['Discard','lose','The card leaves you and pays nothing. It can turn up again later in packs and shops, as a fresh card.','discarded discards discord toss','how|deck|Banned, Discarded, Sold, Skipped, Exiled'],
+ ['Exile','lose','The card is gone for the rest of the run, and out of the loot pool. No pack, chest or shop can bring it back.','exiled exiles','how|deck|Banned, Discarded, Sold, Skipped, Exiled'],
+ ['Sell','lose',`The card leaves you for coins: ${LOW.map(q=>`${RAR[q]} ${E.SCRAP[q]}`).join(', ')}. Only cards in your collection can be sold, not those in your deck. It can turn up again later.`,'sold sells scrap'],
+ ['Skip','lose','You turn down a new card, or the rest of a pack, and get the coins it would sell for. It can turn up again later.','skipped'],
+ ['Parry','lose','What an Indestructible card does when something tries to ban, discard or exile it: nothing happens to it.'],
+ ['Gone','lose','A word for any card that you no longer own, whichever way it left.','lost'],
+ ['Loot pool','lose','Every card that can still turn up in this run. Cards you own are not in it, and exiled cards never return to it.','lootpool pool'],
+ ['Mana','fight','What you pay to play a card. The blue number on a card is its cost.','elixir nectar','how|battle|Mana and the Clock'],
+ ['2X and 4X Mana','fight',`Mana fills twice as fast from ${mmss(E.SURGE[0])}. From ${mmss(E.SURGE[1])}, your opponent’s fills 4 times as fast, and in multiplayer yours as well.`,'double surge'],
+ ['Tile','fight','The square that every distance is measured in. A bridge is 3 tiles wide, and a side tower covers 3 by 3.'],
+ ['Lane','fight','The left or the right half of the arena, each with its own bridge and side tower.'],
+ ['Side tower','fight','One of the two smaller towers. Your Commander stands on both. It can fall without ending the battle.','towers'],
+ ['Main Castle','fight','The big tower in the middle. Whoever loses theirs loses the battle.','king keep castle'],
+ ['Weakest tower','fight','The tower with the smallest share of its health left. The Main Castle only counts when it is clearly the weakest.'],
+ ['Melee','fight','Has to stand right next to its target. Everything with a longer reach is ranged.','ranged'],
+ ['Area damage','fight','Hits everything close to the target, not only the target. Also called splash.','splash'],
+ ['Anti-air','fight','Can hit flying troops. The card says "Air and Ground" under Targets.','flying air'],
+ ['Win condition','fight','A card that goes straight for the towers. You need one to win before the time is up.','','how|field|Troops, Spells and Buildings'],
+ ['Group','fight','A card that brings several troops at once. Also called a swarm.','swarm'],
+ ['Deploy','fight','The moment between playing a troop and its first step. 1 second for most.','place'],
+ ['Charge','fight','After running 2 tiles without stopping, it is twice as fast and its next hit does double damage. Any stun, push or stop ends it.','charges'],
+ ['Stun','fight','Stands still for a moment, and its attack starts over.','stunned stuns'],
+ ['Freeze','fight','The same as a stun, but longer. Bosses shake both off in about half the time.','frozen freezes'],
+ ['Slow','fight','Walks slower. Some slows also make it attack slower.','slowed slower'],
+ ['Push and pull','fight','Moves a troop and breaks its charge. Very heavy troops, bosses and cards with Heavy stay where they are.','pushed pulled'],
+ ['Poison','fight','Damage every second that goes on after the hit.','poisoned'],
+ ['Shield','fight','Extra health that breaks first. One hit can never go through it.'],
+ ['Invisible','fight','Enemies cannot choose it as a target. Area damage and spells still hit it.','hidden'],
+ ['Helper','fight','A troop that another card sends out or leaves behind. It has the card’s strength, but not its runes.','summon spawn'],
+ ['Clone','fight','A copy that looks the same but is weaker. Nothing happens when it dies.','copy copies'],
+ ['Goons','fight','The small groups that walk in before a boss does.','','bosses|guide|Goons'],
+ ['Restriction','fight','A rule that works against you for a whole boss fight, from the first second.','','bosses|guide|Restrictions and Arena Effects'],
+ ['Arena effect','fight','What changes in the arena once the boss has arrived, from boss level 2.','','bosses|guide|Restrictions and Arena Effects'],
+ ['Boss Mark','fight','A mark that a boss puts on some of its cards, from boss level 3. Up to 3 of the same on one card.','','bosses|guide|Boss Marks'],
+ ['Battle deck','cards','The cards you fight with, usually 8.','deck'],
+ ['Collection','cards','The cards you keep beside your battle deck. Usually 8 more.','','how|deck|Deck, Collection and Loot Pool'],
+ ['Cards that you own','cards','Your battle deck and your collection together. Banned cards do not count.','own'],
+ ['Rarity','cards','Common, rare, epic, legendary or champion. It decides how often a card turns up and what it costs, not how strong it has to be.','common rare epic legendary'],
+ ['Champion','cards','The highest rarity. It has an ability, and a deck holds only 1.','','how|field|Champions'],
+ ['Mythix','cards','Rarer than any card. Only runes, enchantments, grimoires, artifacts, relics and stat buffs can be Mythix.','','how|power|Mythix'],
+ ['Family','cards',`A group of cards that belong together. With ${E.TRAITMIN} in your deck they get a Family Trait.`,'families trait','fam|all|'],
+ ['Family Trait','cards',`The bonus of a family. It works as long as ${E.TRAITMIN} or more of its cards are in your battle deck.`,'','fam|all|'],
+ ['Strength, +1 and -1','cards','Each point is 5% of the health and damage a card normally has. 0 is normal and is not shown.','buff plus minus boost','how|power|Card Strength'],
+ ['Unbound','cards','A card’s second form, with an ability of its own. It counts as a rune.','evolved','how|power|Unbound Cards'],
+ ['Commander','cards','Who stands on your two side towers.','','how|runs|Commanders'],
+ ['Castle Commander','cards','The King, who stands on your Main Castle. He leads your Boss Card.','','how|runs|Boss Cards and the Castle Commander'],
+ ['Your Castle','cards','The menu on the Collection screen with The King, your Commanders and your Boss Cards.','','how|runs|Boss Cards and the Castle Commander'],
+ ['Boss Card','cards','A beaten boss that fights for you. It walks out every minute and costs no Mana.','','how|runs|Boss Cards and the Castle Commander'],
+ ['Rune','boost','Changes how one card works. A card holds 2, and a Mythix rune takes both places.','runes full','how|power|Runes'],
+ ['Enchantment','boost','Like a rune, but it takes no space and stays on the card for good. Only Counter Spell removes it.','enchantments permanent effect effects','how|power|Enchantments'],
+ ['Locked','boost','It cannot be swapped out of your deck.'],
+ ['Indestructible','boost','It cannot be banned, discarded, sold or exiled. A boss can still take it for one fight.'],
+ ['Consistency','boost',`Locked, Indestructible and +${E.amt(E.BIND)} for every round in a row that the card fights.`],
+ ['Blessed','boost','A new card that arrives with several random runes.','bless'],
+ ['Artifact','boost',`Works for you all the time. You have ${E.SLOTS} slots and can sell them again.`,'','how|power|Artifacts'],
+ ['Boss artifact','boost','An artifact that only a beaten boss can leave behind. Each boss has its own.'],
+ ['Relic','boost','A gift with a price, chosen after every boss. It lasts the whole run and cannot be sold.','','how|power|Relics'],
+ ['Grimoire','boost','A book that is read once and changes which cards you have.','','how|power|Grimoires'],
+ ...trainWords(),
+ ['Run','run','One whole game, from choosing your class until your Main Castle falls.','','how|runs|The Shape of a Run'],
+ ['Round','run','One battle. There are 9 in every prestige.'],
+ ['Prestige','run','What you reach by beating round 9. Everything starts again, harder, and you keep all you have.','','how|runs|Prestige'],
+ ['Prestige Points','run','Paid at the end of a run. They buy looks, never strength.'],
+ ['Par','run',`The time to beat for better loot: ${mmss(E.PACE.par)} in a regular round and ${mmss(E.PACE.boss)} against a boss.`,'speed bonus','loot|chests|Speed Bonus'],
+ ['Satchel','run','The small reward when a regular round runs out of time.'],
+ ['Chest','run','The reward for a win: Regular, Pristine or Supernova.','pristine supernova','loot|chests|Which Chest You Get'],
+ ['Pack','run','Holds cards, runes, grimoires or stat buffs. Special shows more to choose from, and Enhanced the most.','','loot|packs|Card Pack'],
+ ['Reroll','run','Swaps what the shop sells for new goods.','','how|runs|The Shop'],
+ ['Hold','run','Keeps 1 thing in the shop for you, through rerolls and into the next shop.'],
+ ['Interest','run',`1 coin for every ${E.INTEREST.each} you saved, up to ${E.INTEREST.most} after each win.`],
+ ['Rare visitor','run',`Somebody special who can turn up in rounds ${E.GUESTAT.map(n=>n+1).join(', ').replace(/, (\d+)$/,' and $1')}.`,'guest','foes|guests|'],
+ ['Boss level','run','1 to 5. Every level adds something to the fight. It grows with the rounds, the prestige and the difficulty.','','bosses|guide|Rounds and Levels'],
+ ['Graveyard','run','The Necromancer’s collection of fallen troops. Some of them rise again in every battle.','necromancer','class|classes|']];
+const trainWords=()=>[['Training','boost','In the shop: pay for a spin, then give the levels to 1 of the cards shown. Training Packs are something else.','','loot|more|Making Cards Stronger'],['Stat Buff','boost','Makes cards you own stronger. Stat Buffs come out of Training Packs, and each costs extra coins on top of the pack.','buff training','loot|packs|Training Packs'],['Training Pack','boost','A pack of Stat Buffs, instead of new cards.','','loot|packs|Training Packs']];
+let words_,wordsOf=()=>words_??=WORDS().sort((a,b)=>a[0].localeCompare(b[0],'en'));
+const word=([w,g,t,,to])=>`<article class="word" data-w="${w}"><h4>${w}<small>${GROUPS[g]}</small></h4><p>${t}</p>${to?`<button class="jump" data-jump="${to}">Read more</button>`:''}</article>`;
+const glossary=g=>(g=='all'||g=='lose'?`<section class="lead_"><h3>Five Ways to Lose a Card</h3>${losses()}</section>`:'')+`<div class="words">${wordsOf().filter(w=>g=='all'||w[1]==g).map(word).join('')}</div>`;
+
+// ----- Classes and difficulties -----
+const classFacts=k=>{const c=E.CLASSES[k],wares=(c.shop||['card','rune','grimoire']).map(q=>({card:c.stats?'Card packs, single stat buffs':'Cards',rune:'Runes',grimoire:'Grimoires',train:'Training Packs'})[q]),D=c.made?Object.keys(E.STARTERS).length:c.picks?c.picks.length:c.deck?1:c.drafts||6;
+ return[['Battle deck',(c.size||8)+' cards'],['Collection',(c.cap??E.CAP)+' cards'],['Decks to choose from',D==1?'1, always the same':D],['Your towers',pc_(c.wall||1)],['Your Mana',100+(c.eff||0)+'%'],['Coins at the start',c.coins||0],['The shop sells',wares.join(', ')]]};
+const classes_=()=>`<p>A class lasts the whole run. All ${Object.keys(E.CLASSES).length} are open from the start.</p><div class="kins">${Object.entries(E.CLASSES).map(([k,c])=>{const won=Object.keys(E.MODES).filter(q=>clears[k+':'+q]),best_=Object.keys(E.MODES).map(q=>[q,bests[k+':'+q]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])[0],D=c.deck||c.picks&&c.picks.flatMap(p=>[p[0],...p[1],p[2],p[3]]);
+ return `<details class="fold kin_ cls_" data-fold="cls${k}"><summary>${crest(k,52,49)}<h3>${c.name}<small>${c.up}</small></h3></summary><div><p class="good">${c.up}</p><p class="bad">${c.down}</p><dl>${classFacts(k).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${D?`<h4>${c.picks?'The cards it can start with':'Its cards'}</h4>${minis([...new Set(D.map(x=>String(x).replace(/\d+$/,'')))].filter(x=>E.C[x]&&E.POOL.includes(x)))}`:''}${best_?`<p class="soft">Your best: ${place(Math.floor(best_[1]/E.ROUNDS),best_[1]%E.ROUNDS)} on ${E.MODES[best_[0]].name}.${won.length?` Final boss beaten on ${won.map(q=>E.MODES[q].name).join(', ')}.`:''}</p>`:''}</div></details>`}).join('')}</div>`;
+const modes_=()=>{const L=Object.values(E.MODES),s=n=>n>0?'+'+n:n||'0',R={boss:q=>({...q})};return `<div class="modes_">${Object.entries(E.MODES).map(([k,m])=>`<section class="panel"><h3>${gem(k)}${m.name}</h3>${list(...m.d)}<p class="gold"><b>${pay(m)}</b></p></section>`).join('')}</div><h3>Side by Side</h3><div class="fold open_"><div>${grid(['',...L.map(m=>m.name)],[
+  ['Boss levels',...L.map(m=>s(m.lv||0))],
+  ['Opponents’ castles',...L.map(m=>pc_(m.hp||1))],
+  ['Boss castles at first',...L.map(m=>pc_(m.boss||1))],
+  ['Boss castles per prestige',...L.map(m=>'+'+pc_(m.wall))],
+  ['Opponents’ Mana',...L.map(m=>pc_(m.flow||1))],
+  ['Towers after a boss',...L.map(m=>m.heal?pc_(m.heal)+', fallen stay down':'All restored')],
+  ['Towers after a normal win',...L.map(m=>m.mend?'+'+pc_(m.mend):'0')],
+  ['Mythix in boss chests',...L.map(m=>'x '+(m.mystic||m.more))],
+  ['Mythix anywhere else',...L.map(m=>'x '+(m.more||1))]])}</div></div><p class="soft">Each run keeps the difficulty it started with. In Competitive multiplayer, your medals decide it.</p>`};
+
+// ----- Opponents -----
+const WHEN={early:['Rounds 1 and 2','They bring simple plans.'],mid:['Rounds 4 and 5','After the first boss.'],late:['Rounds 7 and 8','The last ones before the final boss.']};
+const metN=k=>T_.foe?.['n:'+k],score=k=>{const f=metN(k),w=f?.w||0;return w?`Beaten ${nth(w)}${f.f?`, fastest in ${mmss(Math.round(f.f))}`:''}`:'Not beaten yet'};
+const face_=(k,n=56)=>foePic({npc:k,i:k},n,Math.round(n*.95));
+const foe=k=>{const P=E.whoIs(k);return `<details class="fold kin_ foe_" data-fold="foe${k}"><summary>${face_(k)}<h3>${P.n}<small>${P.t}. ${score(k)}.</small></h3></summary><div>${quote(P.hi)}<p><b>Their plan:</b> ${P.plan}</p><p><b>Your answer:</b> ${P.tip}</p><h4>Always in their deck</h4>${minis(P.core)}<h4>And 1 of each row</h4>${P.pick.map(minis).join('')}<p class="soft">From Prestige 2 they can also bring ${known(P.up)?E.C[P.up].name:'a legendary card that you have not found yet'}.</p></div></details>`};
+const foes_=()=>`<p>In every set of 9 rounds you meet two people from each of these groups. Those you have never fought come first.</p>${list('Their decks have 5 commons, 2 rares and 1 epic in the first run. 4 cards never change, and the other 4 are drawn from a few.','They have no artifacts and no Family Traits. Runes and stronger cards come with the prestiges.',`${E.PLAIN.usual}% of them have a Sentry on their towers. The others have a random Commander.`)}${Object.entries(WHEN).map(([w,[t,d]])=>`<h3>${t}</h3><p class="soft">${d}</p><div class="kins">${Object.keys(E.NPCS).filter(k=>E.NPCS[k].when==w).sort((a,b)=>E.NPCS[a].n.localeCompare(E.NPCS[b].n)).map(foe).join('')}</div>`).join('')}`;
+const guests_=()=>`<p>Somebody else can be waiting in rounds ${E.GUESTAT.map(n=>n+1).join(', ').replace(/, (\d+)$/,' and $1')}. Each of those rounds has a ${E.GUEST}% chance, and it happens at most once in every 9 rounds. Each visitor has one special rule, and leaves something extra if you win.</p><div class="kins one_">${Object.entries(E.GUESTS).map(([k,G])=>`<section class="panel guest_">${face_(k,84)}<div><h3>${G.n}</h3><p class="soft">${G.t}. ${score(k)}.</p><p><b>Their rule:</b> ${G.plan}</p><p><b>Your answer:</b> ${G.tip}</p><p><b>If you win:</b> ${G.prize}</p>${k=='v_collector'?'<p class="soft">He only comes once you have turned down at least 3 cards.</p>':''}</div></section>`).join('')}</div><p class="soft">They never turn up in multiplayer.</p>`;
+
+// ----- More about one entry: what its own text leaves out -----
+const SUIT={};const suitText=k=>SUIT[k]??=(()=>{const S=[['troop','troops'],['building','buildings'],['spell','spells']].map(([s,n])=>{const L=E.POOL.filter(q=>E.C[q].school==s&&!E.C[q].morph),y=L.filter(q=>k=='evo'?E.EVOS[q]:E.suits(q,k)).length;return[n,y/L.length,y]}),on=S.filter(x=>x[1]>.85).map(x=>x[0]),some=S.filter(x=>x[1]>0&&x[1]<=.85).map(x=>x[0]);return `${on.length>2?'Every kind of card can have it.':`For ${on.join(' and ')}${some.length?`${on.length?', and ':''}some ${some.join(' and ')}`:''}.`}${S.some(x=>x[1]<1&&x[1]>.85)?' A few cards have no use for it.':''}`})();
+const MIX=[['firespirit','icespirit','Steam: stuns everything within 3 tiles for 2 seconds.'],['firespirit','electrospirit','Boom: 400 damage.'],['icespirit','electrospirit','Hail: 150 damage, and 50% slower for 4 seconds.'],['healspirit','firespirit','Fury: your troops are 30% faster for 6 seconds.'],['healspirit','icespirit','Ice Shields: your troops get a shield of 250.'],['healspirit','electrospirit','Recharge: you gain 1 Mana.']];
+const MIXN={firespirit:'Fire',icespirit:'Frost',electrospirit:'Spark',healspirit:'Healing'};
+const NOTES={
+ 'a:mixology':()=>`The 6 mixes: ${MIX.map(([a,b,t])=>`<br><b>${MIXN[a]} and ${MIXN[b]}</b> make ${t}`).join('')}`,
+ 'a:weather':()=>'<b>Wind</b> pushes back. <b>Lightning</b> jumps to 3 more for 120 damage. <b>Stone</b> stuns for half a second. <b>Fire</b> burns for 70 a second, for 3 seconds. <b>Rain</b> heals your troops for 150.',
+ 'a:cutdeck':()=>`What each Arcana card gains: ${Object.entries(E.OTHER).map(([f,t])=>{const k=E.FAMILY.Arcana.split(' ').find(c=>E.C[c].fate==f);return k?`<br><b>${known(k)?E.C[k].name:'???'}:</b> ${known(k)?t:'You have not found this card yet.'}`:''}).join('')}`,
+ 'a:lookglass':()=>`It can triple ${Object.keys(E.GEMS).filter(k=>!E.RETIRED.has(k)&&E.trips({k})).length} of the artifacts. The others stay as they are.`,
+ 'a:orbc':()=>'The chance each time: Common 50%, Rare 40%, Epic 9%, Legendary 1%.',
+ 'a:lonewolf':()=>`Win conditions are listed in ${jump('how','field','Troops, Spells and Buildings')}.`,
+ 'a:mask':()=>'It does not change what a card costs, or how often it turns up.',
+ 't:chance':()=>'If you have fewer than 0 coins, you keep that debt.',
+ 'g:gr_last':()=>'Your collection limit becomes 0 for the rest of the run.',
+ 'g:gr_thin':()=>'A battle still needs at least 4 cards.',
+ 'n:cursed':()=>'Cards that cost 1 Mana cannot have it. The weakest tower is the one with the smallest share of its health left.',
+ 'n:lucky':()=>'The Mana is lost if your bar is full.',
+ 'n:free':()=>'It counts your plays in each battle, and starts over in the next one.',
+ 'n:opener':()=>'With more Openers than places in your hand, a few of them have to wait.',
+ 'n:veil':()=>'It is rarer than other runes: a random draw leaves it out 3 times out of 4.',
+ 'n:evo':()=>'Each card’s Unbound ability is in the Cards section: turn on Unbound there.',
+ 'n:lastlaugh':()=>'A Mythix rune takes 2 places, so it fills most cards.','n:adopted':()=>'A Mythix rune takes 2 places, so it fills most cards.',
+ 'n:vampiric':()=>'It grows by itself as more cards are exiled, and every card with it grows. It never turns up in multiplayer.',
+ 'g:gr_eye':()=>'It only turns up while at least 1 of your cards is exiled and at least 2 of your cards have 2 or more runes. A Mythix rune counts as 2.',
+ 'g:gr_counter':()=>'It is the only way to take an enchantment off a card. It also removes a minus, so it can help a weakened card.',
+ 'g:gr_loop':()=>'Exiled cards do not come back.',
+ 't:adapt':()=>'The first choice is free. Relics that cannot work in your run are left out. It cannot stop being Open Shelf while you use its extra artifact slots.',
+ 't:bossrush':()=>'Harder means more health and damage for the boss and its towers, stronger cards, more runes and more Unbound cards. It works from the next round on, so round 8 can have a boss in the same prestige you take it in.',
+ 'r:overpowered':()=>'The 5 others are chosen at random. With fewer cards, all of the others lose 1.',
+ 'r:highhopes':()=>'You can only exile cards from your collection, not from your battle deck. They count for Vampiric, and only An Eye for An Eye can bring one back.',
+ 'r:runicbuff':()=>'Only cards with at least 1 rune are shown. A Mythix rune counts as 2.',
+ 'r:promotion':()=>'Runes do not move across. A Mythix rune counts as 2.',
+ 'r:reversal':()=>'-5 becomes +5, and +10 becomes -10. Useful for an Underdog.'};
+const more=k=>{const L=[],id=k.slice(2);
+ if(k.startsWith('n:'))L.push(suitText(id));
+ if(k.startsWith('a:')&&E.CLAN[id])L.push(`The artifact of the ${E.CLAN[id]}. It turns up while you own ${E.CLANMIN} or more of them.`);
+ if(k.startsWith('a:')&&!E.SIG[id]&&E.PRICE[E.GEMS[id][0]]&&id!='underdog')L.push(`${E.PRICE[E.GEMS[id][0]]} coins in the shop. It sells for ${Math.floor(E.PRICE[E.GEMS[id][0]]/2)}.`);
+ if(k.startsWith('t:')){const C=E.CLASH.filter(p=>p.includes(id)).map(p=>p[0]==id?p[1]:p[0]);if(C.length)L.push(`Never offered together with ${C.map(q=>known('t:'+q)?E.RELICT[q][0]:'???').join(', ').replace(/, ([^,]*)$/,' or $1')}.`)}
+ if(NOTES[k])L.unshift(NOTES[k]());
+ const n=E.opensAt(k);if(n)L.push(`Unlocked by your ${nth_(n)} boss.`);
+ return L.length?`<div class="more_"><b>Good to know</b>${L.map(t=>`<p>${t}</p>`).join('')}</div>`:''};
+const nth_=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+// a family's own page: its artifact
+const kinMore=f=>{const k=E.CLANOF[f];return k?`<div class="mk${known('a:'+k)?'':' dim'}">${cvs(k,46,44)}<p><b>${known('a:'+k)?E.GEMS[k][1]:'???'}</b> <span class="soft">Family artifact</span><br>${known('a:'+k)?E.GEMS[k][2]:`You have not had this artifact yet. It turns up while you own ${E.CLANMIN} or more ${f}.`}</p></div>`:''};
+const page=(s,t)=>s=='how'?how[t]():s=='words'?glossary(t):s=='class'?(t=='modes'?modes_():classes_()):s=='foes'?(t=='guests'?guests_():foes_()):'';
+return{page,more,kinMore,wordsOf,word,GROUPS,how,LOSS}})();
 // The Library's sections, and the groups inside each one
-const SHELF={cards:['Cards',[['all','All'],...LOW.map(k=>[k,k[0].toUpperCase()+k.slice(1)])]],crew:['Commanders',[]],boosts:['Boosts',[['all','All'],['gems','Artifacts'],['ench','Runes'],['perm','Enchantments'],['grims','Grimoires'],['relics','Relics'],['train','Stat Buffs']]],fam:['Families',[]],bosses:['Bosses & Lore',[['bosses','Bosses'],['guide','How Bosses Work'],['fallen','Lore']]],loot:['Loot Pool',[['chests','Chests'],['packs','Packs'],['more','Other']]],multi:['Multiplayer',[]],all:['All',[]]};
+const SHELF={cards:['Cards',[['all','All'],...LOW.map(k=>[k,k[0].toUpperCase()+k.slice(1)])]],crew:['Commanders',[]],boosts:['Boosts',[['all','All'],['gems','Artifacts'],['ench','Runes'],['perm','Enchantments'],['grims','Grimoires'],['relics','Relics'],['train','Stat Buffs']]],fam:['Families',[]],bosses:['Bosses & Lore',[['bosses','Bosses'],['guide','How Bosses Work'],['fallen','Lore']]],loot:['Loot Pool',[['chests','Chests'],['packs','Packs'],['more','Other']]],how:['How It Works',[['battle','Battles'],['field','Troops and Spells'],['deck','Deck and Collection'],['power','Runes and Strength'],['runs','Runs and Shop']]],words:['Glossary',[['all','All'],...Object.entries(KNOW.GROUPS)]],class:['Classes',[['classes','Classes'],['modes','Difficulties']]],foes:['Opponents',[['foes','Opponents'],['guests','Rare Visitors']]],multi:['Multiplayer',[]],all:['All',[]]};
 const HOLDS={cards:q=>q.kind=='Card',crew:q=>['Castle Commander',evoc?'Unbound Commander':'Commander','Boss Card'].includes(q.kind),boosts:q=>['Artifact','Rune','Enchantment','Grimoire','Relic','Stat Buff'].includes(q.kind),fam:()=>false,bosses:q=>q.kind=='Boss',loot:()=>false,multi:()=>false,all:()=>true};
+// what the sections are sorted under, with a picture for each. The pages made of text come from KNOW, guide, lore, lootPool and MP
+const AISLES=[['Collection',['cards','fam','crew','boosts']],['The Dungeon',['bosses','foes','class','loot']],['The Rules',['how','words','multi','all']]],SIGN={cards:'basic',fam:'goblins',crew:'towerprincess',boosts:'rune',bosses:'hydra',foes:'pip',class:'squire',loot:'regular',how:'enchant',words:'bookworm',multi:'royalrecruits',all:'lookglass'},TEXTY=new Set(['fam','multi','loot','how','words','class','foes']);
+// everything written on the pages, for the search
+const LEAVES=[['how','battle'],['how','field'],['how','deck'],['how','power'],['how','runs'],['bosses','guide'],['loot','chests'],['loot','packs'],['loot','more'],['class','classes'],['foes','foes'],['multi','all']];
 // The headings, in order, each with a line under it if it needs one
 const HEADS=[['Card','Cards'],['Unbound Card','Unbound Cards'],['Artifact','Artifacts'],['Rune','Runes'],['Enchantment','Enchantments','Enchantments are runes that are permanent. They take no rune slot, and only the grimoire Counter Spell can take one off a card.'],['Grimoire','Grimoires'],['Relic','Relics'],['Stat Buff','Stat Buffs','Stat Buffs come out of Training Packs. An Underdog finds them in the shop, and so does anyone with Black Belt.'],['Castle Commander','Castle Commanders'],['Commander','Commanders'],['Unbound Commander','Unbound Commanders'],['Boss Card','Boss Cards','Boss Cards can be assigned to the Castle Commander for additional effects.'],['Boss','Bosses']];
 const SORTS={type:'Type: Troops First',rare:'Rarity: Low First',best:'Rarity: High First',az:'Name: A to Z',za:'Name: Z to A',cheap:'Mana: Low First',dear:'Mana: High First',kin:'Family: A to Z'},SHOWS={all:'Everything',open:'Unlocked',shut:'Locked'},TYPES={all:'All',troop:'Troops',building:'Buildings',spell:'Spells'};
+const KEEPS={cards:k=>!k.includes(':')&&!E.BOSS[k]||isEvo(k),crew:k=>k=='k:king'||isCmd(k)||isCev(k)||!!E.BOSS[k],boosts:k=>/^[agrtnp]:/.test(k),bosses:k=>k.startsWith('b:')},share=s=>{if(!KEEPS[s])return'';const L=every().filter(KEEPS[s]);return `<small>${L.filter(k=>seen.has(k)).length}/${L.length}</small>`};
+// the first time one of these words stands in a text, a tap or the mouse explains it
+const GLOSS={Ban:'ban|bans|banned',Unban:'unban|unbans|unbanned',Discard:'discard|discards|discarded',Exile:'exile|exiles|exiled',Parry:'parry|parries','Loot pool':'loot pool|lootpool','Weakest tower':'weakest tower','Win condition':'win condition|win conditions','Area damage':'area damage|splash',Stun:'stun|stuns|stunned',Freeze:'freeze|freezes|frozen',Poison:'poison|poisons',Shield:'shield|shields',Invisible:'invisible',Clone:'clone|clones',Helper:'helper|helpers',Goons:'goons','Boss Mark':'boss mark|boss marks',Unbound:'unbound',Locked:'locked',Indestructible:'indestructible',Consistency:'consistency',Mythix:'mythix',Enchantment:'enchantment|enchantments','Stat Buff':'stat buff|stat buffs','Your Castle':'your castle','Family Trait':'family trait|family traits',Par:'par',Interest:'interest','Graveyard':'graveyard'};
+let glossRe;function gloss(root){glossRe??=new RegExp('\\b('+Object.values(GLOSS).join('|').split('|').sort((a,b)=>b.length-a.length).join('|')+')\\b','i');const of={};for(const k in GLOSS)for(const f of GLOSS[k].split('|'))of[f]=k;
+ for(const box of root.id=='sheet'?[root]:root.querySelectorAll('.fold:not([data-gl])>div,.panel:not([data-gl])')){const own=box.closest('[data-fold],.fold,.panel')||box;if(box!=root&&box.closest('.word,.fates5'))continue;own.dataset.gl=1;const did=new Set,w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('button,h3,h4,summary,dt,th,small,b,.wd,.word,.fates5,.card,svg,.more_>b')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}),L=[];while(w.nextNode())L.push(w.currentNode);
+  for(let n of L)for(let m;m=glossRe.exec(n.nodeValue);){const k=of[m[0].toLowerCase()],r=n.splitText(m.index);n=r.splitText(m[0].length);if(did.has(k))continue;did.add(k);const t=KNOW.wordsOf().find(q=>q[0]==k);if(!t)continue;const s=document.createElement('span');s.className='wd';s.tabIndex=0;s.dataset.term=k;s.dataset.tip=t[2];s.textContent=m[0];r.replaceWith(s)}}}
 let sect='cards',tab='all',sortBy='',only='all',type='all',evos=false,evoc=false,hunt='';function library(all_=false){bars(false);jot();let on=null,hov=null;hunt='';const all=[...E.POOL.slice().sort(byRarity),...every().slice(E.POOL.length)],got=all.filter(k=>seen.has(k)).length,L_=new Map(all.map((k,i)=>[k,{...ledger(k),i}]));
  const chips=()=>SHELF[sect][1].map(([k,n])=>`<button class="${RAR[k]?k:''}" data-t="${k}" aria-pressed="${k==tab}">${n}</button>`).join('')+(sect=='cards'?`<button class="evod" id="evos" aria-pressed="${evos}">Unbound</button>`:sect=='crew'?`<button class="evod" id="evos" aria-pressed="${evoc}">Unbound</button>`:'');
  const pick=(id,name,O,v)=>`<label class="sel_"><span>${name}</span><select id="${id}">${Object.entries(O).map(([k,n])=>`<option value="${k}"${k==v?' selected':''}>${n}</option>`).join('')}</select></label>`;
- show(`<div class="libtop"><button class="alt" id="ptt">Main Menu</button><h2>Library</h2><div class="hunt"><input id="hunt" type="search" placeholder="Search the Library" aria-label="Search the Library" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="lens" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button></div></div><div class="tally_"><span class="meter" style="--w:${got/all.length*100}%"><i></i><b>${got} / ${all.length} Unlocked</b></span><p>${all_===true?'Everything is revealed until you leave the Library. Your progress stays the same.':'Gray ones are a mystery. Get them in a run to unlock them.'}</p></div><nav class="secs" aria-label="Section">${[['cards','fam','crew','boosts'],['bosses','loot','multi','all']].map(R=>`<div class="tabs sects">${R.map(k=>`<button data-s="${k}" aria-pressed="${k==sect}">${SHELF[k][0]}</button>`).join('')}</div>`).join('')}</nav><div class="tabs lib" id="chips"></div><div class="sels" id="sels"></div><div id="lib"></div><div id="sheet" hidden></div>`,
+ show(`<div class="libtop"><button class="alt" id="ptt">Main Menu</button><h2>Library</h2><div class="hunt"><input id="hunt" type="search" placeholder="Search the Library" aria-label="Search the Library" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="lens" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button></div></div><div class="tally_"><span class="meter" style="--w:${got/all.length*100}%"><i></i><b>${got} / ${all.length} Unlocked</b></span><p>${all_===true?'Everything is revealed until you leave the Library. Your progress stays the same.':'Gray ones are a mystery. Get them in a run to unlock them.'}</p></div><nav class="secs" aria-label="Section">${AISLES.map(([h,R])=>`<h4>${h}</h4><div class="tabs sects">${R.map(k=>`<button data-s="${k}" aria-pressed="${k==sect}">${cvs(SIGN[k],30,28)}<span>${SHELF[k][0]}</span>${share(k)}</button>`).join('')}</div>`).join('')}</nav><div class="tabs lib" id="chips"></div><div class="sels" id="sels"></div><div id="lib"></div><div id="sheet" hidden></div>`,
  {'#ptt':()=>title(),'[data-s]':x=>{sect=x.dataset.s;tab=SHELF[sect][1][0]?.[0]||'all';on=null;quiet();fill()}});
  revealed=all_===true;const opened=new Set,lib=$('lib'),info=$('sheet'),box=$('hunt'),nest=box.parentNode;let wait_;
- const quiet=()=>{hunt=box.value='';nest.classList.remove('on');$('lens').setAttribute('aria-expanded','false')};
+ const side=matchMedia('(min-width:1240px) and (min-height:520px)'),board=lib.parentNode;board.classList.add('libs_');let leaves_;
+ const leaves=()=>leaves_??=LEAVES.flatMap(([s,t])=>{const d=document.createElement('div');d.innerHTML=pageOf(s,t);return[...d.querySelectorAll('details.fold')].map(f=>{f.open=false;const c=f.cloneNode(true);c.querySelectorAll('.mini,.deck,.bdgs_').forEach(x=>x.remove());return{s,t,name:f.querySelector('h3').firstChild.textContent.trim(),html:f.outerHTML,text:plain(c.innerHTML)}})});
+ // goes to another page, and opens the right fold there
+ const leap=to=>{const [s,t,title]=to.split('|');snd('tab');quiet();sect=s;tab=t;on=null;if(t=='all'&&s=='cards'){type=only='all'}fill();const f=title&&([...lib.querySelectorAll('details.fold')].find(d=>d.querySelector('h3').firstChild.textContent.trim()==title)||[...lib.querySelectorAll('.word')].find(d=>d.dataset.w==title));if(f){f.open=true;f.classList.add('lit_')}const e=f||$('chips'),top=scr.querySelector('.hd')?.offsetHeight||0;scr.scrollTop+=e.getBoundingClientRect().top-scr.getBoundingClientRect().top-top-12};
+ const pageOf=(s,t)=>s=='multi'?duels():s=='loot'?lootPool(t):t=='guide'?guide():KNOW.page(s,t);
+ const quiet=()=>{clearTimeout(wait_);hunt=box.value='';nest.classList.remove('on');$('lens').setAttribute('aria-expanded','false')};
  $('lens').onclick=()=>{snd('tap');if(nest.classList.contains('on')&&!box.value){quiet();return}nest.classList.add('on');$('lens').setAttribute('aria-expanded','true');box.focus()};
  box.oninput=()=>{clearTimeout(wait_);wait_=setTimeout(()=>{hunt=box.value.trim().toLowerCase();on=null;fill()},140)};box.onkeydown=e=>{e.stopPropagation();if(e.key=='Escape'){quiet();fill()}if(e.key=='Enter')box.blur()};
  $('chips').onclick=e=>{const x=e.target.closest('button');if(!x)return;snd('tab');on=null;if(x.id=='evos'){if(sect=='crew')evoc=!evoc;else evos=!evos}else tab=x.dataset.t==tab&&SHELF[sect][1][0][0]=='all'?'all':x.dataset.t;fill()};
  $('sels').onchange=e=>{const v=e.target.value;on=null;if(e.target.id=='by')sortBy=v;if(e.target.id=='only')only=v;if(e.target.id=='type')type=v;fill()};
- const paint=()=>{icons(lib);lib.querySelectorAll('.unseen canvas[data-i],.dim canvas[data-i]').forEach(dull)};
+ // pictures inside a closed fold wait until it is opened
+ const shut_=c=>{for(let d=c.closest('details');d&&lib.contains(d);d=d.parentNode.closest('details'))if(!d.open&&c.closest('summary')?.parentNode!=d)return true;return false};
+ const paint=()=>{lib.querySelectorAll('canvas[data-i]:not([data-ok])').forEach(c=>{if(shut_(c))return;c.dataset.ok=1;icon(c,c.dataset.i,+c.dataset.t);if(c.closest('.unseen,.dim'))dull(c)});STAGE.mount(lib);if(sect!='words'||hunt)gloss(lib)};
  const mark=()=>{lib.querySelectorAll('.card').forEach(b=>{b.classList.toggle('sel',b.dataset.k==on);b.setAttribute('aria-pressed',b.dataset.k==on)});const f=$('file');if(f){info.hidden=true;f.innerHTML=on?known(on)?ledger(on).text():`<p class="file soft"><b>???</b><br>${ledger(on).how}</p>`:'<p class="soft">Tap a boss to open its file.</p>';icons(f);f.querySelectorAll('.dim canvas[data-i]').forEach(dull);return}
-  const at=on||hov;info.hidden=!at;if(at){const q=ledger(at);info.classList.toggle('evod',isEvo(at)||isCev(at));info.innerHTML=known(at)?`${q.kind=='Boss'?'':`<b>${q.name}</b> <span class="soft">${q.sub}</span><br>`}${q.text()}`:`<b>???</b> <span class="soft">${q.kind=='Card'?RAR[q.rar]+' ':''}${q.kind}</span><br>${q.how}`;icons(info);info.querySelectorAll('.dim canvas[data-i]').forEach(dull)}};
+  const at=on||hov;info.hidden=!at&&!(side.matches&&board.classList.contains('side_'));info.classList.toggle('idle_',!at);if(!at&&!info.hidden){info.classList.remove('evod');info.innerHTML=`<p>Point at anything to read about it here.</p><p class="soft">Tap it to keep it open.</p>`}if(at){const q=ledger(at);info.classList.toggle('evod',isEvo(at)||isCev(at));info.innerHTML=known(at)?`${q.kind=='Boss'?'':`<b>${q.name}</b> <span class="soft">${q.sub}</span><br>`}${q.text()}`:`<b>???</b> <span class="soft">${q.kind=='Card'?RAR[q.rar]+' ':''}${q.kind}</span><br>${q.how}`;if(known(at)){info.insertAdjacentHTML('afterbegin',`<div class="big_ ${q.rar}">${cvs(q.kind=='Commander'?cmdPic(q.id):q.id,96,91)}</div>`);info.insertAdjacentHTML('beforeend',KNOW.more(at))}gloss(info);info.scrollTop=0;icons(info);info.querySelectorAll('.dim canvas[data-i]').forEach(dull)}};
  const tile=k=>{const q=L_.get(k),ok=known(k),n=ok?q.name:'???',pic=q.kind=='Unbound Card'?cvs(q.id,58,54):q.kind=='Card'?face(E.entry(k)).replace(/<span>[^<]*<\/span>(<em.*<\/em>)?$/,''):(ok&&q.kind=='Boss Card'?marks(crownOf(k)):'')+cvs(q.kind=='Commander'?cmdPic(q.id):q.id,58,54);return `<button class="card ${q.kind=='Card'?kls(k):q.kind=='Commander'?crewKls(q.id):q.rar}${ok?'':' unseen'}" data-k="${k}" style="transform:none${q.hue?';--s:color-mix(in srgb,'+q.hue+' 42%,#1c1428)':''}">${pic}<span>${n}</span></button>`};
  // every family with its trait. Open one to see its cards
- const kins=()=>`<p>Put ${E.TRAITMIN} or more cards of the same family in your battle deck, and each of them gets the Family Trait. A deck can have 2 traits at once.</p><p class="soft">Their spells cover ${E.TWIDE}% more area instead. Computer opponents have no traits, but other players do.</p><div class="kins">${Object.keys(E.FAMILY).sort((a,b)=>a.localeCompare(b)).map(f=>{const T=E.TRAIT[f],K=E.POOL.filter(k=>E.famOf(k)==f).sort(byRarity),k=K.find(known)||K[0];return `<details class="fold kin_" data-fold="fam${f}"${opened.has('fam'+f)?' open':''}><summary><span class="${known(k)?'':'dim'}">${cvs(k,48,45)}</span><h3>${f} <span class="soft">${K.length}</span><small><b>${T.n}:</b> ${T.d}</small></h3></summary><div><div class="deck">${K.map(tile).join('')}</div></div></details>`}).join('')}</div>`;
+ const kins=()=>`<p>Put ${E.TRAITMIN} or more cards of the same family in your battle deck, and each of them gets the Family Trait. A deck can have 2 traits at once.</p><p class="soft">Their spells cover ${E.TWIDE}% more area instead. Computer opponents have no traits, but other players do.</p><div class="kins">${Object.keys(E.FAMILY).sort((a,b)=>a.localeCompare(b)).map(f=>{const T=E.TRAIT[f],K=E.POOL.filter(k=>E.famOf(k)==f).sort(byRarity),k=K.find(known)||K[0];return `<details class="fold kin_" data-fold="fam${f}"${opened.has('fam'+f)?' open':''}><summary><span class="${known(k)?'':'dim'}">${cvs(k,48,45)}</span><h3>${f} <span class="soft">${K.length}</span><small><b>${T.n}:</b> ${T.d}</small></h3></summary><div>${KNOW.kinMore(f)}<div class="deck">${K.map(tile).join('')}</div></div></details>`}).join('')}</div>`;
  // the order inside a heading. Things without a rarity or a cost keep the order they are listed in. By name, whatever is still ??? goes last.
  const card=k=>E.C[isEvo(k)?k.slice(2):k],rk=k=>{const q=L_.get(k);return q.rar=='mystic'?10:q.kind=='Stat Buff'?LOW.indexOf(q.rar):q.kind=='Artifact'?E.SIG[q.id]?9:LOW.indexOf(q.rar):q.kind=='Card'||isEvo(k)?LOW.indexOf(card(k).rarity):isCmd(k)?LOW.indexOf(q.rar):isCev(k)?LOW.indexOf(E.CMD[q.id].rarity):0},cost=k=>{const c=['Card','Unbound Card'].includes(L_.get(k).kind)&&card(k);return c?c.mirror||c.morph||c.dark?99:c.cost:0};
  const kinOf_=k=>['Card','Unbound Card'].includes(L_.get(k).kind)?kinName(isEvo(k)?k.slice(2):k):'~';
  const order=(a,b)=>{const by=sorted_(),x=L_.get(a),y=L_.get(b),base=x.i-y.i;if(by=='kin')return kinOf_(a).localeCompare(kinOf_(b),'en')||rk(a)-rk(b)||base;if(by=='best')return rk(b)-rk(a)||base;if(by=='type')return kindOf(a)-kindOf(b)||cost(a)-cost(b)||base;if(by=='az'||by=='za'){const u=known(b)-known(a);return u||(known(a)?(by=='az'?1:-1)*x.name.replace(/^The /,'').localeCompare(y.name.replace(/^The /,''),'en'):0)||base}if(by=='cheap'||by=='dear'){const p=cost(a),q=cost(b);return(p==99)-(q==99)||(by=='cheap'?p-q:q-p)||base}return base},hasMana=()=>!!hunt||['cards','all'].includes(sect),CARDY=['type','cheap','dear','kin'],sorted_=()=>{const by=sortBy||['type','rare','cheap','kin'][opt('sort')];return hasMana()||!CARDY.includes(by)?by:'rare'},kindOf=k=>['Card','Unbound Card'].includes(L_.get(k).kind)?typeRank(isEvo(k)?k.slice(2):k):0;
  const plain=t=>t.replace(/<[^>]*>/g,' ').toLowerCase();
  const fill=()=>{fill_();if(!revealed&&(!hunt||hunt.length>4&&REVEAL.toLowerCase().includes(hunt)))lib.insertAdjacentHTML('beforeend',`<button class="alt" id="bare">${REVEAL}</button>`)};
- const fill_=()=>{const find=!!hunt,evo=sect=='cards'&&evos,row=$('chips'),bare=!find&&(sect=='fam'||sect=='bosses'||sect=='multi'||sect=='loot');scr.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',!find&&b.dataset.s==sect));row.innerHTML=find?'':chips();row.hidden=!row.innerHTML;
+ const fill_=()=>{const find=!!hunt,evo=sect=='cards'&&evos,row=$('chips'),bare=!find&&(sect=='bosses'||TEXTY.has(sect));board.classList.toggle('side_',!bare);board.classList.toggle('text_',bare&&!(sect=='bosses'&&tab=='bosses'));scr.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',!find&&b.dataset.s==sect));row.innerHTML=find?'':chips();row.hidden=!row.innerHTML;{const b=row.querySelector('[aria-pressed=true]'),r=row.getBoundingClientRect(),q=b?.getBoundingClientRect();if(b)row.scrollLeft+=q.left-r.left-(r.width-q.width)/2}
   $('sels').hidden=bare;if(!bare)$('sels').innerHTML=pick('by','Sort',Object.fromEntries(Object.entries(SORTS).filter(([k])=>hasMana()||!CARDY.includes(k))),sorted_())+(find?'':pick('only','Show',SHOWS,only))+(!find&&sect=='cards'?pick('type','Type',TYPES,type):'');
-  info.hidden=true;if(!find&&sect=='fam'){lib.innerHTML=kins();return paint()}if(!find&&sect=='multi'){lib.innerHTML=duels();return paint()}if(!find&&sect=='loot'){lib.innerHTML=lootPool(tab);return paint()}if(!find&&tab=='guide'){lib.innerHTML=guide();return paint()}if(!find&&tab=='fallen'){lib.innerHTML=lore();return paint()}
+  info.hidden=true;if(!find&&sect=='fam'){lib.innerHTML=kins();return paint()}if(!find&&(TEXTY.has(sect)||tab=='guide')){lib.innerHTML=pageOf(sect,tab);if(side.matches&&(['how','loot','multi'].includes(sect)||tab=='guide'))lib.querySelectorAll('details.fold').forEach(d=>d.open=true);return paint()}if(!find&&tab=='fallen'){lib.innerHTML=lore();return paint()}
   const L=all.filter(k=>{const q=L_.get(k),ok=known(k);if(find)return ok&&(q.name.toLowerCase().includes(hunt)||plain(q.kind=='Boss'?'':q.text()).includes(hunt)||q.kind.toLowerCase()==hunt);
    if(sect=='cards'){if(q.kind!=(evo?'Unbound Card':'Card')||type!='all'&&card(k).school!=type&&!card(k).morph)return false}else if(!HOLDS[sect](q))return false;return(tab=='all'||q.tab==tab)&&(sect=='bosses'||only=='all'||ok==(only=='open'))}).sort(order);
+  const low=q=>q.toLowerCase(),W=find?KNOW.wordsOf().map(w=>[w,[low(w[0]),...low(w[0]+' '+(w[3]||'')).split(' ')].some(x=>x.startsWith(hunt))?2:plain(w[2]).includes(hunt)?1:0]).filter(x=>x[1]):[],words=n=>{const X=W.filter(x=>x[1]==n).slice(0,6);return X.length?`<h3>Glossary</h3><div class="words">${X.map(x=>KNOW.word(x[0])).join('')}</div>`:''},F=find?leaves().map(f=>[f,low(f.name).includes(hunt)?2:f.text.includes(hunt)?1:0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]):[],folds=F.length?`<h3>Pages <span class="soft">${F.length}</span></h3><div class="folds_">${F.slice(0,24).map(f=>`<div><p class="path_">${SHELF[f.s][0]}${SHELF[f.s][1].length?', '+SHELF[f.s][1].find(x=>x[0]==f.t)?.[1]:''}</p>${f.html}</div>`).join('')}</div>`:'',all_n=L.length+F.length+W.length;
   if(find)L.sort((a,b)=>L_.get(b).name.toLowerCase().includes(hunt)-L_.get(a).name.toLowerCase().includes(hunt));
   const bykin=!find&&sect=='cards'&&sorted_()=='kin',heads=bykin||find||sect=='all'||sect=='crew'||sect=='boosts'&&tab=='all',parts=bykin?[...new Set(L.map(kinOf_))].map(f=>{const K=L.filter(k=>kinOf_(k)==f),T=E.TRAIT[f];return[f=='~'?'No Family':`${f} <span class="soft">${K.filter(known).length} of ${K.length} unlocked</span>`,K,T&&`<b class="gold">${T.n}</b> with ${E.TRAITMIN} in your deck: ${T.d}`]}):HEADS.map(([kind,n,note])=>[n,L.filter(k=>L_.get(k).kind==kind),note]).filter(p=>p[1].length);
-  lib.innerHTML=(find?`<p class="soft">${L.length?`${L.length} found.`:'Nothing found.'} Anything still locked stays hidden from search.</p>`:'')+(parts.map(([n,K,note])=>sect=='all'&&!find&&/^Unbound/.test(n)?`<details class="fold evofold"${opened.has(n)?' open':''} data-fold="${n}"><summary>${cvs(n=='Unbound Cards'?'fxevo':'kingcmd',40,38)}<h3>${n} <span class="soft">${K.length}</span></h3></summary><div><div class="deck">${K.map(tile).join('')}</div></div></details>`:`${heads?`<h3>${n}${sect=='all'||find?` <span class="soft">${K.length}</span>`:''}</h3>`:''}${note?`<p class="soft">${note}</p>`:''}<div class="deck">${K.map(tile).join('')}</div>`).join('')||(find?'':'<p class="soft">Nothing here.</p>'))+(sect=='bosses'&&!find?'<div id="file"></div>':'')+(sect=='all'&&!find&&only=='all'?`<h3>Families</h3>${kins()}<h3>How Bosses Work</h3>${guide().replace(' open>','>')}<h3>Lore</h3>${lore()}<h3>Loot Pool</h3><h4>Chests</h4><div id="spd">${lootPool('chests').replace(' open>','>')}</div><h4>Packs</h4>${lootPool('packs').replace(' open>','>')}<h4>Other</h4>${lootPool('more').replace(' open>','>')}`:'');
+  lib.innerHTML=(find?`<p class="soft">${all_n?`${all_n} found.`:'Nothing found.'} Anything still locked stays hidden from search.</p>${words(2)}`:'')+(parts.map(([n,K,note])=>sect=='all'&&!find&&/^Unbound/.test(n)?`<details class="fold evofold"${opened.has(n)?' open':''} data-fold="${n}"><summary>${cvs(n=='Unbound Cards'?'fxevo':'kingcmd',40,38)}<h3>${n} <span class="soft">${K.length}</span></h3></summary><div><div class="deck">${K.map(tile).join('')}</div></div></details>`:`${heads?`<h3>${n}${sect=='all'||find?` <span class="soft">${K.length}</span>`:''}</h3>`:''}${note?`<p class="soft">${note}</p>`:''}<div class="deck">${K.map(tile).join('')}</div>`).join('')||(find?'':'<p class="soft">Nothing here.</p>'))+(find?folds+words(1):'')+(sect=='bosses'&&!find?'<div id="file"></div>':'')+(sect=='all'&&!find&&only=='all'?`<h3>Families</h3>${kins()}<h3>How It Works</h3><div class="folds_">${SHELF.how[1].map(([t])=>KNOW.page('how',t).replaceAll(' open>','>')).join('')}</div><details class="fold" data-fold="words"><summary>${cvs(SIGN.words,40,38)}<h3>Glossary</h3></summary><div>${KNOW.page('words','all')}</div></details><h3>Classes</h3>${KNOW.page('class','classes')}<h3>Difficulties</h3>${KNOW.page('class','modes')}<h3>Opponents</h3>${KNOW.page('foes','foes')}<h3>Rare Visitors</h3>${KNOW.page('foes','guests')}<h3>How Bosses Work</h3>${guide().replace(' open>','>')}<h3>Lore</h3>${lore()}<h3>Loot Pool</h3><h4>Chests</h4><div id="spd">${lootPool('chests').replace(' open>','>')}</div><h4>Packs</h4>${lootPool('packs').replace(' open>','>')}<h4>Other</h4>${lootPool('more').replace(' open>','>')}`:'');
   paint();mark()};
  const reveal=(b,o)=>{const q=b.getBoundingClientRect().bottom+12-o.getBoundingClientRect().top;if(q>0)scr.scrollTop+=q};
  const level=e=>{const l=e.target.closest('[data-lv],[data-flv]');if(!l)return false;if(l.dataset.lv)bossLv=+l.dataset.lv;else fileLv=+l.dataset.flv;snd('tab');const y=info.scrollTop,z=scr.scrollTop;mark();info.scrollTop=y;scr.scrollTop=z;return true};
- info.addEventListener('click',level);
- lib.addEventListener('toggle',e=>{const n=e.target.dataset?.fold;if(!n)return;e.target.open?opened.add(n):opened.delete(n);if(!e.target.open&&on&&e.target.querySelector(`[data-k="${on}"]`)){on=null;mark()}},true);
- lib.onclick=e=>{if(level(e))return;if(e.target.closest('#bare')){snd('tap');return show(`<div class="mid"><h2>Are You Sure?</h2><p>Every name and description shows until you leave the Library. What you have really unlocked stays the same.</p><div class="sure"><button class="alt" id="no">No, Go Back</button><button class="go" id="yes">Yes, Reveal It</button></div></div>`,{'#no':()=>library(),'#yes':()=>{library(true);snd('grand')}})}const sp=e.target.closest('[data-spd]');if(sp){lootS=+sp.dataset.spd;snd('tab');const box=$('spd')||lib,was=[...box.querySelectorAll('details')].map(d=>d.open),y=scr.scrollTop;box.innerHTML=lootPool('chests');box.querySelectorAll('details').forEach((d,i)=>d.open=was[i]);icons(box);scr.scrollTop=y;return}const t=e.target.closest('[data-tale]');if(t){if(!t.disabled)STAGE.replay(t.dataset.who,+t.dataset.tale);return}
+ info.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j)leap(j.dataset.jump);else level(e)});
+ lib.addEventListener('toggle',e=>{if(e.target.open)paint();const n=e.target.dataset?.fold;if(!n)return;e.target.open?opened.add(n):opened.delete(n);if(!e.target.open&&on&&e.target.querySelector(`[data-k="${on}"]`)){on=null;mark()}},true);
+ lib.onclick=e=>{const j=e.target.closest('[data-jump]');if(j)return leap(j.dataset.jump);if(level(e))return;if(e.target.closest('#bare')){snd('tap');return show(`<div class="mid"><h2>Are You Sure?</h2><p>Every name and description shows until you leave the Library. What you have really unlocked stays the same.</p><div class="sure"><button class="alt" id="no">No, Go Back</button><button class="go" id="yes">Yes, Reveal It</button></div></div>`,{'#no':()=>library(),'#yes':()=>{library(true);snd('grand')}})}const sp=e.target.closest('[data-spd]');if(sp){lootS=+sp.dataset.spd;snd('tab');const box=$('spd')||lib,was=[...box.querySelectorAll('details')].map(d=>d.open),y=scr.scrollTop;box.innerHTML=lootPool('chests');box.querySelectorAll('details').forEach((d,i)=>d.open=was[i]);paint();scr.scrollTop=y;return}const t=e.target.closest('[data-tale]');if(t){if(!t.disabled)STAGE.replay(t.dataset.who,+t.dataset.tale);return}
   const w=e.target.closest('[data-who1]');if(w){snd('tap');whoOn=whoOn==w.dataset.who1?null:w.dataset.who1;const box=lib.querySelector('.told').parentNode,y=scr.scrollTop,h=document.createElement('div');h.innerHTML=lore();lib.querySelector('.whos').replaceWith(h.querySelector('.whos'));const n=lib.querySelector('.whos');icons(n);n.querySelectorAll('.dim canvas[data-i]').forEach(dull);scr.scrollTop=y;n.querySelector('.who.open')?.scrollIntoView({block:'nearest'});return}
-  const b=e.target.closest('[data-k]');if(!b)return;snd('tap');on=on==b.dataset.k?null:b.dataset.k;hov=null;mark();if(on&&!$('file'))reveal(b,info)};
- lib.onpointerover=e=>{if(e.pointerType!='mouse')return;const k=e.target.closest('[data-k]')?.dataset.k;const h=k&&isEvo(k)?k:null;if(h!=hov){hov=h;if(!on)mark()}};lib.onpointerleave=()=>{if(hov){hov=null;if(!on)mark()}};
+  const b=e.target.closest('[data-k]');if(!b)return;snd('tap');on=on==b.dataset.k?null:b.dataset.k;hov=null;mark();if(on&&!$('file')&&!(side.matches&&board.classList.contains('side_')))reveal(b,info)};
+ lib.onpointerover=e=>{if(e.pointerType!='mouse')return;const k=e.target.closest('[data-k]')?.dataset.k;const h=k&&(isEvo(k)||side.matches&&board.classList.contains('side_'))?k:null;if(h!=hov){hov=h;if(!on)mark()}};lib.onpointerleave=()=>{if(hov){hov=null;if(!on)mark()}};
  fill()}
 // ---------- How to Play: three pictures and three short paragraphs. Everything else is in the Library ----------
 const castle=(x,y,c,big)=>`<g transform="translate(${x} ${y}) scale(${big?1.25:.9})"><path d="M-15 14V-8h6v5h5v-5h8v5h5v-5h6v22z" fill="${c}" stroke="#17101f" stroke-width="2.5" stroke-linejoin="round"/><path d="M-4 14V6q4-5 8 0v8z" fill="#17101f"/>${big?'<path d="M-7-13l3 4 4-6 4 6 3-4v8H-7z" fill="#ffc93c" stroke="#17101f" stroke-width="1.6" stroke-linejoin="round"/>':''}</g>`;
@@ -8623,7 +9177,7 @@ const rarText=e=>{const L=LOW.filter(q=>E.rars(e).has(q)).map(q=>RAR[q]);return 
 const newCard=e=>{const c=E.C[e.id];return intro(c.name,`${rarText(e)} ${E.schoolOf(c)}${kin(e.id)}`,c.d+perks(e),rows(e))};
 // the explanation bubble
 const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.append(tip);let tipOn=null;
-const untip=()=>{tipOn=null;tip.hidden=true},showTip=x=>{tipOn=x;tip.innerHTML=x.dataset.tip?x.dataset.it?`<i>${x.dataset.tip}</i>`:`<b>${x.dataset.tip}</b>`:`<b>${x.dataset.l}</b> <span>${x.dataset.v}</span><br>${x.dataset.t}`;tip.hidden=false;const r=x.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-9>6?r.top-h-9:r.bottom+9)+'px'};
+const untip=()=>{tipOn=null;tip.hidden=true},showTip=x=>{tipOn=x;tip.innerHTML=x.dataset.term?`<b>${x.dataset.term}</b><br>${x.dataset.tip}`:x.dataset.tip?x.dataset.it?`<i>${x.dataset.tip}</i>`:`<b>${x.dataset.tip}</b>`:`<b>${x.dataset.l}</b> <span>${x.dataset.v}</span><br>${x.dataset.t}`;tip.hidden=false;const r=x.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-9>6?r.top-h-9:r.bottom+9)+'px'};
 addEventListener('pointerover',e=>{if(e.pointerType!='mouse')return;const x=e.target.closest?.('.chip,[data-tip]');if(x)showTip(x);else if(tipOn)untip()});
 addEventListener('click',e=>{const x=e.target.closest?.('.chip,[data-tip]');if(!x)return untip();if(tipOn==x&&e.pointerType!='mouse')untip();else showTip(x)});
 addEventListener('focusin',e=>{const x=e.target.closest?.('.chip,[data-tip]');if(x&&x.matches(':focus-visible'))showTip(x);else if(tipOn&&!x)untip()});scr.addEventListener('scroll',untip,{passive:true});
@@ -9655,7 +10209,7 @@ function casual(){bars(false);theme();show(`${head('Casual','Back')}<p class="so
  {'#bk':hub,'#rnd':async()=>{if(await ACC.need(1))random()},'#opn':async()=>{if(await ACC.need(1))gather()},'#new':async()=>{if(await ACC.need(1))kind_()},'#jn':()=>go_()},'mp casual');const i=$('cd'),go_=async()=>{if(!await ACC.need(1))return;const c=i.value.trim();if(!/^\d{4}$/.test(c)){$('oops').textContent='A lobby code has 4 numbers.';snd('no');return}i.blur();join(c)};listed='';pulse_();$('lobs').onclick=async e=>{const b=e.target.closest('.lob');if(!b||b.disabled)return;snd('tap');if(await ACC.need(1))join(b.dataset.c)};i.oninput=()=>{i.value=i.value.replace(/\D/g,'');$('oops').textContent=''};scr.querySelector('form').onsubmit=e=>{e.preventDefault();go_()}}
 addEventListener('pagehide',()=>{if(room)tell(room,{t:'bye'})});addEventListener('online',()=>{if(lines.size)link()});addEventListener('visibilitychange',()=>{if(!document.hidden&&lines.size&&!ws)link()});
 setTimeout(()=>{pulse_();setInterval(pulse_,1000)},2500);
-return{get where(){return where_()},friendly,join,redraw:()=>worldUI(),get hosting(){return R&&room&&!room.solo&&!R.pub&&!R.quick&&!R.open&&R.phase=='lobby'&&host()?{c:R.code,n:seats().length,x:R.rules.max,k:R.kind,f:R.rules.fmt,v:ver()}:null},tier,tally,lobbies,ph,kind_,info:()=>`<p>Fight other players in real time. You need a free account and an internet connection.</p><ul class="slots"><li><span><b>Random Opponent:</b> finds one other player. You both play the standard rules, and one battle decides the match.</span></li><li><span><b>With friends:</b> create a public lobby that everyone can see, or a private one, and share its code. It holds 2 to 10 players. The host chooses the mode, the format and the rules, and can add up to ${MOB} bots, which don't count towards the player limit.</span></li><li><span><b>Friends:</b> add players by name, and invite one to a friendly battle once a minute. The private lobbies of your friends are at the top of the lobby list. Friends who are both 18 or over can message each other, and Global Chat is for 18 and over too.</span></li><li><span><b>Casual Endless:</b> one open lobby for everyone. It starts 5 minutes after the first player joins, and bots take the places that are still empty then.</span></li></ul><h4>Runs against other players</h4><ul class="slots"><li><span><b>Standard:</b> 9 rounds, with a duel in rounds 3, 6 and 9, and 2 lives. When you lose a life, your towers get exactly the health the winner's towers had left. Whoever wins in round 9 wins the match, unless they are still behind on lives.</span></li><li><span><b>Boss Mode:</b> 9 rounds with bosses, then the Finale against each other. If your castle falls before the Finale, you lose all coins, 2 cards are exiled for each time it has fallen, and your side towers go on at 10% and your castle at 20%.</span></li><li><span><b>Endless:</b> up to 10 players with the same class, deck and extra perk. A duel every third round, until one is left.</span></li></ul><h4>Medals</h4><p>Competitive matches give medals for a win and cost some for a loss, more against stronger players and in longer modes. Ranks: Novice from 0, Apprentice from 200, Master from 500, Extreme from 900. Bots never play in Competitive.</p><h4>The standard rules</h4><p>${sum(CLASSIC)} The packs are free, and a deck holds up to ${CLASSIC.champ} champion. Your runs, coins and collection are not used and do not change.</p>`,hub,frame:frame_,play:play_,finish:finish_,built,clock:clock_,get on(){return !!M},get watching(){return M?.side===null},get early(){return !!M&&now_()<0},racing_:0,get racing(){return !!rc},get ranked(){return !!R?.ranked},leave:()=>back(hub),get duels(){return !!rc&&R?.rules.fmt!='boss'},get dueling(){return !!rc&&due()},arrive,fell,ask(){if(!M)return rc?ask_():undefined;if(M.side==null){M=null;live=false;$('app').classList.remove('watch');return state()}ask('Leave the Match?','You lose it, and the others play on without you. The battle does not stop while you decide.','Leave',()=>back(hub),'','Keep Fighting')},get R(){return R},get M(){return M},ME}})();
+return{get where(){return where_()},friendly,join,redraw:()=>worldUI(),get hosting(){return R&&room&&!room.solo&&!R.pub&&!R.quick&&!R.open&&R.phase=='lobby'&&host()?{c:R.code,n:seats().length,x:R.rules.max,k:R.kind,f:R.rules.fmt,v:ver()}:null},tier,tally,lobbies,ph,kind_,book:()=>({bots:MOB,champ:CLASSIC.champ,classic:sum(CLASSIC),presets:Object.entries(PRESETS).map(([k,v])=>[k,sum({...CLASSIC,...v})]),formats:Object.values(FMT)}),hub,frame:frame_,play:play_,finish:finish_,built,clock:clock_,get on(){return !!M},get watching(){return M?.side===null},get early(){return !!M&&now_()<0},racing_:0,get racing(){return !!rc},get ranked(){return !!R?.ranked},leave:()=>back(hub),get duels(){return !!rc&&R?.rules.fmt!='boss'},get dueling(){return !!rc&&due()},arrive,fell,ask(){if(!M)return rc?ask_():undefined;if(M.side==null){M=null;live=false;$('app').classList.remove('watch');return state()}ask('Leave the Match?','You lose it, and the others play on without you. The battle does not stop while you decide.','Leave',()=>back(hub),'','Keep Fighting')},get R(){return R},get M(){return M},ME}})();
 // ---------- Friends, friendly battles, Global Chat and direct messages. The rules are on the server (social.sql of the website); this only shows them.
 // N = the newest answer of mx_ping: chat (state: ok, age, minor or banned), dm, asks, unread, battles = invites, lobbies = the private lobbies of friends ----------
 const SOC=(()=>{

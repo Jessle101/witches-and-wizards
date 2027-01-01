@@ -1,6 +1,6 @@
-# Change log: v129, Version 1.51, log-in and accounts (1 January 2027, branch `v1.51`)
+# Change log: v130, Version 1.51, log-in and accounts (1 January 2027, branch `v1.51`)
 
-A patch the owner asked for, same version number. The game's rules and cards did not change, but the update is required (`required` is 129), so that everyone has the same log-in. **Database: migration `v151_login`** = `.github/server/login.sql` in the website's repo. The website has the same changes (its `.github/CHANGES.md`).
+A patch the owner asked for, same version number. The game's rules and cards did not change, but the update is required (`required` is 130), so that everyone has the same log-in. **Database: migration `v151_login`** = `.github/server/login.sql` in the website's repo. The website has the same changes (its `.github/CHANGES.md`).
 
 - **Google, Discord, GitHub:** a new player only chooses a username (`comeBack`, `ww_finish`, whose date of birth is optional now).
 - **Add Email and Password:** in the profile of an account without a password (`mx_login` says so). `addLogin` sends a 6-digit code, `prove` checks it, and only then is the password set, on the same account. The same address as the account has gets a log-in code (`/otp`), another address an email change (`PUT /user`, then `/verify`). Inside mystix.games the button opens the website's profile. After that, both ways in work.
@@ -8,7 +8,45 @@ A patch the owner asked for, same version number. The game's rules and cards did
 - **Email sign-up:** the code screen is back in use, because **Confirm email** is on again in Supabase (Sign In / Providers). Emails go through Purelymail (`noreply@mystix.games`). The template "Magic link or OTP" holds the 6-digit code now, like the others.
 - **One account per person:** a Google, Discord or GitHub log-in still never joins an account with a password (`mx_no_join`). New: a sign-up nobody verified no longer blocks the real owner of the address. What was typed there is thrown away.
 - **Tested:** the flows above in the real pages with a stand-in server and a real Postgres. **Not tested:** the installed apps and real phones.
-- **Way back:** build 128 is commit `baaf89e` on `main`, under a number above 129. Turn Confirm email off only together with that.
+- **Way back:** build 129 is commit `91f26c0` on `main`, under a number above 130. Turn Confirm email off only together with that.
+
+# Change log: v129, Version 1.51, the new Library (1 January 2027, branch `v1.51-library`)
+
+A patch to 1.51: same version, same mail. **Only the Library's screens and words changed.** The engine is the one of build 128, letter for letter, so the update is not required. No database change, no new save fields. Built on top of build 128 with everything in it kept.
+
+| What | Was | Now | Where in `index.html` |
+|---|---|---|---|
+| Sections | 8 | 12, under three headings: Collection, The Dungeon, The Rules. New: Opponents, Classes, How It Works, Glossary. Each has a picture, and the ones with things to unlock show how many you have | `SHELF`, `AISLES`, `SIGN`, `share` |
+| How It Works | | More than 30 pages in 5 tabs: Battles, Troops and Spells, Deck and Collection, Runes and Strength, Runs and Shop | `KNOW` (`battle`, `field`, `deckPage`, `power`, `runs`) |
+| Glossary | | About 80 words in 5 groups, and Banned, Discarded, Sold, Skipped and Exiled side by side. Players who type "discord" find Discard | `KNOW` (`WORDS`, `LOSS`) |
+| Words that explain themselves | | The first time a word like "exile" stands in a text it is underlined, and a tap or the mouse explains it | `GLOSS`, `gloss` |
+| Opponents | | All 36, with their plan, the answer to it, their cards and your record, and the 6 rare visitors | `KNOW` (`foes_`, `guests_`) |
+| Classes | | Every class with its numbers and cards, and the 4 difficulties side by side | `KNOW` (`classes_`, `modes_`) |
+| Good to Know | | On the pages of runes, artifacts, relics, grimoires and stat buffs: what their own text leaves out, such as which cards suit a rune, which relics clash, prices and the boss that unlocks it | `KNOW.more`, `NOTES` |
+| Families | Trait and cards | The family's artifact as well | `KNOW.kinMore` |
+| Multiplayer | One text, and Competitive "Coming soon" | 6 folds: how to play, battles, the rules, runs, Competitive and medals, friends and chat | `duels`, `MP.book` |
+| Search | Cards and boosts | Also words and every page | `leaves`, `LEAVES` |
+| On a PC | One narrow column | The sections at the side, pages in up to 3 columns, and a panel beside the cards that shows what you point at | `.libs_`, `.side_`, `#sheet` |
+| On a phone | | 3 rows of 4 sections, compact pages that fold | `<style id="libs">` |
+| Speed | Every picture was drawn at once | Pictures inside a closed fold wait until it is opened | `paint`, `shut_` |
+
+**Words that were wrong or incomplete, set right by the code:**
+
+- New cards and Rune Packs said that all runes are equally likely. Invisible is 4 times rarer, and only unlocked runes turn up.
+- The Enhanced Grimoire Pack left out The Wish, which is rarer than the other Mythix grimoires.
+- "All towers are restored after a boss, unless Warlock or Extreme": those get half, and fallen towers stay down. With Glass Castle nothing heals.
+- A Boss Card's page gave it the odds of Lucky and Rich cards (50% for 1 Mana, 3 coins a win). It is 20% for 1 Mana each time it walks out, and 1 in 32 for 20 coins after a win.
+- Starting Decks left out the Cheapskate.
+- Multiplayer called Competitive "Coming soon".
+
+**Where the numbers come from:** the pages read them from `E` while they are drawn, so a later change of a price or a chance shows by itself. What the rules keep nowhere as a number is written by hand, and `tests/library.js` plays those facts out. When it fails after a change of the rules, the page named in the test needs new words.
+
+**When you add something:** a new card, rune, grimoire, artifact, relic, stat buff, class, opponent or difficulty turns up in the Library by itself. A new rule or word needs a line in `KNOW`, above `const SHELF`.
+
+- **Tested:** `tests/library.js` (24 facts), every page, entry, link and search new and revealed in a simulated browser, and `tests/browser/library.py` in Chrome at 340, 390, 1180 and 1600 pixels wide: no errors, nothing runs off the screen.
+- **Not tested:** real phones and the installed apps.
+- **Seen on the way, not changed:** a boss shakes off some stuns 40% sooner and others 60% sooner, depending on what stuns it.
+- **Way back:** build 128 is commit `baaf89e` on `main`, under a number above 129.
 
 # Change log: v128, Version 1.51, High Hopes exiles (1 January 2027, branch `v1.51`)
 
