@@ -516,7 +516,11 @@ Released on `main` on 1 January 2027, source on branch `new-art`, on top of `v1.
 
 ### v136, Version 1.60, boosts that scale, ready but not released
 
-Source on branch `boosts`, on top of `chest-fix`. **Every artifact, rune, relic and stat buff needs a line in `TIER`**: its tier (1 flat, 2 grows, 3 multiplies, 4 repeats or converts) and its kind. `WEIGH` holds how likely each tier is at each stage, `GROW`, `MULT` and `LOOPS` hold the numbers of the new boosts, `TOUGH` how fast opponents' health grows in Endless. The order of the sums is written above `stat`. New multipliers go in `TIMES`, new repeats in `AGAIN`, things counted in a battle in `S.feats`, banked by `banked()`. `SOLOART` keeps the new ones out of matches. Tests in `t136`. To go back: build 135 is commit `7a72a7c` on `main`. It needs a build number above 136.
+Source on branch `boosts`, on top of `chest-fix`. **Every artifact, rune, relic and stat buff needs a line in `TIER`**: its tier (1 flat, 2 grows, 3 multiplies, 4 repeats or converts) and its kind. `WEIGH` holds how likely each tier is at each stage, `GROW`, `MULT` and `LOOPS` hold the numbers of the new boosts, `TOUGH` how fast opponents' health grows in Endless. The order of the sums is written above `stat`. New multipliers go in `TIMES`, new repeats in `AGAIN`, things counted in a battle in `S.feats`, banked by `banked()`. `SOLOART` keeps the new ones out of matches. Tests in `t136` and `t137`. To go back: build 135 is commit `7a72a7c` on `main`. It needs a build number above 136.
+
+- **Endless difficulty is three things.** `TOUGH`: health, nothing extra until Prestige 4, a step at `wall` (5), then slowly at first and faster later. **Measure whole runs, not only boss fights from full towers:** tower damage carries over, and the same numbers are far harder that way. `BANES`: one curse for each boss, with its value at Prestige 1 to 8. `secondOf`: the second boss from Prestige `BANE.twin` (5). Pairs that should never meet go in `BANEOUT`.
+- **A new boss needs a line in `BANES`**: name, text, 8 values that never go down. What it does goes in `hexCard` (a card being played), `hexed` (all the time) or where the number is made. Never in a match (`run.duel`), and never on the run itself: the fight uses a copy (`asFought`).
+- **How the curses were tuned:** the same saved runs against the same boss, with and without one curse, at Prestige 2, 5 and 7. Aim for 5 to 12 points of win rate each.
 
 ### v135, Version 1.52, chests that froze, released
 

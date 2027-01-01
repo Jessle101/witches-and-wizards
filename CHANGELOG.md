@@ -33,13 +33,39 @@ The owner's request: sort every boost into four tiers, turn simple flat boosts i
 | Grand Finale | The text left out that troops are X2 stronger from 2:00 | The text says it. Nothing else changed |
 | How boosts add up | Each boost was worked out where it was used | One fixed order, and every X multiplies every other X |
 | What is offered | Any boost of a rarity was equally likely | The rarity is rolled first, as before. Within it, the weight depends on the tier and the stage (`WEIGH`). Repeats and conversions never come before round 7 |
-| Endless | Opponents grew by the same step every prestige | From Prestige 1, the health of their troops, buildings and castles is also multiplied by `1.05 ^ (prestige ^ 2)` on Apprentice (`TOUGH`): X1.05, X1.22, X1.55, X2.18, X3.39, X5.79. Their damage does not change |
+| Endless | Opponents grew by the same step every prestige | The same until Prestige 4. From Prestige 5, their troops, buildings and castles also get a health multiplier (`TOUGH`): X2.5 at Prestige 5 on Apprentice, X2.65, X2.98, X3.51, X5.37 at Prestige 10, X25.4 at Prestige 15. Their damage does not change |
+| Boss fights in Endless | The boss, its restriction, its helpers and its marks | The same, and a curse of its own, for that fight only (below). From Prestige 5 a second boss joins, with its restriction and its curse |
+| The round before a boss | The boss showed when you got there | From Prestige 1, the shop and the screen before the fight also show the next boss, its second boss, restrictions and curses, one round early |
+
+**Boss curses (12 new, `BANES`)**
+
+From Prestige 1, only in the fight with that boss, never in the first run and never in a match. They get stronger every prestige and stop growing at Prestige 8. Nothing in them is random.
+
+| Boss | Curse | What it does | Prestige 1 | Prestige 5 | Prestige 8 |
+|---|---|---|---|---|---|
+| The Bone Warden | Thin Bones | Your troops have less health | 6% | 20% | 33% |
+| The Mimic | Stolen Treasure | Your last artifacts do nothing. Boss artifacts do not count | 1 | 2 | 2 |
+| The Executioner | Tallest First | Your strongest cards lose half of their bonus | 1 | 3 | 5 |
+| The Weaver | Sticky Floor | Your troops walk slower | 10% | 33% | 50% |
+| The Glutton | Crumbs | Your Mana fills slower | 5% | 15% | 27% |
+| The Minotaur | Closed Paths | After you play a troop or building, its lane is shut to you. Spells still work | 3 s | 7.5 s | 12 s |
+| The Hydra | Cold Blood | Your troops attack slower | 10% | 29% | 45% |
+| The Puppet King | Long Strings | Your troops and buildings take longer to get ready | 0.8 s | 2.4 s | 4 s |
+| The Court of Shades | Fading Memories | Every card you play makes your next ones weaker, down to 35% | 1% | 4% | 8% |
+| The Clockmaker | Ticking Down | Your towers lose some of their full health every second | 0.4% | 1.5% | 2.1% |
+| The Dealer | House Cut | Every 3rd card you play costs more Mana, up to 10 | +1 | +2 | +4 |
+| Ken the Great | Tiny Towers | Your towers have less health and do less damage | 20% | 60% | 85% |
+
+- **The wall:** boss fights won by weak, average, good and top builds on Apprentice (72 each): Prestige 4 69, 75, 94, 93%. Prestige 5 11, 16, 58, 75%. Prestige 8 2, 12, 40, 50%. Prestige 10 1, 8, 34, 41%.
+- **How close they are in power:** the same strong builds against the same bosses, with one curse at a time. At the strength of Prestige 6 each costs 4 to 12 points of win rate, at Prestige 8 3 to 14 (96 fights each, give or take 4).
+- **Second boss (`secondOf`):** from Prestige 5, always one of the six bosses of rounds 3 and 6, rolled with the run's opponents, so it does not change when you reload. It brings its restriction and its curse, not its body. The Court of Shades already brings two bosses, so it gets the curse of the first one and nothing else.
+- **Ken the Great:** everything he had is unchanged. Tiny Towers and the second boss come on top.
 
 - **How a number is made now:** base, then flat additions, then percent added together, then every multiplier, then conversions. Repeats run last (`AGAIN`, `again`). The order is written above `stat` in the code.
 - **Counters** (`S.feats`, `S.slain`) are kept during a battle and banked once, in `banked`. A lost battle banks nothing for Battle Rhythm.
 - **Not changed:** multiplayer matches. The new and returned artifacts are not offered there (`SOLOART`), and the chances there are even.
 - **Saves:** runs saved in build 135 open and go on.
-- **Tests:** `tests/t136.js` is new and in `run_all.sh`. `t81`, `t110`, `t111`, `t113` and `t123` were changed where numbers changed on purpose.
+- **Tests:** `tests/t136.js` (boosts) and `tests/t137.js` (curses, second bosses, Endless health) are new and in `run_all.sh`. `t81`, `t110`, `t111`, `t113` and `t123` were changed where numbers changed on purpose.
 - **Simulated runs** (computer player, Apprentice, 20 runs, 60 boss fights for each prestige): with the new boosts 91, 98, 95, 83, 83, 70, 60, 58 and 41% won from the first run to Prestige 8. Without them 90, 98, 91, 63, 31 and 16% up to Prestige 5. Build 135 (30 runs): 86, 90, 92, 84, 73 and 65%. Kingslayer alone won 22 of 24 at X1.1, and 17 of 24 at X1.05; no boost won 6 of 24.
 - **Not tested:** real phones, the installed apps, logged-in play, and matches between two people online. Screens were checked in WebKit, the engine of Safari, at phone and PC size.
 - To go back: build 135 is commit `7a72a7c` on `main`. It needs a build number above 136.
