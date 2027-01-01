@@ -1,4 +1,4 @@
-# Change log: v136, Version 1.60, boosts that scale (1 January 2027, branch `boosts`)
+# Change log: v136, Version 1.60, boosts that scale and boss curses (2 January 2027, branch `boosts`)
 
 The owner's request: sort every boost into four tiers, turn simple flat boosts into ones that grow, make separate multipliers multiply each other, add repeats and conversions, and weight what is offered by how far the run is. Built on top of build 135. **Update required** (`required` is 136): the engine changed.
 
