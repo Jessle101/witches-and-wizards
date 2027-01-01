@@ -1,9 +1,10 @@
 # Change notes
 
-What changed, newest first, for both developers and both Claudes. `main` holds only the built game. The source, tests, database setup, full change log (`CHANGELOG.md`) and handover (`HANDOFF.md`) are on the version's branch: **`v1.48.1`** now (`v1.47` plus builds 121 to 124).
+What changed, newest first, for both developers and both Claudes. `main` holds only the built game. The source, tests, database setup, full change log (`CHANGELOG.md`) and handover (`HANDOFF.md`) are on the version's branch: **`new-art`** now (`v1.47` plus builds 121 to 125).
 
 | Build | Version | What changed | Source branch |
 |---|---|---|---|
+| 125 | 1.49 | The new art. Every troop except Ken has better shapes, shading and eyes, and is seen from the side, the front and the back. New walking, attacks, hits, deaths and effects, and a calmer floor. Only drawing changed: the engine is the one of build 124, so the update is not required. No database change. Tried in Chrome and in Safari's engine, not on real phones yet. Way back: build 124 is commit `ae7691a`, under a number above 125 | `new-art` |
 | 124 | 1.48 | Ken drafts 2 cards in a first run and up to 4 later. The Unbound Storm Dragon is weaker, the Hellhound faster and tougher. The Count only goes after ground enemies and follows them. The Family Tree offers 3 families, never Elder Dragons. Grimoires no longer lose runes that they promise to carry over. The engine changed, so the update is required. No database change | `v1.48.1` |
 | 123 | 1.48 | The run economy. Opponents and bosses keep up with your cards at every prestige, Master and Extreme are harder, new prices, par is 1:00 and 2:30, Training costs more and shops get better with each prestige, more Prestige Points. Every number with its reason and the win rates before and after are in `CHANGELOG.md`. The engine changed, so the update is required. No database change | `economy` |
 | 122 | 1.47 | Open Shelf shows all 8 artifact slots. The screen drew only 5, so artifacts 6 to 8 could not be seen, sold or swapped. Only screens changed, not the engine or the database. The update is required so that everyone gets it | `open-shelf` |
