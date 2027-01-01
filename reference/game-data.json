@@ -4466,6 +4466,92 @@
     "knock": 20
    }
   },
+  "clocktower": {
+   "name": "Clock Tower",
+   "school": "building",
+   "rarity": "champion",
+   "cost": 6,
+   "k": "bld",
+   "n": 1,
+   "hp": 1600,
+   "dmg": 0,
+   "cd": 1,
+   "first": 0,
+   "range": 0,
+   "sp": 0,
+   "r": 20,
+   "life": 30,
+   "sz": 1.1,
+   "d": "<b>On Deploy:</b> all of your troops move and attack 30% faster for 5 seconds. Repeats every 10 seconds.",
+   "act": "clock"
+  },
+  "wishingwell": {
+   "name": "Wishing Well",
+   "school": "building",
+   "rarity": "champion",
+   "cost": 5,
+   "k": "bld",
+   "n": 1,
+   "hp": 1400,
+   "dmg": 0,
+   "cd": 1,
+   "first": 0,
+   "range": 0,
+   "sp": 0,
+   "r": 20,
+   "life": 30,
+   "sz": 1.06,
+   "d": "For every 6 Mana worth of enemies that fall within 5 tiles, the last troop you lost climbs out with half of its health.",
+   "act": "well"
+  },
+  "emptythrone": {
+   "name": "The Throne",
+   "school": "building",
+   "rarity": "champion",
+   "cost": 4,
+   "k": "bld",
+   "n": 1,
+   "hp": 1300,
+   "dmg": 0,
+   "cd": 1,
+   "first": 0,
+   "range": 0,
+   "sp": 0,
+   "r": 20,
+   "life": 25,
+   "sz": 1.08,
+   "d": "Your first troop to touch it sits down. It attacks 40% faster, reaches 3 tiles further, and nothing can hurt it until the throne breaks.",
+   "act": "throne"
+  },
+  "eclipse": {
+   "name": "Eclipse",
+   "school": "spell",
+   "rarity": "champion",
+   "cost": 6,
+   "k": "spell",
+   "rad": 300,
+   "dmg": 0,
+   "twr": 0,
+   "d": "The whole arena goes dark for 5 seconds. Enemy troops and towers cannot see anything more than 2 tiles away.",
+   "act": "eclipse",
+   "lead": 0.5,
+   "dims": 1
+  },
+  "curtaincall": {
+   "name": "Curtain Call",
+   "school": "spell",
+   "rarity": "champion",
+   "cost": 7,
+   "k": "spell",
+   "rad": 60,
+   "dmg": 0,
+   "twr": 0,
+   "d": "The last 3 troop cards you played walk out beside your castle again, with half of their health. Champions stay backstage.",
+   "own": 1,
+   "act": "curtain",
+   "lead": 0.5,
+   "stage": 1
+  },
   "giflop": {
    "name": "Belly Flop",
    "school": "spell",
@@ -7546,6 +7632,11 @@
   "trredwood",
   "trthorn",
   "gitiny",
+  "clocktower",
+  "wishingwell",
+  "emptythrone",
+  "eclipse",
+  "curtaincall",
   "giflop",
   "gistalk",
   "piswab",
@@ -9825,6 +9916,10 @@
    "Unlocked 3x",
    "Unbans up to 3 random cards. For each one, a random card in your deck or collection loses 1."
   ],
+  "reversal": [
+   "Reversal",
+   "Choose 2 cards. Their bonuses turn around completely: -5 becomes +5, and +10 becomes -10."
+  ],
   "bonanza": [
    "Unban Bonanza",
    "5% chance to unban every one of your banned cards."
@@ -9924,6 +10019,26 @@
   "ru_wild": [
    "Wild",
    "It is a common, rare, epic and legendary card, all at once."
+  ],
+  "ru_lastlaugh": [
+   "Last Laugh",
+   "When its health runs out, it fights on for 4 more seconds. Nothing can hurt it then, and nothing can save it."
+  ],
+  "ru_adopted": [
+   "Adopted",
+   "It belongs to every family at once. It counts toward every Family Trait and every family artifact, and gets each one you have."
+  ],
+  "boomerang": [
+   "Boomerang",
+   "Choose a card. If it is banned, exiled or discarded, it comes back after the next round with +3, up to +15 in total. Selling it does not count."
+  ],
+  "gilded": [
+   "Gilded",
+   "Choose a card. It has +1 for every 20 coins you hold when a battle starts, up to +10."
+  ],
+  "soulmates": [
+   "Soulmates",
+   "Choose 2 cards. After you play one, the other costs 2 less Mana, but at least 1, until you play it. If one is banned, so is the other."
   ]
  },
  "GRIMS": {
@@ -10065,7 +10180,7 @@
   ],
   "oneonly": [
    "The One and Only",
-   "After the next round, a random single card in the shop has every rune there is. Until then, you can't hold single cards. If you buy it, this grimoire is exiled for the rest of the run."
+   "After the next round, a random single card in the shop has every rune there is, except the Mythix ones. Until then, you can't hold single cards. If you buy it, this grimoire is exiled for the rest of the run."
   ],
   "galore": [
    "Artifact Galore",
@@ -11503,7 +11618,9 @@
   "taunt": "Taunt",
   "chill": "Chill",
   "burst": "Burst",
-  "comeback": "Return"
+  "comeback": "Return",
+  "lastlaugh": "Last Laugh",
+  "adopted": "Adopted"
  },
  "EXTRA": {
   "ethereal": [
@@ -12361,6 +12478,26 @@
    "n": "Growth Spurt",
    "d": "After 8 seconds he shoots up, with 50% more health and damage."
   },
+  "clocktower": {
+   "n": "Thirteenth Hour",
+   "d": "When it falls or runs down, it strikes one last time: every enemy troop is frozen for 2 seconds."
+  },
+  "wishingwell": {
+   "n": "Good Wish",
+   "d": "Whoever climbs out has full health and +2."
+  },
+  "emptythrone": {
+   "n": "Long Live the King",
+   "d": "When the throne breaks, its ruler heals fully and gains +4."
+  },
+  "eclipse": {
+   "n": "Totality",
+   "d": "Your troops hit 30% harder in the dark."
+  },
+  "curtaincall": {
+   "n": "Standing Ovation",
+   "d": "They attack 30% faster for their first 5 seconds."
+  },
   "giflop": {
    "n": "He Gets Up",
    "d": "A Tiny climbs out of the hole and joins the fight."
@@ -12899,7 +13036,7 @@
    "k": "mystic",
    "n": 1,
    "left": 1,
-   "d": "A Mythix grimoire or artifact."
+   "d": "A Mythix rune, permanent effect, training, grimoire or artifact."
   }
  },
  "CHEST": {

@@ -15,6 +15,17 @@ The owner's list. **Update required** (`required` is 126): the engine changed. N
 | Magistra | A long text | A short one that says the same | `CLASSES.magistra` |
 | Necromancer (key `necromancer`) | | Called "I'm a Fun Guy", with a new portrait. Same key, deck and numbers, so runs and records stay | `CLASSES.necromancer` |
 | New class: Necromancer (key `lich`) | | Decks of 4 Demons and 4 Ghosts or 4 Night Court cards, so two traits from the start. Troops that you sell, discard or exile go to the Graveyard, which starts with 2. After 20 seconds and then every 40, one rises as a spirit with half its health for 15 seconds. 2 rise from 6 troops, 3 from 12. Towers have 20% less health. Works in matches too | `CLASSES.lich`, `RISEN`, `graveOf`, `graveKit`, `classDeck`, `EVERY` |
+| Mythix runes | | **Last Laugh** (troops): when its health runs out it fights on for 4 seconds, nothing can hurt or save it. **Adopted** (any card): belongs to every family, for traits and family artifacts. A card holds 1 Mythix rune at most, and it fills a rune space | `MYTHS`, `MYRUNES`, `hurt`, `famUp`, `clanUp` |
+| Mythix permanent effects | | **Boomerang**: back after the next win when banned, exiled or discarded, with +3, up to +15 in total. **Gilded**: +1 for every 20 coins when a battle starts, up to +10. **Soulmates** (2 cards): after you play one, the other costs 2 less Mana, and a ban takes both. Basic White Girl and Afraid remove them | `MYPERMS`, `homing`, `flung`, `outfit`, `mated`, `setBan` |
+| Mythix training | | **Reversal**: choose 2 cards, their bonuses turn around (-5 becomes +5, +10 becomes -10) | `RUNES.reversal`, `choose` |
+| Where they turn up | | As a Mythix bonus in a chest, in the same draw as the 4 older Mythix items, with the same total odds. Each rune in an Enhanced Rune Pack and each training in any Training Pack has the chance that a grimoire has (`ONLY`). Never in a match, and never as a random rune | `MYTHKEY`, `mysteries`, `rollPick` |
+| Clock Tower (`clocktower`) | | Champion building, 6 Mana, Steamworks. Your troops move and attack 30% faster for 5 seconds, every 10. Unbound: freezes enemy troops for 2 seconds at its end | `ACT.clock` |
+| Wishing Well (`wishingwell`) | | Champion building, 5 Mana, Leprechauns. For every 6 Mana of enemies that fall within 5 tiles, the last troop you lost (no champions) is back with half its health. Unbound: full health and +2 | `ACT.well`, `wished` |
+| The Throne (`emptythrone`) | | Champion building, 4 Mana, Armour. The first troop to touch it sits down: 40% faster attacks, 3 tiles more reach, cannot be hurt or aimed at. Troops that only go for buildings walk on. Unbound: heals fully and +4 when it breaks | `ACT.throne`, `SAT` |
+| Eclipse (`eclipse`) | | Champion spell, 6 Mana, Night Court. For 5 seconds enemy troops and towers see 2 tiles. Unbound: your troops hit 30% harder | `ACT.eclipse`, `b.dim`, `b.noon` |
+| Curtain Call (`curtaincall`) | | Champion spell, 7 Mana, Spells. The last 3 troop cards you played come out again at half health, no champions. Unbound: 30% faster attacks for 5 seconds | `ACT.curtain`, `S.acts` |
+| Encore | Every 3rd spell | The same, but not for champion spells | `spun` |
+| The new art | | The Giants are tagged for it (head, hands, feet, hat), turn to the front and back, and everything new has the new shading | `giantly`, `gitiny` |
 | Library | | Families: every family, its trait and its cards. Boosts has Training Packs with their 12 runes. A card's page names its family's trait. "All" counts them, so the total went up | `SHELF`, `kins`, `every`, `USED.r` |
 | Your Cards, card pages | | Show the active traits. A Necromancer sees the Graveyard | `collection`, `perks` |
 
@@ -47,7 +58,8 @@ The owner's list. **Update required** (`required` is 126): the engine changed. N
 
 - **Classes against normal opponents** (first run, simple computer player, 110 battles each): Squire 73%, I'm a Fun Guy 79%, Necromancer 88%, with a Graveyard filled a little faster than most people will. If he turns out too strong, change `RISEN` or his `wall`.
 - **Fixed on the way:** Buff 2x stopped the run when only one card could take it (seen once in random test runs). That card gets both now.
-- **Tests:** `tests/t125.js` is new. `t107`, `t111` and `t120` were changed where the rules changed on purpose. The last line of `t107` ("plays nearly all of them") is random and also fails now and then on build 124.
+- **Champion cards and Mythix items were not balanced against each other.** They are meant to be strong.
+- **Tests:** `tests/t125.js` and `tests/t126.js` are new. `t107`, `t111` and `t120` were changed where the rules changed on purpose. The last line of `t107` ("plays nearly all of them") is random and also fails now and then on build 124.
 - **Not tested:** a real browser, phones, the installed apps, logged-in play, a match between two people, and how it feels to a person.
 
 # Change log: v125, Version 1.49, the new art (1 January 2027, branch `new-art`)

@@ -2,7 +2,7 @@
 
 Made by `node tools/make_ids.js` from the engine itself. The left column is what code and saves use; never rename those.
 
-## Cards players can own (257)
+## Cards players can own (262)
 
 | ID | Name | Rarity | Mana | Kind (unit = troop, bld = building) | Unbound form |
 |---|---|---|---|---|---|
@@ -180,6 +180,11 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `trredwood` | Redwood | legendary | 8 | unit | Evergreen |
 | `trthorn` | Thornwall | common | 3 | bld | Overgrowth |
 | `gitiny` | Tiny | common | 3 | unit | Growth Spurt |
+| `clocktower` | Clock Tower | champion | 6 | bld | Thirteenth Hour |
+| `wishingwell` | Wishing Well | champion | 5 | bld | Good Wish |
+| `emptythrone` | The Throne | champion | 4 | bld | Long Live the King |
+| `eclipse` | Eclipse | champion | 6 | spell | Totality |
+| `curtaincall` | Curtain Call | champion | 7 | spell | Standing Ovation |
 | `giflop` | Belly Flop | rare | 4 | spell | He Gets Up |
 | `gistalk` | Beanstalk | epic | 6 | bld | The One Upstairs |
 | `piswab` | Swabbies | common | 2 | unit | Mutiny |
@@ -631,6 +636,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `overpowered` | Overpowered | A random card in your deck or collection gains +10. Every other card you own loses 1. |
 | `unlocked` | Unlocked | Choose 1 of 4 banned cards and unban it. |
 | `unlocked3` | Unlocked 3x | Unbans up to 3 random cards. For each one, a random card in your deck or collection loses 1. |
+| `reversal` | Reversal | Choose 2 cards. Their bonuses turn around completely: -5 becomes +5, and +10 becomes -10. |
 | `bonanza` | Unban Bonanza | 5% chance to unban every one of your banned cards. |
 | `enchant` | Enchant | Choose 1 of 4 cards, then choose any rune to give it. |
 | `unenchant` | UnEnchant | Choose 1 of 4 enchanted cards and remove one of its runes. |
@@ -656,6 +662,11 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `ru_cursed` | Cursed | It costs 1 less Mana, but each time you play it your weakest tower loses 3% of its full health. It can never destroy the tower. |
 | `ru_rich` | Rich | It pays 3 coins after every win with it in your deck, or 1 if time ran out. |
 | `ru_wild` | Wild | It is a common, rare, epic and legendary card, all at once. |
+| `ru_lastlaugh` | Last Laugh | When its health runs out, it fights on for 4 more seconds. Nothing can hurt it then, and nothing can save it. |
+| `ru_adopted` | Adopted | It belongs to every family at once. It counts toward every Family Trait and every family artifact, and gets each one you have. |
+| `boomerang` | Boomerang | Choose a card. If it is banned, exiled or discarded, it comes back after the next round with +3, up to +15 in total. Selling it does not count. |
+| `gilded` | Gilded | Choose a card. It has +1 for every 20 coins you hold when a battle starts, up to +10. |
+| `soulmates` | Soulmates | Choose 2 cards. After you play one, the other costs 2 less Mana, but at least 1, until you play it. If one is banned, so is the other. |
 
 ## Grimoires
 
@@ -695,7 +706,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `ban2` | Ban 2x | Choose 1 of 4 cards to ban, twice. |
 | `confidence` | Confidence | Exile every card that is not in your deck. If that exiles 10 cards or more, choose one of your Commanders to be Unbound for good. |
 | `flyhigh` | Fly High | A random troop card with 2 or more rarities gains the Flying rune. |
-| `oneonly` | The One and Only | After the next round, a random single card in the shop has every rune there is. Until then, you can't hold single cards. If you buy it, this grimoire is exiled for the rest of the run. |
+| `oneonly` | The One and Only | After the next round, a random single card in the shop has every rune there is, except the Mythix ones. Until then, you can't hold single cards. If you buy it, this grimoire is exiled for the rest of the run. |
 | `galore` | Artifact Galore | Exile all of your cards and set your coins to -100. Then receive 4 blessed cards at random, with 5 runes each. You now have 10 artifact slots instead of 5, and 2 boss artifact slots instead of 1. This grimoire is then exiled for the rest of the run. |
 | `promotion` | Promotion | Choose 1 of 4 cards. It becomes a random card you do not own that is one rarity higher, up to legendary. Stat changes and runes carry over. |
 | `lastchance` | Last Chance | Keep 8 random cards and discard all the others. Banned cards are exiled. Those 8 become your deck and become Lucky: 50% chance of 1 Mana each time you play one. Your collection limit becomes 0. |
@@ -740,7 +751,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `hire` | Hire a Commander | 55 | A random Commander you do not own: 50% rare, 40% epic, 9.9% legendary, 0.1% champion. They stay for the whole run, at +2. The King can turn up Unbound as a legendary. |
 | `artifact1` | Random Artifact |  | A single artifact. |
 | `commander` | Commander | 0 | A random Commander you do not own. |
-| `mystic` | Mythix Bonus | 0 | A Mythix grimoire or artifact. |
+| `mystic` | Mythix Bonus | 0 | A Mythix rune, permanent effect, training, grimoire or artifact. |
 
 ## Chests
 
