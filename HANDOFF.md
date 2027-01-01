@@ -513,6 +513,21 @@ Live on `main`. Version 1.26 plus only the `magistra` class and the random start
 ### v125, Version 1.49, the new art, released
 
 Released on `main` on 1 January 2027, source on branch `new-art`, on top of `v1.48.1`. Only drawing changed, the engine is the one of build 124, so `required` stayed at 124. How it works is under "Bodies in battle" in section 3.3b. Test: `tests/browser/newart.py`. It was tried in Chrome and in Safari's engine, not on real phones: do the checklist in section 7 by hand. To go back: build 124 is commit `ae7691a` on `main`. It needs a build number above 125, or installed apps will not take it.
+
+### v134, Version 1.52, the bosses, released
+
+Released on `main` on 1 January 2027. Source on branch `bosses`, on top of `v1.51`. 12 bosses, 8 levels. To go back: build 133 is commit `0de1dae` on `main`. It needs a build number above 134 and `required` as it is.
+
+- **Start from this branch.** The source of the -4 of Family Reunion (one of the two builds 133) is only here. Branch `v1.51` does not have it.
+- **To add a boss, search `index.html` for `weaver`.** It stands in every place that a boss needs: its body in `C`, `BOSS` (rules, goons, `more` for the other goon groups, `tip`), one list for each of its numbers in `numbers()` with exactly `TOPLV` entries, its clocks in `ruleClock`, what it does in `torment` (on a timer) or `touched` (when you play a card), `MARKS` and `MARKOF`, 2 artifacts in `SIGS`, `GEMS` and `SIG`, its drawing in `SP`, front and back in `F('weaver',...)`, `EL`, `ST` and `DIE`, its faces, box, voice, lines, `WHO` and `LORE` in `PX`, its tunes, `TELL`, `FIELD`, `HINT`, `HARDER`, `STAGE`. `tests/bosses_test.js` fails if the rules are not complete.
+- **Lists in `b.rule` are replaced, never changed in place.** Copies of a battle share them, and the computer player looks ahead on copies.
+- **Warnings go in `bossOver`, not in `OVERX`**, or the dark of the Court of Shades hides them.
+- **Fury** only makes waiting shorter (`z` in `torment`). Anything the player has to react to runs on `dt`.
+- **Contracts:** `PACTS`, sizes small, fair, steep, 0 = not offered at that size. Signed in `run.pact` for one fight (`at`, `p`), read with `pactOf`. No signature, no contract. What they cost was measured with the same runs and every contract in turn; do that again before changing one. "Boss Reveal" and "Broken Shackle" let you walk away.
+- **Who comes next:** `drawBoss` reads `RECALL.boss`, which the page fills from `ui.lords` (new in the save). The engine alone has an empty list, so in tests everybody is equally likely.
+- **Achievements:** `setfree` and `wholestory` count any 7 different bosses, so a new boss never makes them harder. The website still says "all 7 bosses".
+- **`ease`** is how fast a boss's Mana fills, and the first thing to change if one is too hard or too easy.
+
 ### v127, Version 1.51, released
 
 Released on `main` on 1 January 2027, source on branch `v1.51`, on top of `v1.50-new`. To go back: build 126 is commit `8939c6a` on `main`, under a number above 127. Everything that changed is at the top of `CHANGELOG.md`.

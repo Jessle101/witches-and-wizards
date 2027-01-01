@@ -1086,6 +1086,162 @@
    "boss": 1,
    "d": "The bosses you beat, back for a rematch."
   },
+  "weaver": {
+   "name": "Weaver",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 9,
+   "k": "unit",
+   "n": 1,
+   "hp": 2900,
+   "dmg": 235,
+   "cd": 1.4,
+   "first": 0.5,
+   "range": 80,
+   "see": 110,
+   "sp": 20,
+   "r": 16,
+   "m": 20,
+   "air": 1,
+   "hop": 1,
+   "slow": 1.5,
+   "slowk": 0.75,
+   "shot": "silk",
+   "ps": 250,
+   "boss": 1,
+   "d": "Everything she makes is for somebody."
+  },
+  "glutton": {
+   "name": "Glutton",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 9,
+   "k": "unit",
+   "n": 1,
+   "hp": 4600,
+   "dmg": 400,
+   "cd": 2.2,
+   "first": 0.6,
+   "range": 20,
+   "see": 110,
+   "sp": 15,
+   "r": 19,
+   "m": 25,
+   "splash": 28,
+   "boss": 1,
+   "d": "He will tell you that he has eaten already."
+  },
+  "minotaur": {
+   "name": "Minotaur",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 9,
+   "k": "unit",
+   "n": 1,
+   "hp": 3300,
+   "dmg": 300,
+   "cd": 1.6,
+   "first": 0.5,
+   "range": 20,
+   "see": 120,
+   "sp": 22,
+   "r": 17,
+   "m": 22,
+   "charge": 2,
+   "boss": 1,
+   "d": "He runs after everyone. Nobody has ever stayed to ask why."
+  },
+  "clockmaker": {
+   "name": "Clockmaker",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 9,
+   "k": "unit",
+   "n": 1,
+   "hp": 3500,
+   "dmg": 200,
+   "cd": 1,
+   "first": 0.5,
+   "range": 80,
+   "see": 110,
+   "sp": 18,
+   "r": 16,
+   "m": 22,
+   "air": 1,
+   "shot": "cog",
+   "ps": 280,
+   "boss": 1,
+   "d": "It has been one minute to midnight for a hundred years."
+  },
+  "dealer": {
+   "name": "Dealer",
+   "school": "troop",
+   "rarity": "legendary",
+   "cost": 9,
+   "k": "unit",
+   "n": 1,
+   "hp": 3300,
+   "dmg": 88,
+   "cd": 1.3,
+   "first": 0.5,
+   "range": 85,
+   "see": 110,
+   "sp": 20,
+   "r": 15,
+   "m": 20,
+   "air": 1,
+   "multi": 3,
+   "shot": "ace",
+   "ps": 300,
+   "boss": 1,
+   "d": "He has never lied to anyone. Read the small print."
+  },
+  "spiderling": {
+   "name": "Spiderling",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 1,
+   "token": 1,
+   "k": "unit",
+   "n": 1,
+   "hp": 210,
+   "dmg": 82,
+   "cd": 1,
+   "first": 0.35,
+   "range": 11,
+   "see": 120,
+   "sp": 38,
+   "r": 8,
+   "m": 2,
+   "gapx": 11,
+   "hop": 1,
+   "deploy": 0.5,
+   "sz": 0.6,
+   "d": ""
+  },
+  "waiter": {
+   "name": "Waiter",
+   "school": "troop",
+   "rarity": "common",
+   "cost": 1.5,
+   "token": 1,
+   "k": "unit",
+   "n": 1,
+   "hp": 340,
+   "dmg": 105,
+   "cd": 1.2,
+   "first": 0.4,
+   "range": 13,
+   "see": 110,
+   "sp": 26,
+   "r": 11,
+   "m": 5,
+   "gapx": 13,
+   "shield": 180,
+   "deploy": 0.6,
+   "sz": 0.8,
+   "d": ""
+  },
   "grave": {
    "name": "Grave",
    "school": "building",
@@ -1128,6 +1284,7 @@
    "deploy": 0.6,
    "sz": 0.85,
    "good": 0,
+   "sealed": 1,
    "d": ""
   },
   "snapper": {
@@ -7936,7 +8093,7 @@
   "bonewarden": {
    "n": "The Bone Warden",
    "tier": "gate",
-   "ease": 1,
+   "ease": 0.93,
    "crew": "Grave Robbers",
    "hand": "Buried Alive",
    "field": "Creeping Rot",
@@ -7968,12 +8125,80 @@
      ]
     ]
    ],
-   "tip": "Break graves fast. They hold your cards."
+   "more": [
+    [
+     [
+      [
+       "gsheets",
+       1
+      ],
+      [
+       "skeletons",
+       2
+      ]
+     ],
+     [
+      [
+       "gmourner",
+       1
+      ],
+      [
+       "ncthralls",
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "guards",
+       1
+      ],
+      [
+       "gwisps",
+       2
+      ]
+     ],
+     [
+      [
+       "gmourner",
+       1
+      ],
+      [
+       "skeletons",
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "skeletonarmy",
+       1
+      ],
+      [
+       "guards",
+       1
+      ]
+     ],
+     [
+      [
+       "gbanshee",
+       1
+      ],
+      [
+       "skeletons",
+       2
+      ]
+     ]
+    ]
+   ],
+   "tip": "Break graves fast. Your card comes back, and the rot goes back a row."
   },
   "mimic": {
    "n": "The Mimic",
    "tier": "gate",
-   "ease": 0.76,
+   "ease": 0.92,
    "crew": "Snappers",
    "hand": "Fake Card",
    "field": "Cursed Treasure",
@@ -8001,12 +8226,72 @@
      ]
     ]
    ],
-   "tip": "Look at your hand before you play. If a card just bit the air, leave it."
+   "more": [
+    [
+     [
+      [
+       "snapper",
+       1
+      ],
+      [
+       "goblins",
+       1
+      ]
+     ],
+     [
+      [
+       "suspiciousbush",
+       1
+      ],
+      [
+       "snapper",
+       1
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "skeletonbarrel",
+       1
+      ],
+      [
+       "snapper",
+       2
+      ]
+     ],
+     [
+      [
+       "snapper",
+       5
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "goblincage",
+       1
+      ],
+      [
+       "snapper",
+       2
+      ]
+     ],
+     [
+      [
+       "snapper",
+       6
+      ]
+     ]
+    ]
+   ],
+   "tip": "Look before you play. Fake cards and trapped chests both show their teeth."
   },
   "executioner": {
    "n": "The Executioner",
    "tier": "gate",
-   "ease": 1.08,
+   "ease": 0.93,
    "crew": "Condemned Whelps",
    "hand": "Death Sentence",
    "field": "The Guillotine",
@@ -8034,12 +8319,76 @@
      ]
     ]
    ],
-   "tip": "Save Mana for the sentenced card, and play it in time."
+   "more": [
+    [
+     [
+      [
+       "knight",
+       1
+      ],
+      [
+       "skeletons",
+       2
+      ]
+     ],
+     [
+      [
+       "berserker",
+       2
+      ],
+      [
+       "skeletons",
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "axeman",
+       1
+      ]
+     ],
+     [
+      [
+       "knight",
+       1
+      ],
+      [
+       "berserker",
+       1
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "elitebarbarians",
+       1
+      ],
+      [
+       "berserker",
+       1
+      ]
+     ],
+     [
+      [
+       "valkyrie",
+       1
+      ],
+      [
+       "berserker",
+       2
+      ]
+     ]
+    ]
+   ],
+   "tip": "You always know who is next. Keep enough Mana for that card."
   },
   "hydra": {
    "n": "The Hydra",
    "tier": "final",
-   "ease": 0.88,
+   "ease": 0.85,
    "crew": "Hydra Heads",
    "hand": "Many Heads",
    "field": "The Flood",
@@ -8067,12 +8416,55 @@
      ]
     ]
    ],
+   "more": [
+    [],
+    [
+     [
+      [
+       "skeledragons",
+       1
+      ],
+      [
+       "minions",
+       1
+      ]
+     ],
+     [
+      [
+       "becrab",
+       1
+      ],
+      [
+       "minions",
+       1
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "infernodragon",
+       1
+      ],
+      [
+       "gwisps",
+       1
+      ]
+     ],
+     [
+      [
+       "gferry",
+       1
+      ]
+     ]
+    ]
+   ],
    "tip": "Kill the heads to get your Mana back. Cross the river while it is calm, or fly."
   },
   "puppetking": {
    "n": "The Puppet King",
    "tier": "final",
-   "ease": 0.54,
+   "ease": 0.48,
    "crew": "Toy Soldiers",
    "hand": "Crossed Strings",
    "field": "The Drawbridge",
@@ -8100,12 +8492,72 @@
      ]
     ]
    ],
+   "more": [
+    [
+     [
+      [
+       "zappies",
+       1
+      ]
+     ],
+     [
+      [
+       "archers",
+       1
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "arfool",
+       1
+      ],
+      [
+       "recruit",
+       5
+      ]
+     ],
+     [
+      [
+       "cannoncart",
+       1
+      ],
+      [
+       "recruit",
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "darkprince",
+       1
+      ],
+      [
+       "recruit",
+       1
+      ]
+     ],
+     [
+      [
+       "archers",
+       1
+      ],
+      [
+       "recruit",
+       2
+      ]
+     ]
+    ]
+   ],
    "tip": "Send something cheap in front before he pulls, and aim for the other side when your strings cross."
   },
   "shades": {
    "n": "The Court of Shades",
    "tier": "final",
-   "ease": 0.77,
+   "ease": 0.9,
    "crew": "Echoes of the Fallen",
    "hand": "Old Grudges",
    "field": "Lights Out",
@@ -8129,7 +8581,467 @@
      ]
     ]
    ],
+   "more": [
+    [],
+    [],
+    [
+     [
+      [
+       "gsheets",
+       2
+      ]
+     ],
+     [
+      [
+       "gbanshee",
+       1
+      ],
+      [
+       "gwisps",
+       2
+      ]
+     ]
+    ]
+   ],
    "tip": "Watch for both tricks at once. Keep a troop in each lane so you can see what is coming."
+  },
+  "weaver": {
+   "n": "The Weaver",
+   "tier": "gate",
+   "ease": 1.06,
+   "crew": "Her Children",
+   "hand": "Sticky Hands",
+   "field": "Cobwebs",
+   "goons": [
+    [
+     [
+      "spiderling",
+      3
+     ]
+    ],
+    [
+     [
+      "spiderling",
+      5
+     ]
+    ],
+    [
+     [
+      "nccoffin",
+      1
+     ],
+     [
+      "spiderling",
+      2
+     ]
+    ]
+   ],
+   "more": [
+    [
+     [
+      [
+       "hvlarva",
+       1
+      ],
+      [
+       "spiderling",
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "hvwasps",
+       1
+      ],
+      [
+       "spiderling",
+       3
+      ]
+     ],
+     [
+      [
+       "ncleeches",
+       1
+      ],
+      [
+       "spiderling",
+       3
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "ncthralls",
+       2
+      ],
+      [
+       "spiderling",
+       4
+      ]
+     ],
+     [
+      [
+       "hvwasps",
+       1
+      ],
+      [
+       "spiderling",
+       4
+      ]
+     ]
+    ]
+   ],
+   "tip": "Play slowly, or play a spell. Send something cheap over a bridge first."
+  },
+  "glutton": {
+   "n": "The Glutton",
+   "tier": "gate",
+   "ease": 0.9,
+   "crew": "Waiters",
+   "hand": "Feed Me",
+   "field": "The Roast",
+   "goons": [
+    [
+     [
+      "waiter",
+      3
+     ]
+    ],
+    [
+     [
+      "ncbutler",
+      1
+     ],
+     [
+      "waiter",
+      2
+     ]
+    ],
+    [
+     [
+      "hvbear",
+      1
+     ]
+    ]
+   ],
+   "more": [
+    [
+     [
+      [
+       "ncbutler",
+       1
+      ],
+      [
+       "waiter",
+       1
+      ]
+     ],
+     [
+      [
+       "waiter",
+       2
+      ],
+      [
+       "skeletons",
+       1
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "waiter",
+       4
+      ]
+     ],
+     [
+      [
+       "barbarians",
+       1
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "besloth",
+       1
+      ],
+      [
+       "waiter",
+       2
+      ]
+     ],
+     [
+      [
+       "lumberjack",
+       1
+      ],
+      [
+       "waiter",
+       2
+      ]
+     ]
+    ]
+   ],
+   "tip": "Always keep something cheap in play, so that he eats that."
+  },
+  "minotaur": {
+   "n": "The Minotaur",
+   "tier": "gate",
+   "ease": 1,
+   "crew": "The Lost",
+   "hand": "Seeing Red",
+   "field": "The Maze Turns",
+   "goons": [
+    [
+     [
+      "archers",
+      1
+     ],
+     [
+      "gwisps",
+      2
+     ]
+    ],
+    [
+     [
+      "rascals",
+      1
+     ]
+    ],
+    [
+     [
+      "valkyrie",
+      1
+     ],
+     [
+      "knight",
+      1
+     ]
+    ]
+   ],
+   "more": [
+    [
+     [
+      [
+       "knight",
+       1
+      ],
+      [
+       "gwisps",
+       2
+      ]
+     ],
+     [
+      [
+       "gsheets",
+       1
+      ],
+      [
+       "gwisps",
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "musketeer",
+       1
+      ],
+      [
+       "gwisps",
+       1
+      ]
+     ],
+     [
+      [
+       "barbarians",
+       1
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "royalrecruits",
+       1
+      ]
+     ],
+     [
+      [
+       "bearmor",
+       1
+      ],
+      [
+       "archers",
+       1
+      ]
+     ]
+    ]
+   ],
+   "tip": "Play something cheap in the empty lane just before he charges."
+  },
+  "clockmaker": {
+   "n": "The Clockmaker",
+   "tier": "final",
+   "ease": 0.9,
+   "crew": "Clockwork",
+   "hand": "The Clock Strikes",
+   "field": "Two Clocks",
+   "goons": [
+    [
+     [
+      "zappies",
+      1
+     ]
+    ],
+    [
+     [
+      "minipekka",
+      1
+     ]
+    ],
+    [
+     [
+      "flyingmachine",
+      1
+     ],
+     [
+      "ripogo",
+      1
+     ]
+    ]
+   ],
+   "more": [
+    [
+     [
+      [
+       "ripogo",
+       1
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "cannoncart",
+       1
+      ]
+     ],
+     [
+      [
+       "ripogo",
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "sparky",
+       1
+      ]
+     ],
+     [
+      [
+       "pekka",
+       1
+      ]
+     ]
+    ]
+   ],
+   "tip": "Count your cards. Let the clock strike while the arena is quiet."
+  },
+  "dealer": {
+   "n": "The Dealer",
+   "tier": "final",
+   "ease": 1,
+   "crew": "Debt Collectors",
+   "pact": 1,
+   "hand": "The Contract",
+   "field": "High Stakes",
+   "goons": [
+    [
+     [
+      "bandit",
+      1
+     ]
+    ],
+    [
+     [
+      "skeledragons",
+      1
+     ]
+    ],
+    [
+     [
+      "decerb",
+      1
+     ]
+    ]
+   ],
+   "more": [
+    [
+     [
+      [
+       "dehound",
+       1
+      ]
+     ],
+     [
+      [
+       "fisherman",
+       1
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "bandit",
+       1
+      ],
+      [
+       "fisherman",
+       1
+      ]
+     ],
+     [
+      [
+       "dehound",
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "skeledragons",
+       1
+      ],
+      [
+       "bandit",
+       1
+      ]
+     ],
+     [
+      [
+       "skeledragons",
+       1
+      ],
+      [
+       "fisherman",
+       1
+      ]
+     ]
+    ]
+   ],
+   "tip": "Sign what your deck needs least. Win before the stakes get too high."
   },
   "kengreat": {
    "n": "Ken the Great",
@@ -9801,10 +10713,11 @@
   },
   "reunion": {
    "name": "Family Reunion",
-   "up": "Choose from 6 decks, each from a different family. Every card in them is from that family, so its Family Trait works from the start.",
-   "down": "A family with fewer than 8 cards brings random guests, and there is no promise of a spell or a win condition.",
+   "up": "Choose from 6 decks, each built around a different family, so its Family Trait works from the start.",
+   "down": "Every card you get that is not from that family is at -4.",
    "price": 0,
-   "kin": 1
+   "kin": 1,
+   "away": 4
   }
  },
  "MODES": {
@@ -11024,6 +11937,65 @@
    "Every 45 seconds, the 2 strongest troops you lost since the last call come back as shades, with 30% of their health.",
    1
   ],
+  "silk": [
+   "boss",
+   "Silk Thread",
+   "Every 18 seconds, the enemy troop closest to your towers is wrapped in silk for 4 seconds. It cannot move or attack.",
+   1
+  ],
+  "longlegs": [
+   "boss",
+   "Long Legs",
+   "Your troops on foot climb over the river anywhere. They do not need a bridge."
+  ],
+  "cleaver": [
+   "boss",
+   "Carving Knife",
+   "Every 34 seconds, the cheapest card your opponent has in play is eaten, with all of its troops. Bosses are too big.",
+   1
+  ],
+  "covered": [
+   "boss",
+   "Covered Dish",
+   "Every 24 seconds a roast lands on a bridge, left and then right in turn. Your first troop to reach it heals fully and is 30% faster for 10 seconds.",
+   1
+  ],
+  "bullhorn": [
+   "boss",
+   "Broken Horn",
+   "Every 20 seconds a ghost bull charges up the lane where you last played a card. It does 420 damage to enemy ground troops and throws them back.",
+   1
+  ],
+  "yarn": [
+   "boss",
+   "Ball of String",
+   "Every 26 seconds, the enemy troop closest to your towers gets lost, and starts again at its own castle. Bosses know the way.",
+   1
+  ],
+  "stopwatch": [
+   "boss",
+   "Stopped Watch",
+   "Every 30 seconds, time stops for your opponent: their troops and towers stand still for 2 seconds. Bosses only stop for half as long.",
+   1
+  ],
+  "hourhand": [
+   "boss",
+   "Hour Hand",
+   "Your troops move and attack 5% faster for every 30 seconds that a battle lasts, up to 30%.",
+   1
+  ],
+  "quill": [
+   "boss",
+   "Red Quill",
+   "Every opponent signs too: their Mana fills 10% slower.",
+   1
+  ],
+  "sleeve": [
+   "boss",
+   "Ace Up Your Sleeve",
+   "The first hit of each of your troops does double damage.",
+   1
+  ],
   "whistle": [
    "boss",
    "Drill Whistle",
@@ -11608,6 +12580,46 @@
    "Roll Call",
    "Every 45 seconds, the 2 strongest troops you lost since the last call come back as shades, with 30% of their health."
   ],
+  "silk": [
+   "Silk Thread",
+   "Every 18 seconds, the enemy troop closest to your towers is wrapped in silk for 4 seconds. It cannot move or attack."
+  ],
+  "longlegs": [
+   "Long Legs",
+   "Your troops on foot climb over the river anywhere. They do not need a bridge."
+  ],
+  "cleaver": [
+   "Carving Knife",
+   "Every 34 seconds, the cheapest card your opponent has in play is eaten, with all of its troops. Bosses are too big."
+  ],
+  "covered": [
+   "Covered Dish",
+   "Every 24 seconds a roast lands on a bridge, left and then right in turn. Your first troop to reach it heals fully and is 30% faster for 10 seconds."
+  ],
+  "bullhorn": [
+   "Broken Horn",
+   "Every 20 seconds a ghost bull charges up the lane where you last played a card. It does 420 damage to enemy ground troops and throws them back."
+  ],
+  "yarn": [
+   "Ball of String",
+   "Every 26 seconds, the enemy troop closest to your towers gets lost, and starts again at its own castle. Bosses know the way."
+  ],
+  "stopwatch": [
+   "Stopped Watch",
+   "Every 30 seconds, time stops for your opponent: their troops and towers stand still for 2 seconds. Bosses only stop for half as long."
+  ],
+  "hourhand": [
+   "Hour Hand",
+   "Your troops move and attack 5% faster for every 30 seconds that a battle lasts, up to 30%."
+  ],
+  "quill": [
+   "Red Quill",
+   "Every opponent signs too: their Mana fills 10% slower."
+  ],
+  "sleeve": [
+   "Ace Up Your Sleeve",
+   "The first hit of each of your troops does double damage."
+  ],
   "whistle": [
    "Drill Whistle",
    "Every time you defeat a Leprechaun troop, a Leprechaun runs out from behind your Main Castle, on the left and then on the right."
@@ -11763,15 +12775,40 @@
   "shadowed": [
    "Shadowed",
    null
+  ],
+  "eggs": [
+   "Egg Sac",
+   null
+  ],
+  "gorging": [
+   "Gorging",
+   null
+  ],
+  "stubborn": [
+   "Stubborn",
+   null
+  ],
+  "woundup": [
+   "Wound Up",
+   null
+  ],
+  "aced": [
+   "Aced",
+   null
   ]
  },
  "MARKOF": {
   "bonewarden": "undying",
   "mimic": "copycat",
   "executioner": "headhunter",
+  "weaver": "eggs",
+  "glutton": "gorging",
+  "minotaur": "stubborn",
   "hydra": "regrowing",
   "puppetking": "strings",
-  "shades": "shadowed"
+  "shades": "shadowed",
+  "clockmaker": "woundup",
+  "dealer": "aced"
  },
  "SIG": {
   "spade": "bonewarden",
@@ -11786,6 +12823,16 @@
   "knots": "puppetking",
   "candle": "shades",
   "rollcall": "shades",
+  "silk": "weaver",
+  "longlegs": "weaver",
+  "cleaver": "glutton",
+  "covered": "glutton",
+  "bullhorn": "minotaur",
+  "yarn": "minotaur",
+  "stopwatch": "clockmaker",
+  "hourhand": "clockmaker",
+  "quill": "dealer",
+  "sleeve": "dealer",
   "whistle": "kengreat",
   "portrait": "kengreat"
  },
@@ -11834,7 +12881,37 @@
   "names": 2,
   "unseen": 1.5,
   "drown": 0.03,
-  "struck": 2
+  "struck": 2,
+  "silk": [
+   18,
+   9
+  ],
+  "wrap": 4,
+  "cleaver": [
+   34,
+   17
+  ],
+  "covered": [
+   24,
+   12
+  ],
+  "bullhorn": [
+   20,
+   10
+  ],
+  "gore": 420,
+  "yarn": [
+   26,
+   13
+  ],
+  "stopwatch": [
+   30,
+   15
+  ],
+  "halt": 2,
+  "hour": 0.05,
+  "hours": 6,
+  "quill": 0.1
  },
  "EVOS": {
   "icespirit": {

@@ -283,6 +283,13 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `puppetking` | Puppet King | legendary | 9 | unit |  |
 | `kengreat` | Ken the Great | legendary | 9 | unit |  |
 | `shades` | Court of Shades | legendary | 9 | unit |  |
+| `weaver` | Weaver | legendary | 9 | unit |  |
+| `glutton` | Glutton | legendary | 9 | unit |  |
+| `minotaur` | Minotaur | legendary | 9 | unit |  |
+| `clockmaker` | Clockmaker | legendary | 9 | unit |  |
+| `dealer` | Dealer | legendary | 9 | unit |  |
+| `spiderling` | Spiderling | common | 1 | unit |  |
+| `waiter` | Waiter | common | 1.5 | unit |  |
 | `grave` | Grave | common | 1 | bld |  |
 | `trapchest` | Cursed Chest | common | 0.5 | bld |  |
 | `snapper` | Snapper | common | 1 | unit |  |
@@ -359,6 +366,11 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `hydra` | The Hydra | final | regrowing | `severed` Severed Head, `bell` Drowned Bell |
 | `puppetking` | The Puppet King | final | strings | `crossbar` The Crossbar, `knots` Knotted Strings |
 | `shades` | The Court of Shades | final | shadowed | `candle` Snuffed Candle, `rollcall` Roll Call |
+| `weaver` | The Weaver | gate | eggs | `silk` Silk Thread, `longlegs` Long Legs |
+| `glutton` | The Glutton | gate | gorging | `cleaver` Carving Knife, `covered` Covered Dish |
+| `minotaur` | The Minotaur | gate | stubborn | `bullhorn` Broken Horn, `yarn` Ball of String |
+| `clockmaker` | The Clockmaker | final | woundup | `stopwatch` Stopped Watch, `hourhand` Hour Hand |
+| `dealer` | The Dealer | final | aced | `quill` Red Quill, `sleeve` Ace Up Your Sleeve |
 | `kengreat` | Ken the Great | final | none (Goblin Gift is built into the fight) | `whistle` Drill Whistle, `portrait` Family Portrait |
 
 ## Normal opponents
@@ -425,7 +437,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `shapeshift` | Shapeshifting | Start with 4 Shapeshifters, all Locked and Indestructible. On Novice, they are all Unbound. | They are the only cards you start with. The other 4 places in your deck fill up as you find cards. |
 | `kensgrasp` | Ken's Grasp | Ken holds your towers, and some of your 9 start Unbound, Ken included: 4 on Novice, 3 on Apprentice, 2 on Master, 1 on Extreme. | All 9 are Locked and Indestructible, so nothing can swap, ban, discard or exile them. New cards and Commanders can join your collection, but never take their place. |
 | `cheapskate` | Cheapskate | Start with 100 coins and the Cheap as Chips relic. Your starting decks only have cards that cost 1, 2 or 3 Mana. | You can only buy 2 items from the shop each time. |
-| `reunion` | Family Reunion | Choose from 6 decks, each from a different family. Every card in them is from that family, so its Family Trait works from the start. | A family with fewer than 8 cards brings random guests, and there is no promise of a spell or a win condition. |
+| `reunion` | Family Reunion | Choose from 6 decks, each built around a different family, so its Family Trait works from the start. | Every card you get that is not from that family is at -4. |
 
 ## Difficulty modes
 
@@ -464,7 +476,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `vampiric` | Vampiric |
 | `wings` | Flying |
 
-## Artifacts (130, GEMS in code)
+## Artifacts (140, GEMS in code)
 
 | ID | Name | Rarity | Text | Looking Glass can triple it |
 |---|---|---|---|---|
@@ -596,6 +608,16 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `knots` | Knotted Strings | boss | Every card your opponent plays has a 50% chance to land in the wrong lane. | yes |
 | `candle` | Snuffed Candle | boss | Enemies cannot see your troops for the first 1.5 seconds after they land. | yes |
 | `rollcall` | Roll Call | boss | Every 45 seconds, the 2 strongest troops you lost since the last call come back as shades, with 30% of their health. | yes |
+| `silk` | Silk Thread | boss | Every 18 seconds, the enemy troop closest to your towers is wrapped in silk for 4 seconds. It cannot move or attack. | yes |
+| `longlegs` | Long Legs | boss | Your troops on foot climb over the river anywhere. They do not need a bridge. |  |
+| `cleaver` | Carving Knife | boss | Every 34 seconds, the cheapest card your opponent has in play is eaten, with all of its troops. Bosses are too big. | yes |
+| `covered` | Covered Dish | boss | Every 24 seconds a roast lands on a bridge, left and then right in turn. Your first troop to reach it heals fully and is 30% faster for 10 seconds. | yes |
+| `bullhorn` | Broken Horn | boss | Every 20 seconds a ghost bull charges up the lane where you last played a card. It does 420 damage to enemy ground troops and throws them back. | yes |
+| `yarn` | Ball of String | boss | Every 26 seconds, the enemy troop closest to your towers gets lost, and starts again at its own castle. Bosses know the way. | yes |
+| `stopwatch` | Stopped Watch | boss | Every 30 seconds, time stops for your opponent: their troops and towers stand still for 2 seconds. Bosses only stop for half as long. | yes |
+| `hourhand` | Hour Hand | boss | Your troops move and attack 5% faster for every 30 seconds that a battle lasts, up to 30%. | yes |
+| `quill` | Red Quill | boss | Every opponent signs too: their Mana fills 10% slower. | yes |
+| `sleeve` | Ace Up Your Sleeve | boss | The first hit of each of your troops does double damage. | yes |
 | `whistle` | Drill Whistle | boss | Every time you defeat a Leprechaun troop, a Leprechaun runs out from behind your Main Castle, on the left and then on the right. | yes |
 | `portrait` | Family Portrait | boss | Every 60 seconds, a Mama Rune Giant joins you at a bridge with 2 Whelps behind her, at the left bridge and then at the right. | yes |
 

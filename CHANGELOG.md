@@ -1,3 +1,71 @@
+# Change log: v134, Version 1.52, the bosses (1 January 2027, branch `bosses`)
+
+The owner's request: refine the seven bosses' rules, arena effects, goons, marks and level scaling, and add new bosses for diversity. **Update required** (`required` is 134): the engine changed. No database change. Built on top of build 133 with everything in it kept, and with the -4 of Family Reunion, which the second of the two builds 133 had overwritten on `main` (`dd089a4`). Runs saved by build 133 play on (`node tests/oldsave.js index.html old.html`): a boss that was already waiting keeps its first goons.
+
+**Five new bosses, 12 in all.** Every number below is for a level 3 boss.
+
+| Boss | Where | Restriction | Arena effect | Boss Mark | Artifacts |
+|---|---|---|---|---|---|
+| The Weaver (`weaver`) | Rounds 3, 6 | Sticky Hands: a played troop or building webs its place in the hand shut for 8 s. A spell tears every web. 3 webs at once: 2 Spiderlings | Cobwebs: every 16 s a web on both bridges. The first troop to walk in is stuck for 4.5 s | Egg Sac | Silk Thread, Long Legs |
+| The Glutton (`glutton`) | Rounds 3, 6 | Feed Me: every 18 s he eats the cheapest card in play. Nothing there: he bites 8% off the healthiest side tower | The Roast: every 20 s, on the left and right bridge in turn. Whoever gets there first is healed fully and 30% faster for 10 s | Gorging | Carving Knife, Covered Dish |
+| The Minotaur (`minotaur`) | Rounds 3, 6 | Seeing Red: every 15 s a ghost bull charges down the lane of your last card. 680 damage. A building stops it | The Maze Turns: every 22 s all troops are in the other lane | Stubborn | Broken Horn, Ball of String |
+| The Clockmaker (`clockmaker`) | Round 9 | The Clock Strikes: with every 6th card, your side stands still for 4 s | Two Clocks: one lane 30% faster, the other 30% slower. They swap every 20 s | Wound Up | Stopped Watch, Hour Hand |
+| The Dealer (`dealer`) | Round 9 | The Contract: sign 1 of 3 before the fight (`PACTS`, 9 kinds). They take something for this fight, and pay 0, 20 or 40 coins for a win | High Stakes: every 25 s, all troops do 12% more damage, up to 5 times | Aced | Red Quill, Ace Up Your Sleeve |
+
+Each one also has a body with three views in the new art, a portrait with faces, a voice, a dialogue box, an entrance, music (a theme, an entrance and a farewell), a story in three parts, three waves of goons and a Boss Card.
+
+**The seven older ones, and all of them together**
+
+| What | Was | Now | Why | Where in `index.html` |
+|---|---|---|---|---|
+| The Executioner's sentence | A random card out of the 3 most expensive | The card you have held the longest. Your hand marks it "Next", and the strip above the arena counts down | You could not plan for it | `nextUp`, `curse` |
+| The Mimic's chests | Your towers opened both by themselves: 2 Mana and 3 Snappers, every time. Fights went the same way with or without them (81% won both ways) | Towers leave them shut (`sealed`). A troop, building or spell has to open them, so you pick a lane. The trapped one shows its teeth now and then, and holds 4 Snappers at level 2, up to 7 at level 8 | Nobody ever had to choose | `canAim`, `snaps`, `OVERX` |
+| The Bone Warden's rot | Only stopped you from deploying there. Fights went the same way with or without it (65 and 64% won) | Your troops on foot also lose 3 to 6% of their health a second while they cross it. Breaking a grave still wins a row back | An arena effect has to matter, and so does breaking a grave | `gnaw`, `torment` |
+| The Puppet King's drawbridge | The first bridge to go up was random | Always the left one first | Something you can learn | `torment` |
+| The Court of Shades | Two out of three echoes | Any two of the six bosses of rounds 3 and 6 | It had 3 pairs. Now it has 15 | `echoes` |
+| The Court in the dark | | Warnings and clocks are drawn on top of the dark | A warning you cannot see is not one | `bossOver` |
+| Goons | The same groups every time | Two or three possible groups for each wave, rolled with the opponents. The screen before the fight shows the ones that are coming | Replay value | `more`, `groupsOf`, `gangOf`, `crewOf` |
+| Levels | 5. Nothing got worse after that | 8. New numbers for levels 6 to 8 | On Extreme, bosses stood still from Prestige 1 on | `TOPLV`, `numbers` |
+| Boss Fury | | From level 6, once one of its side towers falls, everything it does on a timer comes round 25% faster. Warnings stay as long as they were. Not for Ken | The end of a late fight had nothing of its own | `FURY`, `wrath`, `raging` |
+| Who is waiting | Random, with the last final boss left out | The bosses you have not fought for the longest are first in line: 2 of the first 4 in rounds 3 and 6, 1 of the first 3 in round 9 | The same two kept turning up | `drawBoss`, `FRESH`, `RECALL.boss`, saved in `ui.lords` |
+| Strength: how fast their Mana fills | Mimic 0.76, Executioner 1.08, Court 0.77, Puppet King 0.54, Hydra 0.88, Bone Warden 1 | 0.92, 0.93, 0.9, 0.48, 0.85, 0.93 | See the table below | `ease` |
+| Boss Marks of the older ones | | The same. Leaving them out made a fight 5 to 13 points easier, about as much as leaving out the goons | They do their job | `MARKS` |
+| The Executioner's blade at level 2 | Every 13 s, 780 damage | Every 14 s, 740 damage | Round 6 was the hardest fight of a first run | `numbers` |
+| Achievements "Set Free" and "The Whole Story" | Beat all 7 bosses, and 3 times each | Beat 7 different bosses, and 3 times each | So that new bosses do not take them away from anybody or make them harder | `ACHS` |
+| Library | 5 levels, one list of goons | 8 levels, every possible group, Boss Fury. New in the glossary: Boss Fury and Contract. Good to Know notes for six of the new artifacts | | `dossier`, `guide`, `KNOW` |
+| Boss Rush | | The same rounds and bonuses as since build 127. Who waits there follows the same rule: the bosses you have not fought for the longest come first | | `rollFoes` |
+
+**How hard they are.** The same 450 runs, fought in build 126 and in this one by quick computer players on Apprentice, 4,590 fights. A number is good to about 5 points.
+
+| Won against | First run, round 3 | Round 6 | Round 9 | Prestige 1, round 6 | Prestige 2, round 9 |
+|---|---|---|---|---|---|
+| The Mimic | 93 to 84% | 90 to 89% | | 67 to 49% | |
+| The Bone Warden | 82 to 86% | 91 to 88% | | 53 to 53% | |
+| The Executioner | 67 to 72% | 51 to 59% | | 34 to 46% | |
+| The Weaver | 71% | 76% | | 66% | |
+| The Minotaur | 69% | 78% | | 68% | |
+| The Glutton | 71% | 78% | | 49% | |
+| The Court of Shades | | | 81 to 64% | 76 to 67% | 20 to 16% |
+| The Puppet King | | | 47 to 56% | 48 to 56% | 18 to 16% |
+| The Hydra | | | 64 to 64% | 59 to 57% | 13 to 23% |
+| The Clockmaker | | | 70% | 62% | 22% |
+| The Dealer, small contract | | | 68% | 67% | 18% |
+| **From easiest to hardest** | 26 to 17 points | 40 to 30 | 34 to 14 | 42 to 22 | 7 to 7 |
+| **Average, all of them** | 6 points harder | 1 easier | the same | 2 easier | 2 easier |
+
+- **Measured again on top of build 132**, because six other releases came in between: 160 runs, 1,720 fights. On average 1 point harder in round 3, 1 easier in round 6, 1 harder in round 9 and 2 easier in round 6 of Prestige 1, good to 4 points.
+- **Strong computer players** won the last fight of a first run as often as before (2 points more, good to 5, on 28 runs fought in both versions, before the last changes to the contracts, the rot and the chests).
+- **What a contract costs**, in towers of health against not signing: small 0.1, fair 0.3, steep 0.6 on average. Peace and Quiet is the hardest one (0.9). The first version of "Voice" took spells out of the deck, which made it stronger, so it makes them cost more instead.
+
+- **Ken the Great is not changed.** He does turn up less often, because he now shares round 9 with five others instead of three.
+- **New in the save:** `ui.lords` (bosses fought, the latest last), `run.pact`, and `gang` and `deal` on an opponent. Old saves work without them.
+- **New step before a fight:** the queue item `pact`, in `step1()` and `pactPick`.
+- **Not changed:** profile pictures and the lists on the website. Its text for the two achievements still says "all 7 bosses".
+- **With builds 126 to 133:** nobody who sits on The Throne can be eaten or moved by the maze, Last Laugh troops are not worth a bite, and the contract "Luck" covers Mythix runes and Vampiric too. Enchantments still work under it.
+- **Tests:** `tests/bosses_test.js` (37 tests) and `tests/browser/bosses12.py` are new. `t70` and `t84` count the bosses and were updated.
+- **Still open:** nobody has played it on a real phone yet. They are computer players in the tables, not people.
+- To go back: build 133 is commit `0de1dae` on `main`. It needs a build number above 134.
+
 # Change log: v133, Version 1.51, add Google, Discord and GitHub to an account (1 January 2027, branch `v1.51`)
 
 Same version number, the update is not required, the engine did not change. A player can add Google, Discord and GitHub to an existing account in the website's profile, and then log in with them in the game too. Only two texts changed here. The work is in the website's repo: `link` in `login.js`, migration `v151_link`, and Allow manual linking is on in Supabase. **Way back:** build 132 is commit `dbb93c1` on `main`.
