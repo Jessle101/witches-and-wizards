@@ -1,3 +1,13 @@
+# Change log: v132, Version 1.51, Family Reunion and the Gambler (1 January 2027, branch `v1.51-family-reunion`, also on `v1.51`)
+
+A patch the owner asked for, same version number, 1.51 mail edited in place. **Update required** (`required` is 132): the engine changed. No database change, no new save fields, nothing to change on the website.
+
+- **New class, Family Reunion** (`reunion`, flag `kin`): 6 decks from 6 different families (`kinDeck`, in `newRun`). Every family can turn up, Spells and Elder Dragons too. A family with fewer than 8 cards (today only the Giants, 5) gives all it has, and random cards of any family fill the rest. Everything random rolls its rarity with `DEAL`, the odds of every other starting deck. 1 champion at most. No promise of a spell or a win condition; decks are redrawn up to 40 times to be playable (`sensible`). The family's own cards come first in the deck, so `famOf(d[0])` names it on the deck screen (`deckName`).
+- **Gambler** (flag `wild`, in `classDeck`): each card is as likely as any other, whatever its rarity, with 1 champion at most. Was: card pack odds by rarity. Still 6 decks, all Lucky.
+- **Also:** portrait `SP.reunion`, color in `TINT`, the Library's Starting Decks page. The Library's class page comes by itself. Jack of All Trades counts one class more. Multiplayer offers the class like every other.
+- **Tests:** new `tests/t132.js`; `t79`, `t80`, `t82` know the class. Run: those and the starting deck and class tests, plus picking the class and a deck in a simulated browser. **Not run:** the whole suite, real phones, the installed apps, an online match.
+- **Way back:** build 131 is commit `2174d8b` on `main`, under a number above 132.
+
 # Change log: v131, Version 1.51, log-in and accounts (1 January 2027, branch `v1.51`)
 
 A patch the owner asked for, same version number. The game's rules and cards did not change, but the update is required (`required` is 131), so that everyone has the same log-in. **Database: migration `v151_login`** = `.github/server/login.sql` in the website's repo. The website has the same changes (its `.github/CHANGES.md`).

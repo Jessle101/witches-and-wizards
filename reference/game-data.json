@@ -9664,8 +9664,8 @@
   },
   "gambler": {
    "name": "Gambler",
-   "up": "8 random cards of any rarity, and all of them are Lucky: 50% chance of 1 Mana each time you play one.",
-   "down": "You choose from 6 decks, but they are completely random, with no promise of a spell or a win condition.",
+   "up": "8 completely random cards. A legendary is as likely as any common, and all 8 are Lucky: 50% chance of 1 Mana each time you play one.",
+   "down": "You choose from 6 decks, with no promise of a spell or a win condition, and 1 champion at most in each.",
    "price": 0,
    "wild": 1,
    "lucky": 1
@@ -9798,6 +9798,13 @@
     "cheap"
    ],
    "buys": 2
+  },
+  "reunion": {
+   "name": "Family Reunion",
+   "up": "Choose from 6 decks, each from a different family. Every card in them is from that family, so its Family Trait works from the start.",
+   "down": "A family with fewer than 8 cards brings random guests, and there is no promise of a spell or a win condition.",
+   "price": 0,
+   "kin": 1
   }
  },
  "MODES": {

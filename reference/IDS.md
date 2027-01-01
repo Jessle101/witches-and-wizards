@@ -415,7 +415,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `archivist` | Archivist | Start with 2 random artifacts. | The shop never sells cards. You can only find them in chests. |
 | `packrat` | Packrat | Start with an Enhanced Card Pack: choose 2 of 7 cards. Your collection holds 24 cards instead of 8. | Your towers have 10% less health. |
 | `necromancer` | I'm a Fun Guy | Start with a whole patch of mushrooms: Spore Witch, Bloom, Rotcap and more. | The deck is always the same, and your towers have 15% less health. |
-| `gambler` | Gambler | 8 random cards of any rarity, and all of them are Lucky: 50% chance of 1 Mana each time you play one. | You choose from 6 decks, but they are completely random, with no promise of a spell or a win condition. |
+| `gambler` | Gambler | 8 completely random cards. A legendary is as likely as any common, and all 8 are Lucky: 50% chance of 1 Mana each time you play one. | You choose from 6 decks, with no promise of a spell or a win condition, and 1 champion at most in each. |
 | `enchanter` | Enchanter | Each time you put a rune on a card, another random card gets a random rune for free. Free runes never set off more. | If you use no rune between two battles, 4 random cards that you own are exiled as the next battle begins. |
 | `rogue` | Rogue | Your deck is 7 cards, so your best ones come back sooner. | One less answer in battle, and your collection holds 2 cards instead of 8. |
 | `underdog` | Underdog | The shop sells Training Packs instead of runes and grimoires, and stat buffs instead of single cards. | Your 8 starting cards are at -10, and so is every new card from chests and the shop. Rerolls cost double, and each one costs 100% more than the last. |
@@ -425,6 +425,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `shapeshift` | Shapeshifting | Start with 4 Shapeshifters, all Locked and Indestructible. On Novice, they are all Unbound. | They are the only cards you start with. The other 4 places in your deck fill up as you find cards. |
 | `kensgrasp` | Ken's Grasp | Ken holds your towers, and some of your 9 start Unbound, Ken included: 4 on Novice, 3 on Apprentice, 2 on Master, 1 on Extreme. | All 9 are Locked and Indestructible, so nothing can swap, ban, discard or exile them. New cards and Commanders can join your collection, but never take their place. |
 | `cheapskate` | Cheapskate | Start with 100 coins and the Cheap as Chips relic. Your starting decks only have cards that cost 1, 2 or 3 Mana. | You can only buy 2 items from the shop each time. |
+| `reunion` | Family Reunion | Choose from 6 decks, each from a different family. Every card in them is from that family, so its Family Trait works from the start. | A family with fewer than 8 cards brings random guests, and there is no promise of a spell or a win condition. |
 
 ## Difficulty modes
 
