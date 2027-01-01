@@ -15,7 +15,7 @@ const open=(x,set)=>{const r=mk();set?.(r);win(r);r.chest={kind:'regular',boss:0
 for(const k of ['oneonly','galore']){const r=open('g:'+k);ok(k+' is offered',r.queue[0].t=='pick'&&r.queue[0].opts[0]==k&&E.canPick(r,r.queue[0],0),r.queue);E.choose(r,0);ok(k+' works',k=='galore'?r.galore==1&&r.coins==-100:!!(r.only||r.onlyGone),[r.only,r.coins])}
 {const r=open('a:flightschool',r=>{for(const k of ['oak','vane','quiver','spade','maw'])if(E.GEMS[k])r.arts.push({k});});ok('Flight School is offered',r.queue[0].t=='find'&&r.queue[0].k=='flightschool');E.choose(r,'take');ok('taking it works like buying it',r.arts.length==1&&r.arts[0].k=='flightschool'&&r.artsGone.length>=4&&r.own.length>8,r.arts)}
 {const r=open('a:flightschool',r=>r.arts.push({k:'oak'})),c=r.coins;E.choose(r,'sell');ok('or it sells for 100',r.coins==c+100&&r.arts.length==1&&!r.queue.length)}
-{const r=mk();r.arts=[{k:'flightschool'}];r.galore=1;r.onlyGone=1;ok('nothing left but The Wish',E.mysteries(r).every(k=>k=='g:gr_wish'||/^[npr]:/.test(k)),E.mysteries(r))}
+{const r=mk();r.arts=[{k:'flightschool'}];r.galore=1;r.onlyGone=1;ok('nothing left but The Wish',E.mysteries(r).every(k=>k=='g:gr_wish'||/^[npr]:|^t:adapt$/.test(k)),E.mysteries(r))}
 {const r=mk();win(r);r.chest.mystic='a:flightschool';const z=JSON.parse(JSON.stringify(r));E.openChest(z);E.emptyChest(z);ok('survives a save',z.queue.some(q=>q.p=='mystic'&&q.x=='a:flightschool'))}
 {const K=Object.keys(E.CLASSES);ok('class order',K.length==19&&K.slice(0,3).join()=='squire,magistra,merchant'&&K.slice(-2).join()=='kensgrasp,cheapskate',K)}
 console.log(n+' tests, '+f+' failed');

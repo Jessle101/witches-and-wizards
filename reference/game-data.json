@@ -9673,7 +9673,7 @@
   "enchanter": {
    "name": "Enchanter",
    "up": "Each time you put a rune on a card, another random card gets a random rune for free. Free runes never set off more.",
-   "down": "If you use no rune between two battles, 4 random cards from your deck or collection are exiled as the next battle begins.",
+   "down": "If you use no rune between two battles, 4 random cards that you own are exiled as the next battle begins.",
    "price": 0,
    "weave": 1
   },
@@ -9687,10 +9687,11 @@
   },
   "underdog": {
    "name": "Underdog",
-   "up": "The shop sells Training Packs instead of runes and grimoires.",
-   "down": "Your 8 starting cards are at -10, and so is every new card from chests and the shop.",
+   "up": "The shop sells Training Packs instead of runes and grimoires, and stat buffs instead of single cards.",
+   "down": "Your 8 starting cards are at -10, and so is every new card from chests and the shop. Rerolls cost double, and each one costs 100% more than the last.",
    "price": 0,
    "low": 10,
+   "stats": 1,
    "shop": [
     "card",
     "train"
@@ -9874,11 +9875,19 @@
  "RUNES": {
   "buff": [
    "Buff",
-   "Choose 1 of 4 cards. It gains +2."
+   "Choose 1 of 4 cards. It gains +1."
+  ],
+  "randombuff": [
+   "Random Buff",
+   "A random card that you own gains +2."
+  ],
+  "commonbuff": [
+   "Common Buff",
+   "Choose 1 of 4 common cards. It gains +2."
   ],
   "better": [
    "Better Buff",
-   "Choose 1 of 4 cards. It gains +4, but 2 other random cards in your deck or collection lose 1."
+   "Choose 1 of 4 cards. It gains +4, but 2 other random cards that you own lose 1."
   ],
   "consistency": [
    "Consistency",
@@ -9886,11 +9895,27 @@
   ],
   "enhance": [
    "Enhance",
-   "A random card in your deck or collection gains +3."
+   "A random card that you own gains +3."
   ],
   "commonground": [
    "Common Ground",
    "Every common card you own gains +2."
+  ],
+  "rarebuff": [
+   "Rare Buff",
+   "Every rare card you own gains +1."
+  ],
+  "wisebuff": [
+   "Wise Buff",
+   "Choose any card, and give it +2."
+  ],
+  "runicbuff": [
+   "Runic Buff",
+   "Choose 1 of 3 random cards you own. It gains +1 for each rune on it."
+  ],
+  "highhopes": [
+   "High Hopes",
+   "Ban as many cards as you want from your collection. Then choose 1 of 4 cards, and give it +2 for each card you banned."
   ],
   "royal": [
    "Royal Treatment",
@@ -9898,15 +9923,15 @@
   ],
   "promotion": [
    "Promotion",
-   "Choose 1 of 4 cards. It becomes a random card you do not own that is one rarity higher, up to legendary. Stat changes and runes carry over."
+   "Choose 1 of 4 cards. It becomes a random card you do not own that is one rarity higher, up to legendary. Only stat changes carry over, and it gains +1 for each rune the old card had."
   ],
   "buff2": [
    "Buff 2x",
-   "2 random cards in your deck or collection gain +2 each."
+   "2 random cards that you own gain +2 each."
   ],
   "overpowered": [
    "Overpowered",
-   "A random card in your deck or collection gains +10. Every other card you own loses 1."
+   "A random card that you own gains +5, then 5 other cards that you own lose 1."
   ],
   "unlocked": [
    "Unlocked",
@@ -9914,7 +9939,7 @@
   ],
   "unlocked3": [
    "Unlocked 3x",
-   "Unbans up to 3 random cards. For each one, a random card in your deck or collection loses 1."
+   "Unbans up to 3 random cards. For each one, a random card that you own loses 1."
   ],
   "reversal": [
    "Reversal",
@@ -9930,11 +9955,11 @@
   ],
   "unenchant": [
    "UnEnchant",
-   "Choose 1 of 4 enchanted cards and remove one of its runes."
+   "Choose 1 of 4 cards with a rune and remove one of its runes."
   ],
   "insure": [
    "Insure",
-   "A random card gets Insurance: 1 extra coin when you sell or discard it, or 10 coins if it is exiled. It also becomes Afraid, which removes every other permanent effect and keeps new ones away."
+   "A random card gets Insurance: 1 extra coin when you sell or discard it, or 10 coins if it is exiled."
   ],
   "lastchance": [
    "Last Chance",
@@ -10016,21 +10041,25 @@
    "Rich",
    "It pays 3 coins after every win with it in your deck, or 1 if time ran out."
   ],
+  "ru_vampiric": [
+   "Vampiric",
+   "Gain +1 for every 3 exiled cards."
+  ],
   "ru_wild": [
    "Wild",
    "It is a common, rare, epic and legendary card, all at once."
   ],
   "ru_lastlaugh": [
    "Last Laugh",
-   "When its health runs out, it fights on for 4 more seconds. Nothing can hurt it then, and nothing can save it."
+   "When its health runs out, it fights on for 4 more seconds. Nothing can hurt it then, and nothing can save it. It takes up 2 rune slots."
   ],
   "ru_adopted": [
    "Adopted",
-   "It belongs to every family at once. It counts toward every Family Trait and every family artifact, and gets each one you have."
+   "It belongs to every family at once. It counts toward every Family Trait and every family artifact, and gets each one you have. It takes up 2 rune slots."
   ],
   "boomerang": [
    "Boomerang",
-   "Choose a card. If it is banned, exiled or discarded, it comes back after the next round with +3, up to +15 in total. Selling it does not count."
+   "Choose a card. If it is banned or discarded, it comes back after the next round with +3, up to +15 in total. Selling it does not count."
   ],
   "gilded": [
    "Gilded",
@@ -10146,6 +10175,10 @@
    "Return",
    "Choose 1 of 4 cards to become Return. When it dies, it is the next card to come back to your hand."
   ],
+  "vampiric": [
+   "Vampiric",
+   "Choose 1 of 4 cards to become Vampiric. Gain +1 for every 3 exiled cards."
+  ],
   "spectrum": [
    "Spectrum",
    "For each rarity you own, a random card of that rarity gains a random rune."
@@ -10154,13 +10187,9 @@
    "Peasant Purge",
    "Bans every common card you own. All of your other cards gain +4."
   ],
-  "whitegirl": [
-   "Basic White Girl",
-   "Removes all runes from a card including permanent effects. Then sets coins to 0. Now you're basic and broke, a true basic white girl."
-  ],
   "vigilance": [
    "Vigilance",
-   "Choose 1 or 2 of 4 cards. Each one becomes Afraid and gains +6. Afraid is a permanent effect that removes all other permanent effects and keeps new ones away."
+   "Choose 1 or 2 of 4 cards. Each one gains +6."
   ],
   "ban": [
    "Ban",
@@ -10188,7 +10217,7 @@
   ],
   "promotion": [
    "Promotion",
-   "Choose 1 of 4 cards. It becomes a random card you do not own that is one rarity higher, up to legendary. Stat changes and runes carry over."
+   "Choose 1 of 4 cards. It becomes a random card you do not own that is one rarity higher, up to legendary. Only stat changes carry over, and it gains +1 for each rune the old card had."
   ],
   "lastchance": [
    "Last Chance",
@@ -10244,7 +10273,15 @@
   ],
   "gr_loop": [
    "Time Loop",
-   "Every card you have lost this run comes back. Choose which ones to keep."
+   "Every card you have lost this run comes back, except exiled ones. Choose which ones to keep."
+  ],
+  "gr_counter": [
+   "Counter Spell",
+   "Remove all stat changes, runes and Enchantments from any one card you own."
+  ],
+  "gr_eye": [
+   "An Eye for An Eye",
+   "Choose an exiled card to bring back to your collection and loot pool. Ban two cards at random that have 2 or more runes."
   ],
   "gr_thin": [
    "Thin Book",
@@ -10720,7 +10757,7 @@
   "flightschool": [
    "mystic",
    "Flight School",
-   "<b>When Bought:</b> Exile all your other artifacts. Then random cards join your collection until it is full or there are no more cards in the game. <b>Passive Ability:</b> Every troop card in your deck and collection has the Flying rune."
+   "<b>When Bought:</b> Exile all your other artifacts. Then random cards join your collection until it is full or there are no more cards in the game. <b>Passive Ability:</b> Every troop card that you own has the Flying rune."
   ],
   "cthrone": [
    "legendary",
@@ -10870,7 +10907,7 @@
   "stone": [
    "legendary",
    "Philosopher's Stone",
-   "Runes you use are twice as strong.",
+   "Stat buffs you use are twice as strong.",
    1
   ],
   "chance": [
@@ -11012,6 +11049,7 @@
   "chance",
   "cheap",
   "unfazed",
+  "adapt",
   "blackbelt"
  ],
  "ARTS": {
@@ -11413,7 +11451,7 @@
   ],
   "flightschool": [
    "Flight School",
-   "<b>When Bought:</b> Exile all your other artifacts. Then random cards join your collection until it is full or there are no more cards in the game. <b>Passive Ability:</b> Every troop card in your deck and collection has the Flying rune."
+   "<b>When Bought:</b> Exile all your other artifacts. Then random cards join your collection until it is full or there are no more cards in the game. <b>Passive Ability:</b> Every troop card that you own has the Flying rune."
   ],
   "cthrone": [
    "Cursed Throne",
@@ -11485,7 +11523,7 @@
   ],
   "stone": [
    "Philosopher's Stone",
-   "Runes you use are twice as strong."
+   "Stat buffs you use are twice as strong."
   ],
   "chance": [
    "Second Chance",
@@ -11594,6 +11632,7 @@
   "chill",
   "burst",
   "comeback",
+  "vampiric",
   "wings"
  ],
  "ENAMES": {
@@ -11619,6 +11658,7 @@
   "chill": "Chill",
   "burst": "Burst",
   "comeback": "Return",
+  "vampiric": "Vampiric",
   "lastlaugh": "Last Laugh",
   "adopted": "Adopted"
  },
@@ -11686,6 +11726,10 @@
   "comeback": [
    "Return",
    "When it dies, it is the next card to come back to your hand."
+  ],
+  "vampiric": [
+   "Vampiric",
+   "Gain +1 for every 3 exiled cards."
   ]
  },
  "MARKS": {
@@ -12900,7 +12944,7 @@
    "name": "Boss Card",
    "cost": 0,
    "k": "lord",
-   "d": "A Boss Card, free. Assign it to your Castle Commander and that boss walks out for you once every minute."
+   "d": "A Boss Card, free. Assign it to The King in Your Castle and that boss walks out for you once every minute."
   },
   "stash": {
    "name": "The Collector's Cards",
@@ -12952,30 +12996,30 @@
   },
   "train": {
    "name": "Training Pack",
-   "cost": 6,
+   "cost": 9,
    "k": "rune",
    "tp": 1,
    "n": 1,
    "left": 1,
-   "d": "1 random training. Trainings make your cards stronger, or bring banned cards back."
+   "d": "1 random stat buff of any rarity. Taking it costs extra coins, by its rarity."
   },
   "trainS": {
    "name": "Special Training Pack",
-   "cost": 10,
+   "cost": 15,
    "k": "rune",
    "tp": 1,
    "n": 3,
    "left": 1,
-   "d": "Choose 1 of 3 trainings."
+   "d": "Choose 1 of 3 stat buffs. At least one is rare or better. Taking it costs extra coins, by its rarity."
   },
   "trainE": {
    "name": "Enhanced Training Pack",
-   "cost": 16,
+   "cost": 24,
    "k": "rune",
    "tp": 1,
    "n": 7,
    "left": 2,
-   "d": "Choose 2 of 7 trainings."
+   "d": "Choose up to 2 of 7 stat buffs. At least one is epic or better. Each one costs extra coins, by its rarity."
   },
   "grimoire": {
    "name": "Grimoire",
@@ -13036,7 +13080,7 @@
    "k": "mystic",
    "n": 1,
    "left": 1,
-   "d": "A Mythix rune, permanent effect, training, grimoire or artifact."
+   "d": "A Mythix rune, Enchantment, stat buff, relic, grimoire or artifact."
   }
  },
  "CHEST": {
@@ -13373,6 +13417,7 @@
    "chill",
    "burst",
    "comeback",
+   "vampiric",
    "wings"
   ]
  },

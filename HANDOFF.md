@@ -513,6 +513,15 @@ Live on `main`. Version 1.26 plus only the `magistra` class and the random start
 ### v125, Version 1.49, the new art, released
 
 Released on `main` on 1 January 2027, source on branch `new-art`, on top of `v1.48.1`. Only drawing changed, the engine is the one of build 124, so `required` stayed at 124. How it works is under "Bodies in battle" in section 3.3b. Test: `tests/browser/newart.py`. It was tried in Chrome and in Safari's engine, not on real phones: do the checklist in section 7 by hand. To go back: build 124 is commit `ae7691a` on `main`. It needs a build number above 125, or installed apps will not take it.
+### v127, Version 1.51, released
+
+Released on `main` on 1 January 2027, source on branch `v1.51`, on top of `v1.50-new`. To go back: build 126 is commit `8939c6a` on `main`, under a number above 127. Everything that changed is at the top of `CHANGELOG.md`.
+
+- Enchantments (`PERMS`) come off only with Counter Spell. `keepEnch` runs before and after every `choose` and puts them back on a card that returns. New code that removes cards needs nothing extra.
+- A Mythix rune has size 2. Count runes with `runesOn(e)`, not `worn(e).length`.
+- Exiled ids are in `run.gone`. Anything that hands out cards has to skip them (`poolOf` and `lostOf` do).
+- Stat buffs are the keys in `STATS` with their rarity.
+
 ### v126, Version 1.50, released
 
 Released on `main` on 1 January 2027, source on branch `v1.50-new` (the older branch `v1.50` is something else), on top of `new-art`. To go back: build 125 is commit `d8835eb` on `main`. It needs a build number above 126 and `required` as it is.
