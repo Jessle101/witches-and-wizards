@@ -1,4 +1,4 @@
-"""Pictures of the Library on a PC and a phone, and a check that nothing runs over its edge: python3 library.py folder"""
+"""Pictures of the Library on a PC and a phone, and a check that nothing runs over its edge: python3 library.py folder [pc|phone|laptop|small]"""
 import sys,os,pathlib;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from playwright.sync_api import sync_playwright
 from look import fonts,R
@@ -7,13 +7,14 @@ PAGES=[('cards','all'),('fam',''),('crew',''),('boosts','all'),('boosts','relics
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     for name,w,h,touch in [('pc',1600,900,False),('phone',390,844,True),('laptop',1180,720,False),('small',340,640,True)]:
+        if len(sys.argv)>2 and name!=sys.argv[2]:continue
         g=b.new_context(viewport={'width':w,'height':h},has_touch=touch,is_mobile=touch,device_scale_factor=1).new_page();er=[];g.on('pageerror',lambda x:er.append(str(x)[:300]));fonts(g);g.goto((R/'test.html').as_uri());g.wait_for_timeout(900)
         full=name in('pc','phone');J=g.evaluate;J("__t.library(true)");g.wait_for_timeout(500)
         def shot(n,whole=False):
             g.wait_for_timeout(350)
             if whole:
-                H=J("document.getElementById('scr').scrollHeight");g.set_viewport_size({'width':w,'height':min(6000,H+10)});g.wait_for_timeout(350);g.screenshot(path=str(P/f'{name}-{n}.png'));g.set_viewport_size({'width':w,'height':h});g.wait_for_timeout(200)
-            else:g.screenshot(path=str(P/f'{name}-{n}.png'))
+                H=J("document.getElementById('scr').scrollHeight");g.set_viewport_size({'width':w,'height':min(6000,H+10)});g.wait_for_timeout(350);g.screenshot(path=str(P/f'{name}-{n}.jpg'),type='jpeg',quality=82);g.set_viewport_size({'width':w,'height':h});g.wait_for_timeout(200)
+            else:g.screenshot(path=str(P/f'{name}-{n}.jpg'),type='jpeg',quality=82)
         for s,t in PAGES:
             g.locator(f'[data-s={s}]').click();g.wait_for_timeout(200)
             if t:
@@ -33,4 +34,4 @@ with sync_playwright() as p:
             for q in ['exile','ban']:J("q=>{const b=document.getElementById('hunt');b.value=q;b.oninput()}",q);g.wait_for_timeout(400);J("document.getElementById('scr').scrollTop=0");shot('search-'+q)
             J("__t.library()");g.wait_for_timeout(400);shot('locked')
         print(name,'errors',er[:3]);bad+=bool(er)
-print('bad',bad)
+print('bad',bad);sys.exit(bad>0)

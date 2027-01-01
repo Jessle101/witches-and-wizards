@@ -556,12 +556,12 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 #lib .defs>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:start;background:#0c071266;border-radius:10px;padding:8px 11px;text-align:left}
 #lib .defs dt{color:#ffe07a;font-weight:800;text-align:left}
 #lib .defs dd{margin:0;text-align:left;font-weight:500;line-height:1.3}
-.bdgs{display:grid;gap:9px;margin-top:12px}
-.bdg{display:grid;grid-template-columns:44px minmax(0,1fr);gap:11px;align-items:center}
-.bdg i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 34%,#150d20);box-shadow:inset 0 0 0 2.5px var(--a)}
-.bdg i canvas{width:32px;height:30px;background:none}
-.bdg p{margin:0!important;line-height:1.25;font-size:15.5px}
-.bdg.dim{opacity:.7}
+.bdgs_{display:grid;gap:9px;margin-top:12px}
+.bdg_{display:grid;grid-template-columns:44px minmax(0,1fr);gap:11px;align-items:center}
+.bdg_ i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 34%,#150d20);box-shadow:inset 0 0 0 2.5px var(--a)}
+.bdg_ i canvas{width:32px;height:30px;background:none}
+.bdg_ p{margin:0!important;line-height:1.25;font-size:15.5px}
+.bdg_.dim{opacity:.7}
 /* the five ways to lose a card */
 .fates5{display:grid;gap:9px;margin-top:10px}
 .fates5 section{background:#0c071266;border-radius:14px;padding:10px 13px 12px;box-shadow:inset 4px 0 0 var(--a)}
@@ -633,7 +633,7 @@ canvas.troop,canvas.spell,canvas.building{background:var(--s)}canvas.shifter{bac
 .fold .fates5{grid-template-columns:1fr}
 .modes_{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .kins.one_{grid-template-columns:repeat(auto-fit,minmax(400px,1fr))}
-.fold .bdgs{grid-template-columns:1fr 1fr}
+.fold .bdgs_{grid-template-columns:1fr 1fr}
 .kin_[open] .mini{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
 }
 @media(min-width:1240px) and (min-height:520px){
@@ -8092,7 +8092,7 @@ const pc_=n=>Math.round(n*100)+'%',list=(...L)=>`<ul class="slots">${L.filter(Bo
  // pictures of cards. One you have not unlocked stays a mystery
  minis=L=>`<div class="mini">${L.map(k=>{const ok=known(k);return `<span class="${ok?'':'dim'}">${cvs(k,48,45)}<small>${ok?E.C[k].name:'???'}</small></span>`}).join('')}</div>`,
  nm=(p,k,T)=>known(p+k)?`<b>${T[k][p=='a:'?1:0]}</b>`:'<b>???</b>',
- badge=f=>`<div class="bdg" style="--a:${f[2]}"><i>${cvs(f[3],40,38)}</i><p><b>${f[1]}</b><br>${f[0]=='evo'?'Unbound: it has an ability of its own.':f[4]({id:'knight',streak:0,stuck:1,undying:1,copycat:1,headhunter:1,regrowing:1,strings:1,shadowed:1})}</p></div>`;
+ badge=f=>`<div class="bdg_" style="--a:${f[2]}"><i>${cvs(f[3],40,38)}</i><p><b>${f[1]}</b><br>${f[0]=='evo'?'Unbound: it has an ability of its own.':f[4]({id:'knight',streak:0,stuck:1,undying:1,copycat:1,headhunter:1,regrowing:1,strings:1,shadowed:1})}</p></div>`;
 
 // what happens to a card you lose, side by side. It opens the Glossary, and has a page of its own
 const LOSS=()=>[
@@ -8202,7 +8202,7 @@ const deckPage=()=>fold_('basic','Deck, Collection and Loot Pool',list(
   'Locked and Indestructible cards cannot be given up. Banned cards take no space.',
   'If your limit drops, you choose which cards to discard until you are under it.',
   `${niceR('bigbinder')} removes the limit.`))
- +fold_('fx_doubled','Every Badge on a Card',`<p>Runes, permanent effects and Boss Marks each have a badge. These are all of them.</p><div class="bdgs">${FX.filter(f=>!['insured','afraid','ethereal','hero'].includes(f[0])).map(f=>{const k=E.RUNE20.includes(f[0])||E.MYRUNES.includes(f[0])?'n:'+f[0]:E.PERMS.includes(f[0])?'p:'+f[0]:'';return k&&!known(k)?`<div class="bdg dim" style="--a:#6d6877"><i>${cvs(f[3],40,38)}</i><p><b>???</b><br>You have not had this one yet.</p></div>`:badge(f)}).join('')}</div>`)
+ +fold_('fx_doubled','Every Badge on a Card',`<p>Runes, permanent effects and Boss Marks each have a badge. These are all of them.</p><div class="bdgs_">${FX.filter(f=>!['insured','afraid','ethereal','hero'].includes(f[0])).map(f=>{const k=E.RUNE20.includes(f[0])||E.MYRUNES.includes(f[0])?'n:'+f[0]:E.PERMS.includes(f[0])?'p:'+f[0]:'';return k&&!known(k)?`<div class="bdg_ dim" style="--a:#6d6877"><i>${cvs(f[3],40,38)}</i><p><b>???</b><br>You have not had this one yet.</p></div>`:badge(f)}).join('')}</div>`)
  +fold_('jackpot','Families',list(
   `Every card belongs to one of ${E.FAMS.length} families. Its card tells you which.`,
   `<b>Family Trait:</b> with ${E.TRAITMIN} cards of a family in your battle deck, all of them get a bonus.`,
@@ -8467,7 +8467,7 @@ let sect='cards',tab='all',sortBy='',only='all',type='all',evos=false,evoc=false
  {'#ptt':()=>title(),'[data-s]':x=>{sect=x.dataset.s;tab=SHELF[sect][1][0]?.[0]||'all';on=null;quiet();fill()}});
  revealed=all_===true;const opened=new Set,lib=$('lib'),info=$('sheet'),box=$('hunt'),nest=box.parentNode;let wait_;
  const side=matchMedia('(min-width:1240px) and (min-height:520px)'),board=lib.parentNode;board.classList.add('libs_');let leaves_;
- const leaves=()=>leaves_??=LEAVES.flatMap(([s,t])=>{const d=document.createElement('div');d.innerHTML=pageOf(s,t);return[...d.querySelectorAll('details.fold')].map(f=>{f.open=false;const c=f.cloneNode(true);c.querySelectorAll('.mini,.deck,.bdgs').forEach(x=>x.remove());return{s,t,name:f.querySelector('h3').firstChild.textContent.trim(),html:f.outerHTML,text:plain(c.innerHTML)}})});
+ const leaves=()=>leaves_??=LEAVES.flatMap(([s,t])=>{const d=document.createElement('div');d.innerHTML=pageOf(s,t);return[...d.querySelectorAll('details.fold')].map(f=>{f.open=false;const c=f.cloneNode(true);c.querySelectorAll('.mini,.deck,.bdgs_').forEach(x=>x.remove());return{s,t,name:f.querySelector('h3').firstChild.textContent.trim(),html:f.outerHTML,text:plain(c.innerHTML)}})});
  // goes to another page, and opens the right fold there
  const leap=to=>{const [s,t,title]=to.split('|');snd('tab');quiet();sect=s;tab=t;on=null;if(t=='all'&&s=='cards'){type=only='all'}fill();const f=title&&([...lib.querySelectorAll('details.fold')].find(d=>d.querySelector('h3').firstChild.textContent.trim()==title)||[...lib.querySelectorAll('.word')].find(d=>d.dataset.w==title));if(f){f.open=true;f.classList.add('lit_')}const e=f||$('chips'),top=scr.querySelector('.hd')?.offsetHeight||0;scr.scrollTop+=e.getBoundingClientRect().top-scr.getBoundingClientRect().top-top-12};
  const pageOf=(s,t)=>s=='multi'?duels():s=='loot'?lootPool(t):t=='guide'?guide():KNOW.page(s,t);

@@ -1,0 +1,28 @@
+// The Library's facts that the rules keep nowhere as a number: played out here, so a change in the game shows up as a wrong page
+const fs=require('fs'),A=require('assert');const E=new Function(fs.readFileSync(process.argv[2]||'index.html','utf8').split('<script id="engine">')[1].split('</script>')[0]+';return E')();
+let n=0,f=0;const T=(t,g)=>{n++;try{g();console.log('ok  ',t)}catch(e){f++;console.log('FAIL',t,'|',String(e.stack).split('\n').slice(0,3).join(' '))}};
+const M8=['knight','archers','giant','valkyrie','musketeer','zap','cannon','bomber'];
+const deckRun=(ids=M8,arts=[])=>{const r=E.newRun('squire');E.pickDeck(r,0);r.queue=[];r.own=ids.map(E.entry);r.deck=[...ids];r.stage='map';for(const a of arts)E.gainArt(r,a);return r};
+const calm=r=>{const b=E.start(r);b.sides.forEach(s=>{s.ai=s.smart=false});for(const e of b.ents){e.dmg=0;e.hp=e.max=1e7}return b};
+let ID=9e5;const put=(b,s,id,x,y,o={})=>{const c=E.stat(E.entry(id)),u={...c,...E.layout(c,x,y)[0],id:ID++,s,x,y,hp:c.hp,max:c.hp,wait:0,down:1,...o};b.ents.push(u);return u};
+const step=(b,t)=>{for(let i=0;i<t*30;i++)E.step(b,1/30)},near=(a,b,d)=>A.ok(Math.abs(a-b)<=d,`${a} is not ${b}`);
+T('5 Mana at the start, 10 at most, 1 about every cfg.regen seconds',()=>{const b=calm(deckRun()),S=b.sides[0];A.equal(S.nectar,5);step(b,E.cfg.regen);near(S.nectar,6,.05);step(b,40);A.equal(S.nectar,10)});
+T('2:00: 1 Mana for both, then twice as fast. 4:00: the opponent 4 times, you still twice',()=>{const b=calm(deckRun());b.limit=0;b.t=119.98;for(const s of b.sides)s.nectar=0;step(b,.1);for(const s of b.sides)A.ok(s.nectar>=1&&s.nectar<1.3,s.nectar);A.deepEqual([E.surge(130,0),E.surge(130,1),E.surge(250,0),E.surge(250,1)],[2,2,2,4])});
+T('a new card in the hand waits 2 seconds, and 1 once 2X has started',()=>{for(const [t,w] of [[10,2],[130,1]]){const b=calm(deckRun()),S=b.sides[0];b.t=t;S.nectar=10;const i=S.hand.findIndex(e=>['knight','archers','giant','valkyrie','musketeer','bomber'].includes(e.id));A.ok(E.play(b,0,i,180,440));near(S.wait[i],w,.01)}});
+T('a played card comes back after 4 others, a champion only after it has fallen',()=>{const b=calm(deckRun()),S=b.sides[0];S.nectar=10;const i=S.hand.findIndex(e=>E.C[e.id].k=='unit'),id=S.hand[i].id;E.play(b,0,i,180,440);A.equal(S.q.at(-1).id,id);
+ const c=calm(deckRun(['goldenknight',...M8.slice(1)])),Z=c.sides[0],L=[...Z.hand,...Z.q],g=L.find(e=>e.id=='goldenknight');Z.hand=[g,...L.filter(e=>e!=g).slice(0,3)];Z.q=L.filter(e=>!Z.hand.includes(e));Z.nectar=10;Z.wait.fill(0);A.ok(E.play(c,0,0,180,440));A.ok(![...Z.hand,...Z.q].some(e=>e.id=='goldenknight'))});
+T('both Main Castles at once is a win',()=>{const b=calm(deckRun());for(const e of b.ents)if(e.keep)e.hp=0;step(b,.1);A.ok(b.over?.win)});
+T('a regular round ends after 3 minutes and you go on, a boss round does not end',()=>{const b=calm(deckRun());A.equal(b.limit,180);b.t=179.9;step(b,.3);A.ok(b.over.win&&b.over.late);const r=deckRun();r.at=2;A.ok(!E.start(r).limit)});
+T('The King: asleep until hit, then 3.5 seconds',()=>{A.equal(E.WAKE,3.5)});
+T('strength: 5% for each +1, never under a quarter',()=>{const k=E.C.knight.hp,h=x=>E.stat({...E.entry('knight'),buff:x}).hp;near(h(5)/k,1.05,1e-6);near(h(20)/k,1.2,1e-6);near(h(-500)/k,.25,1e-6);A.equal(E.amt(5),'1')});
+T('a card holds 2 runes, 3 with Overdressed',()=>{A.equal(E.holdsOf(deckRun()),2);A.equal(E.holdsOf(deckRun(M8,['overdressed'])),3)});
+T('bans leave 4 cards, and the deck fills up from the collection',()=>{const r=deckRun([...M8,'wizard']);r.deck=M8.slice();r.own[0].ban=1;E.tidy(r);A.ok(r.deck.includes('wizard')&&!r.deck.includes('knight'))});
+T('sold cards can come back, exiled ones cannot',()=>{const r=deckRun([...M8,'wizard']);r.gone=['wizard'];r.own=r.own.filter(e=>e.id!='wizard');for(let i=0;i<4000;i++)A.ok(!E.rollPack(r,'enhanced').opts.some(o=>o.id=='wizard'))});
+T('a Boss Card: after 60 seconds, then every 60, and a 1 in 5 chance of 1 Mana',()=>{let hit=0,N=240;for(let i=0;i<N;i++){const r=deckRun();r.lords=['hydra'];r.lord='hydra';const b=calm(r),S=b.sides[0];A.equal(S.lordT,60);S.lordT=.01;S.nectar=0;step(b,.05);if(S.nectar>.9)hit++}near(hit/N,.2,.09)});
+T('Invisible is 4 times rarer on new cards',()=>{const r=deckRun(),c={};for(let i=0;i<60000;i++){const e={id:'knight'};E.charm(e,r);for(const k of e.fx||[])c[k]=(c[k]||0)+1}A.ok(c.swift>30&&c.veil<c.swift*.6,JSON.stringify(c))});
+T('stun: bosses shake it off sooner',()=>{const b=calm(deckRun()),z=E.C.zap.stun;const k=put(b,1,'knight',100,300,{sp:0}),h=put(b,1,'hydra',110,300,{sp:0});b.pend.push({c:{...E.stat(E.entry('zap')),id:'zap'},s:0,x:105,y:300,t:.01});step(b,.12);A.ok(k.frozen>0&&h.frozen<k.frozen,[k.frozen,h.frozen])});
+T('a shield takes the whole hit that breaks it',()=>{const b=calm(deckRun()),g=put(b,1,'guards',100,300,{sp:0}),h=g.hp;A.ok(g.shield>0);b.pend.push({c:{...E.stat(E.entry('rocket')),id:'rocket'},s:0,x:g.x,y:g.y,t:.01});step(b,.2);A.equal(g.hp,h);A.ok(!(g.shield>0))});
+T('tiles and speeds',()=>{A.equal(E.TILE,20);A.deepEqual([E.COLS,E.ROWS],[18,32])});
+T('opponents: 5 commons, 2 rares, 1 epic',()=>{for(const k in E.NPCS){const c={};for(const id of E.npcDeck(E.NPCS[k],0))c[E.C[id].rarity]=(c[E.C[id].rarity]||0)+1;A.deepEqual(c,{common:5,rare:2,epic:1},k)}});
+T('a family artifact only with 2 of its cards, and a relic never beside one it clashes with',()=>{A.equal(E.CLANMIN,2);for(let i=0;i<400;i++){const L=E.relicOffer(deckRun());A.ok(!L.some(a=>L.some(b=>a!=b&&E.clash(a,b))))}});
+console.log(`${n-f} of ${n} passed`);process.exit(f?1:0);
