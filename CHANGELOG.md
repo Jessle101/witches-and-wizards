@@ -1,6 +1,6 @@
-# Change log: the new art, NOT RELEASED YET (1 January 2027, branch `new-art`)
+# Change log: v125, Version 1.49, the new art (1 January 2027, branch `new-art`)
 
-The owner's request: better shapes and faces, front and back views for all troops, walking, attacks, getting hit, dying, effects for every kind of troop, and a simpler floor. **Only drawing changed.** The engine script is byte for byte the one of build 124, so saves, online matches, balance and the database are not affected. `BUILD` and `apps/version.json` still say 124: raise them to the next free number when this is released.
+The owner's request: better shapes and faces, front and back views for all troops, walking, attacks, getting hit, dying, effects for every kind of troop, and a simpler floor. **Only drawing changed.** The engine script is byte for byte the one of build 124, so saves, online matches, balance and the database are not affected. No database change. **The update is not required** (`required` stays 124), because the rules are the same. The website shows it to everyone at once, and the apps fetch it on the next start.
 
 | What | Was | Now | Where in `index.html` |
 |---|---|---|---|
@@ -17,10 +17,11 @@ The owner's request: better shapes and faces, front and back views for all troop
 
 - **Ken is not changed** in any form: `NA.KEEP`.
 - **When a blow lands is still up to the engine.** The wind-up only looks at the time left until the next blow.
-- **Speed:** on a computer slowed down four times, with 34 to 44 troops, a frame took 6 ms (2 ms before), and the slowest 5% took 14 ms (5 ms before). Not measured on a phone. With more than 46 bodies, or with the setting "Battery Saver" on, small troops are drawn as one picture.
-- **Still open:** try it on an iPhone, an Android phone and a PC, with the FPS counter on and about 50 troops. The Phantom, the Siren and the Glider look much the same from the front as from the side.
+- **Speed:** on a computer slowed down four times, with 34 to 44 troops, a frame took 6 ms (2 ms before), and the slowest 5% took 14 ms (5 ms before). In Safari's engine (WebKitGTK), 43 bodies ran at 61 frames a second, and all 262 troops and buildings fought without errors. Not tried on a real phone yet. With more than 46 bodies, or with the setting "Battery Saver" on, small troops are drawn as one picture.
+- **The mail** has a letter for 1.49.
+- **Still open:** the checklist by hand on an iPhone, an Android phone and a PC was not done before the release. Look at the FPS counter with about 50 troops first. The Phantom, the Siren and the Glider look much the same from the front as from the side.
 - **Tests:** `tests/browser/newart.py` is new. With `sheet` behind it, it also saves a picture of everybody from three sides.
-- To go back: this is one commit on top of `v1.48.1`. Nothing on `main` changed.
+- To go back: build 124 is commit `ae7691a` on `main`. It needs a build number above 125.
 
 # Change log: v124, Ken's draft, four cards and the grimoires (1 January 2027)
 
