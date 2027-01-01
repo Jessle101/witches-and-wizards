@@ -1,3 +1,27 @@
+# Change log: the new art, NOT RELEASED YET (1 January 2027, branch `new-art`)
+
+The owner's request: better shapes and faces, front and back views for all troops, walking, attacks, getting hit, dying, effects for every kind of troop, and a simpler floor. **Only drawing changed.** The engine script is byte for byte the one of build 124, so saves, online matches, balance and the database are not affected. `BUILD` and `apps/version.json` still say 124: raise them to the next free number when this is released.
+
+| What | Was | Now | Where in `index.html` |
+|---|---|---|---|
+| Shapes | Flat colours, one black line of the same width everywhere | One crisp shadow and one light edge on every shape, thick lines outside and thin ones inside, in a dark tone of the shape's own colour. Also on cards, towers and buildings | `NA.pa`, `NA.el`, switched on by `NL` |
+| Eyes | A white ball with a dot | Eyes with lids, a glint and a mood: plain, angry, evil, sleepy, wide | `NA.eyeAt`, `NA.MOOD` |
+| Views | From the side only | Side, front and back. A troop faces where it walks, or whom it fights | `NA.parts`, `NA.FRONT`, `NA.BACK` |
+| Arcana from behind | | The back of a tarot card | `card` |
+| Walking | One short loop, the same for standing, walking and fighting | Feet lift and land, the body bounces, head and weapon follow | `limbs`, `NA.tick` |
+| Attacks | A slide and a tilt | Drawn back before the blow lands, then swing, stab, bite, slam, spin, cast or shoot, with a short stop on impact | `ST`, `styleOf` |
+| Getting hit | A white blink | A flash, a shove and a wobble. Heavy blows shake the screen a little | `NA.tick` |
+| Dying | A puff | Flung, toppled, broken into its parts, shattered, splatted or faded away | `DIE` |
+| Effects | Mostly the same sparks | 21 kinds, for hits, shots, landings and deaths | `EL`, `PAL`, `SHAPE` |
+| Floor | Checkered, with cracks, moss, bones and candles | Large quiet slabs, soft lanes and light, in the colours of each arena | `NA.floor` |
+
+- **Ken is not changed** in any form: `NA.KEEP`.
+- **When a blow lands is still up to the engine.** The wind-up only looks at the time left until the next blow.
+- **Speed:** on a computer slowed down four times, with 34 to 44 troops, a frame took 6 ms (2 ms before), and the slowest 5% took 14 ms (5 ms before). Not measured on a phone. With more than 46 bodies, or with the setting "Battery Saver" on, small troops are drawn as one picture.
+- **Still open:** try it on an iPhone, an Android phone and a PC, with the FPS counter on and about 50 troops. The Phantom, the Siren and the Glider look much the same from the front as from the side.
+- **Tests:** `tests/browser/newart.py` is new. With `sheet` behind it, it also saves a picture of everybody from three sides.
+- To go back: this is one commit on top of `v1.48.1`. Nothing on `main` changed.
+
 # Change log: v124, Ken's draft, four cards and the grimoires (1 January 2027)
 
 The owner's list. **Update required** (`required` is 124): the engine changed. No database change. Runs saved by build 123 play on.

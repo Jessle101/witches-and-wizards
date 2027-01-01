@@ -198,6 +198,15 @@ IDs still use the old names: `goblins` is Leprechauns, `pekka` is Boiler, `lavah
 
 **Card art.** Every card and Commander except Ken was redrawn. Families share helpers: `lep`, `shr`, `trl`, `hollowSuit`, `hulk`, `devil`, `caster`. A helper used by a troop drawing must also be listed in `HELP` inside `loopOf`, or its animation loop is wrong. Spells fly from the castle in `throwSpell()`, with one entry per spell in `FLY`. It is drawing only: when a spell lands is still decided by `flight()` in the engine.
 
+**Bodies in battle (branch `new-art`).** All in `NA`, just before `function draw(`. Drawing only.
+
+- **How it works.** `NA.Rec` stands in for the canvas and writes down every shape that `SP.<id>` draws. `NA.group` finds the head, face, hat, weapon (`gear`), other arm, feet, back and wings. `NA.parts(id,team,view,t,e)` turns them: view 0 is the side, 1 the front, 2 the back. Each part becomes a finished picture once (`work`), and in battle only these pictures move (`NA.body`, `limbs`).
+- **A new troop** works without anything extra: it gets a front and a back made from its side view. Look at it with `python3 tests/browser/newart.py sheet`. If it looks wrong from the front, which happens with animals and machines, draw the two views by hand with `F('id',front,back)` in part 3. Put pieces in `tg('head',...)`, `tg('gear',...)`, `tg('back',...)`, `tg('footL',...)` or `tg('wing',...)`, or they won't move by themselves.
+- **Then give it** an element in `EL` (else metal), a way to fight in `ST` (else a swing, or a shot if its range is 50 or more), a way to die in `DIE` (else flung), a mood in `NA.MOOD` and, for people, hair from behind in `NA.HAIR`.
+- **Small corrections:** `NA.SYM` (same body from the front), `NA.MAP` (a shape belongs to another part), `NA.DROPB` (hide a shape from behind).
+- **Loops:** drawing helpers that move by themselves, like `flame` and `steam`, are wrapped in `dy_`. Do the same for new ones, or they stand still.
+- **Ken is left out** by `NA.KEEP`. Keep it that way.
+
 ### 3.4 Library keys (saved in `seen`)
 
 `knight` = card or Boss Card. `c:` Commander, `k:king` Castle Commander, `a:` artifact, `r:` rune, `g:` grimoire, `t:` relic, `n:` enchantment, `p:` permanent enchantment, `b:` beaten boss, `v:` evolved card, `w:` evolved Commander.
@@ -500,6 +509,10 @@ Live on `main`. Version 1.26 plus only the `magistra` class and the random start
 
 ### v1.31 (96) and v1.50 (97)
 (As of 1.31; `main` is at 1.33 now.) Live on `main`: Version 1.31, which is 1.30 plus three bug fixes (branch `v1.31-bugfix`, test `tests/t96.js`). Branch `v1.50` is the next major update, not released: it has 1.31 plus everything from branch `v1.31` (Arcana, Elder Dragons, family artifacts).
+
+### The new art, not released
+
+Branch `new-art`, one commit on top of `v1.48.1` (build 124), 1 January 2027. Only drawing changed, the engine is the same, so the update does not have to be required. See "Bodies in battle" in section 3.3b and the top of CHANGELOG.md. **Before a release:** try it on real phones, merge whatever is live by then, and raise `BUILD`, `apps/version.json` and the title of the CHANGELOG entry to the next free number. It holds nothing that is not in 1.48 apart from the art.
 
 ### v124, Ken's draft, four cards and the grimoires, released
 
