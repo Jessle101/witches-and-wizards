@@ -1,6 +1,6 @@
-# Change log: v130, Version 1.51, log-in and accounts (1 January 2027, branch `v1.51`)
+# Change log: v131, Version 1.51, log-in and accounts (1 January 2027, branch `v1.51`)
 
-A patch the owner asked for, same version number. The game's rules and cards did not change, but the update is required (`required` is 130), so that everyone has the same log-in. **Database: migration `v151_login`** = `.github/server/login.sql` in the website's repo. The website has the same changes (its `.github/CHANGES.md`).
+A patch the owner asked for, same version number. The game's rules and cards did not change, but the update is required (`required` is 131), so that everyone has the same log-in. **Database: migration `v151_login`** = `.github/server/login.sql` in the website's repo. The website has the same changes (its `.github/CHANGES.md`).
 
 - **Google, Discord, GitHub:** a new player only chooses a username (`comeBack`, `ww_finish`, whose date of birth is optional now).
 - **Add Email and Password:** in the profile of an account without a password (`mx_login` says so). `addLogin` sends a 6-digit code, `prove` checks it, and only then is the password set, on the same account. The same address as the account has gets a log-in code (`/otp`), another address an email change (`PUT /user`, then `/verify`). Inside mystix.games the button opens the website's profile. After that, both ways in work.
@@ -8,7 +8,11 @@ A patch the owner asked for, same version number. The game's rules and cards did
 - **Email sign-up:** the code screen is back in use, because **Confirm email** is on again in Supabase (Sign In / Providers). Emails go through Purelymail (`noreply@mystix.games`). The template "Magic link or OTP" holds the 6-digit code now, like the others.
 - **One account per person:** a Google, Discord or GitHub log-in still never joins an account with a password (`mx_no_join`). New: a sign-up nobody verified no longer blocks the real owner of the address. What was typed there is thrown away.
 - **Tested:** the flows above in the real pages with a stand-in server and a real Postgres. **Not tested:** the installed apps and real phones.
-- **Way back:** build 129 is commit `91f26c0` on `main`, under a number above 130. Turn Confirm email off only together with that.
+- **Way back:** build 130 is commit `6f248da` on `main`, under a number above 131. Turn Confirm email off only together with that.
+
+# Change log: v130, Version 1.51, Mythix items last in the Library (1 January 2027, branch `v1.51-library`)
+
+The owner's ask, same version number. Only the Library's order changed: every Mythix item closes its group, as the Mythix grimoires did already, so Adapt now comes after Black Belt. A to Z and Z to A stay by name, and High First starts with Mythix. In `order` (`base`). The engine is the one of build 128, so the update is not required. No database change. **Way back:** build 129 is commit `91f26c0` on `main`, under a number above 130.
 
 # Change log: v129, Version 1.51, the new Library (1 January 2027, branch `v1.51-library`)
 
