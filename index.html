@@ -4515,6 +4515,8 @@ Object.assign(SP,{
  basic(){pouch('#5c9ad6','#2f629a',()=>el(0,6,5,5,'#e8f4ff'))},
  special(){pouch('#f08a1d','#a85408',()=>star(5,8,3.8,'#fff3b5',0,6,-1.57,1.4))},
  enhanced(){pouch('#8d4fd1','#54258a',()=>star(8,10,5,'#7ff0e0',0,6,0,1.4))},
+ // The Collector's prize: the sack on his back, with the cards he kept sticking out
+ stash(){for(const [x,y,a,c] of [[-9,-11,-.35,'#7fd0f8'],[0,-14,0,'#8fe05a'],[9,-11,.35,'#ffd84a']]){g.save();g.translate(x,y);g.rotate(a);pa('M-5.500-8h11v17h-11z',c,1.8);pa('M-2.500-4.500h5',0,1.4,'#fff');g.restore()}pa('M-15-4Q0 1 15-4Q22 10 16 18Q0 22-16 18Q-22 10-15-4Z','#8a6a48',2.4);pa('M-14-1Q0 4 14-1',0,2.4,'#5e4630');pa('M-9 7l7-1 1 6-7 1z','#a8845a',1.3)},
  rune(){glyph(0,0,1.15)},runePack(){glyph(-10,-5,.72);glyph(11,-3,.72);glyph(0,7,.8)},
  grimoire(){tome(0,0,1.1)},grimoirePack(){tome(-7,-6,.8);tome(-1,-1,.8);tome(6,5,.8)},
  artifact(){pa('M-9 18h18l-3-6h-12z','#c98f58');star(6,16,9,'#4fd1b8',0,-3,.52);el(0,-3,5,5,'#fff6c9',0,1.3)}});
@@ -5502,7 +5504,7 @@ A.parts=(id,team,view,t,e)=>{A.now=id;const T=TEAM[team],own=view==1?A.FRONT[id]
 // the whole picture in its drawn order, for cards, buildings and towers
 A.flatOn=(id,T,t,e)=>{A.now=id;let ops=A.rec(SP[id],T,t,e);ops=eyes_(ops);const an=A.anat(ops),mood=A.MOOD[id]||'n',skin=an.head&&solid_(an.head)?A.mixc(an.head.f,'#2a0f52',.26):'#9a7a8a';for(const o of ops){if(o.k==9){o.mood=o.white=='#9fe0ea'?'w':mood;o.lid=skin;o.side=an.E&&o.cx<an.E[0]-.1?-1:1}A.play(o)}};
 A.flat=(id,team,t,e)=>A.flatOn(id,TEAM[team],t,e);
-A.icon=(id,team,t)=>{if(/ken|leprosy/i.test(id))return SP[id](TEAM[team],t);const w=NL;NL=1;try{A.flat(id,team,t)}finally{NL=w}};
+A.icon=(id,team,t)=>{if(!SP[id])return console.warn('No picture for',id);if(/ken|leprosy/i.test(id))return SP[id](TEAM[team],t);const w=NL;NL=1;try{A.flat(id,team,t)}finally{NL=w}};
 A.still=(id,team,view,t,e)=>{for(const [,L] of A.parts(id,team,view,t,e).L)for(const o of L)A.play(o)};
 })();
 
@@ -8469,7 +8471,7 @@ addEventListener('keydown',e=>{if(!catching)return;if(!catching.x.isConnected){c
 const NET={url:'https://swqddtrgnvhjjuehucfh.supabase.co',key:'sb_publishable_HVFoKe3kvL4MPWFCxslU6Q_RAn8czWN'};
 // The game itself still reads and writes the save under KEY. An account only copies it up and down: everything about that is in here.
 const ACC=(()=>{
-const BUILD=134; // the same number as `game` in apps/version.json: raise both with every release
+const BUILD=135; // the same number as `game` in apps/version.json: raise both with every release
 const AK='witches-and-wizards-account',MAXN=15,GAP=60,MINN=3,NAME=/^[A-Za-z0-9 \u3005\u3041-\u3096\u309D\u309E\u30A1-\u30FA\u30FC-\u30FE\u3131-\u3163\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7A3]+$/,OURS=/^(admin|administrator|moderator|mod|support|staff|official|system|developer|owner|guest|yourname)[0-9]*$/;
 // user: {id,name,at,exp,rt = the login, rev and sum = the online save this device last matched, sent, out = must log in again}. wait: a sign-up that still needs its code
 const read=()=>{try{const a=JSON.parse(localStorage.getItem(AK));return{user:a?.user||null,wait:a?.wait||null}}catch{return{user:null,wait:null}}};
@@ -9836,12 +9838,13 @@ function gather(dt){const c=$('ash');if(!ASH||!c){ASH=null;return}ASH.t+=dt;cons
 // ---------- Winning a chest ----------
 const PIC={artifact1:'artifact',commander:'hire'};
 const SHORT={common:'Common Card',basic:'Card Pack',special:'Special Pack',enhanced:'Enhanced Pack',rune:'Rune Pack',runeS:'Special Runes',runeE:'Enhanced Runes',train:'Training',trainS:'Special Training',trainE:'Enhanced Training',grimoire:'Grimoire',grimoireS:'Special Grimoires',grimoireE:'Enhanced Grimoires',artifact:'Artifact',artifact1:'Artifact',commander:'<b>Bonus!</b><br>Commander',mystic:'<b>Mythix</b><br>Bonus!'};
+for(const k in E.ITEM)SHORT[k]??=E.ITEM[k].name; // a reward without a short name shows its full one, never "undefined"
 // How fast the win was, and what that did to the odds in this chest
 function paceText(c){if(!c.time||c.kind=='satchel')return'';const boss=E.fromBoss(c),nova=c.kind=='supernova',a=c.odds?.a||E.lootOdds(c.kind,0,run),b=c.odds?.b||E.lootOdds(c.kind,c.S,run),p=n=>Math.round(n)+'%',S=c.S,name=S>=1?'Lightning Win':S>=.6?'Very Fast Win':S>.03?'Fast Win':S>-.05?'Steady Win':'Slow Win';
  return `<div class="pace${S>.03?' quick':''}"><b>${mmss(Math.floor(c.time))}</b><p><b>${name}</b><br>${S>.03?`${nova?`Enhanced upgrades ${p(a.pack)} <s></s> ${p(b.pack)}`:`${c.kind=='pristine'?'Enhanced':'Special'} Pack ${p(a.pack)} <s></s> ${p(b.pack)}<br>Bonus item ${p(a.bonus)} <s></s> ${p(b.bonus)}`}${c.quick?'<br>A free reroll in the shop':''}`:`Win before ${mmss(E.parOf(boss))} for better loot`}</p></div>`}
 function chest(){bars(false);const c=run.chest,L=E.CHEST[c.kind];
  show(`<canvas id="cs"></canvas>${track(run.at)}<h2>${c.twin?'One More Chest':c.up?`Prestige ${run.prestige}`:c.kind=='satchel'?"Time's Up":'Victory'}</h2>${c.kind=='satchel'?`<p>${c.foe} is still standing. You slip away with a satchel.</p>`:''}${c.up?`<p>${c.foe||'The boss'} has fallen. ${earned()} Nine harder rounds await.</p>`:''}${c.twin?'<p>A squire opens things for other people. This one is for you.</p>':c.npc&&c.kind!='satchel'?`<div class="said">${foePic({npc:c.npc,i:c.npc},64,61)}${quote(E.whoIs(c.npc).bye)}</div>`:''}${c.twin?'':paceText(c)}${c.from&&!c.left?'<p class="soft">Nothing was left in the ashes this time.</p>':''}<button id="hit" aria-label="Open the ${L.name}"></button><div id="loot"><h3 class="nm-${c.kind}">${L.name}</h3><p class="hint">Tap to open</p></div>`,{'#hit':charge},'magic '+c.kind);
- CS={kind:c.kind,t:0,p:0,ph:c.open?'open':calm?'idle':'drop',len:{pristine:1.5,supernova:2}[c.kind]||1.15};if(c.open){CS.p=9;scr.classList.add('done');spoils(false)}
+ CS={kind:c.kind,t:0,p:0,ph:c.open?'open':calm?'idle':'drop',len:{pristine:1.5,supernova:2}[c.kind]||1.15};if(c.open){CS.p=9;scr.classList.add('done');scene(0);spoils(false)}
  scr.onclick=e=>{if(!e.target.closest('button')&&CS)charge()}}
 function charge(){if(!CS||CS.ph=='open')return;if(CS.ph=='charge'){if(CS.p>.25)CS.p=CS.len;return}CS.ph='charge';CS.p=0;snd('charge');if(CS.kind=='supernova'){const me=CS;wait(1080,()=>{if(CS==me&&CS.ph=='charge')snd('charge2')})}$('loot').innerHTML='';if(calm)bang()}
 function bang(){const c=run.chest,[x,y]=CS.at||[innerWidth/2,innerHeight/2],nova=c.kind=='supernova',q=nova||c.kind=='pristine',H=HUES[c.kind];scr.classList.add('done');CS.ph='open';CS.p=0;E.openChest(run);save();snd('bang');
@@ -9849,7 +9852,7 @@ function bang(){const c=run.chest,[x,y]=CS.at||[innerWidth/2,innerHeight/2],nova
  ani(scr,[{transform:'scale(1.05)'},{transform:'scale(.99)'},{transform:'none'}],{duration:380,easing:'ease-out'});wait(420,()=>spoils(true))}
 // The rewards fly out of the chest and stand large in the middle. Bonuses lie face down until you tap them, and then a summary waits for you.
 function spoils(fresh){const c=run.chest,X=E.extras(c),L=[['coin',`<b id="cnt">+${c.coins}</b><br>Coins`],...(c.rich?[['rich',`<b>+${c.rich.got}</b><br>${c.rich.ids.length>1?c.rich.ids.length+' Rich Cards':E.C[c.rich.ids[0]].name+' Paid'}`]]:[]),...(c.gold?[['coin',`<b>+${c.gold}</b><br>Found in Battle`]]:[]),...(c.lord?[[c.lord,'Boss Card']]:[]),...[...new Set(E.inside(c))].map(p=>{const n=E.inside(c).filter(q=>q==p).length-(p==c.bonus?1:0);return n>0&&!(X.includes(p)&&p!=c.bonus)?[PIC[p]||p,n>1?`<b>${n}</b> ${SHORT[p]}s`:SHORT[p]]:0}).filter(Boolean)],B=X.map(p=>[PIC[p]||p,p==c.bonus?`<b>Bonus!</b><br>${SHORT[p]}`:SHORT[p]]),box=$('loot');if(!box)return;
- const from=CS.at,h=document.createElement('div'),me=CS;h.id='haul';box.innerHTML='';box.before(h);scr.classList.add('haul');scr.scrollTop=0;
+ const from=CS.at||[innerWidth/2,innerHeight/2],h=document.createElement('div'),me=CS;h.id='haul';box.innerHTML='';box.before(h);scr.classList.add('haul');scr.scrollTop=0;
  // keeps the block in the middle of the chest, and inside the screen
  const place=()=>{const e=h.firstElementChild,H=scr.clientHeight,z=e.offsetHeight,top=scr.querySelector('.track')?.offsetHeight||0;e.style.marginTop=Math.max(top+22,Math.min(from[1]-scr.getBoundingClientRect().top-z*.55,H-z-104))+'px'};
  // once everything lies open, Continue takes you to the packs

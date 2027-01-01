@@ -1,3 +1,18 @@
+# Change log: v135, Version 1.52, chests that froze (1 January 2027, branch `chest-fix`)
+
+Reported by the owner: a run on one account was stuck on a chest with a reward called "undefined". Built on top of build 134 with everything in it kept. Only screens changed: the engine is the one of build 134, and no numbers changed. **Update required** (`required` is 135), so that everyone gets it. No database change, nothing for the website.
+
+| What | Was | Now | Where in `index.html` |
+|---|---|---|---|
+| The Collector's Cards in a chest (since build 116) | The chest screen had no name and no picture for this reward (`stash`). It showed "undefined", and the missing picture stopped the screen: the bonus could not be turned over and Continue never came. Loading the run again led back to the same screen | It has its name and a picture of its own: his sack with three cards. The pack that opens after it and the summary use the same picture | `SP.stash`, `SHORT` |
+| Any opened chest after a reload (since build 116 or earlier) | If you closed or reloaded the game between opening a chest and Continue, the rewards came back without a Continue button. The screen asked where the chest stands before it was drawn | Continue is there | `chest`, `spoils` |
+| A picture or short name that is missing | Stopped the whole screen, or showed "undefined" | The space stays empty, the console says which picture it is, and the reward shows its full name | `NA.icon`, `SHORT` |
+
+- **Runs that are stuck go on.** A run saved on that screen by build 134 opens in this build with all of its rewards, and nothing has to be changed in the save. The coins of the chest were already paid.
+- **Tests:** `tests/t135.js` is new and in `run_all.sh`. It checks that everything a chest can hold has a name and a picture. It fails on build 134.
+- **Not tested:** a real browser, real phones, the installed apps and logged-in play. The screens were run in a simulated page (jsdom).
+- To go back: build 134 is commit `21ec6ea` on `main`. It needs a build number above 135.
+
 # Change log: v134, Version 1.52, the bosses (1 January 2027, branch `bosses`)
 
 The owner's request: refine the seven bosses' rules, arena effects, goons, marks and level scaling, and add new bosses for diversity. **Update required** (`required` is 134): the engine changed. No database change. Built on top of build 133 with everything in it kept, and with the -4 of Family Reunion, which the second of the two builds 133 had overwritten on `main` (`dd089a4`). Runs saved by build 133 play on (`node tests/oldsave.js index.html old.html`): a boss that was already waiting keeps its first goons.
