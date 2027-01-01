@@ -514,6 +514,10 @@ Live on `main`. Version 1.26 plus only the `magistra` class and the random start
 
 Released on `main` on 1 January 2027, source on branch `new-art`, on top of `v1.48.1`. Only drawing changed, the engine is the one of build 124, so `required` stayed at 124. How it works is under "Bodies in battle" in section 3.3b. Test: `tests/browser/newart.py`. It was tried in Chrome and in Safari's engine, not on real phones: do the checklist in section 7 by hand. To go back: build 124 is commit `ae7691a` on `main`. It needs a build number above 125, or installed apps will not take it.
 
+### v136, Version 1.60, boosts that scale, ready but not released
+
+Source on branch `boosts`, on top of `chest-fix`. **Every artifact, rune, relic and stat buff needs a line in `TIER`**: its tier (1 flat, 2 grows, 3 multiplies, 4 repeats or converts) and its kind. `WEIGH` holds how likely each tier is at each stage, `GROW`, `MULT` and `LOOPS` hold the numbers of the new boosts, `TOUGH` how fast opponents' health grows in Endless. The order of the sums is written above `stat`. New multipliers go in `TIMES`, new repeats in `AGAIN`, things counted in a battle in `S.feats`, banked by `banked()`. `SOLOART` keeps the new ones out of matches. Tests in `t136`. To go back: build 135 is commit `7a72a7c` on `main`. It needs a build number above 136.
+
 ### v135, Version 1.52, chests that froze, released
 
 Released on `main` on 1 January 2027. Source on branch `chest-fix`, on top of `bosses`. Only screens changed. **Anything a chest can hold needs a drawing in `SP`** (or an entry in `PIC`). Its name on the chest comes from `SHORT`, or from `ITEM` if it has none there. `tests/t135.js` checks both. To go back: build 134 is commit `21ec6ea` on `main`. It needs a build number above 135.

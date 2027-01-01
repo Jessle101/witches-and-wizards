@@ -476,20 +476,20 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `vampiric` | Vampiric |
 | `wings` | Flying |
 
-## Artifacts (140, GEMS in code)
+## Artifacts (150, GEMS in code)
 
 | ID | Name | Rarity | Text | Looking Glass can triple it |
 |---|---|---|---|---|
-| `whetstone` | Whetstone | common | Your melee troops deal 12% more damage. | yes |
-| `quiver` | Long Quiver | common | Your ranged troops reach half a tile further. | yes |
+| `whetstone` | Whetstone | common | Each attack of your melee troops does 12 more damage, and 1 more for every 3 enemies they beat. | yes |
+| `quiver` | Long Quiver | common | Your ranged troops reach half a tile further. Each attack does 1 more damage for every 4 enemies they beat. | yes |
 | `tailwind` | Tailwind | common | Your flyers move 15% faster. | yes |
-| `trowel` | Mason's Trowel | common | Your buildings last 40% longer. | yes |
-| `widehat` | Wide Brim Hat | common | Your spells cover 15% more area. | yes |
-| `breath` | Deep Breath | common | Start every battle with 2 more Mana. | yes |
+| `trowel` | Mason's Trowel | common | Your buildings last 40% longer. Each one that stands when you win gives all of them 30 more health. | yes |
+| `widehat` | Wide Brim Hat | common | Your spells cover 15% more area, and gain +1 for every 10 you cast. | yes |
+| `breath` | Deep Breath | common | Start every battle with 2 more Mana, and 1 more for every boss you beat, up to 5. | yes |
 | `underdog` | Underdog | legendary | All of your cards, in your deck and your collection, are set to -10. Nothing can change that, and this artifact cannot be sold, swapped or lost. |  |
 | `hideyhole` | Hidey-Hole | epic | Boss Marks do nothing while this artifact is in play. Your Mana fills 20% slower, and after every boss you have to ban 1 of 4 cards. |  |
 | `cmdtower` | Command Tower | epic | Your Commander is Unbound while this artifact is in play. |  |
-| `oak` | Oak Shield | rare | Your troops that cost 5 Mana or more ignore the first hit they take. | yes |
+| `oak` | Oak Shield | rare | Your troops that cost 5 Mana or more ignore the first hit they take, and 1 more for every 2 bosses you beat. | yes |
 | `ruleof3` | Rule of Three | rare | Every 3rd card you play that costs 3 Mana is free. |  |
 | `featherweight` | Featherweight | rare | While your deck averages 3 Mana or less, your Mana fills 15% faster. | yes |
 | `heavycrown` | Heavy Crown | epic | Cards that cost 6 Mana or more cost 1 less. | yes |
@@ -519,7 +519,17 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `demon` | Speed Demon | epic | Beat a round before par, and your next battle starts with 2X Mana for 20 seconds. | yes |
 | `melting` | Melting Crown | epic | All your cards gain +6, but it loses 1 every round until it is gone. | yes |
 | `egg` | Griffin Egg | epic | Does nothing for 6 rounds. Then it hatches into a Griffin with 5 runes. |  |
-| `bones` | Bone Collector | rare | All your cards gain +1 for every 50 enemies you have beaten this run, up to +10. | yes |
+| `bones` | Bone Collector | rare | All your cards gain +1 for every 50 enemies you have beaten this run. | yes |
+| `notch` | Notches | rare | Each of your cards gains +1 for every 6 enemies it has beaten this run. | yes |
+| `rhythm` | Battle Rhythm | epic | Win without losing a tower, and your troops move and attack 4% faster for good, up to 100%. | yes |
+| `purse` | Fat Purse | rare | Your troops deal 1% more damage for every 2 coins you hold when a battle starts, up to 200%. | yes |
+| `upperhand` | Upper Hand | rare | Your troops deal X1.5 damage to troops above half health. | yes |
+| `motley` | Motley Crew | epic | Your troops deal X1.15 damage for each different family you have in play. |  |
+| `helping` | Extra Helping | epic | Your cards that bring 3 or more troops bring X1.5 as many. |  |
+| `kingslayer` | Kingslayer | legendary | The cards in your deck are X1.05 stronger, and X1.05 again for every boss you beat. |  |
+| `firstact` | Opening Act | rare | The first card you play in every battle is played twice. Champions do not count. | yes |
+| `lastwords` | Last Words | epic | When one of your troops or buildings dies, what it does at death happens twice. |  |
+| `doubletap` | Double Tap | epic | Every 3rd attack of each of your troops is made twice. | yes |
 | `vault` | Are You Interested? | rare | Interest pays 2 coins for every 5 you have, up to 20 a round. | yes |
 | `tipjar` | Tip Jar | common | After every win, 3 coins for each side tower still standing. | yes |
 | `windowshop` | Window Shopper | common | The first reroll in every shop is free. | yes |
@@ -529,7 +539,7 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `echo` | Echo Chamber | epic | Every 8th card you play is played twice. Champions do not count. | yes |
 | `secondwind` | Second Wind | rare | Your first troop to die in each battle comes back with half its health. Groups do not count. | yes |
 | `laststand` | Last Stand | rare | Losing a side tower gives you 4 Mana, and your other towers attack 30% faster. | yes |
-| `finale` | Grand Finale | rare | At 2:00, every card in your hand is free for 5 seconds. | yes |
+| `finale` | Grand Finale | rare | From 2:00, your troops are X2 stronger. Right then, every card in your hand is free for 5 seconds. | yes |
 | `insurance` | Insurance | common | When a troop that costs 5 Mana or more dies, 10% chance to get 2 Mana back. | yes |
 | `alarm` | Alarm Bell | common | Your Main Castle starts every battle awake. |  |
 | `tripwire` | Tripwire | common | Every 30 seconds, the next enemy on a bridge is stunned for 2 seconds. | yes |
@@ -643,6 +653,8 @@ Made by `node tools/make_ids.js` from the engine itself. The left column is what
 | `chance` | Second Chance | Lose a battle and you can fight it again. Price: It then breaks and takes all your coins. |
 | `cheap` | Cheap as Chips | Only cards that cost 1, 2 and 3 mana can appear in card packs and the shops. Your mana rate permanently increases by 10%. Price: Exile all cards you have that aren't 1, 2 or 3 mana. All cards that cost 4 or more mana are now also permanently removed from this run’s lootpool. |
 | `unfazed` | Unfazed | Boss Marks do nothing. Price: You receive 15% less Mana for the rest of the run. |
+| `ironheart` | Iron Heart | Your troops add 10% of their bonus health and shields to the damage of each attack. Price: They walk 10% slower. |
+| `engine` | Mana Engine | Your Mana fills 10% faster, and your troops deal 2% more damage for every 1% of extra Mana speed you have. Price: Your towers have 15% less health. |
 | `adapt` | Adapt | Choose any relic in the game. Adapt becomes that relic. Price: Once in every shop, you may change it to any other relic for 300 coins. |
 | `blackbelt` | Black Belt | Every Card Pack in the shop is a Training Pack instead. Price: Exile 1 card after every battle you win, or 2 if time runs out. |
 

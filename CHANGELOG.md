@@ -1,3 +1,49 @@
+# Change log: v136, Version 1.60, boosts that scale (1 January 2027, branch `boosts`)
+
+The owner's request: sort every boost into four tiers, turn simple flat boosts into ones that grow, make separate multipliers multiply each other, add repeats and conversions, and weight what is offered by how far the run is. Built on top of build 135. **Update required** (`required` is 136): the engine changed.
+
+**New (12)**
+
+| Boost | Tier | What it does |
+|---|---|---|
+| Notches (`notch`, rare) | 2 | Each card gains +1 for every 6 enemies it has beaten this run |
+| Battle Rhythm (`rhythm`, epic) | 2 | Win without losing a tower: troops move and attack 4% faster for good, up to 100% |
+| Fat Purse (`purse`, rare) | 2 | 1% more troop damage for every 2 coins held when a battle starts, up to 200% |
+| Upper Hand (`upperhand`, rare) | 3 | X1.5 damage to troops above half health |
+| Motley Crew (`motley`, epic) | 3 | X1.15 damage for each different family in play |
+| Extra Helping (`helping`, epic) | 3 | Cards that bring 3 or more troops bring X1.5 as many |
+| Kingslayer (`kingslayer`, legendary) | 3 | Deck cards are X1.05 stronger, and X1.05 again for every boss beaten |
+| Opening Act (`firstact`, rare) | 4 | The first card of every battle is played twice. Not champions |
+| Last Words (`lastwords`, epic) | 4 | What your troops and buildings do at death happens twice |
+| Double Tap (`doubletap`, epic) | 4 | Every 3rd attack of each troop is made twice |
+| Iron Heart (`ironheart`, relic) | 4 | Troops add 10% of their bonus health and shields to each attack. They walk 10% slower |
+| Mana Engine (`engine`, relic) | 4 | Mana 10% faster, and 2% more troop damage for every 1% of extra Mana speed. Towers have 15% less health |
+
+**Changed**
+
+| What | Was | Now |
+|---|---|---|
+| Whetstone | Retired. Melee troops dealt 12% more damage | Back. 12 more damage, a number and not a percent, for each melee attack, and 1 more for every 3 enemies beaten by melee |
+| Long Quiver | Ranged troops reach half a tile further | The same, and 1 more damage for every 4 enemies beaten by ranged |
+| Wide Brim Hat | Retired. Spells covered 15% more area | Back. Spells cover 15% more area, and gain +1 for every 10 cast |
+| Mason's Trowel | Retired. Buildings lasted 40% longer | Back. Buildings last 40% longer, and each one standing at a win gives all of them 30 more health |
+| Deep Breath | Retired. 2 more Mana at the start | Back. Start with 2 more Mana, and 1 more for every boss beaten, up to 5 |
+| Oak Shield | Troops that cost 5 or more ignore the first hit | The same, and 1 more hit for every 2 bosses beaten |
+| Bone Collector | Up to +10 | No limit |
+| Grand Finale | The text left out that troops are X2 stronger from 2:00 | The text says it. Nothing else changed |
+| How boosts add up | Each boost was worked out where it was used | One fixed order, and every X multiplies every other X |
+| What is offered | Any boost of a rarity was equally likely | The rarity is rolled first, as before. Within it, the weight depends on the tier and the stage (`WEIGH`). Repeats and conversions never come before round 7 |
+| Endless | Opponents grew by the same step every prestige | From Prestige 1, the health of their troops, buildings and castles is also multiplied by `1.05 ^ (prestige ^ 2)` on Apprentice (`TOUGH`): X1.05, X1.22, X1.55, X2.18, X3.39, X5.79. Their damage does not change |
+
+- **How a number is made now:** base, then flat additions, then percent added together, then every multiplier, then conversions. Repeats run last (`AGAIN`, `again`). The order is written above `stat` in the code.
+- **Counters** (`S.feats`, `S.slain`) are kept during a battle and banked once, in `banked`. A lost battle banks nothing for Battle Rhythm.
+- **Not changed:** multiplayer matches. The new and returned artifacts are not offered there (`SOLOART`), and the chances there are even.
+- **Saves:** runs saved in build 135 open and go on.
+- **Tests:** `tests/t136.js` is new and in `run_all.sh`. `t81`, `t110`, `t111`, `t113` and `t123` were changed where numbers changed on purpose.
+- **Simulated runs** (computer player, Apprentice, 20 runs, 60 boss fights for each prestige): with the new boosts 91, 98, 95, 83, 83, 70, 60, 58 and 41% won from the first run to Prestige 8. Without them 90, 98, 91, 63, 31 and 16% up to Prestige 5. Build 135 (30 runs): 86, 90, 92, 84, 73 and 65%. Kingslayer alone won 22 of 24 at X1.1, and 17 of 24 at X1.05; no boost won 6 of 24.
+- **Not tested:** real phones, the installed apps, logged-in play, and matches between two people online. Screens were checked in WebKit, the engine of Safari, at phone and PC size.
+- To go back: build 135 is commit `7a72a7c` on `main`. It needs a build number above 136.
+
 # Change log: v135, Version 1.52, chests that froze (1 January 2027, branch `chest-fix`)
 
 Reported by the owner: a run on one account was stuck on a chest with a reward called "undefined". Built on top of build 134 with everything in it kept. Only screens changed: the engine is the one of build 134, and no numbers changed. **Update required** (`required` is 135), so that everyone gets it. No database change, nothing for the website.

@@ -11224,13 +11224,13 @@
   "whetstone": [
    "common",
    "Whetstone",
-   "Your melee troops deal 12% more damage.",
+   "Each attack of your melee troops does 12 more damage, and 1 more for every 3 enemies they beat.",
    1
   ],
   "quiver": [
    "common",
    "Long Quiver",
-   "Your ranged troops reach half a tile further.",
+   "Your ranged troops reach half a tile further. Each attack does 1 more damage for every 4 enemies they beat.",
    1
   ],
   "tailwind": [
@@ -11242,19 +11242,19 @@
   "trowel": [
    "common",
    "Mason's Trowel",
-   "Your buildings last 40% longer.",
+   "Your buildings last 40% longer. Each one that stands when you win gives all of them 30 more health.",
    1
   ],
   "widehat": [
    "common",
    "Wide Brim Hat",
-   "Your spells cover 15% more area.",
+   "Your spells cover 15% more area, and gain +1 for every 10 you cast.",
    1
   ],
   "breath": [
    "common",
    "Deep Breath",
-   "Start every battle with 2 more Mana.",
+   "Start every battle with 2 more Mana, and 1 more for every boss you beat, up to 5.",
    1
   ],
   "underdog": [
@@ -11275,7 +11275,7 @@
   "oak": [
    "rare",
    "Oak Shield",
-   "Your troops that cost 5 Mana or more ignore the first hit they take.",
+   "Your troops that cost 5 Mana or more ignore the first hit they take, and 1 more for every 2 bosses you beat.",
    1
   ],
   "ruleof3": [
@@ -11449,7 +11449,63 @@
   "bones": [
    "rare",
    "Bone Collector",
-   "All your cards gain +1 for every 50 enemies you have beaten this run, up to +10.",
+   "All your cards gain +1 for every 50 enemies you have beaten this run.",
+   1
+  ],
+  "notch": [
+   "rare",
+   "Notches",
+   "Each of your cards gains +1 for every 6 enemies it has beaten this run.",
+   1
+  ],
+  "rhythm": [
+   "epic",
+   "Battle Rhythm",
+   "Win without losing a tower, and your troops move and attack 4% faster for good, up to 100%.",
+   1
+  ],
+  "purse": [
+   "rare",
+   "Fat Purse",
+   "Your troops deal 1% more damage for every 2 coins you hold when a battle starts, up to 200%.",
+   1
+  ],
+  "upperhand": [
+   "rare",
+   "Upper Hand",
+   "Your troops deal X1.5 damage to troops above half health.",
+   1
+  ],
+  "motley": [
+   "epic",
+   "Motley Crew",
+   "Your troops deal X1.15 damage for each different family you have in play."
+  ],
+  "helping": [
+   "epic",
+   "Extra Helping",
+   "Your cards that bring 3 or more troops bring X1.5 as many."
+  ],
+  "kingslayer": [
+   "legendary",
+   "Kingslayer",
+   "The cards in your deck are X1.05 stronger, and X1.05 again for every boss you beat."
+  ],
+  "firstact": [
+   "rare",
+   "Opening Act",
+   "The first card you play in every battle is played twice. Champions do not count.",
+   1
+  ],
+  "lastwords": [
+   "epic",
+   "Last Words",
+   "When one of your troops or buildings dies, what it does at death happens twice."
+  ],
+  "doubletap": [
+   "epic",
+   "Double Tap",
+   "Every 3rd attack of each of your troops is made twice.",
    1
   ],
   "vault": [
@@ -11509,7 +11565,7 @@
   "finale": [
    "rare",
    "Grand Finale",
-   "At 2:00, every card in your hand is free for 5 seconds.",
+   "From 2:00, your troops are X2 stronger. Right then, every card in your hand is free for 5 seconds.",
    1
   ],
   "insurance": [
@@ -12028,6 +12084,8 @@
   "chance",
   "cheap",
   "unfazed",
+  "ironheart",
+  "engine",
   "adapt",
   "blackbelt"
  ],
@@ -12106,11 +12164,11 @@
   ],
   "whetstone": [
    "Whetstone",
-   "Your melee troops deal 12% more damage."
+   "Each attack of your melee troops does 12 more damage, and 1 more for every 3 enemies they beat."
   ],
   "quiver": [
    "Long Quiver",
-   "Your ranged troops reach half a tile further."
+   "Your ranged troops reach half a tile further. Each attack does 1 more damage for every 4 enemies they beat."
   ],
   "tailwind": [
    "Tailwind",
@@ -12118,15 +12176,15 @@
   ],
   "trowel": [
    "Mason's Trowel",
-   "Your buildings last 40% longer."
+   "Your buildings last 40% longer. Each one that stands when you win gives all of them 30 more health."
   ],
   "widehat": [
    "Wide Brim Hat",
-   "Your spells cover 15% more area."
+   "Your spells cover 15% more area, and gain +1 for every 10 you cast."
   ],
   "breath": [
    "Deep Breath",
-   "Start every battle with 2 more Mana."
+   "Start every battle with 2 more Mana, and 1 more for every boss you beat, up to 5."
   ],
   "underdog": [
    "Underdog",
@@ -12142,7 +12200,7 @@
   ],
   "oak": [
    "Oak Shield",
-   "Your troops that cost 5 Mana or more ignore the first hit they take."
+   "Your troops that cost 5 Mana or more ignore the first hit they take, and 1 more for every 2 bosses you beat."
   ],
   "ruleof3": [
    "Rule of Three",
@@ -12262,7 +12320,47 @@
   ],
   "bones": [
    "Bone Collector",
-   "All your cards gain +1 for every 50 enemies you have beaten this run, up to +10."
+   "All your cards gain +1 for every 50 enemies you have beaten this run."
+  ],
+  "notch": [
+   "Notches",
+   "Each of your cards gains +1 for every 6 enemies it has beaten this run."
+  ],
+  "rhythm": [
+   "Battle Rhythm",
+   "Win without losing a tower, and your troops move and attack 4% faster for good, up to 100%."
+  ],
+  "purse": [
+   "Fat Purse",
+   "Your troops deal 1% more damage for every 2 coins you hold when a battle starts, up to 200%."
+  ],
+  "upperhand": [
+   "Upper Hand",
+   "Your troops deal X1.5 damage to troops above half health."
+  ],
+  "motley": [
+   "Motley Crew",
+   "Your troops deal X1.15 damage for each different family you have in play."
+  ],
+  "helping": [
+   "Extra Helping",
+   "Your cards that bring 3 or more troops bring X1.5 as many."
+  ],
+  "kingslayer": [
+   "Kingslayer",
+   "The cards in your deck are X1.05 stronger, and X1.05 again for every boss you beat."
+  ],
+  "firstact": [
+   "Opening Act",
+   "The first card you play in every battle is played twice. Champions do not count."
+  ],
+  "lastwords": [
+   "Last Words",
+   "When one of your troops or buildings dies, what it does at death happens twice."
+  ],
+  "doubletap": [
+   "Double Tap",
+   "Every 3rd attack of each of your troops is made twice."
   ],
   "vault": [
    "Are You Interested?",
@@ -12302,7 +12400,7 @@
   ],
   "finale": [
    "Grand Finale",
-   "At 2:00, every card in your hand is free for 5 seconds."
+   "From 2:00, your troops are X2 stronger. Right then, every card in your hand is free for 5 seconds."
   ],
   "insurance": [
    "Insurance",
