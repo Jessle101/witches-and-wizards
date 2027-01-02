@@ -1,3 +1,13 @@
+# Change log: v140, Version 1.61, terms at sign-up (2 January 2027, branch `boosts`)
+
+The owner's ask, same version number. The update is not required (`required` stays 139), the engine did not change. No database change, and not in the mail, because it isn't gameplay. mystix.games has the same since site commit `cd0a088`.
+
+- **Sign-up:** a box that starts unticked, "By creating an account you agree to our Terms and Conditions and Privacy Policy", with links to both pages on mystix.games. Unticked, nothing is sent. It is in `register` and in the username step for new Google, Discord and GitHub players (`comeBack`).
+- **Where:** `AGREE` and `agreed`, just above `register`. In a browser the links open a new tab. In the apps they use `_self`: the apps hand mystix.games addresses to the device's own browser, and the desktop app refuses new windows.
+- **Only the form checks it.** The server does not, and nothing is stored.
+- **Not tested:** installed apps, real phones, a real sign-up.
+- **Way back:** build 139 is commit `f4d5876` on `main`, under a number above 140.
+
 # Change log: v139, Version 1.61, a full family (2 January 2027, branch `boosts`)
 
 The owner's ask, same version number, 1.61 mail edited in place. **Update required** (`required` is 139): the engine changed. No database change, no new save fields, nothing for the website.
