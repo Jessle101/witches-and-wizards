@@ -3,7 +3,7 @@ const fs=require('fs');const E=new Function(fs.readFileSync('index.html','utf8')
 let n=0,f=0;const ok=(t,c,x='')=>{n++;if(!c)f++;console.log(c?'ok  ':'FAIL',t,c?'':JSON.stringify(x))};
 const M=['novice','apprentice','master','extreme'],near=(a,b)=>Math.abs(a-b)<.01;
 const at=(m,p,r,c='squire')=>{const q=E.newRun(c,m);E.pickDeck(q,0);q.queue=[];q.prestige=p;q.foes=E.rollFoes(p,null,[],E.MODES[m].ahead||0);q.at=r;q.fd=null;return q};
-for(const p of [0,1,5,10]){const b=E.start(at('apprentice',p,8)),T=s=>b.ents.filter(e=>e.kind=='tower'&&e.s==s),z=E.start(at('apprentice',0,8)).ents.filter(e=>e.kind=='tower'&&!e.s);
+for(const p of [0,1,5,10]){const q=at('apprentice',p,8);q.foes[8].boss=q.foes[8].i='hydra';q.foes[8].with='weaver';const b=E.start(q),T=s=>b.ents.filter(e=>e.kind=='tower'&&e.s==s),z=E.start(at('apprentice',0,8)).ents.filter(e=>e.kind=='tower'&&!e.s);
  ok('your towers at prestige '+p,T(0).every((e,i)=>near(e.max/z[i].max,1+.2*p)&&near(e.dmg/z[i].dmg,1+.1*p)),T(0).map(e=>[e.max,e.dmg]))}
 for(const m of M){let last=0,small=0;for(let p=0;p<12;p++){const a=E.foeHp(p,true,E.MODES[m]),b=E.foeHp(p,false,E.MODES[m]);if(a<=last||b<=small)ok(m+' castles keep growing',0,[p,a,b]);last=a;small=b}}
 ok('castles: bosses full, opponents 30% in round 1 and 47.5% in round 8, then 20% more each prestige',near(E.foeHp(0,true),1)&&near(E.foeHp(0,false),.3)&&near(E.foeHp(0,false,{},7),.475)&&near(E.foeHp(1,false)/E.toughAt(1,{}),.5)&&near(E.foeHp(2,false,{},7)/E.toughAt(2,{}),.875));

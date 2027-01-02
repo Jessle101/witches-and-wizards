@@ -1,3 +1,19 @@
+# Change log: v137, Version 1.61, skip runes and grimoires (2 January 2027, branch `boosts`)
+
+The owner's request: rune packs and grimoires can be skipped, like card packs, but without coins. Built on top of build 136. **Update required** (`required` is 137).
+
+| What | Was | Now |
+|---|---|---|
+| Rune Packs and Grimoire Packs | You had to choose | Skip, for free and for no coins. With 2 to choose, you can also stop after the first (I'm Done) |
+| A single random rune or grimoire | Discard: the first of each kind was free in a run, then 5 coins | Skip, always free |
+
+- Card packs still pay for a skip, and Training Packs work as before.
+- In the code: `canPass` is true for every `pick` of a rune or a grimoire, and `pass` ends it. `canBin` is left for anything else that comes on its own.
+- **Tests:** `tests/t138.js` is new and in `run_all.sh`. `t81` now names its boss, because the curse of Ken the Great could change the towers that it measures.
+- To go back: build 136 is commit `a2af323` on `main`. It needs a build number above 137.
+
+---
+
 # Change log: v136, Version 1.60, boosts that scale and boss curses (2 January 2027, branch `boosts`)
 
 The owner's request: sort every boost into four tiers, turn simple flat boosts into ones that grow, make separate multipliers multiply each other, add repeats and conversions, and weight what is offered by how far the run is. Built on top of build 135. **Update required** (`required` is 136): the engine changed.
