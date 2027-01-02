@@ -1,3 +1,26 @@
+# Change log: v142, Version 1.61.1, progress from every device is added together (2 January 2027, branch `sync-fix`)
+
+The owner's report: 8 Prestige Points and 36 achievements on the laptop, 149 and 44 on the phone, one account. **Update required** (`required` is 142), because an older game can still put less online. The engine did not change. Build 141 is the Prestige Shop, which is not released: it has to be merged on top of this and needs a number above 142.
+
+**What went wrong, both repeated on build 140 in a simulation**
+
+- **An old tab.** Every `save()` wrote the whole progress from that tab's memory. A second tab of the same browser wrote its older progress over the newer one, and uploaded it with the newer `rev`, which both tabs share. The server took it, and other devices then took it over without a question, because nothing was new on them.
+- **A log-in that had ended.** When another device logged in and this one's token was over an hour old, `token()` set `out` to 1 and the game went on. Nothing was uploaded, and only the button Log In Again said so.
+
+**What is new, all in `BLEND` and `ACC`**
+
+- **`BLEND.join(was, on, here)`** adds two versions up. `was` is the last save both came from, and each device keeps a copy of it (`-base-<account>`). With it, points are exact: what each side earned, less what each side spent, and a thing bought on both sides is paid once. Without it (the first time, or after an older game wrote), points are never below the higher of the two. Purchases, achievements, the Library and records are never lost. A run that was finished on two devices is paid once (`s` in the list of past runs is when it began). Two different runs are the only question left, and the other one is paid out like with New Run.
+- **`BLEND.goesOn`**: an online save that lacks an achievement, a purchase, battles or points ever earned is not taken over any more, it is added up.
+- **Two tabs:** `alone()` in `save()` sees that another tab saved, adds both up and starts that tab again. Never during a battle.
+- **Not saving online:** a line on the main menu (`ACC.warn`), and a banner when a log-in ends during a run.
+- **Log-in screen:** it shows the version (`VERSION_`, change it together with the one in `title`), and an update starts there too while nothing is typed. Before, that screen never updated by itself.
+- **Log out without internet:** what was not online waits on the device (`-shelf-<account>`) for the next log-in there. The same when somebody else logs in.
+- **A guest or an old save on the device, and an account with progress:** Add It or Leave It Out, instead of Replace It.
+- **For a rescue by hand:** the last two saves that were replaced are in `witches-and-wizards-2-past` on that device.
+- **Server, NOT RUN YET:** `accounts/history.sql` keeps older copies of every online save (`saves_past`), with `ww_past` and `ww_restore` for the team. The game works without it. Then `update public.ww_min set build = 142;` stops older games from saving.
+- **Tests:** `tests/t142.js` (rules, and 400 random games on two devices), `tests/accounts/devices.js` (the real game on several simulated devices, tabs and mystix.games, needs jsdom), `tests/accounts/history.py`. **Not tested:** real phones, installed apps, the real server.
+- **Way back:** build 140 is commit `4126a23` on `main`, under a number above 142. Saves of 142 open in 140.
+
 # Change log: v140, Version 1.61, terms at sign-up (2 January 2027, branch `boosts`)
 
 The owner's ask, same version number. The update is not required (`required` stays 139), the engine did not change. No database change, and not in the mail, because it isn't gameplay. mystix.games has the same since site commit `cd0a088`.
