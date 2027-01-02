@@ -1,3 +1,12 @@
+# Change log: v139, Version 1.61, a full family (2 January 2027, branch `boosts`)
+
+The owner's ask, same version number, 1.61 mail edited in place. **Update required** (`required` is 139): the engine changed. No database change, no new save fields, nothing for the website.
+
+- **Full family, for every class:** while all 8 cards of the battle deck are of one family, each has +4 on top of everything else. It ends with the first card that leaves the deck. Adopted counts as family. A Rogue's deck of 7 cannot have it. Underdog's fixed -10 stays. Computer opponents do not have it, other players do.
+- **Where:** `KINFULL` (the numbers, and `only:1` would limit it to Family Reunion), `fullKin`, and `outfit`, which now wraps `outfitK`. It is worked out with the deck and never saved. `e.kinup` is for the line on the card's page. Library: the Families page and the Families list in How It Works.
+- **Tests:** `tests/t132.js`, which also covers Family Reunion's -4 of build 133. **Not tested:** phones, installed apps, an online match.
+- **Way back:** build 138 is the commit before this one on `main`, under a number above 139.
+
 # Change log: v138, Version 1.61, public profiles (2 January 2027, branch `boosts`)
 
 Same version number, the update is not required, the engine did not change. In `see()`: no Global Chat comments on a public profile any more, a View All button after the last achievement, and the dates of achievements are right (they showed 1970). **Database:** migration `v161_profile` (`mx_page` in the website's `pages.sql`: `chat` is gone, `all` is new). The website has the same. **Way back:** build 137 is commit `f617794` on `main`.
