@@ -1,3 +1,7 @@
+# Change log: v138, Version 1.61, public profiles (2 January 2027, branch `boosts`)
+
+Same version number, the update is not required, the engine did not change. In `see()`: no Global Chat comments on a public profile any more, a View All button after the last achievement, and the dates of achievements are right (they showed 1970). **Database:** migration `v161_profile` (`mx_page` in the website's `pages.sql`: `chat` is gone, `all` is new). The website has the same. **Way back:** build 137 is commit `f617794` on `main`.
+
 # Change log: v137, Version 1.61, skip runes and grimoires (2 January 2027, branch `boosts`)
 
 The owner's request: rune packs and grimoires can be skipped, like card packs, but without coins. Built on top of build 136. **Update required** (`required` is 137).
