@@ -4,6 +4,7 @@ What changed, newest first, for both developers and both Claudes. `main` holds o
 
 | Build | Version | What changed | Source branch |
 |---|---|---|---|
+| 140 | 1.61 | Sign-up asks players to tick a box for the Terms and Conditions and Privacy Policy, as on mystix.games. The update is not required. No database change, not in the mail. Way back: build 139 is commit `f4d5876` | `boosts` |
 | 139 | 1.61 | Full family, for every class: while all 8 cards of the deck are of one family, each has +4 on top of everything else. In the Library and the 1.61 mail. No database change, nothing for the website. Update required. Way back: build 138 is commit `829dac9`, under a number above 139 | `boosts` |
 | 138 | 1.61 | Public profiles: no Global Chat comments, and a View All button for achievements, with the right dates. The update is not required. Database: `v161_profile`. Way back: build 137 is commit `f617794` | `boosts` |
 | 137 | 1.61 | Runes and grimoires can be skipped, in packs and on their own, for free and for no coins. With 2 to choose you can stop after the first. Discarding a single one for 5 coins is gone. Card packs still pay for a skip. **Update required.** Way back: build 136 is commit `a2af323`, under a number above 137 | `boosts` |
